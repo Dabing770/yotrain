@@ -5,7 +5,8 @@ import { useT } from '../i18n'
 import { attemptScore, useDb } from '../store'
 import { ErrorBox, Loading, examTitle } from '../components/ui'
 import { topicStats } from '../lib/stats'
-import { fmtClock, fmtDate, fmtDuration, pct } from '../lib/format'
+import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
+import TopicStatsList from '../components/TopicStatsList'
 
 export default function History() {
   const { data: index, error } = useIndex()
@@ -55,18 +56,7 @@ export default function History() {
       <section className="part-section">
         <h2>{t('byTopic')}</h2>
         <div className="card topic-table">
-          {topics.map((s) => (
-            <div key={s.topic.id} className="mastery-row" style={{ '--hue': s.topic.hue } as React.CSSProperties}>
-              <span className="mastery-name">{s.topic.name[lang]}</span>
-              <span className="mastery-bar">
-                {s.avg !== undefined && <span className={`fill tone-${s.avg >= 0.75 ? 'good' : s.avg >= 0.5 ? 'ok' : 'weak'}`} style={{ width: pct(s.avg) }} />}
-              </span>
-              <span className="mastery-num muted small">
-                {s.done}/{s.total}
-                {s.avg !== undefined ? ` · ${pct(s.avg)}` : ''}
-              </span>
-            </div>
-          ))}
+          <TopicStatsList stats={topics} />
         </div>
       </section>
 
@@ -100,7 +90,7 @@ export default function History() {
                         </Link>
                       </td>
                       <td className="muted">{a.mode === 'mock' ? t('modeMock') : t('modePractice')}</td>
-                      <td className="num muted">{a.mode === 'mock' ? '–' : fmtClock(a.durationSec)}</td>
+                      <td className="num muted">{a.durationSec ? fmtClock(a.durationSec) : '–'}</td>
                       <td className="num">
                         <strong>{s !== undefined ? `${s}/${a.maxPoints}` : '–'}</strong>
                       </td>

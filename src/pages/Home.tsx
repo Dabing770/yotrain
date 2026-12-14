@@ -6,6 +6,7 @@ import { activeMock, attemptScore, useDb } from '../store'
 import { ErrorBox, Loading, TopicChips, examTitle, useNow } from '../components/ui'
 import { overallStats, recommend, topicStats } from '../lib/stats'
 import { fmtClock, fmtDate, fmtDuration, pct } from '../lib/format'
+import TopicStatsList from '../components/TopicStatsList'
 
 export default function Home() {
   const { data: index, error } = useIndex()
@@ -135,20 +136,7 @@ export default function Home() {
 
         <section className="card mastery">
           <h2>{t('topicMastery')}</h2>
-          <div className="mastery-list">
-            {topics.map((s) => (
-              <Link key={s.topic.id} to={`/library?view=question&topic=${s.topic.id}`} className="mastery-row" style={{ '--hue': s.topic.hue } as React.CSSProperties}>
-                <span className="mastery-name">{s.topic.name[lang]}</span>
-                <span className="mastery-bar">
-                  {s.avg !== undefined && <span className={`fill tone-${s.avg >= 0.75 ? 'good' : s.avg >= 0.5 ? 'ok' : 'weak'}`} style={{ width: pct(s.avg) }} />}
-                </span>
-                <span className="mastery-num muted small">
-                  {s.done}/{s.total}
-                  {s.avg !== undefined ? ` · ${pct(s.avg)}` : ''}
-                </span>
-              </Link>
-            ))}
-          </div>
+          <TopicStatsList stats={topics} linked />
         </section>
       </div>
     </div>

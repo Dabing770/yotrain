@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useExam } from '../data'
 import { useT } from '../i18n'
+import { fmtClock } from '../lib/format'
 import { actions, activeMock, questionStatus, useDb } from '../store'
 import { Collapsible, ErrorBox, ExamHtml, Loading, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
 import { fmtDate } from '../lib/format'
@@ -81,6 +82,7 @@ export default function ExamPage() {
                     {db.favorites.includes(q.id) && <span className="star"> ★</span>}
                   </span>
                   <TopicChips topics={q.topics} small />
+                  {st.timeSec > 0 && <span className="qrow-time muted small" title={t('totalTime')}>⏱ {fmtClock(st.timeSec)}</span>}
                   <StatusBadge status={st} />
                   <span className="chev" aria-hidden>
                     ›

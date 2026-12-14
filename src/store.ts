@@ -91,6 +91,8 @@ export type Mock = {
   partAReturnedAt?: number
   submittedAt?: number
   answers: Record<string, MockAnswer>
+  /** seconds spent on each question (while it was open and the tab visible) */
+  times?: Record<string, number>
   /** attempt ids created at submit, by question id */
   attemptIds?: Record<string, string>
 }
@@ -202,7 +204,7 @@ export function attemptScore(a: Attempt): number | undefined {
   return a.manualScore ?? a.grade?.score
 }
 
-export type QStatus = { attempts: number; best?: number; last?: number; max: number }
+export type QStatus = { attempts: number; best?: number; last?: number; max: number; timeSec: number }
 
 export function questionStatus(dbv: Db, qid: string, max: number): QStatus {
   const list = dbv.attempts.filter((a) => a.questionId === qid)
@@ -213,6 +215,7 @@ export function questionStatus(dbv: Db, qid: string, max: number): QStatus {
     best: scores.length ? Math.max(...scores) : undefined,
     last: sorted.length ? attemptScore(sorted[0]) : undefined,
     max,
+    timeSec: list.reduce((n, a) => n + (a.durationSec || 0), 0),
   }
 }
 

@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useIndex, type QuestionMeta } from '../data'
 import { useT } from '../i18n'
+import { fmtClock } from '../lib/format'
 import { TOPICS } from '../topics'
 import { questionStatus, statusTone, useDb } from '../store'
 import { ErrorBox, Loading, Segmented, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
@@ -194,6 +195,7 @@ export default function Library() {
 
 function QuestionRow({ x, examLabel, fav }: { x: QuestionMeta; examLabel: string; fav: boolean }) {
   const db = useDb()
+  const { t } = useT()
   const st = questionStatus(db, x.id, x.points)
   return (
     <Link to={`/practice/${x.examId}/${x.number}`} className="qrow">
@@ -204,7 +206,8 @@ function QuestionRow({ x, examLabel, fav }: { x: QuestionMeta; examLabel: string
         {fav && <span className="star"> ★</span>}
       </span>
       <TopicChips topics={x.topics} small />
-      <StatusBadge status={st} />
+      {st.timeSec > 0 && <span className="qrow-time muted small" title={t('totalTime')}>⏱ {fmtClock(st.timeSec)}</span>}
+                  <StatusBadge status={st} />
       <span className="chev" aria-hidden>
         ›
       </span>

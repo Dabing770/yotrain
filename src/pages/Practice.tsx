@@ -236,7 +236,9 @@ export function AttemptItem({
   error,
   onGrade,
   lang,
+  label,
 }: {
+  label?: string
   a: Attempt
   n: number
   open: boolean
@@ -252,10 +254,10 @@ export function AttemptItem({
   return (
     <div className={`card attempt ${open ? 'open' : ''}`}>
       <button className="attempt-head" onClick={onToggle} aria-expanded={open}>
-        <span className="attempt-n">{t('attemptN', { n })}</span>
+        <span className="attempt-n">{label ?? t('attemptN', { n })}</span>
         <span className="muted small">
-          {fmtDate(a.submittedAt, lang)} · {fmtClock(a.durationSec)}
-          {a.mode === 'mock' ? ` · ${t('modeMock')}` : ''}
+          {fmtDate(a.submittedAt, lang)} · ⏱ {fmtClock(a.durationSec)}
+          {a.mode === 'mock' && !label ? ` · ${t('modeMock')}` : ''}
         </span>
         <span className="attempt-score">
           {grading ? <span className="spinner" aria-label={t('grading')} /> : score !== undefined ? `${score}/${a.maxPoints}` : t('notGraded')}

@@ -33,6 +33,40 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
   const aLocked = !!mock.partAReturnedAt
   const submitting = useRef(false)
 
+  // Per-question time: count seconds on the open question while the tab is visible.
+  const times = useRef<Record<string, number>>({ ...(mock.times ?? {}) })
+  const currentRef = useRef(current)
+  currentRef.current = current
+  const flushTimes = () => actions.updateMock(mock.id, { times: { ...times.current } })
+  useEffect(() => {
+    let ticks = 0
+    const id = window.setInterval(() => {
+      if (document.visibilityState !== 'visible' || submitting.current) return
+      const q = currentRef.current
+      times.current[q] = (times.current[q] ?? 0) + 1
+      if (++ticks % 5 === 0) flushTimes()
+    }, 1000)
+    return () => {
+      window.clearInterval(id)
+      if (!submitting.current) flushTimes()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mock.id])
+
+  // The sticky exam bar sits under the site nav; tell the editor toolbar to go below both.
+  const bar = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const root = document.documentElement
+    const el = bar.current
+    if (!el) return
+    const ro = new ResizeObserver(() => root.style.setProperty('--chrome-h', `${53 + el.getBoundingClientRect().height}px`))
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--chrome-h')
+    }
+  }, [])
+
   const submit = (force = false) => {
     if (submitting.current) return
     if (!force) {
@@ -46,6 +80,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
       if (!confirm(t('submitMockConfirm'))) return
     }
     submitting.current = true
+    actions.updateMock(mock.id, { times: { ...times.current } })
     const m = getDb().mocks.find((x) => x.id === mock.id)!
     const submittedAt = Date.now()
     const attemptIds: Record<string, string> = {}
@@ -60,7 +95,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
         mockId: m.id,
         startedAt: m.startedAt,
         submittedAt,
-        durationSec: 0,
+        durationSec: times.current[qq.id] ?? 0,
         answerHtml: ans.html,
         answerText: ans.text,
         maxPoints: qq.points,
@@ -79,7 +114,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
 
   return (
     <div className="mock">
-      <div className="mock-bar">
+      <div className="mock-bar" ref={bar}>
         <div>
           <div className="eyebrow">{t('mockTitle')}</div>
           <strong>{examTitle(exam, t, lang)}</strong>
@@ -130,7 +165,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
                       key={x.id}
                       className={`qbtn ${x.id === current ? 'current' : ''} ${answered(mock, x.id) ? 'answered' : ''}`}
                       onClick={() => setCurrent(x.id)}
-                      title={x.title}
+                      title={`${x.title} · ${fmtClock(times.current[x.id] ?? 0)}`}
                     >
                       {x.number}
                     </button>
@@ -158,13 +193,13 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
           </details>
         </aside>
 
-        <MockQuestion key={q.id} mock={mock} q={q} locked={aLocked && q.part === 'A'} />
+        <MockQuestion key={q.id} mock={mock} q={q} locked={aLocked && q.part === 'A'} seconds={times.current[q.id] ?? 0} />
       </div>
     </div>
   )
 }
 
-function MockQuestion({ mock, q, locked }: { mock: MockT; q: Question; locked: boolean }) {
+function MockQuestion({ mock, q, locked, seconds }: { mock: MockT; q: Question; locked: boolean; seconds: number }) {
   const { t } = useT()
   const initial = useRef(getDb().mocks.find((m) => m.id === mock.id)?.answers[q.id]?.html ?? '').current
   return (
@@ -173,6 +208,9 @@ function MockQuestion({ mock, q, locked }: { mock: MockT; q: Question; locked: b
         <div className="q-meta">
           <span className="pill">{partLabel(q.part, t)}</span>
           <span className="muted">{t('maxPoints', { n: q.points })}</span>
+          <span className="timer q-timer" title={t('questionTime')}>
+            ⏱ {fmtClock(seconds)}
+          </span>
         </div>
         <h1 className="q-title">
           <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
@@ -289,6 +327,7 @@ function MockResult({ mock, exam }: { mock: MockT; exam: Exam }) {
                   <AttemptItem
                     a={attempt}
                     n={1}
+                    label={t('modeMock')}
                     open={openId === attempt.id}
                     onToggle={() => setOpenId(openId === attempt.id ? null : attempt.id)}
                     grading={busy === attempt.id}
