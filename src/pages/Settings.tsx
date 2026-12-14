@@ -1,0 +1,196 @@
+import { useRef, useState } from 'react'
+import { LANG_NAMES, useT, type Lang } from '../i18n'
+import { actions, getDb, useSettings, type Db } from '../store'
+import { Segmented } from '../components/ui'
+import { testConnection } from '../lib/deepseek'
+
+const MODELS = ['deepseek-chat', 'deepseek-reasoner']
+
+export default function Settings() {
+  const { t } = useT()
+  const [s, update] = useSettings()
+  const [showKey, setShowKey] = useState(false)
+  const [test, setTest] = useState<{ state: 'idle' | 'busy' | 'ok' | 'fail'; msg?: string }>({ state: 'idle' })
+  const [dataMsg, setDataMsg] = useState('')
+  const fileRef = useRef<HTMLInputElement>(null)
+  const customModel = !MODELS.includes(s.model)
+
+  const runTest = async () => {
+    setTest({ state: 'busy' })
+    try {
+      const r = await testConnection(s)
+      setTest({ state: 'ok', msg: `${s.model}: “${r.slice(0, 40)}”` })
+    } catch (e) {
+      setTest({ state: 'fail', msg: String((e as Error).message || e) })
+    }
+  }
+
+  const exportData = () => {
+    const blob = new Blob([JSON.stringify({ app: 'yotrain', version: 1, exportedAt: new Date().toISOString(), db: getDb() }, null, 1)], {
+      type: 'application/json',
+    })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = `yotrain-backup-${new Date().toISOString().slice(0, 10)}.json`
+    a.click()
+    URL.revokeObjectURL(a.href)
+  }
+
+  const importData = async (file: File) => {
+    try {
+      const j = JSON.parse(await file.text())
+      const db = (j.app === 'yotrain' ? j.db : j) as Db
+      if (!Array.isArray(db.attempts) || !Array.isArray(db.mocks)) throw new Error()
+      actions.replaceAll(db)
+      setDataMsg(t('importOk'))
+    } catch {
+      setDataMsg(t('importFail'))
+    }
+  }
+
+  return (
+    <div className="settings">
+      <header className="page-head">
+        <h1>{t('setTitle')}</h1>
+      </header>
+
+      <section className="card settings-group">
+        <div className="setting">
+          <span className="setting-label">{t('setLang')}</span>
+          <Segmented<Lang>
+            value={s.lang}
+            onChange={(lang) => update({ lang })}
+            options={(Object.keys(LANG_NAMES) as Lang[]).map((l) => ({ value: l, label: LANG_NAMES[l] }))}
+          />
+        </div>
+        <div className="setting">
+          <span className="setting-label">{t('setTheme')}</span>
+          <Segmented
+            value={s.theme}
+            onChange={(theme) => update({ theme })}
+            options={[
+              { value: 'system', label: t('themeSystem') },
+              { value: 'light', label: t('themeLight') },
+              { value: 'dark', label: t('themeDark') },
+            ]}
+          />
+        </div>
+      </section>
+
+      <h2 className="group-title">{t('setAI')}</h2>
+      <section className="card settings-group">
+        <div className="setting col">
+          <label className="setting-label" htmlFor="apikey">
+            {t('apiKey')}
+          </label>
+          <div className="input-row">
+            <input
+              id="apikey"
+              type={showKey ? 'text' : 'password'}
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="sk-…"
+              value={s.apiKey}
+              onChange={(e) => update({ apiKey: e.target.value.trim() })}
+            />
+            <button className="btn ghost small" onClick={() => setShowKey(!showKey)}>
+              {showKey ? t('hide') : t('show')}
+            </button>
+          </div>
+          <p className="muted small">
+            {t('apiKeyHelp')}{' '}
+            <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">
+              {t('getKey')} ↗
+            </a>
+          </p>
+        </div>
+        <div className="setting col">
+          <label className="setting-label" htmlFor="model">
+            {t('model')}
+          </label>
+          <div className="input-row">
+            <select
+              id="model"
+              value={customModel ? '__custom' : s.model}
+              onChange={(e) => update({ model: e.target.value === '__custom' ? '' : e.target.value })}
+            >
+              {MODELS.map((m) => (
+                <option key={m} value={m}>
+                  {m}
+                </option>
+              ))}
+              <option value="__custom">…</option>
+            </select>
+            {customModel && <input value={s.model} placeholder="model id" onChange={(e) => update({ model: e.target.value.trim() })} />}
+          </div>
+          <p className="muted small">{t('modelHelp')}</p>
+        </div>
+        <div className="setting col">
+          <label className="setting-label" htmlFor="baseurl">
+            {t('baseUrl')}
+          </label>
+          <input id="baseurl" value={s.baseUrl} onChange={(e) => update({ baseUrl: e.target.value.trim() })} />
+        </div>
+        <div className="setting">
+          <span className="setting-label">{t('feedbackLang')}</span>
+          <select value={s.feedbackLang} onChange={(e) => update({ feedbackLang: e.target.value as Lang | 'ui' })}>
+            <option value="ui">{t('sameAsUi')}</option>
+            {(Object.keys(LANG_NAMES) as Lang[]).map((l) => (
+              <option key={l} value={l}>
+                {LANG_NAMES[l]}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="setting">
+          <button className="btn" onClick={runTest} disabled={!s.apiKey || test.state === 'busy'}>
+            {test.state === 'busy' ? <span className="spinner" /> : null} {t('testKey')}
+          </button>
+          {test.state === 'ok' && <span className="ok small">✓ {t('testOk')} · {test.msg}</span>}
+          {test.state === 'fail' && <span className="warn small">{t('testFail')}: {test.msg}</span>}
+        </div>
+      </section>
+
+      <h2 className="group-title">{t('setData')}</h2>
+      <section className="card settings-group">
+        <p className="muted small">{t('dataHelp')}</p>
+        <div className="setting wrap">
+          <button className="btn" onClick={exportData}>
+            {t('exportData')}
+          </button>
+          <button className="btn" onClick={() => fileRef.current?.click()}>
+            {t('importData')}
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            hidden
+            onChange={(e) => {
+              const f = e.target.files?.[0]
+              if (f) importData(f)
+              e.target.value = ''
+            }}
+          />
+          <button
+            className="btn danger"
+            onClick={async () => {
+              if (confirm(t('clearDataConfirm'))) {
+                await actions.clearAll()
+                setDataMsg(t('cleared'))
+              }
+            }}
+          >
+            {t('clearData')}
+          </button>
+          {dataMsg && <span className="muted small">{dataMsg}</span>}
+        </div>
+      </section>
+
+      <h2 className="group-title">{t('about')}</h2>
+      <section className="card settings-group">
+        <p className="small">{t('aboutText')}</p>
+      </section>
+    </div>
+  )
+}

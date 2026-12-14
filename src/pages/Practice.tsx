@@ -1,0 +1,312 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { allQuestions, findQuestion, useExam, type Exam, type Question } from '../data'
+import { useT } from '../i18n'
+import { actions, attemptScore, getDb, getSettings, uid, useDb, useSettings, type Attempt } from '../store'
+import AnswerEditor, { type AnswerEditorHandle } from '../components/AnswerEditor'
+import GradeCard from '../components/GradeCard'
+import { ErrorBox, ExamHtml, Loading, TopicChips, examTitle, partLabel } from '../components/ui'
+import { answerHtmlToText } from '../lib/answer'
+import { gradeAnswer } from '../lib/deepseek'
+import { fmtClock, fmtDate } from '../lib/format'
+
+export default function Practice() {
+  const { examId, num } = useParams()
+  const { data: exam, error } = useExam(examId)
+  if (error) return <ErrorBox error={error} />
+  if (!exam) return <Loading />
+  const q = findQuestion(exam, Number(num))
+  if (!q) return <ErrorBox error={`#${num}`} />
+  return <PracticeView key={q.id} exam={exam} q={q} />
+}
+
+/** Shared by practice and mock: grade one attempt and store the result. */
+export async function runGrading(attempt: Attempt, q: Question) {
+  const grade = await gradeAnswer(getSettings(), {
+    questionTitle: `${q.number}. ${q.title}`,
+    questionMd: q.md,
+    maxPoints: q.points,
+    answerText: attempt.answerText,
+  })
+  actions.updateAttempt(attempt.id, { grade })
+  return grade
+}
+
+function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
+  const { t, lang } = useT()
+  const [settings] = useSettings()
+  const db = useDb()
+  const navigate = useNavigate()
+  const editor = useRef<AnswerEditorHandle>(null)
+
+  const draft = getDb().drafts[q.id]
+  const initialHtml = useRef(draft?.html ?? '').current
+  const [html, setHtml] = useState(initialHtml)
+  const [elapsed, setElapsed] = useState(draft?.elapsedSec ?? 0)
+  const elapsedRef = useRef(elapsed)
+  const startedAt = useRef(Date.now() - (draft?.elapsedSec ?? 0) * 1000)
+
+  // Count time only while the tab is visible.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        elapsedRef.current += 1
+        setElapsed(elapsedRef.current)
+      }
+    }, 1000)
+    return () => window.clearInterval(id)
+  }, [])
+
+  // Persist the elapsed time with the draft when leaving.
+  useEffect(
+    () => () => {
+      const d = getDb().drafts[q.id]
+      if (d) actions.saveDraft(q.id, { ...d, elapsedSec: elapsedRef.current })
+    },
+    [q.id],
+  )
+
+  const onChange = (h: string) => {
+    setHtml(h)
+    const text = answerHtmlToText(h)
+    if (!text && !getDb().drafts[q.id]) return
+    actions.saveDraft(q.id, { html: h, text, updatedAt: Date.now(), elapsedSec: elapsedRef.current })
+  }
+
+  const attempts = useMemo(
+    () => db.attempts.filter((a) => a.questionId === q.id).sort((a, b) => b.submittedAt - a.submittedAt),
+    [db.attempts, q.id],
+  )
+  const [openId, setOpenId] = useState<string | null>(attempts[0]?.id ?? null)
+  const [grading, setGrading] = useState<string | null>(null)
+  const [gradeError, setGradeError] = useState<{ id: string; msg: string } | null>(null)
+  const [emptyWarn, setEmptyWarn] = useState(false)
+
+  const hasKey = !!settings.apiKey.trim()
+  const fav = db.favorites.includes(q.id)
+
+  const doGrade = async (a: Attempt) => {
+    setGrading(a.id)
+    setGradeError(null)
+    try {
+      await runGrading(a, q)
+    } catch (e) {
+      setGradeError({ id: a.id, msg: String((e as Error).message || e) })
+    } finally {
+      setGrading(null)
+    }
+  }
+
+  const submit = () => {
+    const text = answerHtmlToText(html)
+    if (!text) {
+      setEmptyWarn(true)
+      return
+    }
+    setEmptyWarn(false)
+    const a: Attempt = {
+      id: uid(),
+      questionId: q.id,
+      examId: exam.id,
+      mode: 'practice',
+      startedAt: startedAt.current,
+      submittedAt: Date.now(),
+      durationSec: elapsedRef.current,
+      answerHtml: html,
+      answerText: text,
+      maxPoints: q.points,
+    }
+    actions.addAttempt(a)
+    actions.clearDraft(q.id)
+    editor.current?.setValue('')
+    setHtml('')
+    elapsedRef.current = 0
+    setElapsed(0)
+    startedAt.current = Date.now()
+    setOpenId(a.id)
+    if (hasKey) doGrade(a)
+  }
+
+  // prev / next within the exam
+  const list = allQuestions(exam)
+  const idx = list.findIndex((x) => x.id === q.id)
+  const prev = list[idx - 1]
+  const next = list[idx + 1]
+  const go = (x?: Question) => x && navigate(`/practice/${exam.id}/${x.number}`)
+
+  return (
+    <div className="practice">
+      <div className="practice-bar">
+        <Link to={`/exam/${exam.id}`} className="crumb">
+          ‹ {examTitle(exam, t, lang)}
+        </Link>
+        <div className="practice-bar-right">
+          <span className="timer" title={t('elapsed')}>
+            ⏱ {fmtClock(elapsed)}
+          </span>
+          <button className={`icon-btn ${fav ? 'on' : ''}`} onClick={() => actions.toggleFavorite(q.id)} title={fav ? t('unfavorite') : t('favorite')} aria-pressed={fav}>
+            {fav ? '★' : '☆'}
+          </button>
+          <button className="btn ghost small" disabled={!prev} onClick={() => go(prev)}>
+            ‹ {t('prev')}
+          </button>
+          <button className="btn ghost small" disabled={!next} onClick={() => go(next)}>
+            {t('next')} ›
+          </button>
+        </div>
+      </div>
+
+      <div className="practice-grid">
+        <article className="card question-card">
+          <div className="q-meta">
+            <span className="pill">{partLabel(q.part, t)}</span>
+            <span className="muted">{t('maxPoints', { n: q.points })}</span>
+            <TopicChips topics={q.topics} small />
+          </div>
+          <h1 className="q-title">
+            <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
+          </h1>
+          <ExamHtml html={q.html} />
+        </article>
+
+        <div className="answer-col">
+          <section className="card answer-card">
+            <div className="answer-head">
+              <h2 id="answer-label">{t('yourAnswer')}</h2>
+              {html && (
+                <button
+                  className="btn ghost small"
+                  onClick={() => {
+                    if (confirm(t('clearConfirm'))) {
+                      editor.current?.setValue('')
+                      setHtml('')
+                      actions.clearDraft(q.id)
+                    }
+                  }}
+                >
+                  {t('clearAnswer')}
+                </button>
+              )}
+            </div>
+            <AnswerEditor ref={editor} initialHtml={initialHtml} onChange={onChange} label="answer-label" />
+            <p className="muted small hint">{t('editorHint')}</p>
+            {emptyWarn && <p className="warn small">{t('emptyAnswer')}</p>}
+            <div className="answer-actions">
+              <button className="btn primary" onClick={submit} disabled={!!grading}>
+                {hasKey ? t('submitGrade') : t('submitNoKey')}
+              </button>
+              {!hasKey && (
+                <span className="muted small">
+                  {t('needKey')} <Link to="/settings">{t('goSettings')}</Link>
+                </span>
+              )}
+            </div>
+          </section>
+
+          {attempts.length > 0 && (
+            <section className="attempts">
+              <h3>{t('attempts')}</h3>
+              {attempts.map((a, i) => (
+                <AttemptItem
+                  key={a.id}
+                  a={a}
+                  n={attempts.length - i}
+                  open={openId === a.id}
+                  onToggle={() => setOpenId(openId === a.id ? null : a.id)}
+                  grading={grading === a.id}
+                  error={gradeError?.id === a.id ? gradeError.msg : undefined}
+                  onGrade={hasKey ? () => doGrade(a) : undefined}
+                  lang={lang}
+                />
+              ))}
+            </section>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function AttemptItem({
+  a,
+  n,
+  open,
+  onToggle,
+  grading,
+  error,
+  onGrade,
+  lang,
+}: {
+  a: Attempt
+  n: number
+  open: boolean
+  onToggle: () => void
+  grading: boolean
+  error?: string
+  onGrade?: () => void
+  lang: 'zh' | 'fi' | 'en'
+}) {
+  const { t } = useT()
+  const score = attemptScore(a)
+  const [manual, setManual] = useState<string>(a.manualScore?.toString() ?? '')
+  return (
+    <div className={`card attempt ${open ? 'open' : ''}`}>
+      <button className="attempt-head" onClick={onToggle} aria-expanded={open}>
+        <span className="attempt-n">{t('attemptN', { n })}</span>
+        <span className="muted small">
+          {fmtDate(a.submittedAt, lang)} · {fmtClock(a.durationSec)}
+          {a.mode === 'mock' ? ` · ${t('modeMock')}` : ''}
+        </span>
+        <span className="attempt-score">
+          {grading ? <span className="spinner" aria-label={t('grading')} /> : score !== undefined ? `${score}/${a.maxPoints}` : t('notGraded')}
+        </span>
+      </button>
+      {open && (
+        <div className="attempt-body">
+          <div className="answer-readonly rich-answer" dangerouslySetInnerHTML={{ __html: a.answerHtml }} />
+          {grading && <p className="muted grading-line"><span className="spinner" /> {t('grading')}</p>}
+          {error && (
+            <p className="warn small">
+              {t('gradeFailed')}: {error}{' '}
+              {onGrade && (
+                <button className="btn ghost small" onClick={onGrade}>
+                  {t('retry')}
+                </button>
+              )}
+            </p>
+          )}
+          {a.grade && <GradeCard grade={a.grade} onRegrade={onGrade && !grading ? onGrade : undefined} />}
+          {!a.grade && !grading && !error && onGrade && (
+            <button className="btn" onClick={onGrade}>
+              {t('submitGrade')}
+            </button>
+          )}
+          <div className="manual-score">
+            <label>
+              {t('manualScore')}
+              <input
+                type="number"
+                min={0}
+                max={a.maxPoints}
+                value={manual}
+                onChange={(e) => setManual(e.target.value)}
+                placeholder={a.grade ? String(a.grade.score) : '–'}
+              />
+              <span className="muted">/ {a.maxPoints}</span>
+            </label>
+            <button
+              className="btn ghost small"
+              onClick={() => {
+                const v = manual.trim() === '' ? undefined : Math.max(0, Math.min(a.maxPoints, Math.round(Number(manual))))
+                actions.updateAttempt(a.id, { manualScore: v })
+                setManual(v?.toString() ?? '')
+              }}
+            >
+              {t('saveScore')}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

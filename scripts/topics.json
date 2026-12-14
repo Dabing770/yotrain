@@ -1,0 +1,761 @@
+{
+"2026-syksy-1": [
+"prob"
+],
+"2026-syksy-2": [
+"der",
+"int"
+],
+"2026-syksy-3": [
+"alg",
+"explog"
+],
+"2026-syksy-4": [
+"geo"
+],
+"2026-syksy-5": [
+"der",
+"int",
+"lim"
+],
+"2026-syksy-6": [
+"prob"
+],
+"2026-syksy-7": [
+"fun",
+"algo"
+],
+"2026-syksy-8": [
+"fin",
+"seq"
+],
+"2026-syksy-9": [
+"der",
+"ag"
+],
+"2026-syksy-10": [
+"ag",
+"vec",
+"geo"
+],
+"2026-syksy-11": [
+"trig",
+"fun"
+],
+"2026-syksy-12": [
+"num"
+],
+"2026-syksy-13": [
+"num",
+"seq"
+],
+"2026-kevat-1": [
+"alg"
+],
+"2026-kevat-2": [
+"der",
+"fun"
+],
+"2026-kevat-3": [
+"explog"
+],
+"2026-kevat-4": [
+"fun",
+"alg"
+],
+"2026-kevat-5": [
+"ag"
+],
+"2026-kevat-6": [
+"vec",
+"geo"
+],
+"2026-kevat-7": [
+"geo",
+"trig"
+],
+"2026-kevat-8": [
+"fin",
+"seq"
+],
+"2026-kevat-9": [
+"prob"
+],
+"2026-kevat-10": [
+"seq",
+"algo"
+],
+"2026-kevat-11": [
+"int",
+"seq"
+],
+"2026-kevat-12": [
+"geo",
+"trig"
+],
+"2026-kevat-13": [
+"int",
+"der"
+],
+"2025-syksy-1": [
+"alg",
+"fun"
+],
+"2025-syksy-2": [
+"ag",
+"der"
+],
+"2025-syksy-3": [
+"alg"
+],
+"2025-syksy-4": [
+"trig"
+],
+"2025-syksy-5": [
+"prob"
+],
+"2025-syksy-6": [
+"der",
+"ag"
+],
+"2025-syksy-7": [
+"geo"
+],
+"2025-syksy-8": [
+"fin",
+"seq"
+],
+"2025-syksy-9": [
+"geo",
+"prob"
+],
+"2025-syksy-10": [
+"num",
+"algo"
+],
+"2025-syksy-11": [
+"ag"
+],
+"2025-syksy-12": [
+"int"
+],
+"2025-syksy-13": [
+"der",
+"lim"
+],
+"2025-kevat-1": [
+"alg",
+"der",
+"int",
+"seq"
+],
+"2025-kevat-2": [
+"alg"
+],
+"2025-kevat-3": [
+"geo"
+],
+"2025-kevat-4": [
+"prob"
+],
+"2025-kevat-5": [
+"der",
+"explog"
+],
+"2025-kevat-6": [
+"num",
+"algo"
+],
+"2025-kevat-7": [
+"fun",
+"der"
+],
+"2025-kevat-8": [
+"ag",
+"geo"
+],
+"2025-kevat-9": [
+"prob"
+],
+"2025-kevat-10": [
+"prob",
+"int"
+],
+"2025-kevat-11": [
+"der",
+"int"
+],
+"2025-kevat-12": [
+"int"
+],
+"2025-kevat-13": [
+"vec"
+],
+"2024-syksy-1": [
+"alg"
+],
+"2024-syksy-2": [
+"der"
+],
+"2024-syksy-3": [
+"explog",
+"alg"
+],
+"2024-syksy-4": [
+"int",
+"fun"
+],
+"2024-syksy-5": [
+"seq",
+"num"
+],
+"2024-syksy-6": [
+"der"
+],
+"2024-syksy-7": [
+"seq",
+"fin"
+],
+"2024-syksy-8": [
+"prob",
+"geo"
+],
+"2024-syksy-9": [
+"fun",
+"trig"
+],
+"2024-syksy-10": [
+"algo",
+"num"
+],
+"2024-syksy-11": [
+"int",
+"ag",
+"seq"
+],
+"2024-syksy-12": [
+"ag",
+"vec"
+],
+"2024-syksy-13": [
+"lim",
+"fun"
+],
+"2024-kevat-1": [
+"geo"
+],
+"2024-kevat-2": [
+"fun",
+"alg"
+],
+"2024-kevat-3": [
+"alg"
+],
+"2024-kevat-4": [
+"der",
+"explog",
+"lim"
+],
+"2024-kevat-5": [
+"alg"
+],
+"2024-kevat-6": [
+"ag"
+],
+"2024-kevat-7": [
+"prob"
+],
+"2024-kevat-8": [
+"trig",
+"geo"
+],
+"2024-kevat-9": [
+"fun"
+],
+"2024-kevat-10": [
+"num"
+],
+"2024-kevat-11": [
+"prob"
+],
+"2024-kevat-12": [
+"seq",
+"num"
+],
+"2024-kevat-13": [
+"lim"
+],
+"2023-syksy-1": [
+"alg"
+],
+"2023-syksy-2": [
+"ag"
+],
+"2023-syksy-3": [
+"der"
+],
+"2023-syksy-4": [
+"vec"
+],
+"2023-syksy-5": [
+"alg"
+],
+"2023-syksy-6": [
+"alg",
+"geo"
+],
+"2023-syksy-7": [
+"prob"
+],
+"2023-syksy-8": [
+"num"
+],
+"2023-syksy-9": [
+"int",
+"trig",
+"algo"
+],
+"2023-syksy-10": [
+"fun"
+],
+"2023-syksy-11": [
+"der",
+"fun"
+],
+"2023-syksy-12": [
+"der",
+"int"
+],
+"2023-syksy-13": [
+"int",
+"explog",
+"seq"
+],
+"2023-kevat-1": [
+"alg",
+"geo"
+],
+"2023-kevat-2": [
+"fun"
+],
+"2023-kevat-3": [
+"geo",
+"trig"
+],
+"2023-kevat-4": [
+"ag"
+],
+"2023-kevat-5": [
+"num"
+],
+"2023-kevat-6": [
+"int",
+"ag"
+],
+"2023-kevat-7": [
+"vec",
+"trig",
+"der"
+],
+"2023-kevat-8": [
+"num",
+"fun"
+],
+"2023-kevat-9": [
+"algo",
+"int"
+],
+"2023-kevat-10": [
+"explog"
+],
+"2023-kevat-11": [
+"prob"
+],
+"2023-kevat-12": [
+"fun"
+],
+"2023-kevat-13": [
+"int",
+"lim"
+],
+"2022-syksy-1": [
+"alg"
+],
+"2022-syksy-2": [
+"ag",
+"alg"
+],
+"2022-syksy-3": [
+"int"
+],
+"2022-syksy-4": [
+"alg"
+],
+"2022-syksy-5": [
+"vec"
+],
+"2022-syksy-6": [
+"geo"
+],
+"2022-syksy-7": [
+"geo",
+"alg"
+],
+"2022-syksy-8": [
+"num"
+],
+"2022-syksy-9": [
+"fun",
+"der"
+],
+"2022-syksy-10": [
+"num"
+],
+"2022-syksy-11": [
+"int",
+"algo"
+],
+"2022-syksy-12": [
+"trig"
+],
+"2022-syksy-13": [
+"der",
+"lim"
+],
+"2022-kevat-1": [
+"alg",
+"der",
+"lim"
+],
+"2022-kevat-2": [
+"alg"
+],
+"2022-kevat-3": [
+"alg",
+"explog"
+],
+"2022-kevat-4": [
+"fun",
+"int"
+],
+"2022-kevat-5": [
+"geo",
+"vec",
+"alg"
+],
+"2022-kevat-6": [
+"ag",
+"algo"
+],
+"2022-kevat-7": [
+"prob"
+],
+"2022-kevat-8": [
+"fun",
+"der"
+],
+"2022-kevat-9": [
+"algo",
+"int"
+],
+"2022-kevat-10": [
+"geo",
+"vec"
+],
+"2022-kevat-11": [
+"vec"
+],
+"2022-kevat-12": [
+"seq",
+"num"
+],
+"2022-kevat-13": [
+"fun"
+],
+"2021-syksy-1": [
+"alg",
+"seq"
+],
+"2021-syksy-2": [
+"ag",
+"trig"
+],
+"2021-syksy-3": [
+"int"
+],
+"2021-syksy-4": [
+"vec",
+"der"
+],
+"2021-syksy-5": [
+"explog"
+],
+"2021-syksy-6": [
+"ag"
+],
+"2021-syksy-7": [
+"geo",
+"vec"
+],
+"2021-syksy-8": [
+"lim",
+"trig"
+],
+"2021-syksy-9": [
+"num"
+],
+"2021-syksy-10": [
+"der"
+],
+"2021-syksy-11": [
+"prob",
+"seq"
+],
+"2021-syksy-12": [
+"int",
+"ag"
+],
+"2021-syksy-13": [
+"explog",
+"der"
+],
+"2021-kevat-1": [
+"seq",
+"der"
+],
+"2021-kevat-2": [
+"vec",
+"ag"
+],
+"2021-kevat-3": [
+"int",
+"alg"
+],
+"2021-kevat-4": [
+"der",
+"trig"
+],
+"2021-kevat-5": [
+"geo",
+"der"
+],
+"2021-kevat-6": [
+"geo",
+"der"
+],
+"2021-kevat-7": [
+"prob"
+],
+"2021-kevat-8": [
+"prob",
+"int"
+],
+"2021-kevat-9": [
+"fun",
+"der",
+"int"
+],
+"2021-kevat-10": [
+"num",
+"geo"
+],
+"2021-kevat-11": [
+"num",
+"explog"
+],
+"2021-kevat-12": [
+"geo"
+],
+"2021-kevat-13": [
+"fun",
+"alg"
+],
+"2020-syksy-1": [
+"alg"
+],
+"2020-syksy-2": [
+"alg",
+"geo",
+"der",
+"trig",
+"int"
+],
+"2020-syksy-3": [
+"explog",
+"prob"
+],
+"2020-syksy-4": [
+"der"
+],
+"2020-syksy-5": [
+"geo"
+],
+"2020-syksy-6": [
+"vec"
+],
+"2020-syksy-7": [
+"prob"
+],
+"2020-syksy-8": [
+"int",
+"seq"
+],
+"2020-syksy-9": [
+"num"
+],
+"2020-syksy-10": [
+"fun",
+"der"
+],
+"2020-syksy-11": [
+"trig"
+],
+"2020-syksy-12": [
+"der",
+"ag"
+],
+"2020-syksy-13": [
+"algo",
+"ag"
+],
+"2020-kevat-1": [
+"alg"
+],
+"2020-kevat-2": [
+"vec"
+],
+"2020-kevat-3": [
+"int",
+"der"
+],
+"2020-kevat-4": [
+"ag",
+"der"
+],
+"2020-kevat-5": [
+"geo",
+"int"
+],
+"2020-kevat-6": [
+"ag",
+"der"
+],
+"2020-kevat-7": [
+"prob"
+],
+"2020-kevat-8": [
+"alg",
+"algo"
+],
+"2020-kevat-9": [
+"fun",
+"der"
+],
+"2020-kevat-10": [
+"explog",
+"num"
+],
+"2020-kevat-11": [
+"seq",
+"lim"
+],
+"2020-kevat-12": [
+"prob"
+],
+"2020-kevat-13": [
+"trig",
+"fun"
+],
+"2019-syksy-1": [
+"geo"
+],
+"2019-syksy-2": [
+"der",
+"int"
+],
+"2019-syksy-3": [
+"vec"
+],
+"2019-syksy-4": [
+"explog",
+"trig",
+"der"
+],
+"2019-syksy-5": [
+"alg",
+"fun"
+],
+"2019-syksy-6": [
+"ag",
+"der"
+],
+"2019-syksy-7": [
+"prob"
+],
+"2019-syksy-8": [
+"num"
+],
+"2019-syksy-9": [
+"fun",
+"der"
+],
+"2019-syksy-10": [
+"trig",
+"der"
+],
+"2019-syksy-11": [
+"algo",
+"der"
+],
+"2019-syksy-12": [
+"seq",
+"int"
+],
+"2019-syksy-13": [
+"seq",
+"num"
+],
+"2019-kevat-1": [
+"seq"
+],
+"2019-kevat-2": [
+"vec"
+],
+"2019-kevat-3": [
+"explog"
+],
+"2019-kevat-4": [
+"fun"
+],
+"2019-kevat-5": [
+"ag"
+],
+"2019-kevat-6": [
+"seq"
+],
+"2019-kevat-7": [
+"fun",
+"ag"
+],
+"2019-kevat-8": [
+"num"
+],
+"2019-kevat-9": [
+"int",
+"algo"
+],
+"2019-kevat-10": [
+"seq"
+],
+"2019-kevat-11": [
+"trig",
+"der"
+],
+"2019-kevat-12": [
+"geo"
+],
+"2019-kevat-13": [
+"alg",
+"num"
+]
+}

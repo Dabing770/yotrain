@@ -1,0 +1,40 @@
+{
+  "name": "yotrain",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "data": "node scripts/build-data.mjs",
+    "check": "node scripts/check-render.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@digabi/mathquill": "^0.10.12",
+    "classnames": "^2.5.1",
+    "idb-keyval": "^6.3.0",
+    "jquery": "^4.1.0",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.0.3",
+    "markdown-it-texmath": "^1.0.0",
+    "mathjax-full": "^3.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6",
+    "rich-text-editor": "^8.13.0",
+    "sanitize-html": "^2.18.2",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/jquery": "^4.0.1",
+    "@types/katex": "^0.16.8",
+    "@types/markdown-it": "^14.2.0",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "js-yaml": "^5.6.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}

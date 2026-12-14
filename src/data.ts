@@ -1,0 +1,97 @@
+import { useEffect, useState } from 'react'
+
+export type QuestionMeta = {
+  id: string
+  examId: string
+  number: number
+  title: string
+  titleHtml: string
+  points: number
+  part: string
+  topics: string[]
+}
+export type ExamMeta = {
+  id: string
+  year: number
+  season: 'kevat' | 'syksy'
+  label: string
+  date: string | null
+  questionCount: number
+  parts: { id: string; answerCount: number | null; questions: number[] }[]
+}
+export type Index = { generated: string; exams: ExamMeta[]; questions: QuestionMeta[] }
+
+export type Question = {
+  id: string
+  number: number
+  title: string
+  titleHtml: string
+  points: number
+  part: string
+  topics: string[]
+  html: string
+  md: string
+}
+export type Exam = {
+  id: string
+  year: number
+  season: 'kevat' | 'syksy'
+  label: string
+  date: string | null
+  source: string | null
+  viewer: string | null
+  introHtml: string
+  parts: { id: string; title: string; answerCount: number | null; instructionHtml: string; questions: Question[] }[]
+}
+
+const base = import.meta.env.BASE_URL
+
+let indexPromise: Promise<Index> | null = null
+export function loadIndex(): Promise<Index> {
+  indexPromise ??= fetch(`${base}data/index.json`).then((r) => {
+    if (!r.ok) throw new Error(r.statusText)
+    return r.json()
+  })
+  return indexPromise
+}
+
+const examCache = new Map<string, Promise<Exam>>()
+export function loadExam(id: string): Promise<Exam> {
+  let p = examCache.get(id)
+  if (!p) {
+    p = fetch(`${base}data/exams/${id}.json`).then((r) => {
+      if (!r.ok) throw new Error(r.statusText)
+      return r.json()
+    })
+    examCache.set(id, p)
+  }
+  return p
+}
+
+function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {
+  const [state, setState] = useState<{ data?: T; error?: unknown }>({})
+  useEffect(() => {
+    let alive = true
+    setState({})
+    fn().then(
+      (data) => alive && setState({ data }),
+      (error) => alive && setState({ error }),
+    )
+    return () => {
+      alive = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
+  return state
+}
+
+export const useIndex = () => useAsync(loadIndex, [])
+export const useExam = (id: string | undefined) => useAsync(() => (id ? loadExam(id) : Promise.reject('no id')), [id])
+
+export function findQuestion(exam: Exam, number: number) {
+  for (const p of exam.parts) for (const q of p.questions) if (q.number === number) return q
+  return undefined
+}
+export function allQuestions(exam: Exam) {
+  return exam.parts.flatMap((p) => p.questions)
+}
