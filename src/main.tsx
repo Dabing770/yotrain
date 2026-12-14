@@ -7,6 +7,11 @@ import { actions, getDb, initDb } from './store'
 import { mergeDb, startAutoSync, syncNow } from './lib/sync'
 
 initDb().then(startAutoSync)
+// Scroll-edge effect: the bar's hairline appears only once content scrolls under it.
+const markScrolled = () => document.documentElement.toggleAttribute('data-scrolled', window.scrollY > 2)
+window.addEventListener('scroll', markScrolled, { passive: true })
+markScrolled()
+
 if (import.meta.env.DEV) Object.assign(window, { __yt: { actions, getDb, mergeDb, syncNow } })
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

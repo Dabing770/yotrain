@@ -87,8 +87,10 @@ a {
   color: var(--accent);
   text-decoration: none;
 }
-a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  a:hover {
+    text-decoration: underline;
+  }
 }
 h1,
 h2,
@@ -165,8 +167,10 @@ select {
   font-weight: 700;
   letter-spacing: -0.01em;
 }
-.brand:hover {
-  text-decoration: none;
+@media (hover: hover) {
+  .brand:hover {
+    text-decoration: none;
+  }
 }
 .brand-mark {
   width: 26px;
@@ -194,10 +198,12 @@ select {
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.nav a:hover {
-  color: var(--text);
-  text-decoration: none;
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .nav a:hover {
+    color: var(--text);
+    text-decoration: none;
+    background: var(--accent-soft);
+  }
 }
 .nav a.active {
   color: var(--text);
@@ -240,9 +246,11 @@ select {
   text-decoration: none;
   white-space: nowrap;
 }
-.btn:hover {
-  text-decoration: none;
-  background: var(--surface-2);
+@media (hover: hover) {
+  .btn:hover {
+    text-decoration: none;
+    background: var(--surface-2);
+  }
 }
 .btn:active {
   transform: scale(0.97);
@@ -257,16 +265,20 @@ select {
   border-color: transparent;
   color: var(--accent-ink);
 }
-.btn.primary:hover {
-  filter: brightness(1.07);
+@media (hover: hover) {
+  .btn.primary:hover {
+    filter: brightness(1.07);
+  }
 }
 .btn.ghost {
   background: transparent;
   border-color: transparent;
   color: var(--accent);
 }
-.btn.ghost:hover {
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .btn.ghost:hover {
+    background: var(--accent-soft);
+  }
 }
 .btn.small {
   padding: 5px 12px;
@@ -573,9 +585,11 @@ a:focus-visible {
   color: var(--text);
   transition: transform 0.12s ease-out, box-shadow 0.2s;
 }
-.action-card:hover {
-  text-decoration: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 10px 28px rgba(0, 0, 0, 0.07);
+@media (hover: hover) {
+  .action-card:hover {
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 10px 28px rgba(0, 0, 0, 0.07);
+  }
 }
 .action-card:active {
   transform: scale(0.99);
@@ -622,9 +636,11 @@ a:focus-visible {
   color: var(--text);
   font-size: 0.9rem;
 }
-a.mastery-row:hover {
-  background: var(--surface-2);
-  text-decoration: none;
+@media (hover: hover) {
+  a.mastery-row:hover {
+    background: var(--surface-2);
+    text-decoration: none;
+  }
 }
 .mastery-name::before {
   content: '';
@@ -683,12 +699,16 @@ a.mastery-row:hover {
 .qrow + .qrow {
   border-top: 1px solid var(--line);
 }
-.qrow:hover {
-  background: var(--surface-2);
-  text-decoration: none;
+@media (hover: hover) {
+  .qrow:hover {
+    background: var(--surface-2);
+    text-decoration: none;
+  }
 }
-.qrow:hover + .qrow {
-  border-top-color: transparent;
+@media (hover: hover) {
+  .qrow:hover + .qrow {
+    border-top-color: transparent;
+  }
 }
 .qrow-num {
   flex: none;
@@ -765,9 +785,11 @@ a.mastery-row:hover {
   color: var(--text);
   transition: transform 0.12s ease-out, box-shadow 0.2s;
 }
-.exam-card:hover {
-  text-decoration: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 10px 28px rgba(0, 0, 0, 0.08);
+@media (hover: hover) {
+  .exam-card:hover {
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 10px 28px rgba(0, 0, 0, 0.08);
+  }
 }
 .exam-card:active {
   transform: scale(0.985);
@@ -1007,24 +1029,26 @@ a.mastery-row:hover {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(6px);
   display: grid;
   place-items: center;
   padding: 24px;
   cursor: zoom-out;
-  animation: fade 0.18s ease;
+}
+.lightbox-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  opacity: 0;
 }
 .lightbox img {
-  max-width: 100%;
-  max-height: 100%;
+  position: relative;
+  object-fit: contain;
   border-radius: 10px;
   background: #fff;
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  will-change: transform;
 }
 
 /* ------------------------------------------------------------------ practice */
@@ -1174,8 +1198,10 @@ a.mastery-row:hover {
   cursor: pointer;
   text-align: left;
 }
-.attempt-head:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .attempt-head:hover {
+    background: var(--surface-2);
+  }
 }
 .attempt-n {
   font-weight: 600;
@@ -1565,6 +1591,11 @@ a.mastery-row:hover {
   }
 }
 @media (prefers-reduced-transparency: reduce) {
+  .lightbox-scrim {
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
   .topbar,
   .mock-bar {
     background: var(--bg);
@@ -1576,6 +1607,22 @@ a.mastery-row:hover {
   :root {
     --line: rgba(0, 0, 0, 0.3);
     --line-strong: rgba(0, 0, 0, 0.5);
+    --text-2: #3a3a3c;
+    --bar: rgba(245, 245, 247, 0.97);
+  }
+  :root[data-theme='dark'] {
+    --line: rgba(255, 255, 255, 0.32);
+    --line-strong: rgba(255, 255, 255, 0.5);
+    --text-2: #d1d1d6;
+    --bar: rgba(22, 22, 23, 0.97);
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --line: rgba(255, 255, 255, 0.32);
+    --line-strong: rgba(255, 255, 255, 0.5);
+    --text-2: #d1d1d6;
+    --bar: rgba(22, 22, 23, 0.97);
   }
 }
 
@@ -2008,4 +2055,127 @@ label.check {
 }
 .attempt-n {
   white-space: nowrap;
+}
+
+/* ================================================================== Apple design pass */
+
+/* Touch: no grey tap flash, no double-tap-zoom delay on controls. */
+a,
+button,
+[role='tab'],
+label.check,
+.qrow,
+.hit {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Feedback on press, not on release: instant in, eased out. */
+.qrow:active,
+a.mastery-row:active,
+.attempt-head:active,
+.collapsible-head:active,
+.nav a:active,
+.segmented button:active,
+.result-row:active {
+  background-color: var(--surface-2);
+  transition: none;
+}
+.qrow,
+a.mastery-row,
+.collapsible-head,
+.result-row {
+  transition: background-color 0.18s ease-out;
+}
+.collapsible-head:active .chev,
+.segmented button:active {
+  transform: scale(0.96);
+}
+.segmented button {
+  transition: color 0.2s ease, transform 0.1s ease-out;
+}
+
+/* Segmented control: one thumb that slides (spring-driven, see ui.tsx). */
+.segmented {
+  position: relative;
+  isolation: isolate;
+}
+.segmented .seg-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  opacity: 0;
+  z-index: -1;
+  will-change: transform, width;
+}
+.segmented button.on {
+  background: transparent;
+  box-shadow: none;
+}
+.segmented:active .seg-thumb {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Collapsible: the chevron rotates with the same feel as the spring. */
+.collapsible-head .chev {
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Scroll-edge: the hairline under the bar only appears once content is under it. */
+.topbar {
+  border-bottom-color: transparent;
+  transition: border-color 0.2s ease, background-color 0.25s ease;
+}
+html[data-scrolled] .topbar {
+  border-bottom-color: var(--line);
+}
+
+/* New content materialises (rises and sharpens) rather than popping in. */
+@keyframes materialize {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+    filter: blur(3px);
+  }
+}
+.hint-card,
+.grade-card,
+.result-grade {
+  animation: materialize 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+  }
+}
+.chart-tip {
+  animation: tip-in 0.14s ease-out both;
+}
+@keyframes badge-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+.nav-badge {
+  animation: badge-pop 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint-card,
+  .grade-card,
+  .chart-tip,
+  .result-grade,
+  .nav-badge {
+    animation: none;
+  }
+  .collapsible-head:active .chev,
+  .segmented button:active {
+    transform: none;
+  }
 }

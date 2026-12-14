@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Spring } from '../lib/spring'
 import { useT } from '../i18n'
 import { topicName } from '../topics'
 import { TOPIC_BY_ID, type TopicId } from '../topics'
@@ -7,7 +8,7 @@ import { statusTone } from '../store'
 
 /** Pre-rendered exam HTML (trusted, built from the exam files). Click an image to zoom. */
 export function ExamHtml({ html, className = '' }: { html: string; className?: string }) {
-  const [zoom, setZoom] = useState<string | null>(null)
+  const [zoom, setZoom] = useState<HTMLImageElement | null>(null)
   return (
     <>
       <div
@@ -15,15 +16,76 @@ export function ExamHtml({ html, className = '' }: { html: string; className?: s
         dangerouslySetInnerHTML={{ __html: html }}
         onClick={(e) => {
           const el = e.target as HTMLElement
-          if (el.tagName === 'IMG') setZoom((el as HTMLImageElement).src)
+          if (el.tagName === 'IMG') setZoom(el as HTMLImageElement)
         }}
       />
-      {zoom && (
-        <div className="lightbox" onClick={() => setZoom(null)} role="dialog">
-          <img src={zoom} alt="" />
-        </div>
-      )}
+      {zoom && <Lightbox source={zoom} onClosed={() => setZoom(null)} />}
     </>
+  )
+}
+
+/**
+ * The picture grows out of the image that was clicked and shrinks back into it (same path in
+ * and out). One spring drives the whole transition, so a click mid-flight simply reverses it
+ * from where it is.
+ */
+function Lightbox({ source, onClosed }: { source: HTMLImageElement; onClosed: () => void }) {
+  const img = useRef<HTMLImageElement>(null)
+  const scrim = useRef<HTMLDivElement>(null)
+  const spring = useRef<Spring | null>(null)
+  const open = useRef(true)
+
+  useLayoutEffect(() => {
+    const el = img.current!
+    const from = source.getBoundingClientRect()
+    // Final size from the picture itself (the new <img> may not have laid out yet).
+    const nw = source.naturalWidth || from.width
+    const nh = source.naturalHeight || from.height
+    const fit = Math.min((window.innerWidth - 48) / nw, (window.innerHeight - 48) / nh, Math.max(1, from.width / nw) * 2)
+    const tw = nw * fit
+    const th = nh * fit
+    el.style.width = `${tw}px`
+    el.style.height = `${th}px`
+    const dx = from.left + from.width / 2 - window.innerWidth / 2
+    const dy = from.top + from.height / 2 - window.innerHeight / 2
+    const sc = from.width / tw
+    source.style.visibility = 'hidden'
+    const paint = (p: number) => {
+      const q = 1 - p
+      el.style.transform = `translate(${dx * q}px, ${dy * q}px) scale(${sc + (1 - sc) * p})`
+      if (scrim.current) scrim.current.style.opacity = String(Math.max(0, Math.min(1, p)))
+    }
+    paint(0)
+    spring.current = new Spring(0, paint, { damping: 1, response: 0.38, precision: 0.001 })
+    spring.current.to(1)
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      spring.current?.stop()
+      source.style.visibility = ''
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const close = () => {
+    if (!open.current) {
+      // clicked again while closing: grow back
+      open.current = true
+      spring.current?.to(1)
+      return
+    }
+    open.current = false
+    spring.current?.to(0, () => {
+      if (!open.current) onClosed()
+    })
+  }
+
+  return (
+    <div className="lightbox" onClick={close} role="dialog" aria-modal="true">
+      <div className="lightbox-scrim" ref={scrim} />
+      <img ref={img} src={source.src} alt={source.alt} />
+    </div>
   )
 }
 
@@ -86,8 +148,64 @@ export function Segmented<T extends string>({
   options: { value: T; label: ReactNode }[]
   onChange: (v: T) => void
 }) {
+  const box = useRef<HTMLDivElement>(null)
+  const thumb = useRef<HTMLSpanElement>(null)
+  const springs = useRef<{ x: Spring; w: Spring } | null>(null)
+
+  const place = (animate: boolean) => {
+    const b = box.current
+    const th = thumb.current
+    if (!b || !th) return
+    if (!springs.current) {
+      springs.current = {
+        x: new Spring(0, (v) => (th.style.transform = `translateX(${v}px)`), { response: 0.32 }),
+        w: new Spring(0, (v) => (th.style.width = `${v}px`), { response: 0.32 }),
+      }
+    }
+    const on = b.querySelector<HTMLElement>('button[aria-selected="true"]')
+    if (!on) return
+    const { x, w } = springs.current
+    th.style.opacity = '1'
+    if (animate) {
+      x.to(on.offsetLeft)
+      w.to(on.offsetWidth)
+    } else {
+      x.jump(on.offsetLeft)
+      w.jump(on.offsetWidth)
+    }
+  }
+
+  // The selection thumb slides from wherever it is now to the chosen option.
+  const placed = useRef(false)
+  useLayoutEffect(() => {
+    place(placed.current)
+    placed.current = true
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value, options.length])
+
+  // Only a real change of the control's size (window, language) snaps the thumb into place.
+  useEffect(() => {
+    const b = box.current
+    if (!b) return
+    let last = b.offsetWidth
+    const ro = new ResizeObserver(() => {
+      if (b.offsetWidth === last) return
+      last = b.offsetWidth
+      // mid-slide (the bold label changed width): retarget, don't snap
+      place(!!springs.current?.x.moving)
+    })
+    ro.observe(b)
+    return () => {
+      ro.disconnect()
+      springs.current?.x.stop()
+      springs.current?.w.stop()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   return (
-    <div className="segmented" role="tablist">
+    <div className="segmented" role="tablist" ref={box}>
+      <span className="seg-thumb" ref={thumb} aria-hidden />
       {options.map((o) => (
         <button
           key={o.value}
@@ -128,20 +246,71 @@ export function ErrorBox({ error }: { error: unknown }) {
   )
 }
 
+/**
+ * Opens and closes on a critically damped spring of its height. Interruptible: toggling
+ * mid-way reverses from the current height instead of finishing first.
+ */
 export function Collapsible({ title, children, defaultOpen = false }: { title: ReactNode; children: ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen)
-  const ref = useRef<HTMLDivElement>(null)
+  const [mounted, setMounted] = useState(defaultOpen)
+  const outer = useRef<HTMLDivElement>(null)
+  const inner = useRef<HTMLDivElement>(null)
+  const spring = useRef<Spring | null>(null)
+  const fresh = useRef(false) // body was just mounted for opening: start from 0
+  const first = useRef(true)
+
+  useLayoutEffect(() => {
+    if (first.current) {
+      first.current = false
+      return
+    }
+    const o = outer.current
+    if (!o) return
+    const full = inner.current?.offsetHeight ?? 0
+    const now = fresh.current ? 0 : o.getBoundingClientRect().height
+    fresh.current = false
+    const paint = (v: number) => {
+      o.style.height = `${Math.max(0, v)}px`
+      o.style.opacity = String(Math.min(1, Math.max(0, v / Math.max(1, Math.min(full, 160)))))
+    }
+    if (!spring.current) spring.current = new Spring(now, paint, { response: 0.34, precision: 0.5 })
+    const sp = spring.current
+    sp.onUpdate = paint
+    // keep the velocity if it is already moving (reversal), otherwise start here
+    if (!sp.moving) sp.jump(now)
+    o.style.overflow = 'hidden'
+    sp.to(open ? full : 0, () => {
+      if (open) {
+        o.style.height = ''
+        o.style.overflow = ''
+        o.style.opacity = ''
+      } else setMounted(false)
+    })
+  }, [open])
+
+  useEffect(() => () => spring.current?.stop(), [])
+
+  const toggle = () => {
+    if (!open && !mounted) {
+      fresh.current = true
+      setMounted(true)
+    }
+    setOpen(!open)
+  }
+
   return (
     <div className={`collapsible ${open ? 'open' : ''}`}>
-      <button className="collapsible-head" onClick={() => setOpen(!open)} aria-expanded={open}>
+      <button className="collapsible-head" onClick={toggle} aria-expanded={open}>
         <span className="chev" aria-hidden>
           ›
         </span>
         {title}
       </button>
-      {open && (
-        <div className="collapsible-body" ref={ref}>
-          {children}
+      {mounted && (
+        <div className="collapsible-clip" ref={outer}>
+          <div className="collapsible-body" ref={inner}>
+            {children}
+          </div>
         </div>
       )}
     </div>
