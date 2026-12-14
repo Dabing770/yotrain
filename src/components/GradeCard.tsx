@@ -28,6 +28,15 @@ export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrad
               {grade.hvp === 'xml' ? `✓ ${t('hvpUsed')}` : grade.hvp === 'pdf' ? t('hvpUsedPdf') : t('hvpNone')}
             </div>
           )}
+          {grade.images && (
+            <div className={`grade-source small ${grade.images.sent >= grade.images.total ? 'ok' : 'warn'}`}>
+              {grade.images.sent >= grade.images.total
+                ? `✓ ${t('imagesSeen', { n: grade.images.sent })}`
+                : grade.images.sent
+                  ? t('imagesPartly', { n: grade.images.sent, m: grade.images.total })
+                  : t('imagesNotSeen', { n: grade.images.total })}
+            </div>
+          )}
           <div className="grade-summary">
             <Md src={grade.summary} />
           </div>

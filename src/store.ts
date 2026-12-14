@@ -8,6 +8,8 @@ export type Settings = {
   theme: 'system' | 'light' | 'dark'
   apiKey: string
   model: string
+  /** model that accepts pictures; used when a question or answer has pictures ('' = never send pictures) */
+  visionModel: string
   baseUrl: string
   feedbackLang: Lang | 'ui'
   /** GitHub token (Gists read/write) for syncing records between devices */
@@ -27,6 +29,7 @@ const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
   apiKey: '',
   model: 'deepseek-chat',
+  visionModel: 'deepseek-flash',
   baseUrl: 'https://api.deepseek.com',
   feedbackLang: 'ui',
   syncToken: '',
@@ -77,6 +80,8 @@ export type Grade = {
   hvp?: 'xml' | 'pdf' | 'none'
   /** other solution methods (Markdown) */
   alternatives?: { title: string; solution: string }[]
+  /** pictures (question figures + answer screenshots) the grader saw, of how many */
+  images?: { sent: number; total: number }
 }
 
 export type Attempt = {

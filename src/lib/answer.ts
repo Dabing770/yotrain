@@ -1,7 +1,10 @@
+import { isFormulaImage } from './images'
+
 // Turn the rich-text editor's HTML into plain text with $LaTeX$ for the grader.
 export function answerHtmlToText(html: string): string {
   const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html')
   const out: string[] = []
+  let shot = 0
   const walk = (node: Node) => {
     if (node.nodeType === Node.TEXT_NODE) {
       out.push(node.textContent || '')
@@ -10,10 +13,9 @@ export function answerHtmlToText(html: string): string {
     if (!(node instanceof HTMLElement)) return
     const tag = node.tagName
     if (tag === 'IMG') {
-      const alt = node.getAttribute('alt')
-      const src = node.getAttribute('src') || ''
-      if (alt && !src.startsWith('data:image/png') && !src.startsWith('data:image/jpeg')) out.push(` $${alt}$ `)
-      else out.push(' [kuva] ')
+      // formula -> LaTeX; screenshot -> numbered marker that the grader pairs with the picture
+      if (isFormulaImage(node)) out.push(` $${node.getAttribute('alt')}$ `)
+      else out.push(` [kuva A${++shot}] `)
       return
     }
     if (tag === 'BR') {

@@ -10,6 +10,7 @@ import HintPanel from '../components/HintPanel'
 import { getQueue, reviewUrl, wrongItem } from '../lib/review'
 import { ErrorBox, ExamHtml, Loading, TopicChips, examTitle, partLabel } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
+import { gatherPictures } from '../lib/images'
 import { gradeAnswer } from '../lib/deepseek'
 import { fmtClock, fmtDate } from '../lib/format'
 
@@ -26,11 +27,15 @@ export default function Practice() {
 /** Shared by practice and mock: grade one attempt and store the result. */
 export async function runGrading(attempt: Attempt, q: Question) {
   const exam = await loadExam(attempt.examId)
-  const grade = await gradeAnswer(getSettings(), {
+  const settings = getSettings()
+  const pictures = await gatherPictures(q.html, attempt.answerHtml, !!settings.visionModel.trim())
+  const grade = await gradeAnswer(settings, {
     questionTitle: `${q.number}. ${q.title}`,
     questionMd: q.md,
     maxPoints: q.points,
-    answerText: attempt.answerText,
+    // re-derived so that screenshots carry the same numbers as the pictures sent along
+    answerText: attempt.answerHtml ? answerHtmlToText(attempt.answerHtml) : attempt.answerText,
+    pictures,
     hvp:
       q.hvp && exam.hvp
         ? { text: q.hvp.text, general: exam.hvp.generalText, source: exam.hvp.kind, preliminary: exam.hvp.status === 'preliminary' }
@@ -223,7 +228,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             <AnswerEditor ref={editor} initialHtml={initialHtml} onChange={onChange} label="answer-label" />
             <p className="muted small hint">{t('editorHint')}</p>
             {emptyWarn && <p className="warn small">{t('emptyAnswer')}</p>}
-            <HintPanel key={`${q.id}:${attempts.length}`} q={q} hasKey={hasKey} answerText={() => answerHtmlToText(html)} />
+            <HintPanel key={`${q.id}:${attempts.length}`} q={q} hasKey={hasKey} answerHtml={() => html} />
             <div className="answer-actions">
               <button className="btn primary" onClick={submit} disabled={!!grading}>
                 {hasKey ? t('submitGrade') : t('submitNoKey')}

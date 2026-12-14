@@ -2,7 +2,7 @@ import { useRef, useState, useSyncExternalStore } from 'react'
 import { LANG_NAMES, useT, type Lang } from '../i18n'
 import { actions, getDb, useSettings, type Db } from '../store'
 import { Segmented } from '../components/ui'
-import { testConnection } from '../lib/deepseek'
+import { testConnection, testVision } from '../lib/deepseek'
 import { getSyncState, gistUrl, mergeDb, onSyncState, syncNow } from '../lib/sync'
 import { fmtDate } from '../lib/format'
 
@@ -19,13 +19,25 @@ export default function Settings() {
   const fileRef = useRef<HTMLInputElement>(null)
   const customModel = !MODELS.includes(s.model)
 
+  const [vtest, setVtest] = useState<{ state: 'idle' | 'busy' | 'ok' | 'fail'; msg?: string }>({ state: 'idle' })
   const runTest = async () => {
     setTest({ state: 'busy' })
+    setVtest({ state: 'idle' })
     try {
       const r = await testConnection(s)
       setTest({ state: 'ok', msg: `${s.model}: “${r.slice(0, 40)}”` })
     } catch (e) {
       setTest({ state: 'fail', msg: String((e as Error).message || e) })
+      return
+    }
+    if (!s.visionModel.trim()) return
+    // the picture model is separate: check that it really reads pictures (a small red square)
+    setVtest({ state: 'busy' })
+    try {
+      const r = await testVision(s)
+      setVtest(/red/i.test(r) ? { state: 'ok', msg: `${s.visionModel}: “${r.slice(0, 30)}”` } : { state: 'fail', msg: `${s.visionModel}: “${r.slice(0, 60)}”` })
+    } catch (e) {
+      setVtest({ state: 'fail', msg: String((e as Error).message || e) })
     }
   }
 
@@ -131,6 +143,18 @@ export default function Settings() {
           <p className="muted small">{t('modelHelp')}</p>
         </div>
         <div className="setting col">
+          <label className="setting-label" htmlFor="vision-model">
+            {t('visionModel')}
+          </label>
+          <input
+            id="vision-model"
+            value={s.visionModel}
+            placeholder={t('visionOff')}
+            onChange={(e) => update({ visionModel: e.target.value.trim() })}
+          />
+          <p className="muted small">{t('visionHelp')}</p>
+        </div>
+        <div className="setting col">
           <label className="setting-label" htmlFor="baseurl">
             {t('baseUrl')}
           </label>
@@ -153,6 +177,9 @@ export default function Settings() {
           </button>
           {test.state === 'ok' && <span className="ok small">✓ {t('testOk')} · {test.msg}</span>}
           {test.state === 'fail' && <span className="warn small">{t('testFail')}: {test.msg}</span>}
+          {vtest.state === 'busy' && <span className="muted small"><span className="spinner" /> {t('visionTesting')}</span>}
+          {vtest.state === 'ok' && <span className="ok small">✓ {t('visionOk')} · {vtest.msg}</span>}
+          {vtest.state === 'fail' && <span className="warn small">{t('visionFail')}: {vtest.msg}</span>}
         </div>
       </section>
 

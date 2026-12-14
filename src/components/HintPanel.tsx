@@ -3,6 +3,8 @@ import type { Question } from '../data'
 import { useT } from '../i18n'
 import { getHint } from '../lib/deepseek'
 import { renderMd } from '../lib/markdown'
+import { answerHtmlToText } from '../lib/answer'
+import { gatherPictures } from '../lib/images'
 import { actions, getSettings, useDb } from '../store'
 
 function Md({ src }: { src: string }) {
@@ -11,7 +13,7 @@ function Md({ src }: { src: string }) {
 }
 
 /** Ask DeepSeek for the next small step. Hints are kept with the question until the answer is submitted. */
-export default function HintPanel({ q, answerText, hasKey }: { q: Question; answerText: () => string; hasKey: boolean }) {
+export default function HintPanel({ q, answerHtml, hasKey }: { q: Question; answerHtml: () => string; hasKey: boolean }) {
   const { t } = useT()
   const db = useDb()
   const hints = db.hints[q.id]?.list ?? []
@@ -22,12 +24,15 @@ export default function HintPanel({ q, answerText, hasKey }: { q: Question; answ
     setBusy(true)
     setErr(null)
     try {
-      const hint = await getHint(getSettings(), {
+      const settings = getSettings()
+      const html = answerHtml()
+      const hint = await getHint(settings, {
         questionTitle: `${q.number}. ${q.title} (${q.points} p.)`,
         questionMd: q.md,
         officialText: q.hvp?.text,
-        answerText: answerText(),
+        answerText: answerHtmlToText(html),
         previous: hints.map((h) => h.text),
+        pictures: await gatherPictures(q.html, html, !!settings.visionModel.trim()),
       })
       actions.addHint(q.id, hint)
     } catch (e) {

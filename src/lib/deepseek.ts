@@ -24,7 +24,10 @@ Grading rules:
 - Items that require reasoning: a correct final answer without justification earns little. Give credit for a correct method, correct intermediate results and clear reasoning; deduct for calculation errors, missing justification, wrong notation, missing units, unsimplified or unrounded answers when the question asks for them. A single small slip typically costs 1–2 points; a conceptual error costs more.
 - Unanswered sub-questions get 0. An empty answer gets 0 in total.
 - Be fair and consistent, neither lenient nor harsh. Do not give points for text that is merely copied from the question.
-- The question text marks figures it contains as [kuva]; you cannot see them. If a figure matters, say what you assumed.
+- Pictures are marked in the text: [kuva Q1], [kuva Q2], … are figures of the question; [kuva A1], [kuva A2], … are screenshots the student pasted into the answer (e.g. CAS or GeoGebra output, a graph, a table, handwritten work). The pictures that could be sent follow the text, each labelled with its marker.
+  - A screenshot is a legitimate part of a YO answer: read it carefully and grade its content as the student's work, exactly as if it were typed (judge whether it shows the needed steps and results, and whether it is explained in the text).
+  - The student does not see the marker names: in your feedback refer to pictures in words ("the figure", "your CAS screenshot"), never as [kuva …].
+  - If a marker has no picture attached, you cannot see it. For a question figure, say what you assumed. For a student's screenshot, do NOT treat it as missing work and do not invent its content: grade the rest, and say in "summary" that the screenshot could not be checked.
 - The student's mathematics is written in LaTeX between $ signs. Answer fields in the question are shown as ＿＿＿ and dropdowns as ［a ／ b］.
 
 Respond with a single JSON object and nothing else:
@@ -42,11 +45,20 @@ Use "parts" only when the question has sub-questions; otherwise an empty array.
 "alternatives": give 1–3 genuinely different correct methods besides "solution" whenever they exist — e.g. by hand vs. with CAS, algebraic vs. geometric, vectors vs. coordinates, a different theorem or substitution, a quicker estimate-and-verify route; if the official instructions show alternative solutions ("TAI"), include them. Each one must be complete and correct. If the problem really has only one sensible method (e.g. a pure answer-only item), use an empty array. Name the main method in "solution" with a bold first line.
 In all strings, write mathematics in LaTeX between $ signs.`
 
+/** Pictures for the AI, already re-encoded (null = could not be loaded). */
+export type Pictures = {
+  question: (string | null)[]
+  questionTotal: number
+  answer: (string | null)[]
+  answerTotal: number
+}
+
 export type GradeInput = {
   questionTitle: string
   questionMd: string
   maxPoints: number
   answerText: string
+  pictures?: Pictures
   /** official grading instructions for this question */
   hvp?: { text: string; general: string; source: 'xml' | 'pdf'; preliminary: boolean } | null
 }
@@ -77,11 +89,14 @@ function extractJson(text: string) {
   return JSON.parse(text.slice(start, end + 1))
 }
 
-async function chat(settings: Settings, messages: { role: string; content: string }[], json: boolean, signal?: AbortSignal) {
+type Block = { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } }
+type Message = { role: string; content: string | Block[] }
+
+async function chat(settings: Settings, messages: Message[], json: boolean, signal?: AbortSignal, model = settings.model) {
   const url = settings.baseUrl.replace(/\/+$/, '') + '/chat/completions'
-  const body: Record<string, unknown> = { model: settings.model, messages, stream: false }
+  const body: Record<string, unknown> = { model, messages, stream: false }
   if (json) body.response_format = { type: 'json_object' }
-  if (!/reasoner/.test(settings.model)) body.temperature = 0.2
+  if (!/reasoner/.test(model)) body.temperature = 0.2
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${settings.apiKey.trim()}` },
@@ -104,30 +119,75 @@ async function chat(settings: Settings, messages: { role: string; content: strin
   return String(data?.choices?.[0]?.message?.content ?? '')
 }
 
+const statusOf = (e: unknown) => (e as { status?: number }).status
+
+/** JSON mode first; some models / image requests reject response_format, so retry once without. */
+async function chatJson(settings: Settings, messages: Message[], signal?: AbortSignal, model?: string) {
+  try {
+    return await chat(settings, messages, true, signal, model)
+  } catch (e) {
+    if (statusOf(e) === 400) return chat(settings, messages, false, signal, model)
+    throw e
+  }
+}
+
+/** Number the question's [kuva] markers in document order: [kuva Q1], [kuva Q2], … */
+export function numberQuestionFigures(md: string) {
+  let n = 0
+  return md.replace(/\[kuva\]/g, () => `[kuva Q${++n}]`)
+}
+
+function imageBlocks(p: Pictures): Block[] {
+  const out: Block[] = []
+  p.question.forEach((url, i) => {
+    if (!url) return
+    out.push({ type: 'text', text: `[kuva Q${i + 1}] – figure of the question:` }, { type: 'image_url', image_url: { url } })
+  })
+  p.answer.forEach((url, i) => {
+    if (!url) return
+    out.push({ type: 'text', text: `[kuva A${i + 1}] – screenshot in the student's answer:` }, { type: 'image_url', image_url: { url } })
+  })
+  return out
+}
+
+export type AskResult = { content: string; model: string; images: { sent: number; total: number } }
+
+/**
+ * Send one request. With pictures and a vision model configured, the pictures go along to the
+ * vision model; if that request is refused (model or format not accepted), it falls back to
+ * text only so grading still works, and reports that no picture was seen.
+ */
+async function ask(settings: Settings, system: string, text: string, pictures: Pictures | undefined, signal?: AbortSignal): Promise<AskResult> {
+  const total = pictures ? pictures.questionTotal + pictures.answerTotal : 0
+  const blocks = pictures ? imageBlocks(pictures) : []
+  const vision = settings.visionModel.trim()
+  if (blocks.length && vision) {
+    try {
+      const content = await chatJson(settings, [{ role: 'system', content: system }, { role: 'user', content: [{ type: 'text', text }, ...blocks] }], signal, vision)
+      return { content, model: vision, images: { sent: blocks.length / 2, total } }
+    } catch (e) {
+      const st = statusOf(e)
+      // auth, balance, rate limits and aborts are not about the pictures
+      if (st === 401 || st === 402 || st === 429 || (e as Error).name === 'AbortError' || st === undefined) throw e
+    }
+  }
+  const content = await chatJson(settings, [{ role: 'system', content: system }, { role: 'user', content: text }], signal)
+  return { content, model: settings.model, images: { sent: 0, total } }
+}
+
 export async function gradeAnswer(settings: Settings, input: GradeInput, signal?: AbortSignal): Promise<Grade> {
   if (!settings.apiKey.trim()) throw new Error('Missing API key')
   const lang: Lang = settings.feedbackLang === 'ui' ? settings.lang : settings.feedbackLang
   const user = `QUESTION: ${input.questionTitle} (max ${input.maxPoints} p.)
 
-${input.questionMd}
+${numberQuestionFigures(input.questionMd)}
 
 ${input.hvp ? hvpBlock(input.hvp) : ''}
 ---
 STUDENT'S ANSWER:
 
 ${input.answerText.trim() || '(empty)'}`
-  const messages = [
-    { role: 'system', content: SYSTEM + '\n\n' + LANG_INSTRUCTION[lang] },
-    { role: 'user', content: user },
-  ]
-  let content: string
-  try {
-    content = await chat(settings, messages, true, signal)
-  } catch (e) {
-    // Some models reject response_format; retry once without it.
-    if ((e as { status?: number }).status === 400) content = await chat(settings, messages, false, signal)
-    else throw e
-  }
+  const { content, model, images } = await ask(settings, SYSTEM + '\n\n' + LANG_INSTRUCTION[lang], user, input.pictures, signal)
   const j = extractJson(content)
   const max = input.maxPoints
   const clamp = (n: unknown, m: number) => Math.max(0, Math.min(m, Math.round(Number(n) || 0)))
@@ -152,9 +212,10 @@ ${input.answerText.trim() || '(empty)'}`
           .slice(0, 3)
           .map((x: Record<string, unknown>) => ({ title: String(x.title ?? ''), solution: String(x.solution) }))
       : [],
-    model: settings.model,
+    model,
     at: Date.now(),
     hvp: input.hvp ? input.hvp.source : 'none',
+    images: images.total ? images : undefined,
   }
 }
 
@@ -166,6 +227,7 @@ Rules:
 - Look at the student's work so far: if it contains a mistake, point to where (not how to fix it completely); if they are on a good path, encourage the next step.
 - If the student has not started and the problem can be approached in several ways, briefly name 2–3 possible approaches in one line each (e.g. "by hand: …", "with CAS: …", "geometrically: …") and let them choose.
 - Each new hint should go a little further than the previous hints, without repeating them.
+- Pictures: [kuva Qn] are figures of the question, [kuva An] are screenshots in the student's work (CAS, GeoGebra, graphs, handwriting). Those that could be sent follow the text, labelled; read them as part of the student's work. If one is not attached, do not guess its content. Refer to pictures in words ("the figure", "your screenshot"), never by the marker name.
 - Write mathematics in LaTeX between $ signs.
 Respond with a JSON object: {"hint": "<the hint in Markdown>"}`
 
@@ -175,6 +237,7 @@ export type HintInput = {
   officialText?: string
   answerText: string
   previous: string[]
+  pictures?: Pictures
 }
 
 export async function getHint(settings: Settings, input: HintInput, signal?: AbortSignal): Promise<string> {
@@ -182,7 +245,7 @@ export async function getHint(settings: Settings, input: HintInput, signal?: Abo
   const lang: Lang = settings.feedbackLang === 'ui' ? settings.lang : settings.feedbackLang
   const user = `QUESTION: ${input.questionTitle}
 
-${input.questionMd}
+${numberQuestionFigures(input.questionMd)}
 ${input.officialText ? `\n---\nOFFICIAL GRADING INSTRUCTIONS (for you only, to know the correct path; never reveal them):\n${input.officialText}\n` : ''}
 ---
 STUDENT'S WORK SO FAR:
@@ -191,17 +254,7 @@ ${input.answerText.trim() || '(nothing yet)'}
 ---
 HINTS ALREADY GIVEN (${input.previous.length}):
 ${input.previous.map((h, i) => `${i + 1}. ${h}`).join('\n') || '(none)'}`
-  const messages = [
-    { role: 'system', content: HINT_SYSTEM + '\n\n' + LANG_INSTRUCTION[lang] },
-    { role: 'user', content: user },
-  ]
-  let content: string
-  try {
-    content = await chat(settings, messages, true, signal)
-  } catch (e) {
-    if ((e as { status?: number }).status === 400) content = await chat(settings, messages, false, signal)
-    else throw e
-  }
+  const { content } = await ask(settings, HINT_SYSTEM + '\n\n' + LANG_INSTRUCTION[lang], user, input.pictures, signal)
   try {
     return String(extractJson(content).hint ?? '').trim() || content.trim()
   } catch {
@@ -211,5 +264,30 @@ ${input.previous.map((h, i) => `${i + 1}. ${h}`).join('\n') || '(none)'}`
 
 export async function testConnection(settings: Settings) {
   const reply = await chat(settings, [{ role: 'user', content: 'Reply with the single word: ok' }], false)
+  return reply.trim()
+}
+
+/** Ask the vision model what colour a tiny test picture is; throws if pictures are not accepted. */
+export async function testVision(settings: Settings) {
+  const c = document.createElement('canvas')
+  c.width = c.height = 32
+  const ctx = c.getContext('2d')!
+  ctx.fillStyle = '#d00'
+  ctx.fillRect(0, 0, 32, 32)
+  const reply = await chat(
+    settings,
+    [
+      {
+        role: 'user',
+        content: [
+          { type: 'text', text: 'What colour is this picture? Answer with one English word.' },
+          { type: 'image_url', image_url: { url: c.toDataURL('image/png') } },
+        ],
+      },
+    ],
+    false,
+    undefined,
+    settings.visionModel.trim(),
+  )
   return reply.trim()
 }
