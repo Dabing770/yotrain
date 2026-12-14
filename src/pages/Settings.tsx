@@ -196,7 +196,17 @@ export default function Settings() {
           <button className="btn" disabled={!s.syncToken || sync.status === 'syncing'} onClick={() => syncNow().catch(() => {})}>
             {sync.status === 'syncing' ? <span className="spinner" /> : '⇅'} {t('syncNow')}
           </button>
-          {sync.status === 'error' && <span className="warn small">{sync.error}</span>}
+          {sync.status === 'error' && (
+            <span className="warn small">
+              {/^GitHub 401/.test(sync.error ?? '')
+                ? t('syncBadToken')
+                : /^GitHub (403|404)/.test(sync.error ?? '')
+                  ? t('syncNoScope')
+                  : /fetch|network/i.test(sync.error ?? '')
+                    ? t('syncOffline')
+                    : sync.error}
+            </span>
+          )}
           {sync.status !== 'error' && s.lastSyncAt > 0 && (
             <span className="ok small">
               ✓ {t('syncLast')} {fmtDate(s.lastSyncAt, lang)}

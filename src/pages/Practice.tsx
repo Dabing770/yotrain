@@ -208,7 +208,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             <AnswerEditor ref={editor} initialHtml={initialHtml} onChange={onChange} label="answer-label" />
             <p className="muted small hint">{t('editorHint')}</p>
             {emptyWarn && <p className="warn small">{t('emptyAnswer')}</p>}
-            <HintPanel q={q} hasKey={hasKey} answerText={() => answerHtmlToText(html)} />
+            <HintPanel key={`${q.id}:${attempts.length}`} q={q} hasKey={hasKey} answerText={() => answerHtmlToText(html)} />
             <div className="answer-actions">
               <button className="btn primary" onClick={submit} disabled={!!grading}>
                 {hasKey ? t('submitGrade') : t('submitNoKey')}

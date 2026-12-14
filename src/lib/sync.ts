@@ -165,7 +165,7 @@ export function gistUrl() {
   return id ? `https://gist.github.com/${id}` : null
 }
 
-/** Background sync: at start, 8 s after changes, when the tab regains focus. */
+/** Background sync: at start, 8 s after changes, when the tab regains focus, when the network returns. */
 export function startAutoSync() {
   const enabled = () => getSettings().syncAuto && !!getSettings().syncToken.trim()
   const quiet = () => syncNow().catch(() => {})
@@ -179,6 +179,9 @@ export function startAutoSync() {
   })
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && enabled()) quiet()
+  })
+  window.addEventListener('online', () => {
+    if (enabled()) quiet()
   })
   if (enabled()) quiet()
 }

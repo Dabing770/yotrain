@@ -1,0 +1,59 @@
+// Integrity check of the generated data (run after `npm run data`; CI runs it before building).
+import fs from 'node:fs'
+import path from 'node:path'
+
+const ROOT = path.resolve(import.meta.dirname, '..')
+const DATA = path.join(ROOT, 'public', 'data')
+const index = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'))
+const problems = []
+const bad = (m) => problems.push(m)
+let questions = 0
+let hvpHtml = 0
+let hvpText = 0
+
+for (const meta of index.exams) {
+  const exam = JSON.parse(fs.readFileSync(path.join(DATA, 'exams', `${meta.id}.json`), 'utf8'))
+  const b = exam.boundaries
+  if (!b || !meta.boundaries) bad(`${meta.id}: grade boundaries missing (exam ${!!b}, index ${!!meta.boundaries})`)
+  else {
+    const order = ['L', 'E', 'M', 'C', 'B', 'A'].map((g) => b[g])
+    if (order.some((x, i) => i && x >= order[i - 1]) || order[0] > 120) bad(`${meta.id}: boundaries not descending: ${order}`)
+    if (JSON.stringify(b) !== JSON.stringify(meta.boundaries)) bad(`${meta.id}: boundaries differ between index and exam`)
+  }
+  if (!exam.hvp) bad(`${meta.id}: grading guidelines missing`)
+  else if (!exam.hvp.generalText) bad(`${meta.id}: general grading rules empty`)
+  const nums = exam.parts.flatMap((p) => p.questions.map((q) => q.number))
+  if (nums.join() !== Array.from({ length: nums.length }, (_, i) => i + 1).join()) bad(`${meta.id}: question numbers ${nums}`)
+  if (nums.length !== meta.questionCount) bad(`${meta.id}: questionCount ${meta.questionCount} != ${nums.length}`)
+  let answers = 0
+  for (const p of exam.parts) {
+    if (!p.answerCount) bad(`${meta.id} ${p.id}: answerCount missing`)
+    answers += p.answerCount ?? 0
+    for (const q of p.questions) {
+      questions++
+      const where = `${meta.id} #${q.number}`
+      if (!q.html || q.html.length < 40) bad(`${where}: empty question`)
+      for (const [k, v] of [['html', q.html], ['titleHtml', q.titleHtml], ['hvp', q.hvp?.html ?? '']])
+        if (/katex-error|\$\$?[^$<]*\\[a-z]+[^$<]*\$/.test(v)) bad(`${where}: unrendered/garbled math in ${k}`)
+      if (!q.md) bad(`${where}: md missing`)
+      if (q.points !== 12) bad(`${where}: points ${q.points}`)
+      if (!q.topics?.length) bad(`${where}: no topics`)
+      if (!q.hvp?.text) bad(`${where}: no grading guidelines`)
+      if (q.hvp?.html) hvpHtml++
+      else if (q.hvp?.text) hvpText++
+      if (!index.questions.some((x) => x.id === q.id)) bad(`${where}: not in index`)
+      for (const m of q.html.matchAll(/src="(assets\/[^"]+)"/g))
+        if (!fs.existsSync(path.join(ROOT, 'public', decodeURIComponent(m[1])))) bad(`${where}: missing image ${m[1]}`)
+    }
+  }
+  if (answers * 12 !== 120) bad(`${meta.id}: answers ${answers} -> max ${answers * 12}, expected 120`)
+}
+if (questions !== index.questions.length) bad(`index has ${index.questions.length} questions, exams ${questions}`)
+
+console.log(`${index.exams.length} exams, ${questions} questions; guidelines: ${hvpHtml} rendered, ${hvpText} PDF text`)
+if (problems.length) {
+  console.log(`${problems.length} problems:`)
+  for (const p of problems) console.log('  - ' + p)
+  process.exit(1)
+}
+console.log('Data OK')

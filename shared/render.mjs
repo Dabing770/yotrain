@@ -16,24 +16,30 @@ const KATEX_MACROS = {
  * Create a renderer. `errors` collects KaTeX failures so the build can
  * refuse to ship formulas that would show up as garbage.
  */
-export function createRenderer({ errors = null, rewriteUrl = (u) => u, html = true } = {}) {
-  const engine = {
-    renderToString(tex, opts) {
-      try {
-        return katex.renderToString(tex, {
-          ...opts,
-          macros: { ...KATEX_MACROS },
-          throwOnError: true,
-          strict: 'ignore',
-          trust: false,
-        })
-      } catch (e) {
-        if (errors) errors.push({ tex, message: String(e.message || e) })
-        return katex.renderToString(tex, { ...opts, throwOnError: false, strict: 'ignore' })
-      }
-    },
-  }
+/*
+ * markdown-it-texmath keeps the engine of the FIRST md.use() call globally, so a per-renderer
+ * engine would report every later renderer's errors into the first renderer's list.
+ * One shared engine reports to whichever renderer is rendering right now.
+ */
+let currentErrors = null
+const engine = {
+  renderToString(tex, opts) {
+    try {
+      return katex.renderToString(tex, {
+        ...opts,
+        macros: { ...KATEX_MACROS },
+        throwOnError: true,
+        strict: 'ignore',
+        trust: false,
+      })
+    } catch (e) {
+      if (currentErrors) currentErrors.push({ tex, message: String(e.message || e) })
+      return katex.renderToString(tex, { ...opts, macros: { ...KATEX_MACROS }, throwOnError: false, strict: 'ignore' })
+    }
+  },
+}
 
+export function createRenderer({ errors = null, rewriteUrl = (u) => u, html = true } = {}) {
   const md = new MarkdownIt({ html, linkify: false, typographer: false, breaks: false })
   md.use(texmath, { engine, delimiters: 'dollars', katexOptions: {} })
 
@@ -84,7 +90,14 @@ export function createRenderer({ errors = null, rewriteUrl = (u) => u, html = tr
   }
 
   function render(src) {
-    let html = md.render(src)
+    const prev = currentErrors
+    currentErrors = errors
+    let html
+    try {
+      html = md.render(src)
+    } finally {
+      currentErrors = prev
+    }
     // Answer blanks and dropdown placeholders from the exam text.
     html = html.replace(/＿＿＿/g, '<span class="blank" aria-label="vastauskenttä"></span>')
     html = html.replace(/［([^［］]*?)］/g, (_, inner) => {

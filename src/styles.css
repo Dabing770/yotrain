@@ -1976,3 +1976,36 @@ label.check {
 .time-analysis .chart-wrap {
   max-width: 760px;
 }
+/* Phones: keep the chart's text legible and let it scroll sideways instead of shrinking. */
+.time-analysis .chart-wrap {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.chart-inner {
+  position: relative;
+  min-width: 520px;
+}
+.time-analysis .data-table td.num {
+  white-space: nowrap;
+}
+.time-analysis .data-table td:first-child {
+  min-width: 6.5em;
+}
+.chart-tip.below {
+  transform: translate(-50%, 14px);
+}
+.chart-tip.left {
+  transform: translate(calc(-100% + 16px), calc(-100% - 14px));
+}
+.chart-tip.right {
+  transform: translate(-16px, calc(-100% - 14px));
+}
+.chart-tip.below.left {
+  transform: translate(calc(-100% + 16px), 14px);
+}
+.chart-tip.below.right {
+  transform: translate(-16px, 14px);
+}
+.attempt-n {
+  white-space: nowrap;
+}
