@@ -13,6 +13,7 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const OUT_DATA = path.join(ROOT, 'public', 'data')
 const OUT_ASSETS = path.join(ROOT, 'public', 'assets')
 const TOPICS = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'topics.json'), 'utf8'))
+const BOUNDARIES = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'grade-boundaries.json'), 'utf8'))
 const HVP_DIR = path.join(ROOT, 'scripts', 'hvp')
 const HVP_PDF = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'hvp-pdf-links.json'), 'utf8'))
 const KATEX_MACROS = { '\\R': '\\mathbb{R}', '\\N': '\\mathbb{N}', '\\Z': '\\mathbb{Z}', '\\Q': '\\mathbb{Q}' }
@@ -194,6 +195,7 @@ for (const file of files) {
     source: meta.lähde || null,
     viewer: meta.katseluversio || null,
     hvp: hvpInfo,
+    boundaries: BOUNDARIES[examId] || null,
     introHtml: check('intro', introMd),
     parts: parts.map((p) => ({
       ...(p.answerCount === 'all' ? (p.answerCount = p.questions.length, {}) : {}),
@@ -235,6 +237,7 @@ for (const file of files) {
   }
 
   const qCount = exam.parts.reduce((n, p) => n + p.questions.length, 0)
+  if (!BOUNDARIES[examId]) problems.push(`${label}: no grade boundaries in scripts/grade-boundaries.json`)
   index.exams.push({
     id: examId,
     year,
@@ -242,6 +245,8 @@ for (const file of files) {
     label,
     date: exam.date,
     questionCount: qCount,
+    // YTL's lowest score for each grade (L E M C B A) in this exam; max 120
+    boundaries: BOUNDARIES[examId] || null,
     parts: exam.parts.map((p) => ({ id: p.id, answerCount: p.answerCount, questions: p.questions.map((x) => x.number) })),
   })
   fs.writeFileSync(path.join(OUT_DATA, 'exams', `${examId}.json`), JSON.stringify(exam))

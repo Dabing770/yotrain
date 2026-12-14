@@ -7,6 +7,7 @@ import { ErrorBox, Loading, TopicChips, examTitle, useNow } from '../components/
 import { overallStats, recommend, topicStats } from '../lib/stats'
 import { fmtClock, fmtDate, fmtDuration, pct } from '../lib/format'
 import TopicStatsList from '../components/TopicStatsList'
+import { isDue, reviewItems } from '../lib/review'
 
 export default function Home() {
   const { data: index, error } = useIndex()
@@ -16,6 +17,7 @@ export default function Home() {
 
   const stats = useMemo(() => (index ? overallStats(index, db) : null), [index, db])
   const topics = useMemo(() => (index ? topicStats(index, db) : []), [index, db])
+  const dueReviews = useMemo(() => reviewItems(db).active.filter((r) => isDue(r)), [db])
   const rec = useMemo(() => (index ? recommend(index, db) : undefined), [index, db])
 
   if (error) return <ErrorBox error={error} />
@@ -71,6 +73,15 @@ export default function Home() {
                 <strong>{examTitle(examById[mock.examId], t, lang)}</strong>
               </div>
               <span className="countdown-value">{fmtClock((mock.endsAt - now) / 1000)}</span>
+            </Link>
+          )}
+          {dueReviews.length > 0 && (
+            <Link to="/review" className="card action-card accent-soft">
+              <div>
+                <div className="eyebrow">{t('navReview')}</div>
+                <strong>{t('reviewHomeCard', { n: dueReviews.length })}</strong>
+              </div>
+              <span className="chev">›</span>
             </Link>
           )}
           {lastDraft && qById[lastDraft[0]] && (

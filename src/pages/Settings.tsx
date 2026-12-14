@@ -1,14 +1,18 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useSyncExternalStore } from 'react'
 import { LANG_NAMES, useT, type Lang } from '../i18n'
 import { actions, getDb, useSettings, type Db } from '../store'
 import { Segmented } from '../components/ui'
 import { testConnection } from '../lib/deepseek'
+import { getSyncState, gistUrl, mergeDb, onSyncState, syncNow } from '../lib/sync'
+import { fmtDate } from '../lib/format'
 
 const MODELS = ['deepseek-chat', 'deepseek-reasoner']
 
 export default function Settings() {
-  const { t } = useT()
+  const { t, lang } = useT()
   const [s, update] = useSettings()
+  const sync = useSyncExternalStore(onSyncState, getSyncState)
+  const [showToken, setShowToken] = useState(false)
   const [showKey, setShowKey] = useState(false)
   const [test, setTest] = useState<{ state: 'idle' | 'busy' | 'ok' | 'fail'; msg?: string }>({ state: 'idle' })
   const [dataMsg, setDataMsg] = useState('')
@@ -41,7 +45,8 @@ export default function Settings() {
       const j = JSON.parse(await file.text())
       const db = (j.app === 'yotrain' ? j.db : j) as Db
       if (!Array.isArray(db.attempts) || !Array.isArray(db.mocks)) throw new Error()
-      actions.replaceAll(db)
+      // Merge rather than replace, so that synced devices agree afterwards.
+      actions.replaceAll(mergeDb(getDb(), db))
       setDataMsg(t('importOk'))
     } catch {
       setDataMsg(t('importFail'))
@@ -149,6 +154,71 @@ export default function Settings() {
           {test.state === 'ok' && <span className="ok small">✓ {t('testOk')} · {test.msg}</span>}
           {test.state === 'fail' && <span className="warn small">{t('testFail')}: {test.msg}</span>}
         </div>
+      </section>
+
+      <h2 className="group-title">{t('setSync')}</h2>
+      <section className="card settings-group">
+        <p className="muted small">{t('syncHelp')}</p>
+        <ol className="small sync-steps">
+          <li>
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">
+              {t('syncStep1')} ↗
+            </a>
+          </li>
+          <li>{t('syncStep2')}</li>
+          <li>{t('syncStep3')}</li>
+        </ol>
+        <div className="setting col">
+          <label className="setting-label" htmlFor="sync-token">
+            {t('syncToken')}
+          </label>
+          <div className="input-row">
+            <input
+              id="sync-token"
+              type={showToken ? 'text' : 'password'}
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="github_pat_…"
+              value={s.syncToken}
+              onChange={(e) => update({ syncToken: e.target.value.trim() })}
+            />
+            <button className="btn ghost small" onClick={() => setShowToken(!showToken)}>
+              {showToken ? t('hide') : t('show')}
+            </button>
+          </div>
+        </div>
+        <div className="setting">
+          <label className="check">
+            <input type="checkbox" checked={s.syncAuto} onChange={(e) => update({ syncAuto: e.target.checked })} /> {t('syncAuto')}
+          </label>
+        </div>
+        <div className="setting wrap">
+          <button className="btn" disabled={!s.syncToken || sync.status === 'syncing'} onClick={() => syncNow().catch(() => {})}>
+            {sync.status === 'syncing' ? <span className="spinner" /> : '⇅'} {t('syncNow')}
+          </button>
+          {sync.status === 'error' && <span className="warn small">{sync.error}</span>}
+          {sync.status !== 'error' && s.lastSyncAt > 0 && (
+            <span className="ok small">
+              ✓ {t('syncLast')} {fmtDate(s.lastSyncAt, lang)}
+            </span>
+          )}
+          {gistUrl() && (
+            <a className="small" href={gistUrl()!} target="_blank" rel="noreferrer">
+              Gist ↗
+            </a>
+          )}
+          {s.syncToken && (
+            <button
+              className="btn ghost small"
+              onClick={() => {
+                if (confirm(t('syncDisconnectConfirm'))) update({ syncToken: '', syncGistId: '', lastSyncAt: 0 })
+              }}
+            >
+              {t('syncDisconnect')}
+            </button>
+          )}
+        </div>
+        <p className="muted small">{t('syncPrivacy')}</p>
       </section>
 
       <h2 className="group-title">{t('setData')}</h2>

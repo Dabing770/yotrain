@@ -10,6 +10,11 @@ export type Settings = {
   model: string
   baseUrl: string
   feedbackLang: Lang | 'ui'
+  /** GitHub token (Gists read/write) for syncing records between devices */
+  syncToken: string
+  syncGistId: string
+  syncAuto: boolean
+  lastSyncAt: number
 }
 
 const SETTINGS_KEY = 'yotrain.settings.v1'
@@ -24,6 +29,10 @@ const DEFAULT_SETTINGS: Settings = {
   model: 'deepseek-chat',
   baseUrl: 'https://api.deepseek.com',
   feedbackLang: 'ui',
+  syncToken: '',
+  syncGistId: '',
+  syncAuto: true,
+  lastSyncAt: 0,
 }
 
 function loadSettings(): Settings {
@@ -66,6 +75,8 @@ export type Grade = {
   at: number
   /** which official grading instructions the grader saw */
   hvp?: 'xml' | 'pdf' | 'none'
+  /** other solution methods (Markdown) */
+  alternatives?: { title: string; solution: string }[]
 }
 
 export type Attempt = {
@@ -82,6 +93,9 @@ export type Attempt = {
   maxPoints: number
   grade?: Grade
   manualScore?: number
+  /** number of AI hints used before submitting */
+  hintsUsed?: number
+  updatedAt?: number
 }
 
 export type MockAnswer = { html: string; text: string }
@@ -97,19 +111,28 @@ export type Mock = {
   times?: Record<string, number>
   /** attempt ids created at submit, by question id */
   attemptIds?: Record<string, string>
+  updatedAt?: number
 }
 
 export type Draft = { html: string; text: string; updatedAt: number; elapsedSec: number }
+
+export type Hint = { text: string; at: number }
 
 export type Db = {
   attempts: Attempt[]
   mocks: Mock[]
   drafts: Record<string, Draft>
   favorites: string[]
+  /** when the favorites list last changed (sync: newer list wins) */
+  favoritesAt?: number
+  /** AI hints for the question being worked on, by question id */
+  hints: Record<string, { list: Hint[]; updatedAt: number }>
+  /** deletions, so that sync does not bring items back: key -> time */
+  deleted: Record<string, number>
 }
 
 const DB_KEY = 'yotrain.db.v1'
-const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [] }
+const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {} }
 
 let db: Db = EMPTY
 let loaded = false
@@ -149,8 +172,18 @@ export function useDbLoaded() {
 export function getDb() {
   return db
 }
+/** Subscribe to every record change (used by sync). */
+export function onDbChange(f: () => void) {
+  dbSubs.add(f)
+  return () => dbSubs.delete(f)
+}
 
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
+
+const tomb = (keys: string[]) => {
+  const now = Date.now()
+  return { ...db.deleted, ...Object.fromEntries(keys.map((k) => [k, now])) }
+}
 
 export const actions = {
   saveDraft(qid: string, draft: Draft) {
@@ -159,45 +192,78 @@ export const actions = {
   clearDraft(qid: string) {
     const drafts = { ...db.drafts }
     delete drafts[qid]
-    commit({ ...db, drafts })
+    commit({ ...db, drafts, deleted: tomb([`draft:${qid}`]) })
   },
   addAttempt(a: Attempt) {
-    commit({ ...db, attempts: [...db.attempts, a] }, true)
+    commit({ ...db, attempts: [...db.attempts, { ...a, updatedAt: Date.now() }] }, true)
   },
   updateAttempt(id: string, patch: Partial<Attempt>) {
-    commit({ ...db, attempts: db.attempts.map((a) => (a.id === id ? { ...a, ...patch } : a)) }, true)
+    const now = Date.now()
+    commit({ ...db, attempts: db.attempts.map((a) => (a.id === id ? { ...a, ...patch, updatedAt: now } : a)) }, true)
   },
   deleteAttempt(id: string) {
-    commit({ ...db, attempts: db.attempts.filter((a) => a.id !== id) }, true)
+    commit({ ...db, attempts: db.attempts.filter((a) => a.id !== id), deleted: tomb([`attempt:${id}`]) }, true)
   },
   toggleFavorite(qid: string) {
     const has = db.favorites.includes(qid)
-    commit({ ...db, favorites: has ? db.favorites.filter((x) => x !== qid) : [...db.favorites, qid] }, true)
+    commit(
+      { ...db, favorites: has ? db.favorites.filter((x) => x !== qid) : [...db.favorites, qid], favoritesAt: Date.now() },
+      true,
+    )
+  },
+  addHint(qid: string, text: string) {
+    const now = Date.now()
+    const cur = db.hints[qid]?.list ?? []
+    commit({ ...db, hints: { ...db.hints, [qid]: { list: [...cur, { text, at: now }], updatedAt: now } } }, true)
+  },
+  clearHints(qid: string) {
+    if (!db.hints[qid]) return
+    const hints = { ...db.hints }
+    delete hints[qid]
+    commit({ ...db, hints, deleted: tomb([`hints:${qid}`]) }, true)
   },
   startMock(examId: string): Mock {
     const now = Date.now()
-    const m: Mock = { id: uid(), examId, startedAt: now, endsAt: now + 6 * 3600 * 1000, answers: {} }
+    const m: Mock = { id: uid(), examId, startedAt: now, endsAt: now + 6 * 3600 * 1000, answers: {}, updatedAt: now }
     commit({ ...db, mocks: [...db.mocks, m] }, true)
     return m
   },
   updateMock(id: string, patch: Partial<Mock>, immediate = false) {
-    commit({ ...db, mocks: db.mocks.map((m) => (m.id === id ? { ...m, ...patch } : m)) }, immediate)
+    const now = Date.now()
+    commit({ ...db, mocks: db.mocks.map((m) => (m.id === id ? { ...m, ...patch, updatedAt: now } : m)) }, immediate)
   },
   setMockAnswer(id: string, qid: string, ans: MockAnswer) {
+    const now = Date.now()
     commit({
       ...db,
-      mocks: db.mocks.map((m) => (m.id === id ? { ...m, answers: { ...m.answers, [qid]: ans } } : m)),
+      mocks: db.mocks.map((m) => (m.id === id ? { ...m, answers: { ...m.answers, [qid]: ans }, updatedAt: now } : m)),
     })
   },
   deleteMock(id: string) {
-    commit({ ...db, mocks: db.mocks.filter((m) => m.id !== id), attempts: db.attempts.filter((a) => a.mockId !== id) }, true)
+    const gone = db.attempts.filter((a) => a.mockId === id).map((a) => `attempt:${a.id}`)
+    commit(
+      {
+        ...db,
+        mocks: db.mocks.filter((m) => m.id !== id),
+        attempts: db.attempts.filter((a) => a.mockId !== id),
+        deleted: tomb([`mock:${id}`, ...gone]),
+      },
+      true,
+    )
   },
-  replaceAll(next: Db) {
-    commit({ ...EMPTY, ...next }, true)
+  replaceAll(next: Partial<Db>) {
+    commit({ ...EMPTY, ...next } as Db, true)
   },
+  /** Delete every record (also on synced devices, through tombstones). */
   async clearAll() {
+    const keys = [
+      ...db.attempts.map((a) => `attempt:${a.id}`),
+      ...db.mocks.map((m) => `mock:${m.id}`),
+      ...Object.keys(db.drafts).map((q) => `draft:${q}`),
+      ...Object.keys(db.hints).map((q) => `hints:${q}`),
+    ]
     await del(DB_KEY)
-    commit({ ...EMPTY }, true)
+    commit({ ...EMPTY, favoritesAt: Date.now(), deleted: tomb(keys) }, true)
   },
 }
 

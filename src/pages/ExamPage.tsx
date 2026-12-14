@@ -5,6 +5,8 @@ import { fmtClock } from '../lib/format'
 import { actions, activeMock, questionStatus, useDb } from '../store'
 import { Collapsible, ErrorBox, ExamHtml, Loading, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
 import { fmtDate } from '../lib/format'
+import { GradeBadge } from '../components/GradeBadge'
+import { gradeFor, mockTotal } from '../lib/grades'
 
 export default function ExamPage() {
   const { examId } = useParams()
@@ -60,6 +62,16 @@ export default function ExamPage() {
       </header>
 
       {!running && <p className="muted small">{t('mockIntro')}</p>}
+      {exam.boundaries && (
+        <p className="boundary-strip small">
+          <span className="muted">{t('boundaries')}</span>
+          {(['L', 'E', 'M', 'C', 'B', 'A'] as const).map((g) => (
+            <span key={g}>
+              <GradeBadge grade={g} /> {exam.boundaries![g]}
+            </span>
+          ))}
+        </p>
+      )}
 
       <Collapsible title={t('instructions')}>
         <ExamHtml html={exam.introHtml} />
@@ -98,13 +110,18 @@ export default function ExamPage() {
         <section className="part-section">
           <h2>{t('mockHistory')}</h2>
           <div className="qlist card">
-            {mocks.map((m) => (
-              <Link key={m.id} to={`/mock/${m.id}`} className="qrow">
-                <span className="qrow-title">{fmtDate(m.startedAt, lang)}</span>
-                <span className="muted">{t('mockSubmitted')}</span>
-                <span className="chev">›</span>
-              </Link>
-            ))}
+            {mocks.map((m) => {
+              const { total, graded } = mockTotal(db, m)
+              return (
+                <Link key={m.id} to={`/mock/${m.id}`} className="qrow">
+                  <span className="qrow-title">{fmtDate(m.startedAt, lang)}</span>
+                  <span className="muted">{t('mockSubmitted')}</span>
+                  {graded > 0 && exam.boundaries && <GradeBadge grade={gradeFor(total, exam.boundaries)} />}
+                  <span className="badge">{graded ? `${total}/120` : '–'}</span>
+                  <span className="chev">›</span>
+                </Link>
+              )
+            })}
           </div>
         </section>
       )}

@@ -35,9 +35,12 @@ Respond with a single JSON object and nothing else:
   "summary": "<2–4 sentences: overall assessment>",
   "mistakes": ["<each error and how many points it cost>"],
   "suggestions": ["<concrete advice for writing a full-point answer>"],
-  "solution": "<a complete, concise model solution in Markdown, with LaTeX between $ or $$>"
+  "solution": "<a complete, concise model solution in Markdown, with LaTeX between $ or $$>",
+  "alternatives": [{"title": "<short name of the method>", "solution": "<another complete model solution in Markdown>"}]
 }
-Use "parts" only when the question has sub-questions; otherwise an empty array. In all strings, write mathematics in LaTeX between $ signs.`
+Use "parts" only when the question has sub-questions; otherwise an empty array.
+"alternatives": give 1–3 genuinely different correct methods besides "solution" whenever they exist — e.g. by hand vs. with CAS, algebraic vs. geometric, vectors vs. coordinates, a different theorem or substitution, a quicker estimate-and-verify route; if the official instructions show alternative solutions ("TAI"), include them. Each one must be complete and correct. If the problem really has only one sensible method (e.g. a pure answer-only item), use an empty array. Name the main method in "solution" with a bold first line.
+In all strings, write mathematics in LaTeX between $ signs.`
 
 export type GradeInput = {
   questionTitle: string
@@ -143,9 +146,66 @@ ${input.answerText.trim() || '(empty)'}`
     mistakes: Array.isArray(j.mistakes) ? j.mistakes.map(String) : [],
     suggestions: Array.isArray(j.suggestions) ? j.suggestions.map(String) : [],
     solution: String(j.solution ?? ''),
+    alternatives: Array.isArray(j.alternatives)
+      ? j.alternatives
+          .filter((x: Record<string, unknown>) => x && x.solution)
+          .slice(0, 3)
+          .map((x: Record<string, unknown>) => ({ title: String(x.title ?? ''), solution: String(x.solution) }))
+      : [],
     model: settings.model,
     at: Date.now(),
     hvp: input.hvp ? input.hvp.source : 'none',
+  }
+}
+
+const HINT_SYSTEM = `You are a patient tutor helping a Finnish upper-secondary student practise a matriculation exam question in advanced mathematics (pitkä matematiikka). The student asks for a hint.
+
+Rules:
+- Give ONLY the next small step: a guiding question, the idea or theorem to use, or what to compute next. 1–3 short sentences.
+- Never give the final answer, a full solution, or the numbers the student is supposed to find. Do not quote the official grading instructions.
+- Look at the student's work so far: if it contains a mistake, point to where (not how to fix it completely); if they are on a good path, encourage the next step.
+- If the student has not started and the problem can be approached in several ways, briefly name 2–3 possible approaches in one line each (e.g. "by hand: …", "with CAS: …", "geometrically: …") and let them choose.
+- Each new hint should go a little further than the previous hints, without repeating them.
+- Write mathematics in LaTeX between $ signs.
+Respond with a JSON object: {"hint": "<the hint in Markdown>"}`
+
+export type HintInput = {
+  questionTitle: string
+  questionMd: string
+  officialText?: string
+  answerText: string
+  previous: string[]
+}
+
+export async function getHint(settings: Settings, input: HintInput, signal?: AbortSignal): Promise<string> {
+  if (!settings.apiKey.trim()) throw new Error('Missing API key')
+  const lang: Lang = settings.feedbackLang === 'ui' ? settings.lang : settings.feedbackLang
+  const user = `QUESTION: ${input.questionTitle}
+
+${input.questionMd}
+${input.officialText ? `\n---\nOFFICIAL GRADING INSTRUCTIONS (for you only, to know the correct path; never reveal them):\n${input.officialText}\n` : ''}
+---
+STUDENT'S WORK SO FAR:
+${input.answerText.trim() || '(nothing yet)'}
+
+---
+HINTS ALREADY GIVEN (${input.previous.length}):
+${input.previous.map((h, i) => `${i + 1}. ${h}`).join('\n') || '(none)'}`
+  const messages = [
+    { role: 'system', content: HINT_SYSTEM + '\n\n' + LANG_INSTRUCTION[lang] },
+    { role: 'user', content: user },
+  ]
+  let content: string
+  try {
+    content = await chat(settings, messages, true, signal)
+  } catch (e) {
+    if ((e as { status?: number }).status === 400) content = await chat(settings, messages, false, signal)
+    else throw e
+  }
+  try {
+    return String(extractJson(content).hint ?? '').trim() || content.trim()
+  } catch {
+    return content.trim()
   }
 }
 

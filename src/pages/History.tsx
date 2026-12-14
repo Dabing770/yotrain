@@ -7,6 +7,9 @@ import { ErrorBox, Loading, examTitle } from '../components/ui'
 import { topicStats } from '../lib/stats'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
 import TopicStatsList from '../components/TopicStatsList'
+import TimeAnalysis from '../components/TimeAnalysis'
+import { GradeBadge } from '../components/GradeBadge'
+import { gradeFor, mockTotal } from '../lib/grades'
 
 export default function History() {
   const { data: index, error } = useIndex()
@@ -32,10 +35,7 @@ export default function History() {
           <h2>{t('mockHistory')}</h2>
           <div className="qlist card">
             {mocks.map((m) => {
-              const ids = Object.values(m.attemptIds ?? {})
-              const list = db.attempts.filter((a) => ids.includes(a.id))
-              const total = list.reduce((s, a) => s + (attemptScore(a) ?? 0), 0)
-              const graded = list.some((a) => attemptScore(a) !== undefined)
+              const { total, graded } = mockTotal(db, m)
               const e = examById[m.examId]
               return (
                 <Link key={m.id} to={`/mock/${m.id}`} className="qrow">
@@ -44,6 +44,7 @@ export default function History() {
                   <span className="muted small">
                     {m.submittedAt ? `${t('mockSubmitted')} · ${fmtDuration((m.submittedAt - m.startedAt) / 1000, lang)}` : t('mockInProgress')}
                   </span>
+                  {m.submittedAt && graded > 0 && e?.boundaries && <GradeBadge grade={gradeFor(total, e.boundaries)} />}
                   <span className="badge">{m.submittedAt && graded ? `${total}/120` : '–'}</span>
                   <span className="chev">›</span>
                 </Link>
@@ -57,6 +58,13 @@ export default function History() {
         <h2>{t('byTopic')}</h2>
         <div className="card topic-table">
           <TopicStatsList stats={topics} />
+        </div>
+      </section>
+
+      <section className="part-section">
+        <h2>{t('timeTitle')}</h2>
+        <div className="card">
+          <TimeAnalysis index={index} db={db} />
         </div>
       </section>
 

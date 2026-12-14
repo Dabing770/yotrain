@@ -9,6 +9,7 @@ import { answerHtmlToText } from '../lib/answer'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
 import { runGrading, AttemptItem } from './Practice'
 import HvpPanel from '../components/HvpPanel'
+import { GradeScale } from '../components/GradeBadge'
 
 export default function Mock() {
   const { mockId } = useParams()
@@ -310,6 +311,12 @@ function MockResult({ mock, exam }: { mock: MockT; exam: Exam }) {
               </p>
             ))}
         </div>
+        {exam.boundaries && done.length > 0 && (
+          <div className="result-grade">
+            <GradeScale score={total} boundaries={exam.boundaries} />
+            {ungraded.length > 0 && <p className="warn small">{t('gradeUngraded', { n: ungraded.length })}</p>}
+          </div>
+        )}
       </section>
 
       {exam.parts.map((p) => (

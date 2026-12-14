@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import type { Grade } from '../store'
 import { useT } from '../i18n'
 import { renderMd } from '../lib/markdown'
-import { ScoreRing } from './ui'
+import { ScoreRing, Segmented } from './ui'
 
 function Md({ src, inline }: { src: string; inline?: boolean }) {
   const html = useMemo(() => {
@@ -15,6 +15,8 @@ function Md({ src, inline }: { src: string; inline?: boolean }) {
 export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrade?: () => void }) {
   const { t } = useT()
   const [showSol, setShowSol] = useState(false)
+  const [solIdx, setSolIdx] = useState(0)
+  const alts = grade.alternatives ?? []
   return (
     <section className="card grade-card">
       <div className="grade-head">
@@ -84,8 +86,27 @@ export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrad
           </button>
           {showSol && (
             <div className="solution">
-              <h4>{t('solution')}</h4>
-              <Md src={grade.solution} />
+              {alts.length > 0 ? (
+                <>
+                  <h4>{t('solutionsN', { n: alts.length + 1 })}</h4>
+                  <div className="sol-tabs">
+                    <Segmented
+                      value={String(solIdx)}
+                      onChange={(v) => setSolIdx(Number(v))}
+                      options={[
+                        { value: '0', label: `${t('method')} 1` },
+                        ...alts.map((x, i) => ({ value: String(i + 1), label: x.title || `${t('method')} ${i + 2}` })),
+                      ]}
+                    />
+                  </div>
+                  <Md src={solIdx === 0 ? grade.solution : alts[solIdx - 1].solution} />
+                </>
+              ) : (
+                <>
+                  <h4>{t('solution')}</h4>
+                  <Md src={grade.solution} />
+                </>
+              )}
             </div>
           )}
         </div>

@@ -6,6 +6,8 @@ import { actions, attemptScore, getDb, getSettings, uid, useDb, useSettings, typ
 import AnswerEditor, { type AnswerEditorHandle } from '../components/AnswerEditor'
 import GradeCard from '../components/GradeCard'
 import HvpPanel from '../components/HvpPanel'
+import HintPanel from '../components/HintPanel'
+import { reviewItems, isDue, daysUntil, INTERVALS } from '../lib/review'
 import { ErrorBox, ExamHtml, Loading, TopicChips, examTitle, partLabel } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
 import { gradeAnswer } from '../lib/deepseek'
@@ -90,6 +92,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
 
   const hasKey = !!settings.apiKey.trim()
   const fav = db.favorites.includes(q.id)
+  const review = useMemo(() => reviewItems(db).active.find((r) => r.questionId === q.id), [db, q.id])
 
   const doGrade = async (a: Attempt) => {
     setGrading(a.id)
@@ -121,8 +124,10 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
       answerHtml: html,
       answerText: text,
       maxPoints: q.points,
+      hintsUsed: getDb().hints[q.id]?.list.length || undefined,
     }
     actions.addAttempt(a)
+    actions.clearHints(q.id)
     actions.clearDraft(q.id)
     editor.current?.setValue('')
     setHtml('')
@@ -168,6 +173,12 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             <span className="pill">{partLabel(q.part, t)}</span>
             <span className="muted">{t('maxPoints', { n: q.points })}</span>
             <TopicChips topics={q.topics} small />
+            {review && (
+              <Link to="/review" className={`pill ${isDue(review) ? 'pill-warn' : ''}`}>
+                {t('reviewPill', { n: review.stage + 1, m: INTERVALS.length })} ·{' '}
+                {isDue(review) ? t('reviewDueNow') : t('reviewInDays', { n: daysUntil(review) })}
+              </Link>
+            )}
           </div>
           <h1 className="q-title">
             <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
@@ -197,6 +208,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             <AnswerEditor ref={editor} initialHtml={initialHtml} onChange={onChange} label="answer-label" />
             <p className="muted small hint">{t('editorHint')}</p>
             {emptyWarn && <p className="warn small">{t('emptyAnswer')}</p>}
+            <HintPanel q={q} hasKey={hasKey} answerText={() => answerHtmlToText(html)} />
             <div className="answer-actions">
               <button className="btn primary" onClick={submit} disabled={!!grading}>
                 {hasKey ? t('submitGrade') : t('submitNoKey')}
@@ -265,6 +277,7 @@ export function AttemptItem({
         <span className="attempt-n">{label ?? t('attemptN', { n })}</span>
         <span className="muted small">
           {fmtDate(a.submittedAt, lang)} · ⏱ {fmtClock(a.durationSec)}
+          {a.hintsUsed ? ` · 💡${a.hintsUsed}` : ''}
           {a.mode === 'mock' && !label ? ` · ${t('modeMock')}` : ''}
         </span>
         <span className="attempt-score">

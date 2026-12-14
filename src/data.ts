@@ -17,8 +17,11 @@ export type ExamMeta = {
   label: string
   date: string | null
   questionCount: number
+  boundaries: Boundaries | null
   parts: { id: string; answerCount: number | null; questions: number[] }[]
 }
+/** YTL's lowest total score (of 120) for each grade in one exam */
+export type Boundaries = Record<'L' | 'E' | 'M' | 'C' | 'B' | 'A', number>
 export type Index = { generated: string; exams: ExamMeta[]; questions: QuestionMeta[] }
 
 export type Question = {
@@ -49,6 +52,7 @@ export type Exam = {
   source: string | null
   viewer: string | null
   hvp: HvpInfo | null
+  boundaries: Boundaries | null
   introHtml: string
   parts: { id: string; title: string; answerCount: number | null; instructionHtml: string; questions: Question[] }[]
 }

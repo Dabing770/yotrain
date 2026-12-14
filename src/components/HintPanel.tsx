@@ -1,0 +1,58 @@
+import { useMemo, useState } from 'react'
+import type { Question } from '../data'
+import { useT } from '../i18n'
+import { getHint } from '../lib/deepseek'
+import { renderMd } from '../lib/markdown'
+import { actions, getSettings, useDb } from '../store'
+
+function Md({ src }: { src: string }) {
+  const html = useMemo(() => renderMd(src), [src])
+  return <div className="md" dangerouslySetInnerHTML={{ __html: html }} />
+}
+
+/** Ask DeepSeek for the next small step. Hints are kept with the question until the answer is submitted. */
+export default function HintPanel({ q, answerText, hasKey }: { q: Question; answerText: () => string; hasKey: boolean }) {
+  const { t } = useT()
+  const db = useDb()
+  const hints = db.hints[q.id]?.list ?? []
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+
+  const ask = async () => {
+    setBusy(true)
+    setErr(null)
+    try {
+      const hint = await getHint(getSettings(), {
+        questionTitle: `${q.number}. ${q.title} (${q.points} p.)`,
+        questionMd: q.md,
+        officialText: q.hvp?.text,
+        answerText: answerText(),
+        previous: hints.map((h) => h.text),
+      })
+      actions.addHint(q.id, hint)
+    } catch (e) {
+      setErr(String((e as Error).message || e))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (!hasKey && hints.length === 0) return null
+  return (
+    <div className="hint-panel">
+      {hints.map((h, i) => (
+        <div key={h.at} className="hint-card">
+          <span className="hint-n">💡 {i + 1}</span>
+          <Md src={h.text} />
+        </div>
+      ))}
+      {err && <p className="warn small">{err}</p>}
+      {hasKey && (
+        <button className="btn ghost small" onClick={ask} disabled={busy}>
+          {busy ? <span className="spinner" /> : '💡'} {hints.length ? t('hintMore') : t('hintAsk')}
+        </button>
+      )}
+      {hints.length > 0 && <span className="muted small"> {t('hintNote')}</span>}
+    </div>
+  )
+}

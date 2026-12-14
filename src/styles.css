@@ -1729,3 +1729,250 @@ a.mastery-row:hover {
 .exam-html.hvp-html td.pts-cell {
   text-align: right;
 }
+
+/* YO grades */
+.yo-grade {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  padding: 0 0.3em;
+  border-radius: 0.45em;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #fff;
+  background: var(--g, var(--text-2));
+}
+.yo-grade-lg {
+  font-size: 1.8rem;
+  border-radius: 14px;
+  min-width: 1.7em;
+}
+.yo-grade-L { --g: #7c3aed; }
+.yo-grade-E { --g: #2563eb; }
+.yo-grade-M { --g: #0891b2; }
+.yo-grade-C { --g: #1f9d55; }
+.yo-grade-B { --g: #c97a00; }
+.yo-grade-A { --g: #d9480f; }
+.yo-grade-I { --g: #c92a2a; }
+.result-grade {
+  flex-basis: 100%;
+  margin-top: 8px;
+}
+.result-hero {
+  flex-wrap: wrap;
+}
+.grade-scale-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.grade-scale-bar {
+  position: relative;
+  height: 8px;
+  margin: 14px 0 34px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.grade-scale-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.grade-scale-tick {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 16px;
+  background: var(--text-2);
+}
+.grade-scale-label {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.1;
+}
+.grade-scale-label small {
+  display: block;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.boundary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.boundary-strip .yo-grade {
+  font-size: 0.75rem;
+}
+
+/* sync */
+.sync-steps {
+  margin: 4px 0 8px;
+  padding-left: 1.3em;
+  line-height: 1.7;
+}
+label.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* time analysis */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.chart-wrap {
+  position: relative;
+}
+.scatter {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.scatter .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.scatter .tick {
+  fill: var(--text-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.dot-fill {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.dot-ring {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.budget-line {
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.scatter .hit {
+  fill: transparent;
+  cursor: pointer;
+  outline: none;
+}
+.chart-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 14px));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 260px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  font-size: 0.8rem;
+  pointer-events: none;
+  z-index: 5;
+}
+.time-analysis .data-table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+}
+.time-analysis .data-table th,
+.time-analysis .data-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.time-analysis .num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+.nav-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.review-stage {
+  display: inline-flex;
+  gap: 3px;
+}
+.review-stage i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.review-stage i.on {
+  background: var(--good);
+}
+.badge-due {
+  background: color-mix(in srgb, #e5484d 15%, transparent);
+  color: #e5484d;
+}
+.action-card.accent-soft {
+  border: 1px solid color-mix(in srgb, #e5484d 35%, transparent);
+}
+.hint-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.hint-card {
+  flex-basis: 100%;
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ok) 10%, var(--surface));
+}
+.hint-card .md > :first-child {
+  margin-top: 0;
+}
+.hint-card .md > :last-child {
+  margin-bottom: 0;
+}
+.hint-n {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sol-tabs {
+  margin: 4px 0 12px;
+  overflow-x: auto;
+}
+.empty-card {
+  padding: 24px;
+  text-align: center;
+}
+.time-analysis .chart-wrap {
+  max-width: 760px;
+}
