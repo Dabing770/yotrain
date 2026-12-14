@@ -1,0 +1,63 @@
+{
+ "examId": "2019-kevat",
+ "kind": "pdf",
+ "from": "https://drive.google.com/file/d/1skDWScG2zyF1LwqXmG8ZwXE2yfPhZDdh/view",
+ "general": {
+  "html": null,
+  "text": "MATEMATIIKAN KOE, PITKÄ OPPIMÄÄRÄ 26.3.2019\nHYVÄN VASTAUKSEN PIIRTEITÄ\nHyvästä suorituksesta näkyy, miten vastaukseen on päädytty. Ratkaisussa on oltava tarvittavat laskut\ntai muut riittävät perustelut sekä lopputulos. Arvioinnissa kiinnitetään huomiota kokonaisuuteen, ja\nratkaisu pyritään arvioimaan kolmiosaisesti: alku, välivaiheet ja lopputulos. Laskuvirheet, jotka eivät\nolennaisesti muuta tehtävän luonnetta, eivät alenna pistemäärää merkittävästi. Sen sijaan tehtävän\nluonnetta muuttavat lasku- ja mallinnusvirheet saattavat alentaa pistemäärää huomattavasti.\nLaskin on kokeen apuväline, jonka rooli arvioidaan tehtäväkohtaisesti. Jos ratkaisussa on käytetty\nsymbolista laskinta, sen on käytävä ilmi suorituksesta. Analysointia vaativien tehtävien ratkaisemi-\nsessa pelkkä laskimella saatu vastaus ei riitä ilman muita perusteluja. Sen sijaan laskimesta saatu\ntulos yleensä riittää rutiinitehtävissä ja laajempien tehtävien rutiiniosissa. Tällaisia ovat esimerkiksi\nlausekkeiden muokkaaminen, yhtälöiden ratkaiseminen sekä funktioiden derivointi ja integrointi.\nMatematiikan koe, pitkä oppimäärä 26.3.2019     Hyvän vastauksen piirteitä\nTutkintoaineen sensorikokous on hyväksynyt seuraavat hyvän vastauksen piirteet.\n\nA-osa\nB1-osa"
+ },
+ "questions": {
+  "1": {
+   "html": null,
+   "text": "C, D, E, G, F, B"
+  },
+  "2": {
+   "html": null,
+   "text": "Pistetulon laskusääntöjen mukaan ehdot toteutuvat, kun a + b = 2 ja a −b = 3.\n6\nLaskemalla yhtälöt puolittain yhteen saadaan a = 5\n2.\n4\nSiten b = 2 −a = −1\n2, eli c = 5\n2i −1\n2j.\n2"
+  },
+  "3": {
+   "html": null,
+   "text": "Logaritmin laskusääntöjen avulla saadaan\nln(2x + 1) −ln(2x) = ln 2x+1\n2x\n3\n= ln(1 + 1\n2x),\n1\nln(x + 1) −ln(x) = ln x+1\nx\n= ln(1 + 1\nx).\n2\nKoska logaritmifunktio on kasvava\n2\nja\n1\n2x < 1\nx, niin jälkimmäinen lauseke on suurempi.\n4"
+  },
+  "4": {
+   "html": null,
+   "text": "a = 1\n1\nb = −2\n1\nc = 4\n2\nd = 2\n2\nKuvaajalla on pystysuora asymptootti kohdassa x = −1: tällöin nimittäjä on\nnolla, josta saadaan d.\n2\nKun x = 0, funktion arvo on c\nd, josta saadaan c.\n2\nTiedoista f(6) = 2 ja f(−2) = −6 saadaan yhtälöpari, josta ratkaistaan a ja b.\n2"
+  },
+  "7": {
+   "html": null,
+   "text": "Kuvaaja y = |ax2 + bx + c| on joko paraabeli, tai paraabeli, jonka keskiosa on\npeilattu x-akselin suhteen.\n3\nValitsemme paraabelin, jonka huippu on pisteessä (0, −4), jolloin peilattu huippu\non pisteessä (0, 4) ja tuottaa yhden ratkaisun.\n3\n• Esimerkiksi a = 1, b = 0 ja c = −4 käy.\n3\n• Yhtälön |x2 −4| = 4\n1\nainoat kaksi muuta ratkaisua ovat x = ±2\n√\n2.\n2"
+  },
+  "8": {
+   "html": null,
+   "text": "(Luvun päättyminen nollaan on yhtäpitävää sen kanssa, että se on jaollinen kym-\nmenellä)\n1\n(10!)1 000 000 −(9!)1 000 000 = (101 000 000 −1)(9!)1 000 000\n3\n101 000 000 −1 ei ole jaollinen kymmenellä.\n2\n9! on jaollinen kymmenellä muttei sadalla\n2\n⇒luku (9!)1 000 000, ja siten alkuperäinenkin luku, päättyy miljoonaan nollaan.\n4"
+  },
+  "9": {
+   "html": null,
+   "text": "Merkitään xk = 20k, k = 0, . . . , 10\nPuolisuunnikassäännön mukaan saadaan arvio \u001f9\nk=0\n1\n2(xk+1−xk)(f(xk+1)+f(xk))\n1\n= 10 \u001f9\nk=0(f(xk+1) + f(xk))\n2\n= 3030 (km s\nh )\n= 0,84166 . . . ≈0,84 (km).\n3\nSimpsonin säännön mukaan saadaan arvio 200\n30\nf(x0)+4f(x1)+2f(x2)+4f(x3)+\n2f(x4) + 4f(x5) + 2f(x6) + 4f(x7) + 2f(x8) + 4f(x9) + f(x10)\n3\n= 20·457\n3\n(km s\nh )\n1\n= 0,8462 . . . ≈0,85 (km).\n2"
+  },
+  "5": {
+   "html": null,
+   "text": "Alaspäin aukeavan paraabelin nollakohdat ovat x = 0 ja x = 10\n1\nja sen huippu on pisteessä (5, 2).\n1\nParaabeli on muotoa y = ax(10 −x),\n2\njolloin huipun avulla saadaan 2 = 25a,\neli a =\n2\n25.\n1\nToinen paraabeli on ensimmäisen peilikuva, eli y = −2\n25x(10 −x).\n1\nLasketaan pinta-ala integraalin avulla:\n\u001f 10\n0 ax(10 −x) −(−ax(10 −x)) dx\n4\n(= 2a[5x2 −1\n3x3]10\n0 )\n1\n= 1000a\n3\n= 80\n3 ≈27 (neliömetriä).\n1"
+  },
+  "6": {
+   "html": null,
+   "text": "Ruudukon sivun pituus on 40 cm ja sen pinta-ala on 1600 cm2\n1\nja valkoisten ruutujen pinta-ala on puolet tästä, eli 800 cm2.\n1\nKoko laudan pinta-ala on 2500 cm2.\n1\nTodennäköisyys, että riisinjyvä putoaa valkoiseen ruutuun, on suoraan verrannol-\nlinen em. pinta-alaan, eli p =\n8\n25,\n1\n(toistokokeesta muodostuu binomijakauma)\n1\nja kysytty todennäköisyys on\n30\nk=15\n\u001d30\nk\n\u001c\u001b 8\n25\n\u001ak\u001b17\n25\n\u001a30−k\n5\n= 0,03049 . . . ≈0,0305.\n2"
+  },
+  "10": {
+   "html": null,
+   "text": "Geometrisen sarjan summan kaava pätee kun |x| < 1.\n2\nPäättelyssä sitä sovelletaan tilanteessa x = 2, jolloin se siis ei päde.\n1\nVastattu (vain), että johtopäätös on väärä, sillä positiivisten lukujen summa ei\nvoi olla negatiivinen.\n1\nMerkitään y = tan(x).\n1\nGeometrisen sarjan summan kaavan perusteella pitää ratkaista\n1\n1−y = 3\n2\n2\n⇒y = 1\n3.\n2\nSeuraavaksi ratkaistaan yhtälö tan(x) = 1\n3\n2\n⇒x = tan−1( 1\n3) = 0,321750 . . . ≈0,322.\n2"
+  },
+  "11": {
+   "html": null,
+   "text": "Lasketaan funktion g derivaatta: g′(x) = sin(x)cos(x)\nln(sin(x))(−sin(x)) + cos2(x)\nsin(x)\n\u001b\n1\nTarkasteluvälillä sin(x)cos(x) > 0, ln(sin(x)) < 0 ja sin(x) > 0, joten g′ > 0\n3\n⇒g on (aidosti) kasvava.\n1\nVastaavasti nähdään, että f on vähenevä.\n2\nYhtälöllä f(x) = g(x) on siten korkeintaan yksi ratkaisu.\n2\n• Symmetrian nojalla nähdään, että x = π\n4 ratkaisee yhtälön\n2\nja se on siten yhtälön ainoa ratkaisu,\n1"
+  },
+  "12": {
+   "html": null,
+   "text": "Tiedetään, että kun kolmion kanta ja pinta-ala (eli käytännössä korkeus) on an-\nnettu, niin sen piiri on pienimmillään, kun kaksi muuta sivua ovat keskenään yhtä\npitkiä, eli kolmio on tasakylkinen.\n1\nTarkempi perustelu. Minimoidaan f(x) =\n√\nx2 + h2 +\n(a −x)2 + h2. Derivaat-\nta: f ′(x) = x/\n√\nx2 + h2 −(a −x)/\n(a −x)2 + h2. Derivaatan nollakohta x = a\n2\nja funktion proﬁili -|+.\n2\nTästä seuraa, että jos kolmion kanta ja piiri on annettu, on sen pinta-ala suurin\nkun kolmio on tasakylkinen. (Havainto 1)\n2\nTehtävässä tavoitteena on osoittaa, että pinta-alaltaan suurin kolmio annetulla\npiirillä on tasasivuinen.\n1\nOlkoon A se kolmio, jonka pinta-ala on annetulla piirillä suurin mahdollinen.\nMerkitään muuttujilla a, b ja c kolmion A sivujen pituuksia.\nSovelletaan ratkaisun Havaintoa 1 kolmioon A, kun sivua a ajatellaan kantana.\nKoska kolmion pinta-ala on suurin mahdollinen, päätellään tasakylkisyyden pe-\nrusteella, että b = c.\n3\nKiinnittämällä seuraavaksi sivu b kannaksi, seuraa Havainnosta 1, että myös kaksi\nmuutakin sivua ovat yhtä pitkiä (a = c).\n2\nSiten kaikki sivut ovat yhtä pitkiä, joten kolmio A on tasasivuinen.\n1\nTAI (Havainnon 1 jälkeen)\nOlkoon kolmion piiri muotoa 3p. Jos a on kolmion lyhyin sivu ja b = c, niin\nvoidaan kirjoittaa a = p −x, b = c = p + x/2, kun 0 ⩽x ⩽p.\n1\nKolmion pinta-ala on A(x) = 1\n2a\nb2 −a2/4 = 1\n4(p −x)\n3p2 + 6px.\n2\nLasketaan derivaatta A′(x)\n1\nja ratkaistaan yhtälö A′(x) = 0 ⇔x = 0.\n1\nKoska A(p) = 0, niin pinta-alan maksimi saavutetaan arvolla x = 0,\n1\njoten suurin pinta-ala saavutetaan tasasivuisella kolmiolla.\n1"
+  },
+  "13": {
+   "html": null,
+   "text": "Väite on yhtäpitävä epäyhtälön a2\n1 + a2\n2 −2a1a2 ⩾0 kanssa.\n1\nTäydennetään neliö: (a1 −a2)2 ⩾0, eli epäyhtälö pätee.\n2\nKorotetaan epäyhtälö puolittain potenssiin 4, kerrotaan luvulla n2 ja merkitään\nbk = a2\nk, jolloin päädytään epäyhtälöön (\nn\nk=1\nbk)2 ⩽n\nn\nk=1\nb2\nk.\n3\nVasen puoli koostuu neliöistä b2\nk sekä sekatermeistä 2bibj.\n2\nVähentämällä puolittain neliöt b2\nk päädytään epäyhtälöön\ni<j\n2bibj ⩽(n −1)\nn\nk=1\nb2\nk.\n2\nYhdistämällä 2bibj sekä b2\ni ja b2\nj saadaan yhtäpitävä epäyhtälö 0 ⩽\ni<j\n(bi −bj)2,\njoten alkuperäinen epäyhtälö pätee.\n2"
+  }
+ }
+}

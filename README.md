@@ -20,3 +20,11 @@ npm run build
 ```
 
 `npm run data` reads `C:/notes/Matematiikka/YO-kokeet` by default; pass another folder as an argument: `node scripts/build-data.mjs <dir>`. Topic tags live in `scripts/topics.json`.
+
+## Official grading guidelines (hyvän vastauksen piirteet)
+
+`scripts/hvp/<examId>.json` holds YTL's grading guidelines per question. They are used by the AI grader and shown on the practice page.
+
+- `node scripts/fetch-hvp.mjs` reads them from the exam XML embedded in each exam viewer (spring 2022 onwards from Yle, autumn 2021 from YTL's file server). Formulas stay LaTeX. For 2022–2026 this is the preliminary version published on the exam day.
+- `python -I scripts/hvp-from-pdf.py <pdf-dir>` covers 2019 – spring 2021, which exist only as PDFs (links in `scripts/hvp-pdf-links.json`). This is plain PDF text for the AI only; the site links to the PDF.
+- `npm run data` renders the formulas with KaTeX and fails on any error.

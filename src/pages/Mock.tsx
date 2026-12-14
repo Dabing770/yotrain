@@ -8,6 +8,7 @@ import { ErrorBox, ExamHtml, Loading, ScoreRing, examTitle, partLabel, useNow } 
 import { answerHtmlToText } from '../lib/answer'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
 import { runGrading, AttemptItem } from './Practice'
+import HvpPanel from '../components/HvpPanel'
 
 export default function Mock() {
   const { mockId } = useParams()
@@ -335,6 +336,7 @@ function MockResult({ mock, exam }: { mock: MockT; exam: Exam }) {
                     onGrade={hasKey ? () => gradeOne(q, attempt) : undefined}
                     lang={lang}
                   />
+                  {openId === attempt.id && <HvpPanel exam={exam} q={q} />}
                 </div>
               ) : (
                 <div key={q.id} className="result-row empty">

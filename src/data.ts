@@ -31,6 +31,14 @@ export type Question = {
   topics: string[]
   html: string
   md: string
+  /** official grading instructions; html is null when only PDF text exists */
+  hvp: { html: string | null; text: string } | null
+}
+export type HvpInfo = {
+  kind: 'xml' | 'pdf'
+  status: 'preliminary' | 'final'
+  pdf: string | null
+  generalText: string
 }
 export type Exam = {
   id: string
@@ -40,6 +48,7 @@ export type Exam = {
   date: string | null
   source: string | null
   viewer: string | null
+  hvp: HvpInfo | null
   introHtml: string
   parts: { id: string; title: string; answerCount: number | null; instructionHtml: string; questions: Question[] }[]
 }

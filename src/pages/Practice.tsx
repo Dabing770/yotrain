@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { allQuestions, findQuestion, useExam, type Exam, type Question } from '../data'
+import { allQuestions, findQuestion, loadExam, useExam, type Exam, type Question } from '../data'
 import { useT } from '../i18n'
 import { actions, attemptScore, getDb, getSettings, uid, useDb, useSettings, type Attempt } from '../store'
 import AnswerEditor, { type AnswerEditorHandle } from '../components/AnswerEditor'
 import GradeCard from '../components/GradeCard'
+import HvpPanel from '../components/HvpPanel'
 import { ErrorBox, ExamHtml, Loading, TopicChips, examTitle, partLabel } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
 import { gradeAnswer } from '../lib/deepseek'
@@ -22,11 +23,16 @@ export default function Practice() {
 
 /** Shared by practice and mock: grade one attempt and store the result. */
 export async function runGrading(attempt: Attempt, q: Question) {
+  const exam = await loadExam(attempt.examId)
   const grade = await gradeAnswer(getSettings(), {
     questionTitle: `${q.number}. ${q.title}`,
     questionMd: q.md,
     maxPoints: q.points,
     answerText: attempt.answerText,
+    hvp:
+      q.hvp && exam.hvp
+        ? { text: q.hvp.text, general: exam.hvp.generalText, source: exam.hvp.kind, preliminary: exam.hvp.status === 'preliminary' }
+        : null,
   })
   actions.updateAttempt(attempt.id, { grade })
   return grade
@@ -202,6 +208,8 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
               )}
             </div>
           </section>
+
+          <HvpPanel exam={exam} q={q} spoiler={attempts.length === 0} />
 
           {attempts.length > 0 && (
             <section className="attempts">

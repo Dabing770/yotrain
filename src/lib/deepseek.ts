@@ -10,6 +10,14 @@ const LANG_INSTRUCTION: Record<Lang, string> = {
 const SYSTEM = `You are an experienced censor (sensori) for the Finnish matriculation examination (ylioppilastutkinto), advanced mathematics (pitkä matematiikka). You grade one exam question at a time, the way the YTL censors do.
 
 Grading rules:
+- If OFFICIAL GRADING INSTRUCTIONS (YTL "hyvän vastauksen piirteet") are given, they are authoritative: follow them line by line and give exactly the points they list. They override the generic rules below. How to read them:
+  - Each row ends with its points ("3 p." or a bare number); several points on one row may be separated with "/" or "+".
+  - "TAI" separates alternative solution paths; give the points of the best matching path only.
+  - Rows with a minus sign (−1, −2, max N, "−0") are deductions or caps that apply when the described error occurs.
+  - "Vastaus riittää" = the correct answer alone earns the points; "täsmälleen" = only if this and all earlier steps are correct; "STOP" = later points require this condition; "Alkupisteitä" = only if no other points are earned; "riippumaton" = can be earned independently of earlier rows.
+  - "Hyväksytyt vastaukset" lists accepted short answers with their points; "Oikea vaihtoehto" is the correct option of a choice item.
+  - The instructions need not list every valid method: grade a different correct method by equivalent steps.
+  - If the instructions say they come from PDF text, formulas there may be garbled (fractions split over lines, exponents flattened like x2 for $x^2$); read them sensibly.
 - Award an integer score from 0 to the question's maximum. Sub-questions have their own maxima, written in the question as "(n p.)".
 - First solve the question yourself, carefully, so you know the correct results.
 - Answer-only items ("Anna pelkkä vastaus", multiple choice, fill-in blanks, "Oikea vastaus 2 p., väärä vastaus 0 p."): award the stated points only for a correct answer; no partial credit unless the question says so.
@@ -36,6 +44,27 @@ export type GradeInput = {
   questionMd: string
   maxPoints: number
   answerText: string
+  /** official grading instructions for this question */
+  hvp?: { text: string; general: string; source: 'xml' | 'pdf'; preliminary: boolean } | null
+}
+
+function hvpBlock(h: NonNullable<GradeInput['hvp']>) {
+  const note =
+    h.source === 'pdf'
+      ? '(Extracted from the official PDF as plain text: formulas may be garbled.)'
+      : h.preliminary
+        ? '(Preliminary version published on the exam day; the final version may add details.)'
+        : '(Final version.)'
+  return `---
+OFFICIAL GRADING INSTRUCTIONS FOR THIS QUESTION ${note}
+
+${h.text.trim()}
+
+---
+GENERAL GRADING RULES OF THIS EXAM (apply where the question-specific instructions say nothing):
+
+${h.general.trim().slice(0, 8000)}
+`
 }
 
 function extractJson(text: string) {
@@ -79,6 +108,7 @@ export async function gradeAnswer(settings: Settings, input: GradeInput, signal?
 
 ${input.questionMd}
 
+${input.hvp ? hvpBlock(input.hvp) : ''}
 ---
 STUDENT'S ANSWER:
 
@@ -115,6 +145,7 @@ ${input.answerText.trim() || '(empty)'}`
     solution: String(j.solution ?? ''),
     model: settings.model,
     at: Date.now(),
+    hvp: input.hvp ? input.hvp.source : 'none',
   }
 }
 

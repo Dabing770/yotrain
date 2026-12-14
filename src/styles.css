@@ -1660,3 +1660,72 @@ a.mastery-row:hover {
 :root {
   --chrome-h: 53px;
 }
+
+/* official grading guidelines */
+.hvp-card {
+  padding: 4px 18px;
+  margin-top: 16px;
+}
+.hvp-card .collapsible {
+  border: 0;
+}
+.hvp-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.pill-warn {
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  color: var(--ok);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.hvp-note {
+  margin: 4px 0 10px;
+}
+.hvp-html table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 12px;
+}
+.hvp-html td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.hvp-html td.pts-cell {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.hvp-html .hvp-sub {
+  margin: 14px 0 4px;
+}
+.hvp-html .pts {
+  color: var(--text-2);
+}
+.result-row .hvp-card {
+  margin: 10px 0 0;
+}
+.grade-source {
+  margin: 2px 0 4px;
+}
+.grade-source.ok {
+  color: var(--good);
+}
+.exam-html.hvp-html table {
+  display: table;
+  border: 0;
+}
+.exam-html.hvp-html td {
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+}
+.exam-html.hvp-html td.pts-cell {
+  text-align: right;
+}

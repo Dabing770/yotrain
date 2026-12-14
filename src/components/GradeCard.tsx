@@ -21,6 +21,11 @@ export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrad
         <ScoreRing score={grade.score} max={grade.max} />
         <div className="grade-head-text">
           <div className="eyebrow">{t('aiScore')}</div>
+          {grade.hvp && (
+            <div className={`grade-source small ${grade.hvp === 'xml' ? 'ok' : 'muted'}`}>
+              {grade.hvp === 'xml' ? `✓ ${t('hvpUsed')}` : grade.hvp === 'pdf' ? t('hvpUsedPdf') : t('hvpNone')}
+            </div>
+          )}
           <div className="grade-summary">
             <Md src={grade.summary} />
           </div>

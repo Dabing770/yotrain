@@ -64,6 +64,8 @@ export type Grade = {
   solution: string
   model: string
   at: number
+  /** which official grading instructions the grader saw */
+  hvp?: 'xml' | 'pdf' | 'none'
 }
 
 export type Attempt = {

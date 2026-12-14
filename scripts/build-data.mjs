@@ -5,6 +5,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import * as yaml from 'js-yaml'
+import katex from 'katex'
 import { createRenderer } from '../shared/render.mjs'
 
 const SRC = process.argv[2] || 'C:/notes/Matematiikka/YO-kokeet'
@@ -12,6 +13,23 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const OUT_DATA = path.join(ROOT, 'public', 'data')
 const OUT_ASSETS = path.join(ROOT, 'public', 'assets')
 const TOPICS = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'topics.json'), 'utf8'))
+const HVP_DIR = path.join(ROOT, 'scripts', 'hvp')
+const HVP_PDF = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'hvp-pdf-links.json'), 'utf8'))
+const KATEX_MACROS = { '\\R': '\\mathbb{R}', '\\N': '\\mathbb{N}', '\\Z': '\\mathbb{Z}', '\\Q': '\\mathbb{Q}' }
+const unesc = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+
+/** Grading-instruction HTML from fetch-hvp: <m>/<M> hold TeX; render them with KaTeX. */
+function renderHvpHtml(html, where, problems) {
+  return html.replace(/<(m|M)>([\s\S]*?)<\/\1>/g, (_, tag, tex) => {
+    const src = unesc(tex)
+    try {
+      return katex.renderToString(src, { displayMode: tag === 'M', throwOnError: true, strict: 'ignore', macros: { ...KATEX_MACROS } })
+    } catch (e) {
+      problems.push(`${where}: KaTeX: ${e.message} :: ${src}`)
+      return katex.renderToString(src, { displayMode: tag === 'M', throwOnError: false, strict: 'ignore', macros: { ...KATEX_MACROS } })
+    }
+  })
+}
 
 const COUNT_WORDS = { kaksi: 2, kolme: 3, neljä: 4, viisi: 5, yhteen: 1, kahteen: 2, kolmeen: 3, neljään: 4, viiteen: 5, kuuteen: 6 }
 const SEASON_ID = { Kevät: 'kevat', Syksy: 'syksy' }
@@ -146,6 +164,27 @@ for (const file of files) {
   // Intro: drop the "Lähde" callout (shown as structured source info instead).
   const introMd = intro.join('\n').replace(/> \[!info\] Lähde[\s\S]*?(\n\n|$)/, '\n').trim()
 
+  // --- official grading instructions (scripts/hvp, made by fetch-hvp.mjs / hvp-from-pdf.py) ---
+  const hvpFile = path.join(HVP_DIR, `${examId}.json`)
+  const hvpRaw = fs.existsSync(hvpFile) ? JSON.parse(fs.readFileSync(hvpFile, 'utf8')) : null
+  if (!hvpRaw) problems.push(`${label}: no grading instructions (scripts/hvp/${examId}.json)`)
+  const hvpFirst = (hvpRaw?.general?.text || '').split('\n')[0]
+  const hvpInfo = hvpRaw && {
+    kind: hvpRaw.kind,
+    // XML from the exam-day viewer is the preliminary version; the PDFs we use are the final ones.
+    status: hvpRaw.kind === 'xml' && /^Alustavat/i.test(hvpFirst) ? 'preliminary' : 'final',
+    pdf: HVP_PDF[examId] || null,
+    generalText: hvpRaw.general?.text || '',
+  }
+  const hvpFor = (n) => {
+    const h = hvpRaw?.questions?.[String(n)]
+    if (!h) {
+      if (hvpRaw) problems.push(`${label} ${n}: no grading instructions`)
+      return null
+    }
+    return { html: h.html ? renderHvpHtml(h.html, `${label} ${n} hvp`, problems) : null, text: h.text }
+  }
+
   const exam = {
     id: examId,
     year,
@@ -154,6 +193,7 @@ for (const file of files) {
     date: meta.koepäivä ? String(meta.koepäivä) : null,
     source: meta.lähde || null,
     viewer: meta.katseluversio || null,
+    hvp: hvpInfo,
     introHtml: check('intro', introMd),
     parts: parts.map((p) => ({
       ...(p.answerCount === 'all' ? (p.answerCount = p.questions.length, {}) : {}),
@@ -177,6 +217,7 @@ for (const file of files) {
           html: check(`teht. ${qq.number}`, md),
           // Plain Markdown for the AI grader (images are invisible to it).
           md: md.replace(/!\[[^\]]*\]\([^)]*\)/g, '[kuva]'),
+          hvp: hvpFor(qq.number),
         }
         index.questions.push({
           id: qid,
