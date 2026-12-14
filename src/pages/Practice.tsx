@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { allQuestions, findQuestion, loadExam, useExam, type Exam, type Question } from '../data'
 import { useT } from '../i18n'
 import { actions, attemptScore, getDb, getSettings, uid, useDb, useSettings, type Attempt } from '../store'
@@ -7,7 +7,7 @@ import AnswerEditor, { type AnswerEditorHandle } from '../components/AnswerEdito
 import GradeCard from '../components/GradeCard'
 import HvpPanel from '../components/HvpPanel'
 import HintPanel from '../components/HintPanel'
-import { reviewItems, isDue, daysUntil, INTERVALS } from '../lib/review'
+import { getQueue, reviewUrl, wrongItem } from '../lib/review'
 import { ErrorBox, ExamHtml, Loading, TopicChips, examTitle, partLabel } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
 import { gradeAnswer } from '../lib/deepseek'
@@ -92,7 +92,12 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
 
   const hasKey = !!settings.apiKey.trim()
   const fav = db.favorites.includes(q.id)
-  const review = useMemo(() => reviewItems(db).active.find((r) => r.questionId === q.id), [db, q.id])
+  const wrong = useMemo(() => wrongItem(db, q.id), [db, q.id])
+  // Review mode: prev/next walk the frozen wrong-answer queue instead of the exam.
+  const [params] = useSearchParams()
+  const queue = useMemo(() => (params.get('review') ? getQueue() : []), [params])
+  const qpos = queue.indexOf(q.id)
+  const inReview = qpos >= 0
 
   const doGrade = async (a: Attempt) => {
     setGrading(a.id)
@@ -138,30 +143,41 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
     if (hasKey) doGrade(a)
   }
 
-  // prev / next within the exam
+  // prev / next within the exam, or within the review queue
   const list = allQuestions(exam)
   const idx = list.findIndex((x) => x.id === q.id)
-  const prev = list[idx - 1]
-  const next = list[idx + 1]
-  const go = (x?: Question) => x && navigate(`/practice/${exam.id}/${x.number}`)
+  const prevId = inReview ? queue[qpos - 1] : list[idx - 1]?.id
+  const nextId = inReview ? queue[qpos + 1] : list[idx + 1]?.id
+  const go = (id?: string) => {
+    if (!id) return
+    if (inReview) navigate(reviewUrl(id))
+    else navigate(`/practice/${exam.id}/${id.slice(id.lastIndexOf('-') + 1)}`)
+  }
 
   return (
     <div className="practice">
       <div className="practice-bar">
-        <Link to={`/exam/${exam.id}`} className="crumb">
-          ‹ {examTitle(exam, t, lang)}
-        </Link>
+        {inReview ? (
+          <Link to="/review" className="crumb">
+            ‹ {t('reviewTitle')}
+          </Link>
+        ) : (
+          <Link to={`/exam/${exam.id}`} className="crumb">
+            ‹ {examTitle(exam, t, lang)}
+          </Link>
+        )}
         <div className="practice-bar-right">
+          {inReview && <span className="pill pill-review">{t('reviewQueuePos', { i: qpos + 1, n: queue.length })}</span>}
           <span className="timer" title={t('elapsed')}>
             ⏱ {fmtClock(elapsed)}
           </span>
           <button className={`icon-btn ${fav ? 'on' : ''}`} onClick={() => actions.toggleFavorite(q.id)} title={fav ? t('unfavorite') : t('favorite')} aria-pressed={fav}>
             {fav ? '★' : '☆'}
           </button>
-          <button className="btn ghost small" disabled={!prev} onClick={() => go(prev)}>
+          <button className="btn ghost small" disabled={!prevId} onClick={() => go(prevId)}>
             ‹ {t('prev')}
           </button>
-          <button className="btn ghost small" disabled={!next} onClick={() => go(next)}>
+          <button className="btn ghost small" disabled={!nextId} onClick={() => go(nextId)}>
             {t('next')} ›
           </button>
         </div>
@@ -173,10 +189,9 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             <span className="pill">{partLabel(q.part, t)}</span>
             <span className="muted">{t('maxPoints', { n: q.points })}</span>
             <TopicChips topics={q.topics} small />
-            {review && (
-              <Link to="/review" className={`pill ${isDue(review) ? 'pill-warn' : ''}`}>
-                {t('reviewPill', { n: review.stage + 1, m: INTERVALS.length })} ·{' '}
-                {isDue(review) ? t('reviewDueNow') : t('reviewInDays', { n: daysUntil(review) })}
+            {wrong && (
+              <Link to="/review" className="pill pill-warn" title={t('reviewLastHint')}>
+                {t('reviewPill', { s: `${wrong.lastScore}/${wrong.max}` })}
               </Link>
             )}
           </div>

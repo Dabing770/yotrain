@@ -3,7 +3,7 @@ import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-do
 import { useT } from './i18n'
 import { useMemo } from 'react'
 import { useDb, useDbLoaded, useSettings } from './store'
-import { isDue, reviewItems } from './lib/review'
+import { wrongItems } from './lib/review'
 import { Loading } from './components/ui'
 import Home from './pages/Home'
 import Library from './pages/Library'
@@ -64,11 +64,11 @@ function ScrollToTop() {
 function Nav() {
   const { t } = useT()
   const db = useDb()
-  const due = useMemo(() => reviewItems(db).active.filter((r) => isDue(r)).length, [db])
+  const wrongCount = useMemo(() => wrongItems(db).length, [db])
   const items = [
     { to: '/', label: t('navHome'), end: true },
     { to: '/library', label: t('navLibrary') },
-    { to: '/review', label: t('navReview'), badge: due },
+    { to: '/review', label: t('navReview'), badge: wrongCount },
     { to: '/history', label: t('navHistory') },
     { to: '/settings', label: t('navSettings') },
   ]

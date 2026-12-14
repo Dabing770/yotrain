@@ -1,68 +1,97 @@
 import { attemptScore, type Db } from '../store'
 
-/** Days until the next review after a wrong answer (stage 0), then after each good retry. */
-export const INTERVALS = [1, 3, 7]
-const DAY = 86400000
-const startOfDay = (t: number) => {
-  const d = new Date(t)
-  d.setHours(0, 0, 0, 0)
-  return d.getTime()
-}
+/** Which mistakes to show: any lost point, below 75 %, below 50 %. */
+export type WrongLevel = 'all' | 'lt75' | 'lt50'
+export const WRONG_LEVELS: WrongLevel[] = ['all', 'lt75', 'lt50']
+const LIMIT: Record<WrongLevel, number> = { all: 1, lt75: 0.75, lt50: 0.5 }
 
-export type ReviewItem = {
+export type WrongItem = {
   questionId: string
   examId: string
-  /** 0..2: how many good retries so far */
-  stage: number
-  /** start of the day the question is due */
-  due: number
+  /** latest graded attempt */
+  lastScore: number
+  max: number
   lastRatio: number
   lastAt: number
+  /** best graded score so far */
+  best: number
+  /** graded attempts of this question */
+  tries: number
 }
 
 /**
- * Wrong-answer book with spaced repetition, derived from the attempt history:
- * a scored attempt below 50 % puts the question in the book (due the next day);
- * a retry with at least 75 % moves it one stage on (due after 3, then 7 days), and after
- * the third good retry it leaves the book; a retry below 50 % starts it over.
- * Ungraded attempts do not count.
+ * The wrong-answer book, derived from the attempt history: a question is in it while its
+ * most recent graded answer did not get full points. Redoing it with full points takes it
+ * out; so does removing it by hand, until a later answer loses points again.
+ * Ungraded answers are ignored (their score is unknown).
  */
-export function reviewItems(dbv: Db): { active: ReviewItem[]; cleared: string[] } {
-  const byQ = new Map<string, { at: number; ratio: number; examId: string }[]>()
+export function wrongItems(dbv: Db, level: WrongLevel = 'all'): WrongItem[] {
+  const byQ = new Map<string, WrongItem>()
   for (const a of dbv.attempts) {
     const s = attemptScore(a)
     if (s === undefined || !a.maxPoints) continue
-    const list = byQ.get(a.questionId) ?? []
-    list.push({ at: a.submittedAt, ratio: s / a.maxPoints, examId: a.examId })
-    byQ.set(a.questionId, list)
-  }
-  const active: ReviewItem[] = []
-  const cleared: string[] = []
-  for (const [qid, list] of byQ) {
-    list.sort((x, y) => x.at - y.at)
-    let state: { stage: number; due: number } | null = null
-    let wasIn = false
-    for (const { at, ratio } of list) {
-      if (!state) {
-        if (ratio < 0.5) {
-          state = { stage: 0, due: startOfDay(at) + INTERVALS[0] * DAY }
-          wasIn = true
-        }
-        continue
-      }
-      if (ratio < 0.5) state = { stage: 0, due: startOfDay(at) + INTERVALS[0] * DAY }
-      else if (ratio >= 0.75) {
-        const stage = state.stage + 1
-        state = stage >= INTERVALS.length ? null : { stage, due: startOfDay(at) + INTERVALS[stage] * DAY }
-      } else state = { ...state, due: startOfDay(at) + INTERVALS[state.stage] * DAY }
+    const cur = byQ.get(a.questionId)
+    if (!cur) {
+      byQ.set(a.questionId, {
+        questionId: a.questionId,
+        examId: a.examId,
+        lastScore: s,
+        max: a.maxPoints,
+        lastRatio: s / a.maxPoints,
+        lastAt: a.submittedAt,
+        best: s,
+        tries: 1,
+      })
+      continue
     }
-    const last = list[list.length - 1]
-    if (state) active.push({ questionId: qid, examId: last.examId, ...state, lastRatio: last.ratio, lastAt: last.at })
-    else if (wasIn) cleared.push(qid)
+    cur.tries++
+    cur.best = Math.max(cur.best, s)
+    if (a.submittedAt >= cur.lastAt) {
+      cur.lastScore = s
+      cur.max = a.maxPoints
+      cur.lastRatio = s / a.maxPoints
+      cur.lastAt = a.submittedAt
+    }
   }
-  active.sort((a, b) => a.due - b.due || a.lastRatio - b.lastRatio)
-  return { active, cleared }
+  const limit = LIMIT[level]
+  return [...byQ.values()]
+    .filter((w) => w.lastRatio < limit && !((dbv.dismissed?.[w.questionId]?.at ?? 0) >= w.lastAt))
+    .sort((a, b) => a.lastRatio - b.lastRatio || b.lastAt - a.lastAt)
 }
 
-export const isDue = (r: ReviewItem, now = Date.now()) => r.due <= now
-export const daysUntil = (r: ReviewItem, now = Date.now()) => Math.max(0, Math.round((r.due - startOfDay(now)) / DAY))
+/** Is this question currently in the book (any lost point)? */
+export function wrongItem(dbv: Db, qid: string): WrongItem | undefined {
+  return wrongItems(dbv).find((w) => w.questionId === qid)
+}
+
+// ------------------------------------------------------------------ review queue
+// "Start review" freezes the current list so that prev/next keep working while
+// questions leave the book as they are answered correctly.
+const QKEY = 'yotrain.reviewQueue'
+
+export function setQueue(ids: string[]) {
+  sessionStorage.setItem(QKEY, JSON.stringify(ids))
+}
+export function getQueue(): string[] {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(QKEY) ?? '[]')
+    return Array.isArray(v) ? v : []
+  } catch {
+    return []
+  }
+}
+
+const LKEY = 'yotrain.wrongLevel'
+export function getLevel(): WrongLevel {
+  const v = localStorage.getItem(LKEY) as WrongLevel | null
+  return v && WRONG_LEVELS.includes(v) ? v : 'all'
+}
+export function saveLevel(l: WrongLevel) {
+  localStorage.setItem(LKEY, l)
+}
+
+/** "2025-kevat-8" -> practice URL in review mode */
+export function reviewUrl(qid: string) {
+  const i = qid.lastIndexOf('-')
+  return `/practice/${qid.slice(0, i)}/${qid.slice(i + 1)}?review=1`
+}

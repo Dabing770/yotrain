@@ -50,7 +50,7 @@ function stable(v: unknown): string {
       .join(',')}}`
   return JSON.stringify(v)
 }
-const BLANK: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {} }
+const BLANK: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {} }
 const canon = (x: Partial<Db>) => stable(mergeDb({ ...BLANK, ...x } as Db, {}))
 
 /** Merge two copies of the records: newer item wins, deletions win over older items. */
@@ -64,6 +64,7 @@ export function mergeDb(local: Db, remote: Partial<Db>): Db {
     mocks: mergeList<Mock>(local.mocks, remote.mocks ?? [], 'mock', deleted, stamp),
     drafts: mergeRecord(local.drafts, remote.drafts ?? {}, 'draft', deleted, (d) => d.updatedAt),
     hints: mergeRecord(local.hints ?? {}, remote.hints ?? {}, 'hints', deleted, (h) => h.updatedAt),
+    dismissed: mergeRecord(local.dismissed ?? {}, remote.dismissed ?? {}, 'dismiss', deleted, (d) => d.updatedAt),
     favorites: favRemote > favLocal ? (remote.favorites ?? []) : local.favorites,
     favoritesAt: Math.max(favLocal, favRemote) || undefined,
     deleted,

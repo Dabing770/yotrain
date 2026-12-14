@@ -1962,27 +1962,11 @@ label.check {
   margin-left: 5px;
   padding: 0 5px;
   border-radius: 9px;
-  background: #e5484d;
-  color: #fff;
+  background: var(--line-strong);
+  color: var(--text);
   font-size: 0.7rem;
   font-weight: 700;
-}
-.review-stage {
-  display: inline-flex;
-  gap: 3px;
-}
-.review-stage i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--line-strong);
-}
-.review-stage i.on {
-  background: var(--good);
-}
-.badge-due {
-  background: color-mix(in srgb, #e5484d 15%, transparent);
-  color: #e5484d;
+  font-variant-numeric: tabular-nums;
 }
 .action-card.accent-soft {
   border: 1px solid color-mix(in srgb, #e5484d 35%, transparent);
@@ -2177,5 +2161,59 @@ html[data-scrolled] .topbar {
   .collapsible-head:active .chev,
   .segmented button:active {
     transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ mistake book */
+.page-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.page-head-row > div {
+  flex: 1 1 320px;
+}
+.wrong-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.wrong-filters select {
+  width: auto;
+}
+.wrong-row {
+  cursor: pointer;
+}
+.wrong-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.wrong-meta {
+  white-space: nowrap;
+}
+.wrong-remove {
+  color: var(--text-2);
+}
+.wrong-removed {
+  margin-top: 18px;
+}
+.wrong-removed summary {
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.pill-review {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .wrong-row .chips,
+  .wrong-meta {
+    display: none;
   }
 }

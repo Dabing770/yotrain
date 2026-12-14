@@ -129,10 +129,12 @@ export type Db = {
   hints: Record<string, { list: Hint[]; updatedAt: number }>
   /** deletions, so that sync does not bring items back: key -> time */
   deleted: Record<string, number>
+  /** questions taken out of the wrong-answer book by hand; `at` = the answer it was taken out at */
+  dismissed: Record<string, { at: number; updatedAt: number }>
 }
 
 const DB_KEY = 'yotrain.db.v1'
-const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {} }
+const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {} }
 
 let db: Db = EMPTY
 let loaded = false
@@ -222,6 +224,16 @@ export const actions = {
     delete hints[qid]
     commit({ ...db, hints, deleted: tomb([`hints:${qid}`]) }, true)
   },
+  /** Take a question out of the wrong-answer book (until a later answer loses points again). */
+  dismissWrong(qid: string, at: number) {
+    commit({ ...db, dismissed: { ...(db.dismissed ?? {}), [qid]: { at, updatedAt: Date.now() } } }, true)
+  },
+  undismissWrong(qid: string) {
+    if (!db.dismissed?.[qid]) return
+    const dismissed = { ...db.dismissed }
+    delete dismissed[qid]
+    commit({ ...db, dismissed, deleted: tomb([`dismiss:${qid}`]) }, true)
+  },
   startMock(examId: string): Mock {
     const now = Date.now()
     const m: Mock = { id: uid(), examId, startedAt: now, endsAt: now + 6 * 3600 * 1000, answers: {}, updatedAt: now }
@@ -261,6 +273,7 @@ export const actions = {
       ...db.mocks.map((m) => `mock:${m.id}`),
       ...Object.keys(db.drafts).map((q) => `draft:${q}`),
       ...Object.keys(db.hints).map((q) => `hints:${q}`),
+      ...Object.keys(db.dismissed ?? {}).map((q) => `dismiss:${q}`),
     ]
     await del(DB_KEY)
     commit({ ...EMPTY, favoritesAt: Date.now(), deleted: tomb(keys) }, true)
