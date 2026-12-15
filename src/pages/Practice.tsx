@@ -11,6 +11,7 @@ import { getQueue, reviewUrl, wrongItem } from '../lib/review'
 import { ErrorBox, ExamHtml, Loading, TopicChips, examTitle, partLabel } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
 import { RestButton, RestOverlay } from '../components/Rest'
+import { composeAnswer, countBlanks } from '../lib/blanks'
 import { gatherPictures } from '../lib/images'
 import { gradeAnswer } from '../lib/deepseek'
 import { fmtClock, fmtDate } from '../lib/format'
@@ -91,11 +92,27 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
     [q.id],
   )
 
-  const onChange = (h: string) => {
+  // Answer fields in the question text. The refs keep editor and fields from saving stale halves.
+  const nBlanks = useMemo(() => countBlanks(q.html), [q.html])
+  const [blanks, setBlanks] = useState<string[]>(draft?.blanks ?? [])
+  const work = useRef({ html: initialHtml, blanks })
+  const filled = blanks.filter((b) => b.trim()).length
+  const save = (patch: Partial<typeof work.current>) => {
+    work.current = { ...work.current, ...patch }
+    const { html: h, blanks: b } = work.current
     setHtml(h)
-    const text = answerHtmlToText(h)
+    setBlanks(b)
+    const text = answerHtmlToText(composeAnswer(q.html, b, h))
     if (!text && !getDb().drafts[q.id]) return
-    actions.saveDraft(q.id, { html: h, text, updatedAt: Date.now(), elapsedSec: elapsedRef.current })
+    actions.saveDraft(q.id, { html: h, text, updatedAt: Date.now(), elapsedSec: elapsedRef.current, ...(nBlanks ? { blanks: b } : {}) })
+  }
+  const onChange = (h: string) => save({ html: h })
+  const reset = () => {
+    editor.current?.setValue('')
+    work.current = { html: '', blanks: [] }
+    setHtml('')
+    setBlanks([])
+    actions.clearDraft(q.id)
   }
 
   const attempts = useMemo(
@@ -129,7 +146,8 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   }
 
   const submit = () => {
-    const text = answerHtmlToText(html)
+    const full = composeAnswer(q.html, blanks, html)
+    const text = answerHtmlToText(full)
     if (!text) {
       setEmptyWarn(true)
       return
@@ -143,16 +161,14 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
       startedAt: startedAt.current,
       submittedAt: Date.now(),
       durationSec: elapsedRef.current,
-      answerHtml: html,
+      answerHtml: full,
       answerText: text,
       maxPoints: q.points,
       hintsUsed: getDb().hints[q.id]?.list.length || undefined,
     }
     actions.addAttempt(a)
     actions.clearHints(q.id)
-    actions.clearDraft(q.id)
-    editor.current?.setValue('')
-    setHtml('')
+    reset()
     elapsedRef.current = 0
     setElapsed(0)
     startedAt.current = Date.now()
@@ -217,32 +233,29 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
           <h1 className="q-title">
             <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
           </h1>
-          <ExamHtml html={q.html} />
+          <ExamHtml html={q.html} blanks={nBlanks ? { values: blanks, onChange: (b) => save({ blanks: b }) } : undefined} />
         </article>
 
         <div className="answer-col">
           <section className="card answer-card">
             <div className="answer-head">
               <h2 id="answer-label">{t('yourAnswer')}</h2>
-              {html && (
+              {(html || filled > 0) && (
                 <button
                   className="btn ghost small"
                   onClick={() => {
-                    if (confirm(t('clearConfirm'))) {
-                      editor.current?.setValue('')
-                      setHtml('')
-                      actions.clearDraft(q.id)
-                    }
+                    if (confirm(t('clearConfirm'))) reset()
                   }}
                 >
                   {t('clearAnswer')}
                 </button>
               )}
             </div>
+            {nBlanks > 0 && <p className="muted small blank-note">{t('blankNote', { n: filled, m: nBlanks })}</p>}
             <AnswerEditor ref={editor} initialHtml={initialHtml} onChange={onChange} label="answer-label" />
             <p className="muted small hint">{t('editorHint')}</p>
             {emptyWarn && <p className="warn small">{t('emptyAnswer')}</p>}
-            <HintPanel key={`${q.id}:${attempts.length}`} q={q} hasKey={hasKey} answerHtml={() => html} />
+            <HintPanel key={`${q.id}:${attempts.length}`} q={q} hasKey={hasKey} answerHtml={() => composeAnswer(q.html, blanks, html)} />
             <div className="answer-actions">
               <button className="btn primary" onClick={submit} disabled={!!grading}>
                 {hasKey ? t('submitGrade') : t('submitNoKey')}

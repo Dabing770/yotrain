@@ -103,7 +103,8 @@ export type Attempt = {
   updatedAt?: number
 }
 
-export type MockAnswer = { html: string; text: string }
+/** `html` is the editor's part, `blanks` the fields in the question, `text` both together */
+export type MockAnswer = { html: string; text: string; blanks?: string[] }
 export type Mock = {
   id: string
   examId: string
@@ -123,7 +124,7 @@ export type Mock = {
   updatedAt?: number
 }
 
-export type Draft = { html: string; text: string; updatedAt: number; elapsedSec: number }
+export type Draft = { html: string; text: string; updatedAt: number; elapsedSec: number; blanks?: string[] }
 
 export type Hint = { text: string; at: number }
 

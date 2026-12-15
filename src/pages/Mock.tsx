@@ -6,6 +6,7 @@ import { actions, attemptScore, getDb, mockDuration, mockLeft, uid, useDb, useSe
 import AnswerEditor from '../components/AnswerEditor'
 import { ErrorBox, ExamHtml, Loading, ScoreRing, examTitle, partLabel, useNow } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
+import { composeAnswer, countBlanks } from '../lib/blanks'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
 import { runGrading, AttemptItem } from './Practice'
 import { RestButton, RestOverlay } from '../components/Rest'
@@ -102,7 +103,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
         startedAt: m.startedAt,
         submittedAt,
         durationSec: times.current[qq.id] ?? 0,
-        answerHtml: ans.html,
+        answerHtml: composeAnswer(qq.html, ans.blanks, ans.html),
         answerText: ans.text,
         maxPoints: qq.points,
       }
@@ -215,7 +216,17 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
 
 function MockQuestion({ mock, q, locked, seconds }: { mock: MockT; q: Question; locked: boolean; seconds: number }) {
   const { t } = useT()
-  const initial = useRef(getDb().mocks.find((m) => m.id === mock.id)?.answers[q.id]?.html ?? '').current
+  const stored = useRef(getDb().mocks.find((m) => m.id === mock.id)?.answers[q.id]).current
+  const initial = stored?.html ?? ''
+  const nBlanks = useMemo(() => countBlanks(q.html), [q.html])
+  const [blanks, setBlanks] = useState<string[]>(stored?.blanks ?? [])
+  const work = useRef({ html: initial, blanks })
+  const save = (patch: Partial<typeof work.current>) => {
+    work.current = { ...work.current, ...patch }
+    const { html, blanks: b } = work.current
+    setBlanks(b)
+    actions.setMockAnswer(mock.id, q.id, { html, text: answerHtmlToText(composeAnswer(q.html, b, html)), ...(nBlanks ? { blanks: b } : {}) })
+  }
   return (
     <div className="mock-main">
       <article className="card question-card">
@@ -229,18 +240,19 @@ function MockQuestion({ mock, q, locked, seconds }: { mock: MockT; q: Question; 
         <h1 className="q-title">
           <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
         </h1>
-        <ExamHtml html={q.html} />
+        <ExamHtml html={q.html} blanks={nBlanks ? { values: blanks, onChange: (b) => save({ blanks: b }), readOnly: locked } : undefined} />
       </article>
       <section className="card answer-card">
         <div className="answer-head">
           <h2 id="mock-answer-label">{t('yourAnswer')}</h2>
           {locked && <span className="muted small">{t('partLocked')}</span>}
         </div>
+        {nBlanks > 0 && <p className="muted small blank-note">{t('blankNote', { n: blanks.filter((b) => b.trim()).length, m: nBlanks })}</p>}
         <AnswerEditor
           initialHtml={initial}
           readOnly={locked}
           label="mock-answer-label"
-          onChange={(html) => actions.setMockAnswer(mock.id, q.id, { html, text: answerHtmlToText(html) })}
+          onChange={(html) => save({ html })}
         />
         {!locked && <p className="muted small hint">{t('editorHint')}</p>}
       </section>

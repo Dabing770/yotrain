@@ -2519,3 +2519,41 @@ html[data-scrolled] .topbar {
     background: var(--bg);
   }
 }
+
+/* ================================================================== answer fields in the question */
+input.blank {
+  box-sizing: content-box;
+  min-width: 58px;
+  max-width: calc(100% - 18px);
+  height: 1.7em;
+  padding: 0 7px;
+  vertical-align: middle;
+  font: inherit;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input.blank:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+input.blank:read-only {
+  color: var(--text-2);
+  background: transparent;
+}
+@media (hover: hover) {
+  input.blank:not(:focus):not(:read-only):hover {
+    border-color: var(--text-2);
+  }
+}
+/* iOS zooms the page into fields smaller than 16px */
+@media (pointer: coarse) {
+  input.blank {
+    font-size: max(16px, 1em);
+  }
+}
+.blank-note {
+  margin: 0 0 8px;
+}

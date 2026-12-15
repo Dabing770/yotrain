@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { blankLabels, withInputs } from '../lib/blanks'
 import { Spring } from '../lib/spring'
 import { useT } from '../i18n'
 import { topicName } from '../topics'
@@ -6,14 +7,62 @@ import { TOPIC_BY_ID, type TopicId } from '../topics'
 import type { QStatus } from '../store'
 import { statusTone } from '../store'
 
+/** Answer fields in the question text: values in document order. */
+export type Blanks = { values: string[]; onChange: (values: string[]) => void; readOnly?: boolean }
+
+const fitBlank = (el: HTMLInputElement) => {
+  el.style.width = `${Math.max(5, el.value.length + 2)}ch`
+}
+
 /** Pre-rendered exam HTML (trusted, built from the exam files). Click an image to zoom. */
-export function ExamHtml({ html, className = '' }: { html: string; className?: string }) {
+export function ExamHtml({ html, className = '', blanks }: { html: string; className?: string; blanks?: Blanks }) {
   const [zoom, setZoom] = useState<HTMLImageElement | null>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const active = !!blanks
+  const readOnly = !!blanks?.readOnly
+  const shown = useMemo(() => (active ? withInputs(html, readOnly) : html), [html, active, readOnly])
+  const values = blanks?.values
+  const inputs = () => [...(box.current?.querySelectorAll<HTMLInputElement>('input.blank') ?? [])]
+
+  // The fields live in the question's HTML, so fill them by hand when the stored values change.
+  useLayoutEffect(() => {
+    if (!values) return
+    inputs().forEach((el, i) => {
+      const v = values[i] ?? ''
+      if (el.value !== v) el.value = v
+      fitBlank(el)
+    })
+  }, [values, shown])
+  useLayoutEffect(() => {
+    if (!active) return
+    const labels = blankLabels(html)
+    inputs().forEach((el, i) => el.setAttribute('aria-label', `${labels[i]?.number ?? i + 1} ${labels[i]?.latex ?? ''}`.trim()))
+  }, [html, shown, active])
+
   return (
     <>
       <div
+        ref={box}
         className={`exam-html ${className}`}
-        dangerouslySetInnerHTML={{ __html: html }}
+        dangerouslySetInnerHTML={{ __html: shown }}
+        onInput={(e) => {
+          const el = e.target as HTMLInputElement
+          if (!blanks || !el.matches('input.blank')) return
+          fitBlank(el)
+          blanks.onChange(inputs().map((x) => x.value))
+        }}
+        onKeyDown={(e) => {
+          const el = e.target as HTMLInputElement
+          if (!blanks || e.key !== 'Enter' || e.nativeEvent.isComposing || !el.matches('input.blank')) return
+          // Enter moves on to the next field
+          e.preventDefault()
+          const all = inputs()
+          const next = all[all.indexOf(el) + 1]
+          if (next) {
+            next.focus()
+            next.select()
+          } else el.blur()
+        }}
         onClick={(e) => {
           const el = e.target as HTMLElement
           if (el.tagName === 'IMG') setZoom(el as HTMLImageElement)
