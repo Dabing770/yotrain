@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
 import { useT } from '../i18n'
-import { attemptScore, useDb } from '../store'
+import { attemptScore, mockDuration, useDb } from '../store'
 import { ErrorBox, Loading, examTitle, useNow } from '../components/ui'
 import { topicStats } from '../lib/stats'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
@@ -68,7 +68,7 @@ export default function History() {
                   <span className="qrow-title">{e ? examTitle(e, t, lang) : m.examId}</span>
                   <span className="muted small">{fmtDate(m.startedAt, lang)}</span>
                   <span className="muted small">
-                    {m.submittedAt ? `${t('mockSubmitted')} · ${fmtDuration((m.submittedAt - m.startedAt) / 1000, lang)}` : t('mockInProgress')}
+                    {m.submittedAt ? `${t('mockSubmitted')} · ${fmtDuration(mockDuration(m), lang)}` : t('mockInProgress')}
                   </span>
                   {m.submittedAt && graded > 0 && e?.boundaries && <GradeBadge grade={gradeFor(total, e.boundaries)} />}
                   <span className="badge">{m.submittedAt && graded ? `${total}/120` : '–'}</span>

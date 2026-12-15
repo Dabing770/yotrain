@@ -110,6 +110,10 @@ export type Mock = {
   startedAt: number
   endsAt: number
   partAReturnedAt?: number
+  /** taking a break since then; the countdown stands still until it ends */
+  pausedAt?: number
+  /** total length of finished breaks, ms */
+  restMs?: number
   submittedAt?: number
   answers: Record<string, MockAnswer>
   /** seconds spent on each question (while it was open and the tab visible) */
@@ -249,6 +253,18 @@ export const actions = {
     const now = Date.now()
     commit({ ...db, mocks: db.mocks.map((m) => (m.id === id ? { ...m, ...patch, updatedAt: now } : m)) }, immediate)
   },
+  pauseMock(id: string) {
+    const m = db.mocks.find((x) => x.id === id)
+    if (!m || m.pausedAt || m.submittedAt) return
+    actions.updateMock(id, { pausedAt: Date.now() }, true)
+  },
+  /** End the break and move the deadline back by its length. */
+  resumeMock(id: string) {
+    const m = db.mocks.find((x) => x.id === id)
+    if (!m?.pausedAt) return
+    const rest = Math.max(0, Date.now() - m.pausedAt)
+    actions.updateMock(id, { pausedAt: undefined, endsAt: m.endsAt + rest, restMs: (m.restMs ?? 0) + rest }, true)
+  },
   setMockAnswer(id: string, qid: string, ans: MockAnswer) {
     const now = Date.now()
     commit({
@@ -312,6 +328,11 @@ export function statusTone(s: QStatus): 'new' | 'done' | 'good' | 'ok' | 'weak' 
   const r = s.best / s.max
   return r >= 0.75 ? 'good' : r >= 0.5 ? 'ok' : 'weak'
 }
+
+/** Seconds left; stands still during a break. */
+export const mockLeft = (m: Mock, now: number) => Math.max(0, (m.endsAt - (m.pausedAt ?? now)) / 1000)
+/** Length of a submitted mock without its breaks, in seconds. */
+export const mockDuration = (m: Mock) => (m.submittedAt ? Math.max(0, m.submittedAt - m.startedAt - (m.restMs ?? 0)) / 1000 : 0)
 
 export function activeMock(dbv: Db): Mock | undefined {
   return dbv.mocks.find((m) => !m.submittedAt)

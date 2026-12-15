@@ -10,6 +10,7 @@ import HintPanel from '../components/HintPanel'
 import { getQueue, reviewUrl, wrongItem } from '../lib/review'
 import { ErrorBox, ExamHtml, Loading, TopicChips, examTitle, partLabel } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
+import { RestButton, RestOverlay } from '../components/Rest'
 import { gatherPictures } from '../lib/images'
 import { gradeAnswer } from '../lib/deepseek'
 import { fmtClock, fmtDate } from '../lib/format'
@@ -59,10 +60,21 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   const elapsedRef = useRef(elapsed)
   const startedAt = useRef(Date.now() - (draft?.elapsedSec ?? 0) * 1000)
 
+  // Break: the clock stands still and the question is covered.
+  const [restSince, setRestSince] = useState<number>()
+  const restBtn = useRef<HTMLButtonElement>(null)
+  const resting = useRef(false)
+  resting.current = restSince !== undefined
+  const rest = () => {
+    const d = getDb().drafts[q.id]
+    if (d) actions.saveDraft(q.id, { ...d, elapsedSec: elapsedRef.current })
+    setRestSince(Date.now())
+  }
+
   // Count time only while the tab is visible.
   useEffect(() => {
     const id = window.setInterval(() => {
-      if (document.visibilityState === 'visible') {
+      if (document.visibilityState === 'visible' && !resting.current) {
         elapsedRef.current += 1
         setElapsed(elapsedRef.current)
       }
@@ -176,6 +188,8 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
           <span className="timer" title={t('elapsed')}>
             ⏱ {fmtClock(elapsed)}
           </span>
+          <RestButton buttonRef={restBtn} onClick={rest} />
+          <RestOverlay since={restSince} source={restBtn} clock={t('restPractice', { c: fmtClock(elapsed) })} onResume={() => setRestSince(undefined)} />
           <button className={`icon-btn ${fav ? 'on' : ''}`} onClick={() => actions.toggleFavorite(q.id)} title={fav ? t('unfavorite') : t('favorite')} aria-pressed={fav}>
             {fav ? '★' : '☆'}
           </button>

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
 import { useT } from '../i18n'
-import { activeMock, attemptScore, useDb } from '../store'
+import { activeMock, attemptScore, mockLeft, useDb } from '../store'
 import { ErrorBox, Loading, TopicChips, examTitle, useNow } from '../components/ui'
 import { overallStats, topicStats } from '../lib/stats'
 import { getSkipped, recommendations, saveSkipped } from '../lib/recommend'
@@ -79,10 +79,10 @@ export default function Home() {
           {mock && examById[mock.examId] && (
             <Link to={`/mock/${mock.id}`} className="card action-card accent">
               <div>
-                <div className="eyebrow">{t('continueMock')}</div>
+                <div className="eyebrow">{mock.pausedAt ? `${t('continueMock')} · ${t('resting')}` : t('continueMock')}</div>
                 <strong>{examTitle(examById[mock.examId], t, lang)}</strong>
               </div>
-              <span className="countdown-value">{fmtClock((mock.endsAt - now) / 1000)}</span>
+              <span className="countdown-value">{fmtClock(mockLeft(mock, now))}</span>
             </Link>
           )}
           {wrong.length > 0 && (

@@ -1,4 +1,4 @@
-import { attemptScore, type Db } from '../store'
+import { attemptScore, mockDuration, type Db } from '../store'
 
 /** Study time, derived from the records (so it also covers everything done before this existed). */
 
@@ -41,7 +41,7 @@ export function sessions(db: Db): Session[] {
   }
   for (const m of db.mocks) {
     const active = Object.values(m.times ?? {}).reduce((s, x) => s + x, 0)
-    const wall = m.submittedAt ? Math.min(MOCK_MAX, (m.submittedAt - m.startedAt) / 1000) : 0
+    const wall = Math.min(MOCK_MAX, mockDuration(m))
     out.push({ at: m.startedAt, sec: active || wall, mock: true })
   }
   for (const d of Object.values(db.drafts)) out.push({ at: d.updatedAt, sec: d.elapsedSec || 0, mock: false })

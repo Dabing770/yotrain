@@ -2,12 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { allQuestions, useExam, type Exam, type Question } from '../data'
 import { useT } from '../i18n'
-import { actions, attemptScore, getDb, uid, useDb, useSettings, type Attempt, type Mock as MockT } from '../store'
+import { actions, attemptScore, getDb, mockDuration, mockLeft, uid, useDb, useSettings, type Attempt, type Mock as MockT } from '../store'
 import AnswerEditor from '../components/AnswerEditor'
 import { ErrorBox, ExamHtml, Loading, ScoreRing, examTitle, partLabel, useNow } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
 import { runGrading, AttemptItem } from './Practice'
+import { RestButton, RestOverlay } from '../components/Rest'
 import HvpPanel from '../components/HvpPanel'
 import { GradeScale } from '../components/GradeBadge'
 
@@ -31,7 +32,10 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
   const [current, setCurrent] = useState<string>(exam.parts[0].questions[0].id)
   const [warning, setWarning] = useState<string | null>(null)
   const q = allQuestions(exam).find((x) => x.id === current)!
-  const left = Math.max(0, (mock.endsAt - now) / 1000)
+  const left = mockLeft(mock, now)
+  const restBtn = useRef<HTMLButtonElement>(null)
+  const paused = useRef(false)
+  paused.current = !!mock.pausedAt
   const aLocked = !!mock.partAReturnedAt
   const submitting = useRef(false)
 
@@ -43,7 +47,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
   useEffect(() => {
     let ticks = 0
     const id = window.setInterval(() => {
-      if (document.visibilityState !== 'visible' || submitting.current) return
+      if (document.visibilityState !== 'visible' || submitting.current || paused.current) return
       const q = currentRef.current
       times.current[q] = (times.current[q] ?? 0) + 1
       if (++ticks % 5 === 0) flushTimes()
@@ -126,6 +130,13 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
           <span className="countdown-value">{fmtClock(left)}</span>
         </div>
         <div className="mock-bar-actions">
+          <RestButton
+            buttonRef={restBtn}
+            onClick={() => {
+              flushTimes()
+              actions.pauseMock(mock.id)
+            }}
+          />
           <button
             className="btn ghost small danger"
             onClick={() => {
@@ -142,6 +153,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
           </button>
         </div>
       </div>
+      <RestOverlay since={mock.pausedAt} source={restBtn} clock={t('restMock', { c: fmtClock(left) })} onResume={() => actions.resumeMock(mock.id)} />
       {warning && (
         <div className="banner warn" onClick={() => setWarning(null)}>
           {warning}
@@ -285,7 +297,7 @@ function MockResult({ mock, exam }: { mock: MockT; exam: Exam }) {
     setProgress(null)
   }
 
-  const duration = ((mock.submittedAt ?? Date.now()) - mock.startedAt) / 1000
+  const duration = mockDuration(mock)
 
   return (
     <div className="mock-result">
