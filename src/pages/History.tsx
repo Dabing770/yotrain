@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
 import { useT } from '../i18n'
 import { attemptScore, useDb } from '../store'
-import { ErrorBox, Loading, examTitle } from '../components/ui'
+import { ErrorBox, Loading, examTitle, useNow } from '../components/ui'
 import { topicStats } from '../lib/stats'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
 import TopicStatsList from '../components/TopicStatsList'
 import TimeAnalysis from '../components/TimeAnalysis'
+import { ScoreTrend, StudyCalendar, StudyTime } from '../components/StudyCharts'
+import { totalStudySec } from '../lib/activity'
 import { GradeBadge } from '../components/GradeBadge'
 import { gradeFor, mockTotal } from '../lib/grades'
 
@@ -15,6 +17,7 @@ export default function History() {
   const { data: index, error } = useIndex()
   const { t, lang } = useT()
   const db = useDb()
+  const now = useNow(60000)
   const topics = useMemo(() => (index ? topicStats(index, db) : []), [index, db])
   if (error) return <ErrorBox error={error} />
   if (!index) return <Loading />
@@ -29,6 +32,29 @@ export default function History() {
       <header className="page-head">
         <h1>{t('histTitle')}</h1>
       </header>
+
+      <section className="part-section">
+        <h2>{t('studyTitle')}</h2>
+        <div className="card">
+          {totalStudySec(db) > 0 ? <StudyTime db={db} now={now} /> : <p className="muted small">{t('studyEmpty')}</p>}
+        </div>
+      </section>
+
+      {totalStudySec(db) > 0 && (
+        <section className="part-section">
+          <h2>{t('calTitle')}</h2>
+          <div className="card">
+            <StudyCalendar db={db} now={now} />
+          </div>
+        </section>
+      )}
+
+      <section className="part-section">
+        <h2>{t('trendTitle')}</h2>
+        <div className="card">
+          <ScoreTrend index={index} db={db} />
+        </div>
+      </section>
 
       {mocks.length > 0 && (
         <section className="part-section">

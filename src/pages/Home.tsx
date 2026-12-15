@@ -1,10 +1,12 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
 import { useT } from '../i18n'
 import { activeMock, attemptScore, useDb } from '../store'
 import { ErrorBox, Loading, TopicChips, examTitle, useNow } from '../components/ui'
-import { overallStats, recommend, topicStats } from '../lib/stats'
+import { overallStats, topicStats } from '../lib/stats'
+import { getSkipped, recommendations, saveSkipped } from '../lib/recommend'
+import { topicName } from '../topics'
 import { fmtClock, fmtDate, fmtDuration, pct } from '../lib/format'
 import TopicStatsList from '../components/TopicStatsList'
 import { wrongItems } from '../lib/review'
@@ -18,7 +20,15 @@ export default function Home() {
   const stats = useMemo(() => (index ? overallStats(index, db) : null), [index, db])
   const topics = useMemo(() => (index ? topicStats(index, db) : []), [index, db])
   const wrong = useMemo(() => wrongItems(db), [db])
-  const rec = useMemo(() => (index ? recommend(index, db) : undefined), [index, db])
+  const recs = useMemo(() => (index ? recommendations(index, db) : []), [index, db])
+  const [skipped, setSkipped] = useState(getSkipped)
+  const rec = recs.find((r) => !skipped.includes(r.q.id)) ?? recs[0]
+  const anotherOne = () => {
+    // after the last one, start again from the top
+    const next = recs.filter((r) => !skipped.includes(r.q.id)).length > 1 ? [...skipped, rec.q.id] : []
+    setSkipped(next)
+    saveSkipped(next)
+  }
 
   if (error) return <ErrorBox error={error} />
   if (!index || !stats) return <Loading />
@@ -96,20 +106,27 @@ export default function Home() {
             </Link>
           )}
           {rec && (
-            <Link to={`/practice/${rec.q.examId}/${rec.q.number}`} className="card action-card">
-              <div>
-                <div className="eyebrow">
-                  {t('recommend')} · {rec.reason === 'weak' ? t('recommendWhy') : t('recommendNew')}
-                </div>
+            <div className="card action-card rec-card">
+              <Link to={`/practice/${rec.q.examId}/${rec.q.number}`} className="rec-link">
+                <div className="eyebrow">{t('recommend')}</div>
                 <strong>
                   {examTitle(examById[rec.q.examId], t, lang)} · {rec.q.number}. {rec.q.title}
                 </strong>
-                <div>
-                  <TopicChips topics={rec.q.topics} small />
+                <div className="rec-why small">
+                  {rec.reason.kind === 'weak'
+                    ? t('recWeak', { topic: topicName(rec.topic, lang), n: rec.reason.n, p: pct(rec.reason.avg) })
+                    : rec.reason.done
+                      ? t('recFew', { topic: topicName(rec.topic, lang), n: rec.reason.done, m: rec.reason.total })
+                      : t('recNone', { topic: topicName(rec.topic, lang) })}
                 </div>
-              </div>
-              <span className="chev">›</span>
-            </Link>
+                <TopicChips topics={rec.q.topics} small />
+              </Link>
+              {recs.length > 1 && (
+                <button className="btn ghost small" onClick={anotherOne}>
+                  {t('recAnother')}
+                </button>
+              )}
+            </div>
           )}
 
           <section className="card">
