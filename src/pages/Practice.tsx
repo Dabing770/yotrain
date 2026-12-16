@@ -200,15 +200,16 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   const library = inReview ? undefined : from?.library
   const picked = new URLSearchParams(library).get('topic')?.split(',').filter(Boolean) ?? []
 
-  // prev / next within the exam, or within the review queue
-  const list = allQuestions(exam)
-  const idx = list.findIndex((x) => x.id === q.id)
-  const prevId = inReview ? queue[qpos - 1] : list[idx - 1]?.id
-  const nextId = inReview ? queue[qpos + 1] : list[idx + 1]?.id
+  // prev / next within the exam, the review queue or the library list
+  const listed = library !== undefined && !!from?.ids?.includes(q.id)
+  const list = listed ? from!.ids! : allQuestions(exam).map((x) => x.id)
+  const idx = list.indexOf(q.id)
+  const prevId = inReview ? queue[qpos - 1] : list[idx - 1]
+  const nextId = inReview ? queue[qpos + 1] : list[idx + 1]
   const go = (id?: string) => {
     if (!id) return
     if (inReview) navigate(reviewUrl(id))
-    else navigate(`/practice/${exam.id}/${id.slice(id.lastIndexOf('-') + 1)}`, { state: from })
+    else navigate(`/practice/${id.slice(0, id.lastIndexOf('-'))}/${id.slice(id.lastIndexOf('-') + 1)}`, { state: from })
   }
 
   return (
@@ -219,10 +220,18 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             ‹ {t('reviewTitle')}
           </Link>
         ) : library !== undefined ? (
-          <Link to={`/library${library}`} state={{ returning: true } satisfies Returning} className="crumb">
-            ‹ {t('navLibrary')}
-            {picked.length > 0 && ` · ${topicName(picked[0], lang)}${picked.length > 1 ? ` +${picked.length - 1}` : ''}`}
-          </Link>
+          <span>
+            <Link to={`/library${library}`} state={{ returning: true } satisfies Returning} className="crumb">
+              ‹ {t('navLibrary')}
+              {picked.length > 0 && ` · ${topicName(picked[0], lang)}${picked.length > 1 ? ` +${picked.length - 1}` : ''}`}
+            </Link>
+            {listed && (
+              <span className="muted small">
+                {' '}
+                {idx + 1}/{list.length}
+              </span>
+            )}
+          </span>
         ) : (
           <Link to={`/exam/${exam.id}`} className="crumb">
             ‹ {examTitle(exam, t, lang)}

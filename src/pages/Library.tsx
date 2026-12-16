@@ -79,6 +79,7 @@ export default function Library() {
   if (error) return <ErrorBox error={error} />
   if (!index) return <Loading />
 
+  const ids = questions.map((x) => x.id)
   const years = [...new Set(index.exams.map((e) => e.year))]
   const topicCounts = Object.fromEntries(allTopics.map((tp) => [tp.id, index.questions.filter((x) => x.topics.includes(tp.id)).length]))
 
@@ -174,7 +175,7 @@ export default function Library() {
           ) : (
             <div className="qlist card">
               {questions.map((x) => (
-                <QuestionRow key={x.id} x={x} examLabel={examTitle(examById[x.examId], t, lang)} fav={db.favorites.includes(x.id)} />
+                <QuestionRow key={x.id} x={x} ids={ids} examLabel={examTitle(examById[x.examId], t, lang)} fav={db.favorites.includes(x.id)} />
               ))}
             </div>
           )}
@@ -211,7 +212,7 @@ export default function Library() {
   )
 }
 
-function QuestionRow({ x, examLabel, fav }: { x: QuestionMeta; examLabel: string; fav: boolean }) {
+function QuestionRow({ x, ids, examLabel, fav }: { x: QuestionMeta; ids: string[]; examLabel: string; fav: boolean }) {
   const db = useDb()
   const { t } = useT()
   const { search } = useLocation()
@@ -219,7 +220,7 @@ function QuestionRow({ x, examLabel, fav }: { x: QuestionMeta; examLabel: string
   return (
     <Link
       to={`/practice/${x.examId}/${x.number}`}
-      state={{ library: search } satisfies FromLibrary}
+      state={{ library: search, ids } satisfies FromLibrary}
       onClick={() => rememberPlace(search)}
       className="qrow"
     >

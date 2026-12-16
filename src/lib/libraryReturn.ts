@@ -1,7 +1,12 @@
 /** The way back from a question to the library list it was opened from: same filters, same place. */
 
 /** Router state of a question opened from the library; kept while stepping to the next question. */
-export type FromLibrary = { library?: string }
+export type FromLibrary = {
+  /** the list's filters, as a query string */
+  library?: string
+  /** its questions as they stood when one was opened: answering must not reshuffle prev / next */
+  ids?: string[]
+}
 /** Router state of the link back. */
 export type Returning = { returning?: boolean }
 
