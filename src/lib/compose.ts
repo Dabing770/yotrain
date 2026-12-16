@@ -1,4 +1,4 @@
-import type { Question } from '../data'
+import type { HvpKind, Question } from '../data'
 import { translate } from '../i18n'
 import { getSettings, type Attempt, type Grade, type PartScore } from '../store'
 import { blankLabels, countFilled, parseHtml, type FieldValues } from './fields'
@@ -99,7 +99,7 @@ export function scoreChoices(q: Question, choices: Attempt['choices']) {
 }
 
 /** What the official key says about an answer being handed in: its grade, or the choice items' part of it. */
-export function keyResult(q: Question, choices: Attempt['choices'], hvp: 'xml' | 'pdf' | undefined): Pick<Attempt, 'choices' | 'grade' | 'keyed'> {
+export function keyResult(q: Question, choices: Attempt['choices'], hvp: HvpKind | undefined): Pick<Attempt, 'choices' | 'grade' | 'keyed'> {
   if (!q.choices?.length) return {}
   const k = scoreChoices(q, choices)
   if (!k) return { choices }

@@ -888,6 +888,25 @@ a:focus-visible {
   justify-content: space-between;
 }
 
+.lib-switches {
+  flex-wrap: wrap;
+}
+.set-card {
+  justify-content: space-between;
+}
+.set-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.35;
+  hyphens: auto;
+}
+.set-code {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ------------------------------------------------------------------ exam page */
 .part-section {
   margin-top: 26px;
@@ -1957,6 +1976,11 @@ a:focus-visible {
   color: var(--ok);
   font-size: 0.75rem;
   font-weight: 500;
+}
+/* a formula wider than a phone scrolls inside the card */
+.hvp-html {
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 .hvp-note {
   margin: 4px 0 10px;

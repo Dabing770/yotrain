@@ -80,7 +80,7 @@ export type Grade = {
   model: string
   at: number
   /** which official grading instructions the grader saw */
-  hvp?: 'xml' | 'pdf' | 'none'
+  hvp?: 'xml' | 'pdf' | 'own' | 'none'
   /** other solution methods (Markdown) */
   alternatives?: { title: string; solution: string }[]
   /** pictures (question figures + answer screenshots) the grader saw, of how many */

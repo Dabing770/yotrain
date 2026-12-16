@@ -8,7 +8,7 @@ type Stat = ReturnType<typeof topicStats>[number]
 const tone = (r: number) => (r >= 0.75 ? 'good' : r >= 0.5 ? 'ok' : 'weak')
 
 /** Per topic: completion (questions done / all) and score rate (average best score). */
-export default function TopicStatsList({ stats, linked }: { stats: Stat[]; linked?: boolean }) {
+export default function TopicStatsList({ stats, linked, practice }: { stats: Stat[]; linked?: boolean; practice?: boolean }) {
   const { t, lang } = useT()
   return (
     <div className="topic-stats">
@@ -43,7 +43,7 @@ export default function TopicStatsList({ stats, linked }: { stats: Stat[]; linke
         )
         const style = { '--hue': s.topic.hue } as React.CSSProperties
         return linked ? (
-          <Link key={s.topic.id} to={`/library?view=question&topic=${s.topic.id}`} className="mastery-row" style={style}>
+          <Link key={s.topic.id} to={`/library?${practice ? 'group=harj&' : ''}view=question&topic=${s.topic.id}`} className="mastery-row" style={style}>
             {body}
           </Link>
         ) : (

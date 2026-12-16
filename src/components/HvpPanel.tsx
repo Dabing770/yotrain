@@ -7,6 +7,7 @@ export default function HvpPanel({ exam, q, spoiler }: { exam: Exam; q: Question
   const { t } = useT()
   const info = exam.hvp
   if (!info || !q.hvp) return null
+  const own = info.kind === 'own'
   const pdfLink = info.pdf && (
     <a href={info.pdf} target="_blank" rel="noreferrer">
       {t('hvpPdf')} ↗
@@ -17,7 +18,7 @@ export default function HvpPanel({ exam, q, spoiler }: { exam: Exam; q: Question
       <Collapsible
         title={
           <span className="hvp-title">
-            {t('hvpTitle')}
+            {t(own ? 'solTitle' : 'hvpTitle')}
             {spoiler && <span className="pill pill-warn">{t('hvpSpoiler')}</span>}
           </span>
         }
@@ -25,7 +26,7 @@ export default function HvpPanel({ exam, q, spoiler }: { exam: Exam; q: Question
         {q.hvp.html ? (
           <>
             <p className="muted small hvp-note">
-              {info.status === 'preliminary' ? t('hvpPreliminary') : t('hvpFinal')} {pdfLink}
+              {own ? t('solNote') : info.status === 'preliminary' ? t('hvpPreliminary') : t('hvpFinal')} {pdfLink}
             </p>
             <ExamHtml html={q.hvp.html} className="hvp-html" />
           </>

@@ -1,4 +1,5 @@
 import type { Grade, PartScore, Settings } from '../store'
+import type { HvpKind } from '../data'
 import type { Subject } from '../subjects'
 import type { Lang } from '../i18n'
 
@@ -82,10 +83,18 @@ export type GradeInput = {
   answerText: string
   pictures?: Pictures
   /** official grading instructions for this question */
-  hvp?: { text: string; general: string; source: 'xml' | 'pdf'; preliminary: boolean } | null
+  hvp?: { text: string; general: string; source: HvpKind; preliminary: boolean } | null
 }
 
 function hvpBlock(h: NonNullable<GradeInput['hvp']>) {
+  if (h.source === 'own')
+    return `---
+MODEL SOLUTION OF THIS EXERCISE (this is a basic course exercise, not an exam question; the solution came with it, it is NOT from YTL and lists no points):
+
+${h.text.trim()}
+
+Check the solution against your own. Divide the maximum evenly over the sub-questions, in whole points, and grade at the level of a basic exercise: the right method and result with the unit earn full points.
+`
   const note =
     h.source === 'pdf'
       ? '(Extracted from the official PDF as plain text: formulas may be garbled.)'

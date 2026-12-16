@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
+import { pickGroup, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { attemptScore, mockDuration, useDb } from '../store'
 import { ErrorBox, Loading, examTitle, useNow } from '../components/ui'
@@ -20,9 +20,12 @@ export default function History() {
   const fullDb = useDb() // study time and calendar: both subjects
   const now = useNow(60000)
   const subject = useSubject()
-  const topics = useMemo(() => (index ? topicStats(index, db) : []), [index, db])
+  // basic exercises are easier and worth less: they get a list of their own and stay out of the exam charts
+  const exams = useMemo(() => index && pickGroup(index, false), [index])
+  const topics = useMemo(() => (exams ? topicStats(exams, db) : []), [exams, db])
+  const practiceTopics = useMemo(() => (index ? topicStats(pickGroup(index, true), db) : []), [index, db])
   if (error) return <ErrorBox error={error} />
-  if (!index) return <Loading />
+  if (!index || !exams) return <Loading />
 
   const examById = Object.fromEntries(index.exams.map((e) => [e.id, e]))
   const qById = Object.fromEntries(index.questions.map((q) => [q.id, q]))
@@ -59,7 +62,7 @@ export default function History() {
           {t('trendTitle')} {only}
         </h2>
         <div className="card">
-          <ScoreTrend index={index} db={db} />
+          <ScoreTrend index={exams} db={db} />
         </div>
       </section>
 
@@ -98,12 +101,21 @@ export default function History() {
         </div>
       </section>
 
+      {practiceTopics.some((s) => s.done > 0) && (
+        <section className="part-section">
+          <h2>{t('groupHarj')}</h2>
+          <div className="card topic-table">
+            <TopicStatsList stats={practiceTopics} />
+          </div>
+        </section>
+      )}
+
       <section className="part-section">
         <h2>
           {t('timeTitle')} {only}
         </h2>
         <div className="card">
-          <TimeAnalysis index={index} db={db} />
+          <TimeAnalysis index={exams} db={db} />
         </div>
       </section>
 

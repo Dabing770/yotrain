@@ -16,4 +16,10 @@ export const SUBJECTS = {
     ytlFirst: true,
   },
 }
+/** Basic physics exercises by course module; not exam questions. What one is worth (★, ★★, ★★★) is the site's own choice. */
+export const PRACTICE = {
+  src: 'C:/notes/Fysiikka/Tehtävät',
+  prefix: 'fy-harj-',
+  points: { 1: 3, 2: 6, 3: 9 },
+}
 export const SEASON_ID = { Kevät: 'kevat', Syksy: 'syksy' }

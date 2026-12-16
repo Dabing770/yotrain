@@ -16,7 +16,32 @@ let auto = 0
 /** What a full-score question is worth in each part. */
 const POINTS = { ma: { A: 12, B1: 12, B2: 12 }, fy: { 1: 20, 2: 15, 3: 20 } }
 
-for (const meta of index.exams) {
+// --- practice sets (build-practice.mjs)
+const sets = index.exams.filter((e) => e.practice)
+let exercises = 0
+for (const meta of sets) {
+  const set = JSON.parse(fs.readFileSync(path.join(DATA, 'exams', `${meta.id}.json`), 'utf8'))
+  const qs = set.parts.flatMap((p) => p.questions)
+  exercises += qs.length
+  if (qs.map((q) => q.number).sort((a, b) => a - b).join() !== '1,2,3,4,5,6,7,8') bad(`${meta.id}: question numbers ${qs.map((q) => q.number)}`)
+  if (!set.introHtml) bad(`${meta.id}: no keywords`)
+  for (const q of qs) {
+    const where = `${meta.id} #${q.number}`
+    if (q.points !== { h1: 3, h2: 6, h3: 9 }[q.part]) bad(`${where}: points ${q.points} in ${q.part}`)
+    if (q.topics.join() !== meta.practice.module) bad(`${where}: topics ${q.topics}`)
+    if (!q.md || !q.hvp?.text || !q.hvp.html) bad(`${where}: question or solution missing`)
+    if (!index.questions.some((x) => x.id === q.id && x.examId === meta.id)) bad(`${where}: not in index`)
+    for (const c of q.choices ?? []) if (Math.max(...c.points) !== q.points) bad(`${where}: choice key`)
+    for (const v of [q.html, q.titleHtml, q.hvp.html]) {
+      if (/katex-error|\$\$?[^$<]*\\[a-z]+[^$<]*\$/.test(v)) bad(`${where}: unrendered/garbled math`)
+      for (const m of v.matchAll(/src="(assets\/[^"]+)"/g))
+        if (!fs.existsSync(path.join(ROOT, 'public', decodeURIComponent(m[1])))) bad(`${where}: missing file ${m[1]}`)
+    }
+    if ((q.md.match(/\[kuva\]/g) ?? []).length !== (q.html.match(/<img /g) ?? []).length) bad(`${where}: pictures in text and data differ`)
+  }
+}
+
+for (const meta of index.exams.filter((e) => !e.practice)) {
   if (!POINTS[meta.subject]) bad(`${meta.id}: unknown subject ${meta.subject}`)
   const exam = JSON.parse(fs.readFileSync(path.join(DATA, 'exams', `${meta.id}.json`), 'utf8'))
   const b = exam.boundaries
@@ -68,9 +93,10 @@ for (const meta of index.exams) {
   }
   if (total !== 120) bad(`${meta.id}: max ${total}, expected 120`)
 }
-if (questions !== index.questions.length) bad(`index has ${index.questions.length} questions, exams ${questions}`)
+if (questions + exercises !== index.questions.length) bad(`index has ${index.questions.length} questions, exams ${questions}, practice ${exercises}`)
 
-console.log(`${index.exams.length} exams, ${questions} questions; guidelines: ${hvpHtml} rendered, ${hvpText} PDF text; ${groups} choice items, ${keyed} with the official key, ${auto} questions gradable from it`)
+console.log(`${sets.length} practice sets, ${exercises} exercises`)
+console.log(`${index.exams.length - sets.length} exams, ${questions} questions; guidelines: ${hvpHtml} rendered, ${hvpText} PDF text; ${groups} choice items, ${keyed} with the official key, ${auto} questions gradable from it`)
 if (problems.length) {
   console.log(`${problems.length} problems:`)
   for (const p of problems) console.log('  - ' + p)

@@ -10,11 +10,16 @@ export type QuestionMeta = {
   part: string
   topics: string[]
 }
+/** code "3.2", module "fy3", moduleTitle "FY3 Energia ja lämpö" */
+export type PracticeSet = { code: string; title: string; module: string; moduleTitle: string }
 export type ExamMeta = {
   id: string
   subject: 'ma' | 'fy'
   year: number
-  season: 'kevat' | 'syksy'
+  /** null for a practice set */
+  season: 'kevat' | 'syksy' | null
+  /** a set of basic exercises on one topic instead of a past exam */
+  practice?: PracticeSet
   label: string
   date: string | null
   questionCount: number
@@ -40,8 +45,10 @@ export type Question = {
   /** official grading instructions; html is null when only PDF text exists */
   hvp: { html: string | null; text: string } | null
 }
+export type HvpKind = 'xml' | 'pdf' | 'own'
 export type HvpInfo = {
-  kind: 'xml' | 'pdf'
+  /** own: the exercise's own solution, not YTL's */
+  kind: HvpKind
   status: 'preliminary' | 'final'
   pdf: string | null
   generalText: string
@@ -50,7 +57,10 @@ export type Exam = {
   id: string
   subject: 'ma' | 'fy'
   year: number
-  season: 'kevat' | 'syksy'
+  /** null for a practice set */
+  season: 'kevat' | 'syksy' | null
+  /** a set of basic exercises on one topic instead of a past exam */
+  practice?: PracticeSet
   label: string
   date: string | null
   source: string | null

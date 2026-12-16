@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
-import { subjectOf, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
+import { pickGroup, subjectOf, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { activeMock, attemptScore, mockLeft, useDb } from '../store'
 import { ErrorBox, Loading, TopicChips, examTitle, useNow } from '../components/ui'
@@ -21,10 +21,13 @@ export default function Home() {
   const fullDb = useDb()
   const now = useNow(1000)
 
-  const stats = useMemo(() => (index ? overallStats(index, db) : null), [index, db])
-  const topics = useMemo(() => (index ? topicStats(index, db) : []), [index, db])
+  // the overview is about the past exams; the basic exercises have their own card
+  const exams = useMemo(() => index && pickGroup(index, false), [index])
+  const stats = useMemo(() => (exams ? overallStats(exams, db) : null), [exams, db])
+  const harj = useMemo(() => (index ? overallStats(pickGroup(index, true), db) : null), [index, db])
+  const topics = useMemo(() => (exams ? topicStats(exams, db) : []), [exams, db])
   const wrong = useMemo(() => wrongItems(db), [db])
-  const recs = useMemo(() => (index ? recommendations(index, db) : []), [index, db])
+  const recs = useMemo(() => (exams ? recommendations(exams, db) : []), [exams, db])
   const [skipped, setSkipped] = useState(getSkipped)
   const rec = recs.find((r) => !skipped.includes(r.q.id)) ?? recs[0]
   const anotherOne = () => {
@@ -135,6 +138,19 @@ export default function Home() {
                 </button>
               )}
             </div>
+          )}
+
+          {!!harj?.total && (
+            <Link to="/library?group=harj" className="card action-card">
+              <div>
+                <div className="eyebrow">{t('groupHarj')}</div>
+                <strong>{t('harjCard')}</strong>
+                <span className="muted small">
+                  {harj.done}/{harj.total} {t('questions')}
+                </span>
+              </div>
+              <span className="chev">›</span>
+            </Link>
           )}
 
           <section className="card">

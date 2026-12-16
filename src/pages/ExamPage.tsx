@@ -18,6 +18,7 @@ export default function ExamPage() {
   if (error) return <ErrorBox error={error} />
   if (!exam) return <Loading />
 
+  const set = exam.practice
   const running = activeMock(db)
   const mocks = db.mocks.filter((m) => m.examId === exam.id && m.submittedAt).sort((a, b) => b.startedAt - a.startedAt)
 
@@ -29,14 +30,15 @@ export default function ExamPage() {
 
   return (
     <div className="exam-page">
-      <Link to="/library" className="crumb">
-        ‹ {t('navLibrary')}
+      <Link to={set ? '/library?group=harj' : '/library'} className="crumb">
+        ‹ {t(set ? 'groupHarj' : 'navLibrary')}
       </Link>
       <header className="page-head">
         <div>
-          <div className="eyebrow">{SUBJECT_EXAM[exam.subject]}</div>
-          <h1>{examTitle(exam, t, lang)}</h1>
+          <div className="eyebrow">{set ? set.moduleTitle : SUBJECT_EXAM[exam.subject]}</div>
+          <h1>{set ? exam.label : examTitle(exam, t, lang)}</h1>
           <p className="muted">
+            {set && t('harjNote')}
             {exam.date && (
               <>
                 {t('examDate')} {exam.date} ·{' '}
@@ -50,7 +52,7 @@ export default function ExamPage() {
           </p>
         </div>
         <div className="head-actions">
-          {running && running.examId !== exam.id ? (
+          {set ? null : running && running.examId !== exam.id ? (
             <Link className="btn" to={`/mock/${running.id}`}>
               {t('mockActive')} ›
             </Link>
@@ -62,7 +64,7 @@ export default function ExamPage() {
         </div>
       </header>
 
-      {!running && <p className="muted small">{t(exam.subject === 'fy' ? 'mockIntroFy' : 'mockIntro')}</p>}
+      {!running && !set && <p className="muted small">{t(exam.subject === 'fy' ? 'mockIntroFy' : 'mockIntro')}</p>}
       {exam.boundaries && (
         <p className="boundary-strip small">
           <span className="muted">{t('boundaries')}</span>
@@ -74,7 +76,7 @@ export default function ExamPage() {
         </p>
       )}
 
-      <Collapsible title={t('instructions')}>
+      <Collapsible title={t(set ? 'keywords' : 'instructions')} defaultOpen={!!set}>
         <ExamHtml html={exam.introHtml} />
       </Collapsible>
 

@@ -40,11 +40,11 @@ export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrad
       <div className="grade-head">
         <ScoreRing score={grade.score} max={grade.max} />
         <div className="grade-head-text">
-          <div className="eyebrow">{t(grade.key === 'full' ? 'keyScore' : 'aiScore')}</div>
+          <div className="eyebrow">{t(grade.key !== 'full' ? 'aiScore' : grade.hvp === 'own' ? 'keyScoreOwn' : 'keyScore')}</div>
           {grade.key === 'part' && <div className="grade-source small ok">✓ {t('keyInside')}</div>}
           {grade.hvp && grade.key !== 'full' && (
             <div className={`grade-source small ${grade.hvp === 'xml' ? 'ok' : 'muted'}`}>
-              {grade.hvp === 'xml' ? `✓ ${t('hvpUsed')}` : grade.hvp === 'pdf' ? t('hvpUsedPdf') : t('hvpNone')}
+              {grade.hvp === 'xml' ? `✓ ${t('hvpUsed')}` : grade.hvp === 'own' ? t('hvpUsedOwn') : grade.hvp === 'pdf' ? t('hvpUsedPdf') : t('hvpNone')}
             </div>
           )}
           {grade.images && (
@@ -134,7 +134,7 @@ export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrad
 
       <div className="grade-foot">
         <span className="muted small">
-          {grade.key === 'full' ? t('keyNote') : t('aiDisclaimer')}
+          {grade.key === 'full' ? t(grade.hvp === 'own' ? 'keyNoteOwn' : 'keyNote') : t('aiDisclaimer')}
           {grade.model && ` · ${grade.model}`}
         </span>
         {onRegrade && (

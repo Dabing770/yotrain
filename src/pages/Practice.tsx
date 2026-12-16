@@ -198,6 +198,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   // opened from the library: the way back leads to that list, with its filters
   const from = useLocation().state as FromLibrary | null
   const library = inReview ? undefined : from?.library
+  const inHarj = new URLSearchParams(library).get('group') === 'harj'
   const picked = new URLSearchParams(library).get('topic')?.split(',').filter(Boolean) ?? []
 
   // prev / next within the exam, the review queue or the library list
@@ -222,7 +223,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
         ) : library !== undefined ? (
           <span>
             <Link to={`/library${library}`} state={{ returning: true } satisfies Returning} className="crumb">
-              ‹ {t('navLibrary')}
+              ‹ {t(inHarj && !picked.length ? 'groupHarj' : 'navLibrary')}
               {picked.length > 0 && ` · ${topicName(picked[0], lang)}${picked.length > 1 ? ` +${picked.length - 1}` : ''}`}
             </Link>
             {listed && (
@@ -234,7 +235,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
           </span>
         ) : (
           <Link to={`/exam/${exam.id}`} className="crumb">
-            ‹ {examTitle(exam, t, lang)}
+            ‹ {exam.practice ? exam.label : examTitle(exam, t, lang)}
           </Link>
         )}
         <div className="practice-bar-right">
@@ -301,7 +302,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             <HintPanel key={`${q.id}:${attempts.length}`} q={q} hasKey={hasKey} answerHtml={() => composeAnswer(q, fields, html)} />
             <div className="answer-actions">
               <button className="btn primary" onClick={submit} disabled={!!grading}>
-                {keyed ? t('submitKeyed') : hasKey ? t('submitGrade') : t('submitNoKey')}
+                {keyed ? t(exam.practice ? 'submitKeyedOwn' : 'submitKeyed') : hasKey ? t('submitGrade') : t('submitNoKey')}
               </button>
               {!hasKey && !keyed && (
                 <span className="muted small">

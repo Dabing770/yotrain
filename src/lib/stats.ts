@@ -4,8 +4,11 @@ import { attemptScore, questionStatus, type Db } from '../store'
 import { totalStudySec } from './activity'
 
 export function overallStats(index: Index, db: Db) {
-  const doneIds = new Set(db.attempts.map((a) => a.questionId))
-  const scored = db.attempts.filter((a) => attemptScore(a) !== undefined)
+  // `index` may hold a part of the subject (the past exams): count only its questions
+  const ids = new Set(index.questions.map((q) => q.id))
+  const own = db.attempts.filter((a) => ids.has(a.questionId))
+  const doneIds = new Set(own.map((a) => a.questionId))
+  const scored = own.filter((a) => attemptScore(a) !== undefined)
   const avg = scored.length ? scored.reduce((s, a) => s + attemptScore(a)! / a.maxPoints, 0) / scored.length : undefined
   return {
     done: doneIds.size,

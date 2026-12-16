@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router-dom'
-import type { QuestionMeta } from '../data'
-import { PARTS, useSubject, useSubjectIndex } from '../subjects'
+import type { ExamMeta, QuestionMeta } from '../data'
+import { LEVELS, PARTS, pickGroup, useSubject, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { fmtClock } from '../lib/format'
 import { placeIn, rememberPlace, type FromLibrary, type Returning } from '../lib/libraryReturn'
@@ -12,12 +12,17 @@ import { ErrorBox, Loading, Segmented, StatusBadge, TopicChips, examTitle, partL
 type Status = 'all' | 'new' | 'done' | 'weak' | 'fav'
 
 export default function Library() {
-  const { data: index, error } = useSubjectIndex()
+  const { data: all, error } = useSubjectIndex()
   const subject = useSubject()
-  const allTopics = topicsOf(subject)
   const { t, lang } = useT()
   const db = useDb()
   const [params, setParams] = useSearchParams()
+
+  // physics has two groups: the past exams and the basic exercises
+  const hasPractice = !!all?.exams.some((e) => e.practice)
+  const harj = hasPractice && params.get('group') === 'harj'
+  const index = useMemo(() => all && pickGroup(all, harj), [all, harj])
+  const allTopics = topicsOf(subject).filter((tp) => index?.questions.some((x) => x.topics.includes(tp.id)))
 
   const view = (params.get('view') as 'exam' | 'question') || 'exam'
   const topics = params.get('topic')?.split(',').filter(Boolean) ?? []
@@ -88,16 +93,28 @@ export default function Library() {
       <header className="page-head">
         <div>
           <h1>{t('libTitle')}</h1>
-          <p className="muted">{t(subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
+          <p className="muted">{t(harj ? 'harjSub' : subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
         </div>
-        <Segmented
-          value={view}
-          onChange={(v) => setParam('view', v === 'exam' ? '' : v)}
-          options={[
-            { value: 'exam', label: t('byExam') },
-            { value: 'question', label: t('byQuestion') },
-          ]}
-        />
+        <div className="head-actions lib-switches">
+          {hasPractice && (
+            <Segmented
+              value={harj ? 'harj' : 'yo'}
+              onChange={(g) => setParams({ ...(g === 'harj' ? { group: g } : {}), ...(view === 'question' ? { view } : {}) }, { replace: true })}
+              options={[
+                { value: 'yo', label: t('groupYo') },
+                { value: 'harj', label: t('groupHarj') },
+              ]}
+            />
+          )}
+          <Segmented
+            value={view}
+            onChange={(v) => setParam('view', v === 'exam' ? '' : v)}
+            options={[
+              { value: 'exam', label: t(harj ? 'bySet' : 'byExam') },
+              { value: 'question', label: t('byQuestion') },
+            ]}
+          />
+        </div>
       </header>
 
       <div className="filters card">
@@ -118,22 +135,24 @@ export default function Library() {
           </div>
         </div>
         <div className="filter-row compact">
+          {!harj && (
+            <label>
+              <span className="filter-label">{t('filterYear')}</span>
+              <select value={year} onChange={(e) => setParam('year', e.target.value)}>
+                <option value="">{t('all')}</option>
+                {years.map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label>
-            <span className="filter-label">{t('filterYear')}</span>
-            <select value={year} onChange={(e) => setParam('year', e.target.value)}>
-              <option value="">{t('all')}</option>
-              {years.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span className="filter-label">{t('filterPart')}</span>
+            <span className="filter-label">{t(harj ? 'filterLevel' : 'filterPart')}</span>
             <select value={part} onChange={(e) => setParam('part', e.target.value)}>
               <option value="">{t('all')}</option>
-              {PARTS[subject].map((p) => (
+              {(harj ? LEVELS : PARTS[subject]).map((p) => (
                 <option key={p} value={p}>
                   {partLabel(p, t)}
                 </option>
@@ -158,7 +177,7 @@ export default function Library() {
             onChange={(e) => setParam('q', e.target.value)}
           />
           {filtered && (
-            <button className="btn ghost small" onClick={() => setParams(view === 'question' ? { view } : {}, { replace: true })}>
+            <button className="btn ghost small" onClick={() => setParams({ ...(harj ? { group: 'harj' } : {}), ...(view === 'question' ? { view } : {}) }, { replace: true })}>
               {t('clearFilters')}
             </button>
           )}
@@ -180,6 +199,8 @@ export default function Library() {
             </div>
           )}
         </>
+      ) : harj ? (
+        <PracticeSets sets={index.exams} questions={index.questions} />
       ) : (
         <div className="exam-grid">
           {index.exams.map((e) => {
@@ -209,6 +230,47 @@ export default function Library() {
         </div>
       )}
     </div>
+  )
+}
+
+/** The practice sets under the course module they belong to. */
+function PracticeSets({ sets, questions }: { sets: ExamMeta[]; questions: QuestionMeta[] }) {
+  const db = useDb()
+  const { t } = useT()
+  const modules = [...new Set(sets.map((e) => e.practice!.moduleTitle))]
+  return (
+    <>
+      {modules.map((m) => (
+        <section key={m} className="part-section">
+          <h2>{m}</h2>
+          <div className="exam-grid">
+            {sets
+              .filter((e) => e.practice!.moduleTitle === m)
+              .map((e) => {
+                const qs = questions.filter((x) => x.examId === e.id)
+                const statuses = qs.map((x) => questionStatus(db, x.id, x.points))
+                const doneN = statuses.filter((s) => s.attempts > 0).length
+                return (
+                  <Link key={e.id} to={`/exam/${e.id}`} className="card exam-card set-card">
+                    <div className="set-head">
+                      <span className="set-code">{e.practice!.code}</span>
+                      <strong>{e.practice!.title}</strong>
+                    </div>
+                    <div className="dots" aria-label={`${doneN}/${qs.length}`}>
+                      {qs.map((x, i) => (
+                        <span key={x.id} className={`dot tone-${statusTone(statuses[i])}`} title={`${x.number}. ${x.title}`} />
+                      ))}
+                    </div>
+                    <span className="muted small">
+                      {doneN}/{qs.length} {t('questions')}
+                    </span>
+                  </Link>
+                )
+              })}
+          </div>
+        </section>
+      ))}
+    </>
   )
 }
 

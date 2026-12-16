@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { blankLabels, withInputs, type FieldValues } from '../lib/fields'
+import type { ExamMeta } from '../data'
 import { Spring } from '../lib/spring'
 import { useT } from '../i18n'
 import { topicName } from '../topics'
@@ -408,10 +409,12 @@ export function seasonLabel(season: string, t: ReturnType<typeof useT>['t']) {
   return season === 'kevat' ? t('kevat') : t('syksy')
 }
 
-export function examTitle(e: { year: number; season: string }, t: ReturnType<typeof useT>['t'], lang: string) {
+export function examTitle(e: Pick<ExamMeta, 'year' | 'season' | 'practice'>, t: ReturnType<typeof useT>['t'], lang: string) {
+  if (e.practice || !e.season) return `${t('harjShort')} ${e.practice?.code ?? ''}`
   return lang === 'fi' ? `${e.year} ${seasonLabel(e.season, t)}` : lang === 'zh' ? `${e.year} ${seasonLabel(e.season, t)}季` : `${seasonLabel(e.season, t)} ${e.year}`
 }
 
 export function partLabel(part: string, t: ReturnType<typeof useT>['t']) {
+  if (part === 'h1' || part === 'h2' || part === 'h3') return t(`level${part}`)
   return part === 'A' ? t('partA') : part === 'B1' ? t('partB1') : part === 'B2' ? t('partB2') : t('partN', { n: part })
 }

@@ -16,8 +16,20 @@ export const SUBJECT_NAME: Record<Subject, Record<Lang, string>> = {
 /** Exam and question ids tell the subject: "fy-2026-kevat-1" is physics, "2026-kevat-1" maths. */
 export const subjectOf = (id: string): Subject => (id.startsWith('fy-') ? 'fy' : 'ma')
 
+/** Basic exercises (practice sets) have ids like "fy-harj-3-2-5"; everything else is a past exam. */
+export const isPractice = (id: string) => id.startsWith('fy-harj-')
+
+/** Only the past exams, or only the practice sets, of an index. */
+export const pickGroup = (index: Index, practice: boolean): Index => ({
+  ...index,
+  exams: index.exams.filter((e) => !!e.practice === practice),
+  questions: index.questions.filter((q) => isPractice(q.id) === practice),
+})
+
 /** Parts of an exam and what one question is worth there. */
 export const PARTS: Record<Subject, string[]> = { ma: ['A', 'B1', 'B2'], fy: ['1', '2', '3'] }
+/** Difficulty levels of the practice sets. */
+export const LEVELS = ['h1', 'h2', 'h3']
 
 export function subjectDb(db: Db, s: Subject): Db {
   const own = (id: string) => subjectOf(id) === s

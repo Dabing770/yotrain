@@ -4,7 +4,7 @@ import type { Subject } from './subjects'
 export type TopicId =
   | 'alg' | 'fun' | 'geo' | 'ag' | 'vec' | 'trig' | 'explog'
   | 'der' | 'int' | 'lim' | 'seq' | 'prob' | 'num' | 'algo' | 'fin'
-  | 'fymix' | 'fy3' | 'fy4' | 'fy5' | 'fy6' | 'fy7' | 'fy8'
+  | 'fymix' | 'fy1' | 'fy2' | 'fy3' | 'fy4' | 'fy5' | 'fy6' | 'fy7' | 'fy8'
 
 export const TOPICS: { id: TopicId; hue: number; name: Record<Lang, string> }[] = [
   { id: 'alg', hue: 215, name: { zh: '代数与方程', fi: 'Algebra ja yhtälöt', en: 'Algebra & equations' } },
@@ -24,6 +24,9 @@ export const TOPICS: { id: TopicId; hue: number; name: Record<Lang, string> }[] 
   { id: 'fin', hue: 75, name: { zh: '金融数学', fi: 'Talousmatematiikka', en: 'Financial math' } },
   // physics: the national course modules, as tagged in the user's own overview of the exams
   { id: 'fymix', hue: 220, name: { zh: '综合基础题', fi: 'Monivalinnat eri aiheista', en: 'Mixed basics' } },
+  // the first two modules have no exam questions of their own, only practice sets
+  { id: 'fy1', hue: 330, name: { zh: 'FY1 物理与测量', fi: 'FY1 Fysiikka luonnontieteenä', en: 'FY1 Physics as a science' } },
+  { id: 'fy2', hue: 100, name: { zh: 'FY2 物理、环境与社会', fi: 'FY2 Fysiikka, ympäristö ja yhteiskunta', en: 'FY2 Physics, environment & society' } },
   { id: 'fy3', hue: 20, name: { zh: 'FY3 能量与热', fi: 'FY3 Energia ja lämpö', en: 'FY3 Energy & heat' } },
   { id: 'fy4', hue: 215, name: { zh: 'FY4 力与运动', fi: 'FY4 Voima ja liike', en: 'FY4 Force & motion' } },
   { id: 'fy5', hue: 180, name: { zh: 'FY5 周期运动与波', fi: 'FY5 Jaksollinen liike ja aallot', en: 'FY5 Oscillation & waves' } },
