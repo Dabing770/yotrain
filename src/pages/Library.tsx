@@ -1,16 +1,19 @@
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { useIndex, type QuestionMeta } from '../data'
+import type { QuestionMeta } from '../data'
+import { PARTS, useSubject, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { fmtClock } from '../lib/format'
-import { TOPICS } from '../topics'
+import { topicsOf } from '../topics'
 import { questionStatus, statusTone, useDb } from '../store'
 import { ErrorBox, Loading, Segmented, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
 
 type Status = 'all' | 'new' | 'done' | 'weak' | 'fav'
 
 export default function Library() {
-  const { data: index, error } = useIndex()
+  const { data: index, error } = useSubjectIndex()
+  const subject = useSubject()
+  const allTopics = topicsOf(subject)
   const { t, lang } = useT()
   const db = useDb()
   const [params, setParams] = useSearchParams()
@@ -43,7 +46,7 @@ export default function Library() {
     const needle = q.trim().toLowerCase()
     return index.questions.filter((x) => {
       if (topics.length && !topics.some((tp) => x.topics.includes(tp))) return false
-      if (year && !x.examId.startsWith(year)) return false
+      if (year && String(examById[x.examId]?.year) !== year) return false
       if (part && x.part !== part) return false
       if (needle && !x.title.toLowerCase().includes(needle)) return false
       if (status !== 'all') {
@@ -56,20 +59,20 @@ export default function Library() {
       }
       return true
     })
-  }, [index, topics, year, part, q, status, db])
+  }, [index, examById, topics, year, part, q, status, db])
 
   if (error) return <ErrorBox error={error} />
   if (!index) return <Loading />
 
   const years = [...new Set(index.exams.map((e) => e.year))]
-  const topicCounts = Object.fromEntries(TOPICS.map((tp) => [tp.id, index.questions.filter((x) => x.topics.includes(tp.id)).length]))
+  const topicCounts = Object.fromEntries(allTopics.map((tp) => [tp.id, index.questions.filter((x) => x.topics.includes(tp.id)).length]))
 
   return (
     <div className="library">
       <header className="page-head">
         <div>
           <h1>{t('libTitle')}</h1>
-          <p className="muted">{t('homeSub')}</p>
+          <p className="muted">{t(subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
         </div>
         <Segmented
           value={view}
@@ -85,7 +88,7 @@ export default function Library() {
         <div className="filter-row">
           <span className="filter-label">{t('filterTopic')}</span>
           <div className="topic-filter">
-            {TOPICS.map((tp) => (
+            {allTopics.map((tp) => (
               <button
                 key={tp.id}
                 className={`chip chip-btn ${topics.includes(tp.id) ? 'on' : ''}`}
@@ -114,7 +117,7 @@ export default function Library() {
             <span className="filter-label">{t('filterPart')}</span>
             <select value={part} onChange={(e) => setParam('part', e.target.value)}>
               <option value="">{t('all')}</option>
-              {['A', 'B1', 'B2'].map((p) => (
+              {PARTS[subject].map((p) => (
                 <option key={p} value={p}>
                   {partLabel(p, t)}
                 </option>

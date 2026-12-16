@@ -1,0 +1,454 @@
+{
+ "examId": "fy-2022-syksy",
+ "kind": "xml",
+ "from": "https://tiedostot.ylioppilastutkinto.fi/kokeet/2022-09-22_FY_fi/main-bundle.js",
+ "general": {
+  "html": "<p>Lopulliset hyvän vastauksen piirteet 10.11.2022</p> <p>Lopullisista hyvän vastauksen piirteistä ilmenevät perusteet, joiden mukaan koesuorituksen lopullinen arvostelu on suoritettu. Tieto siitä, miten arvosteluperusteita on sovellettu kokelaan koesuoritukseen, muodostuu kokelaan koesuorituksestaan saamista pisteistä, lopullisista hyvän vastauksen piirteistä ja lautakunnan määräyksissä ja ohjeissa annetuista arvostelua koskevista määräyksistä. Lopulliset hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastausvaihtoehtoja tai hyväksytyn vastauksen kaikkia hyväksyttyjä yksityiskohtia. Koesuorituksessa mahdollisesti olevat arvostelumerkinnät katsotaan muistiinpanoluonteisiksi, eivätkä ne tai niiden puuttuminen näin ollen suoraan kerro arvosteluperusteiden soveltamisesta koesuoritukseen.</p> <p> Fysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti. </p> <p> Hyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi. </p> <p> Matemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö. </p>",
+  "text": "Lopulliset hyvän vastauksen piirteet 10.11.2022\nLopullisista hyvän vastauksen piirteistä ilmenevät perusteet, joiden mukaan koesuorituksen lopullinen arvostelu on suoritettu. Tieto siitä, miten arvosteluperusteita on sovellettu kokelaan koesuoritukseen, muodostuu kokelaan koesuorituksestaan saamista pisteistä, lopullisista hyvän vastauksen piirteistä ja lautakunnan määräyksissä ja ohjeissa annetuista arvostelua koskevista määräyksistä. Lopulliset hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastausvaihtoehtoja tai hyväksytyn vastauksen kaikkia hyväksyttyjä yksityiskohtia. Koesuorituksessa mahdollisesti olevat arvostelumerkinnät katsotaan muistiinpanoluonteisiksi, eivätkä ne tai niiden puuttuminen näin ollen suoraan kerro arvosteluperusteiden soveltamisesta koesuoritukseen.\nFysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti.\nHyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi.\nMatemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö."
+ },
+ "questions": {
+  "1": {
+   "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b>Lapsi ja trampoliini kohdistavat toisiinsa saman suuruiset voimat.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b>Trampoliinin lapseen kohdistama voima on suurempi kuin lapsen paino.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b>Lapsen nopeus pienenee.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b>Kappaleilla on sama lämpötila.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5</b></p>\n<p>Oikea vaihtoehto: <b>Kiehumista tapahtuu vain kiehumispisteessä, höyrystymistä myös alemmissa lämpötiloissa.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6</b></p>\n<p>Oikea vaihtoehto: <b>Huiskan kuidut hankaavat toisiaan ja puhdistettavaa pintaa, mikä aiheuttaa varautumisen.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7</b></p>\n<p>Oikea vaihtoehto: <b>Huiska saa sähkövaraukset jakautumaan pölyhiukkasissa epätasaisesti.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.8</b></p>\n<p>Oikea vaihtoehto: <b>Nappimagneetin magneettikenttä heikkenee nopeasti etäisyyden kasvaessa.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.9</b></p>\n<p>Oikea vaihtoehto: <b>Energiaa siirtyy kvantteina, joiden suuruuden määrää säteilyn aallonpituus.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.10</b></p>\n<p>Oikea vaihtoehto: <b>Kokonaissähkövaraus, kokonaisenergia ja kokonaisliikemäärä säilyvät.</b> <span class=\"pts\">(2 p.)</span></p>",
+   "text": "[1.1]\nOikea vaihtoehto: Lapsi ja trampoliini kohdistavat toisiinsa saman suuruiset voimat. (2 p.)\n\n[1.2]\nOikea vaihtoehto: Trampoliinin lapseen kohdistama voima on suurempi kuin lapsen paino. (2 p.)\n\n[1.3]\nOikea vaihtoehto: Lapsen nopeus pienenee. (2 p.)\n\n[1.4]\nOikea vaihtoehto: Kappaleilla on sama lämpötila. (2 p.)\n\n[1.5]\nOikea vaihtoehto: Kiehumista tapahtuu vain kiehumispisteessä, höyrystymistä myös alemmissa lämpötiloissa. (2 p.)\n\n[1.6]\nOikea vaihtoehto: Huiskan kuidut hankaavat toisiaan ja puhdistettavaa pintaa, mikä aiheuttaa varautumisen. (2 p.)\n\n[1.7]\nOikea vaihtoehto: Huiska saa sähkövaraukset jakautumaan pölyhiukkasissa epätasaisesti. (2 p.)\n\n[1.8]\nOikea vaihtoehto: Nappimagneetin magneettikenttä heikkenee nopeasti etäisyyden kasvaessa. (2 p.)\n\n[1.9]\nOikea vaihtoehto: Energiaa siirtyy kvantteina, joiden suuruuden määrää säteilyn aallonpituus. (2 p.)\n\n[1.10]\nOikea vaihtoehto: Kokonaissähkövaraus, kokonaisenergia ja kokonaisliikemäärä säilyvät. (2 p.)",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "Lapsi kohdistaa trampoliiniin suuremman voiman kuin trampoliini lapseen.",
+       "score": 0
+      },
+      {
+       "text": "Lapsi ja trampoliini eivät kohdista voimaa toisiinsa.",
+       "score": 0
+      },
+      {
+       "text": "Lapsi kohdistaa trampoliiniin pienemmän voiman kuin trampoliini lapseen.",
+       "score": 0
+      },
+      {
+       "text": "Lapsi ja trampoliini kohdistavat toisiinsa saman suuruiset voimat.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "Trampoliini ei kohdista lapseen voimaa.",
+       "score": 0
+      },
+      {
+       "text": "Trampoliinin lapseen kohdistama voima on yhtä suuri kuin lapsen paino.",
+       "score": 0
+      },
+      {
+       "text": "Trampoliinin lapseen kohdistama voima on suurempi kuin lapsen paino.",
+       "score": 2
+      },
+      {
+       "text": "Trampoliinin lapseen kohdistama voima on pienempi kuin lapsen paino.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "Lapsen nopeus pienenee.",
+       "score": 2
+      },
+      {
+       "text": "Lapsen nopeus pysyy vakiona.",
+       "score": 0
+      },
+      {
+       "text": "Lapsen nopeus kasvaa hetken ja alkaa sitten pienentyä.",
+       "score": 0
+      },
+      {
+       "text": "Lapsen nopeus on hetken vakio ja alkaa sitten pienentyä.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "Kappaleilla on yhtä suuret massat.",
+       "score": 0
+      },
+      {
+       "text": "Kappaleilla on yhtä suuret lämpökapasiteetit.",
+       "score": 0
+      },
+      {
+       "text": "Kappaleet on valmistettu samasta materiaalista.",
+       "score": 0
+      },
+      {
+       "text": "Kappaleilla on sama lämpötila.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.5",
+     "options": [
+      {
+       "text": "Kiehumista tapahtuu vain kiehumispisteessä, höyrystymistä myös alemmissa lämpötiloissa.",
+       "score": 2
+      },
+      {
+       "text": "Kiehumista voi tapahtua missä tahansa paineessa, mutta höyrystymistä vain, jos ilmanpaine ympärillä on enintään 1 013,25 hPa.",
+       "score": 0
+      },
+      {
+       "text": "Ei mitään eroa, ne ovat saman ilmiön kaksi eri nimitystä.",
+       "score": 0
+      },
+      {
+       "text": "Höyrystynyt vesi tiivistyy välittömästi takaisin nesteeksi, mutta kiehunut vesi jää kaasumaiseen olomuotoon.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.6",
+     "options": [
+      {
+       "text": "Huiskan liikutteleminen maan magneettikentässä indusoi huiskaan sähkövarauksen.",
+       "score": 0
+      },
+      {
+       "text": "Huiskassa oleva paristo varaa huiskan.",
+       "score": 0
+      },
+      {
+       "text": "Huiska varataan pysyvästi jo valmistusvaiheessa.",
+       "score": 0
+      },
+      {
+       "text": "Huiskan kuidut hankaavat toisiaan ja puhdistettavaa pintaa, mikä aiheuttaa varautumisen.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.7",
+     "options": [
+      {
+       "text": "Huiska saa sähkövaraukset jakautumaan pölyhiukkasissa epätasaisesti.",
+       "score": 2
+      },
+      {
+       "text": "Huiskalla ja pölyhiukkasilla on samanmerkkiset sähkövaraukset.",
+       "score": 0
+      },
+      {
+       "text": "Huiskan indusoima magneettikenttä vaikuttaa pölyhiukkasiin.",
+       "score": 0
+      },
+      {
+       "text": "Huiska vetää suuremman massansa takia pölyhiukkasia puoleensa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.8",
+     "options": [
+      {
+       "text": "Paperi heikentää voimakkaasti nappimagneetin kenttää.",
+       "score": 0
+      },
+      {
+       "text": "Nappimagneetin magneettikenttä heikkenee nopeasti etäisyyden kasvaessa.",
+       "score": 2
+      },
+      {
+       "text": "Magneettikenttä hajaantuu paperiarkkien ja ilman rajapinnoissa.",
+       "score": 0
+      },
+      {
+       "text": "Paperiarkkien välissä oleva ilma heikentää voimakkaasti nappimagneetin kenttää.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.9",
+     "options": [
+      {
+       "text": "Energiaa siirtyy kvantteina, joiden suuruuden määrää säteilyn intensiteetti.",
+       "score": 0
+      },
+      {
+       "text": "Energiaa siirtyy jatkuvana virtana, jonka voimakkuuden määräävät säteilyn intensiteetti ja aallonpituus.",
+       "score": 0
+      },
+      {
+       "text": "Energiaa siirtyy kvantteina, joiden suuruuden määrää säteilyn etenemisnopeus.",
+       "score": 0
+      },
+      {
+       "text": "Energiaa siirtyy kvantteina, joiden suuruuden määrää säteilyn aallonpituus.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.10",
+     "options": [
+      {
+       "text": "Kokonaissähkövaraus, kokonaisenergia ja kokonaisliikemäärä säilyvät.",
+       "score": 2
+      },
+      {
+       "text": "Vain kokonaissähkövaraus ja kokonaisenergia säilyvät.",
+       "score": 0
+      },
+      {
+       "text": "Vain kokonaissähkövaraus säilyy.",
+       "score": 0
+      },
+      {
+       "text": "Vain kokonaisenergia ja kokonaisliikemäärä säilyvät.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "html": "<p class=\"hvp-sub\"><b>2.1</b></p>\n<img src=\"hvp-img:2.1_hvp.png\" alt=\"\"> Ainoa astronauttiin kohdistuva voima on Kuun painovoima, joka on vakio. Liikettä voidaan kuvata tasaisesti kiihtyvän liikkeen mallilla, jota esittää toisen asteen yhtälö <m>y=\\frac{1}{2}at^2+v_0t+y_0</m>. Sovitus mittauspisteisiin antaa kuvaajaksi paraabelin <M>y = (-0{,}8672 \\mbox{ m/s}^2)t^2+(1{,}314 \\mbox{ m/s})t+1{,}542 \\mbox{ m}.</M> <p> Pisteytys: <br> On esitetty kuvaaja, jossa korkeudet ajan funktiona näkyvät erillisinä mittauspisteinä ja mittauspisteisiin on sovitettu toisen asteen yhtälö, jonka yhtälö on annettu (5 p.). Puuttuvasta tai nimeämättömästä sovitteesta vähennetään 2 pistettä. Jos datapisteitä ei ole kuvattu erillisinä pisteinä, vähennetään 2 pistettä. Jos suureen tunnus puuttuu tai yksikkö puuttuu tai akselit ovat väärin päin, vähennetään kustakin virheestä 1 piste. <br> Liikkeen malliksi on kerrottu tasaisesti kiihtyvä tai tasaisesti muuttuva liike (2 p.). </p> <p> Tyypillisiä virheitä: Sovitteen yhtälöä ei ole annettu tai se on virheellinen. Liike on nimetty kiihtyväksi liikkeeksi. </p>\n<p class=\"hvp-sub\"><b>2.2</b></p>\nKuvaajan korkein kohta on paraabelin huippukohdassa. Aineiston perusteella John Young on hypyn korkeimmassa kohdassa, kun <m>t = 0,76 \\mbox{ s}</m>. Sama tulos saadaan myös derivoimalla sovitetta ja ratkaisemalla nollakohta: <M>\\frac{dy}{dt}=2\\cdot(-0{,}8672 \\mbox{ m/s}^2)t+1{,}314 \\mbox{ m/s}=0,</M> joten <M>t=\\frac{1{,}314 \\mbox{ m/s}}{1{,}7344 \\mbox{ m/s}^2}=0{,}758 \\mbox{ s}.</M> <p> Pisteytys: <br> Annettu vastauksena 2-3 merkitsevän numeron tarkkuudella ajanhetki välillä t = 0,730 – 0,774 s (2 p.). Muusta tarkkuudesta vähennetään 1 piste. </p> <p> Tyypillinen virhe: Annettu ajanhetkeksi t = 0,6013 s. </p>\n<p class=\"hvp-sub\"><b>2.3</b></p>\nPutoamiskiihtyvyys voidaan saada sovitteesta usealla tavalla, esimerkiksi: <ol> <li> Aineistoon sopii sovite <M>y (t) = (-0{,}8672 \\mbox{ m/s}^2)t^2+(1{,}314\\mbox{ m/s})t+ 1{,}542 \\mbox{ m}.</M> Kun tätä verrataan tasaisesti kiihtyvän liikkeen yhtälöön <m>y=\\frac{1}{2}at^2+v_0t+y_0,</m> havaitaan, että <M>\\frac{1}{2}a = -0{,}8672 \\mbox{ m/s}^2.</M> Näin siis putoamiskiihtyvyyden suuruus Kuun pinnalla on aineiston perusteella <M>g_{\\mbox{Kuu}}=1{,}7 \\mbox{ m/s}^2.</M> </li> <li> Määritetään alkunopeus sovituksen kohdasta <m>t = 0 \\mbox{ s}</m>: <m>v_0 = 1{,}314 \\mbox{ m/s}</m>. <br> Nopeus <m>v</m> on alkunopeuden, kiihtyvyyden ja ajan funktio: <M>v = v_0-g_{\\mbox{Kuu}}t.</M> Lakipisteessä nopeus <m>v = 0</m>, ja aineiston perusteella lakipiste saavutetaan hetkellä <m>t = 0{,}758 \\mbox{ s}</m>, joten <M>g_{\\mbox{Kuu}}=\\frac{v_0}{t}=\\frac{1{,}314 \\mbox{ m}}{0{,}758 \\mbox{ s}}= 1{,}7 \\mbox{ m/s}^2.</M> </li> </ol> <p> Pisteytys: On käytetty tai selitetty toimiva menetelmä (3 p.). Toimivia menetelmiä ovat esimerkiksi: Derivoidaan mittausaineisto numeerisesti ja saadaan hetkellinen nopeus, johon voidaan sovittaa suora. Määritetään hetkellinen nopeus kahdessa pisteessä ja niiden avulla kiihtyvyys tai käytetään hetkellistä nopeutta ja paikkaa energiatarkastelussa. Sovelletaan tasaisesti kiihtyvän liikkeen aikana kuljetun matkan yhtälöä sovitteen kertoimien tulkintaan tai aineistosta määritettyihin paikkoihin ja nopeuksiin. </p> <p> On annettu oikealla menetelmällä saatuna vastauksena kahden tai kolmen merkitsevän numeron tarkkuudella g = 1,55 m/s<sup>2</sup> – 1,81 m/s<sup>2</sup> (3 p.). Muusta tarkkuudesta vähennetään 1 piste. </p> <p> Tyypillisiä virheitä: Laskettu Kuun putoamiskiihtyvyys gravitaatiolaista aineistoa hyödyntämättä. Kiihtyvyyden määrittämisessä on käytetty sekaisin tasaisen liikkeen ja tasaisen kiihtyvyyden kaavoja. </p>",
+   "text": "[2.1]\n[kuva] Ainoa astronauttiin kohdistuva voima on Kuun painovoima, joka on vakio. Liikettä voidaan kuvata tasaisesti kiihtyvän liikkeen mallilla, jota esittää toisen asteen yhtälö $y=\\frac{1}{2}at^2+v_0t+y_0$ . Sovitus mittauspisteisiin antaa kuvaajaksi paraabelin\n$$y = (-0{,}8672 \\mbox{ m/s}^2)t^2+(1{,}314 \\mbox{ m/s})t+1{,}542 \\mbox{ m}.$$\nPisteytys:\nOn esitetty kuvaaja, jossa korkeudet ajan funktiona näkyvät erillisinä mittauspisteinä ja mittauspisteisiin on sovitettu toisen asteen yhtälö, jonka yhtälö on annettu (5 p.). Puuttuvasta tai nimeämättömästä sovitteesta vähennetään 2 pistettä. Jos datapisteitä ei ole kuvattu erillisinä pisteinä, vähennetään 2 pistettä. Jos suureen tunnus puuttuu tai yksikkö puuttuu tai akselit ovat väärin päin, vähennetään kustakin virheestä 1 piste.\nLiikkeen malliksi on kerrottu tasaisesti kiihtyvä tai tasaisesti muuttuva liike (2 p.).\nTyypillisiä virheitä: Sovitteen yhtälöä ei ole annettu tai se on virheellinen. Liike on nimetty kiihtyväksi liikkeeksi.\n\n[2.2]\nKuvaajan korkein kohta on paraabelin huippukohdassa. Aineiston perusteella John Young on hypyn korkeimmassa kohdassa, kun $t = 0,76 \\mbox{ s}$ . Sama tulos saadaan myös derivoimalla sovitetta ja ratkaisemalla nollakohta:\n$$\\frac{dy}{dt}=2\\cdot(-0{,}8672 \\mbox{ m/s}^2)t+1{,}314 \\mbox{ m/s}=0,$$\njoten\n$$t=\\frac{1{,}314 \\mbox{ m/s}}{1{,}7344 \\mbox{ m/s}^2}=0{,}758 \\mbox{ s}.$$\nPisteytys:\nAnnettu vastauksena 2-3 merkitsevän numeron tarkkuudella ajanhetki välillä t = 0,730 – 0,774 s (2 p.). Muusta tarkkuudesta vähennetään 1 piste.\nTyypillinen virhe: Annettu ajanhetkeksi t = 0,6013 s.\n\n[2.3]\nPutoamiskiihtyvyys voidaan saada sovitteesta usealla tavalla, esimerkiksi:\n- Aineistoon sopii sovite\n$$y (t) = (-0{,}8672 \\mbox{ m/s}^2)t^2+(1{,}314\\mbox{ m/s})t+ 1{,}542 \\mbox{ m}.$$\nKun tätä verrataan tasaisesti kiihtyvän liikkeen yhtälöön $y=\\frac{1}{2}at^2+v_0t+y_0,$ havaitaan, että\n$$\\frac{1}{2}a = -0{,}8672 \\mbox{ m/s}^2.$$\nNäin siis putoamiskiihtyvyyden suuruus Kuun pinnalla on aineiston perusteella\n$$g_{\\mbox{Kuu}}=1{,}7 \\mbox{ m/s}^2.$$\n\n- Määritetään alkunopeus sovituksen kohdasta $t = 0 \\mbox{ s}$ : $v_0 = 1{,}314 \\mbox{ m/s}$ .\nNopeus $v$ on alkunopeuden, kiihtyvyyden ja ajan funktio:\n$$v = v_0-g_{\\mbox{Kuu}}t.$$\nLakipisteessä nopeus $v = 0$ , ja aineiston perusteella lakipiste saavutetaan hetkellä $t = 0{,}758 \\mbox{ s}$ , joten\n$$g_{\\mbox{Kuu}}=\\frac{v_0}{t}=\\frac{1{,}314 \\mbox{ m}}{0{,}758 \\mbox{ s}}= 1{,}7 \\mbox{ m/s}^2.$$\n\nPisteytys: On käytetty tai selitetty toimiva menetelmä (3 p.). Toimivia menetelmiä ovat esimerkiksi: Derivoidaan mittausaineisto numeerisesti ja saadaan hetkellinen nopeus, johon voidaan sovittaa suora. Määritetään hetkellinen nopeus kahdessa pisteessä ja niiden avulla kiihtyvyys tai käytetään hetkellistä nopeutta ja paikkaa energiatarkastelussa. Sovelletaan tasaisesti kiihtyvän liikkeen aikana kuljetun matkan yhtälöä sovitteen kertoimien tulkintaan tai aineistosta määritettyihin paikkoihin ja nopeuksiin.\nOn annettu oikealla menetelmällä saatuna vastauksena kahden tai kolmen merkitsevän numeron tarkkuudella g = 1,55 m/s2 – 1,81 m/s2 (3 p.). Muusta tarkkuudesta vähennetään 1 piste.\nTyypillisiä virheitä: Laskettu Kuun putoamiskiihtyvyys gravitaatiolaista aineistoa hyödyntämättä. Kiihtyvyyden määrittämisessä on käytetty sekaisin tasaisen liikkeen ja tasaisen kiihtyvyyden kaavoja."
+  },
+  "3": {
+   "html": "<p class=\"hvp-sub\"><b>3.1</b></p>\nValitaan positiiviset suunnat oheisen kuvan mukaisesti. Hissikoriin vaikuttavat painovoima <m>G_{\\rm H}</m> ja vaijerin jännitysvoima <m>F_{\\rm H}</m> ja vastapainoon painovoima <m>G_{\\rm V}</m> ja vaijerin jännitysvoima <m>F_{\\rm V}</m>. Hissin nopeudet hetkillä <m>t_1=0</m> ja <m>t_2=1{,}2\\;{\\rm s}</m> ovat vastaavasti <m>v_1=0</m> ja <m>v_2=1{,}6\\;{\\rm m/s}</m>, joten hissikorin ja vastapainon kiihtyvyydeksi saadaan <M>a=\\frac{v_2-v_1} {t_2-t_1}= {\\rm1{,}333 \\; m/s^2.}</M> <img src=\"hvp-img:3.1_hvp_fi.png\" alt=\"\"> <br> Hissikorin ja sen sisältämän kuorman yhteismassa on <m>m_{\\rm H}=830\\;{\\rm kg}</m> ja vastapainon massa <m>m_{\\rm V}=670\\;{\\rm kg}</m>. Newtonin II lain perusteella <M>m_{\\rm H}a=F_{\\rm H}-G_{\\rm H}</M> ja <M>m_{\\rm V}a=G_{\\rm V}-F_{\\rm V}.</M> Putoamiskiihtyvyys on <m>g=9{,}81\\;{\\rm m/s^2}</m> ja painot <m>G_{\\rm H}=m_{\\rm H}g</m> ja <m>G_{\\rm V}=m_{\\rm V}g</m>. Vaijerin jännitysvoimiksi saadaan <M>F_{\\rm H}=m_{\\rm H}(g+a)=9\\ 249\\;{\\rm N}\\approx 9{,}2\\;{\\rm kN}</M> ja <M>F_{\\rm V}=m_{\\rm V}(g-a)=5\\ 680\\;{\\rm N}\\approx 5{,}7\\;{\\rm kN}.</M> <p> Pisteytys: <br> On piirretty oikeat voimakuviot hissille ja vastapainolle (2 p. + 1 p.). Jos voimanuolten keskinäiset pituudet ovat väärin, jokin voima puuttuu, kuviossa on ylimääräinen voima tai voimanuolet ovat irti kappaleista, kuvio on väärin. <br> On esitetty oikein skalaari- tai vektorisuureiden avulla kirjoitetut suureyhtälöt kappaleisiin vaikuttaville voimille Newtonin II lain mukaisesti, jolloin yhtälön toisena puolena on massan ja kiihtyvyyden tulo (2 p.), ja annettu oikeat vastaukset (2 p. + 2 p.). </p> <p> Tyypillinen virhe: Vektoreiden ja skalaarien sekoittaminen yhtälön sisällä, jännitysvoiman pitäminen yhtä suurena kumpaankin kappaleeseen. </p>\n<p class=\"hvp-sub\"><b>3.2</b></p>\nHetkellä <m>t=0{,}80\\;{\\rm s}</m> hissikorin ja vastapainon nopeus on <m>v=at=1{,}066\\;{\\rm m/s}</m>. Moottorin mekaaninen teho on <m>P=P_{\\rm H}+P_{\\rm V}</m>, jossa <m>P_{\\rm H}=F_{\\rm H}v</m> ja <m>P_{\\rm V}=-F_{\\rm V}v</m> ovat vastaavasti vaijerin hissikoriin ja vastapainoon kohdistamien voimien tehot. Siis <M>P=(F_{\\rm H}-F_{\\rm V})v=3\\ 805\\;{\\rm W}\\approx 3{,}8\\;{\\rm kW}.</M> <p> Pisteytys: <br> On annettu oikea suuruus hissin nopeuden itseisarvolle kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.). <br> On annettu hetkellisen tehon suureyhtälö ja sovellettu sitä (2 p.) ja annettu oikea vastaus kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.). </p> <p> Tyypillinen virhe: Tehoa on yritetty laskea muilla tavoin, kuin hetkellisenä tehona. </p>",
+   "text": "[3.1]\nValitaan positiiviset suunnat oheisen kuvan mukaisesti. Hissikoriin vaikuttavat painovoima $G_{\\rm H}$ ja vaijerin jännitysvoima $F_{\\rm H}$ ja vastapainoon painovoima $G_{\\rm V}$ ja vaijerin jännitysvoima $F_{\\rm V}$ . Hissin nopeudet hetkillä $t_1=0$ ja $t_2=1{,}2\\;{\\rm s}$ ovat vastaavasti $v_1=0$ ja $v_2=1{,}6\\;{\\rm m/s}$ , joten hissikorin ja vastapainon kiihtyvyydeksi saadaan\n$$a=\\frac{v_2-v_1} {t_2-t_1}= {\\rm1{,}333 \\; m/s^2.}$$\n[kuva]\nHissikorin ja sen sisältämän kuorman yhteismassa on $m_{\\rm H}=830\\;{\\rm kg}$ ja vastapainon massa $m_{\\rm V}=670\\;{\\rm kg}$ . Newtonin II lain perusteella\n$$m_{\\rm H}a=F_{\\rm H}-G_{\\rm H}$$\nja\n$$m_{\\rm V}a=G_{\\rm V}-F_{\\rm V}.$$\nPutoamiskiihtyvyys on $g=9{,}81\\;{\\rm m/s^2}$ ja painot $G_{\\rm H}=m_{\\rm H}g$ ja $G_{\\rm V}=m_{\\rm V}g$ . Vaijerin jännitysvoimiksi saadaan\n$$F_{\\rm H}=m_{\\rm H}(g+a)=9\\ 249\\;{\\rm N}\\approx 9{,}2\\;{\\rm kN}$$\nja\n$$F_{\\rm V}=m_{\\rm V}(g-a)=5\\ 680\\;{\\rm N}\\approx 5{,}7\\;{\\rm kN}.$$\nPisteytys:\nOn piirretty oikeat voimakuviot hissille ja vastapainolle (2 p. + 1 p.). Jos voimanuolten keskinäiset pituudet ovat väärin, jokin voima puuttuu, kuviossa on ylimääräinen voima tai voimanuolet ovat irti kappaleista, kuvio on väärin.\nOn esitetty oikein skalaari- tai vektorisuureiden avulla kirjoitetut suureyhtälöt kappaleisiin vaikuttaville voimille Newtonin II lain mukaisesti, jolloin yhtälön toisena puolena on massan ja kiihtyvyyden tulo (2 p.), ja annettu oikeat vastaukset (2 p. + 2 p.).\nTyypillinen virhe: Vektoreiden ja skalaarien sekoittaminen yhtälön sisällä, jännitysvoiman pitäminen yhtä suurena kumpaankin kappaleeseen.\n\n[3.2]\nHetkellä $t=0{,}80\\;{\\rm s}$ hissikorin ja vastapainon nopeus on $v=at=1{,}066\\;{\\rm m/s}$ . Moottorin mekaaninen teho on $P=P_{\\rm H}+P_{\\rm V}$ , jossa $P_{\\rm H}=F_{\\rm H}v$ ja $P_{\\rm V}=-F_{\\rm V}v$ ovat vastaavasti vaijerin hissikoriin ja vastapainoon kohdistamien voimien tehot. Siis\n$$P=(F_{\\rm H}-F_{\\rm V})v=3\\ 805\\;{\\rm W}\\approx 3{,}8\\;{\\rm kW}.$$\nPisteytys:\nOn annettu oikea suuruus hissin nopeuden itseisarvolle kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\nOn annettu hetkellisen tehon suureyhtälö ja sovellettu sitä (2 p.) ja annettu oikea vastaus kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\nTyypillinen virhe: Tehoa on yritetty laskea muilla tavoin, kuin hetkellisenä tehona."
+  },
+  "4": {
+   "html": "<p class=\"hvp-sub\"><b>4.1</b></p>\nKudosnesteen lämmittämiseen ja höyrystämiseen tarvitaan energia <br><br> <M>Q=c_{\\rm vesi}m_1 \\Delta T + r_{\\rm vesi} m_2,</M> <br> jossa <m>m_1=1{,}1\\cdot 10^{-3} kg, m_2=0{,}40\\cdot 10^{-3} kg</m> ja <m>\\Delta T=63\\,{\\rm K}.</m> <p> Aika saadaan tehon suureyhtälöstä <m>P=Q/t</m>: </p> <M>\\begin{eqnarray*} t &amp; = &amp; \\frac{Q}{P}=\\frac{c_{\\rm vesi}m_1 \\Delta T + r_{\\rm vesi} m_2}{P} \\\\ &amp; = &amp; \\frac{4\\ 190\\frac{{\\rm J}}{{\\rm kg}\\cdot {\\rm K}}\\cdot 1{,}1\\cdot 10^{-3}\\, {\\rm kg}\\cdot 63\\,{\\rm K}+2{,}26\\cdot 10^{6}\\frac{\\rm J}{\\rm kg} \\cdot 0{,}40\\cdot 10^{-3}\\, {\\rm kg}}{58\\,{\\rm W}} = 20{,}6\\,s \\approx 21\\,s. \\end{eqnarray*}</M> <p> Pisteytys: <br> On esitetty oikeat suureyhtälöt sekä lämmittämiselle että höyrystymiselle (3 p.) ja teholle (2 p.) <br> On annettu oikea lukuarvo ajalle välillä 20,0 – 21,0 s yhdestä kolmeen merkitsevän numeron tarkkuudella (2 p.) </p> <p> Tyypillinen virhe: Höyrystetään koko kudosnesteen määrä. </p>\n<p class=\"hvp-sub\"><b>4.2</b></p>\nAnnetulle teholle pätee <m>P=UI</m>, jossa <m>I</m> on tehollinen virta. Tehollinen jännite on tällöin <m>U=P/I</m>. Koska kyseessä on sinimuotoinen vaihtovirta, niin tehollinen jännite on <m>U=u_0/\\sqrt{2}</m>, jossa <m>u_0</m> on jännitteen huippuarvo. Jännitteen huippuarvo on <M>u_0=\\sqrt{2}\\,U=\\sqrt{2}\\,\\frac{P}{I}=\\sqrt{2}\\cdot\\frac{58\\,{\\rm W}}{0{,}45\\,{\\rm A}}=182{,}3\\,{\\rm V} \\approx 180\\,{\\rm V}.</M> <p> Pisteytys: <br> On esitetty oikein tehollisen ja huippuarvon yhteys virralle tai jännitteelle (3 p.). <br> On annettu oikea lukuarvo jännitteen huippuarvolle kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.). </p> <p> Tyypillinen virhe: Ei ole huomioitu tehollisen ja huippuarvon eroa. </p>\n<p class=\"hvp-sub\"><b>4.3</b></p>\nResistanssi on <M>R=\\frac{U}{I}=\\frac{P}{I^2}=\\frac{58\\,{\\rm W}}{(0{,}45\\,{\\rm A})^2}= 286\\,{\\Omega}\\approx 290\\,{\\Omega}.</M> <p> Pisteytys: On ratkaistu suureyhtälö resistanssille (1 p.) ja annettu sille oikea lukuarvo kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.). </p>",
+   "text": "[4.1]\nKudosnesteen lämmittämiseen ja höyrystämiseen tarvitaan energia\n\n$$Q=c_{\\rm vesi}m_1 \\Delta T + r_{\\rm vesi} m_2,$$\n\njossa $m_1=1{,}1\\cdot 10^{-3} kg, m_2=0{,}40\\cdot 10^{-3} kg$ ja $\\Delta T=63\\,{\\rm K}.$ Aika saadaan tehon suureyhtälöstä $P=Q/t$ :\n\n$$\\begin{eqnarray*}\nt & = & \\frac{Q}{P}=\\frac{c_{\\rm vesi}m_1 \\Delta T + r_{\\rm vesi} m_2}{P}\n\\\\ & = & \\frac{4\\ 190\\frac{{\\rm J}}{{\\rm kg}\\cdot {\\rm K}}\\cdot 1{,}1\\cdot 10^{-3}\\, {\\rm kg}\\cdot 63\\,{\\rm K}+2{,}26\\cdot 10^{6}\\frac{\\rm J}{\\rm kg} \\cdot 0{,}40\\cdot 10^{-3}\\, {\\rm kg}}{58\\,{\\rm W}} = 20{,}6\\,s \\approx 21\\,s.\n\\end{eqnarray*}$$\nPisteytys:\nOn esitetty oikeat suureyhtälöt sekä lämmittämiselle että höyrystymiselle (3 p.) ja teholle (2 p.)\nOn annettu oikea lukuarvo ajalle välillä 20,0 – 21,0 s yhdestä kolmeen merkitsevän numeron tarkkuudella (2 p.)\nTyypillinen virhe: Höyrystetään koko kudosnesteen määrä.\n\n[4.2]\nAnnetulle teholle pätee $P=UI$ , jossa $I$ on tehollinen virta. Tehollinen jännite on tällöin $U=P/I$ . Koska kyseessä on sinimuotoinen vaihtovirta, niin tehollinen jännite on $U=u_0/\\sqrt{2}$ , jossa $u_0$ on jännitteen huippuarvo. Jännitteen huippuarvo on\n$$u_0=\\sqrt{2}\\,U=\\sqrt{2}\\,\\frac{P}{I}=\\sqrt{2}\\cdot\\frac{58\\,{\\rm W}}{0{,}45\\,{\\rm A}}=182{,}3\\,{\\rm V} \\approx 180\\,{\\rm V}.$$\nPisteytys:\nOn esitetty oikein tehollisen ja huippuarvon yhteys virralle tai jännitteelle (3 p.).\nOn annettu oikea lukuarvo jännitteen huippuarvolle kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\nTyypillinen virhe: Ei ole huomioitu tehollisen ja huippuarvon eroa.\n\n[4.3]\nResistanssi on\n$$R=\\frac{U}{I}=\\frac{P}{I^2}=\\frac{58\\,{\\rm W}}{(0{,}45\\,{\\rm A})^2}= 286\\,{\\Omega}\\approx 290\\,{\\Omega}.$$\nPisteytys: On ratkaistu suureyhtälö resistanssille (1 p.) ja annettu sille oikea lukuarvo kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.)."
+  },
+  "5": {
+   "html": "<p class=\"hvp-sub\"><b>5.1</b></p>\nCoulombin lain mukaan sähköisesti varatut kappaleet vetävät toisiaan puoleensa, jos niiden varaukset ovat erimerkkiset. Kuulien varaukset ennen kosketusta ovat siis erimerkkiset. Kuulat ovat identtiset, ja ne johtavat sähköä, joten varaukset jakautuvat kosketuksessa tasan niiden kesken elektronien siirtyessä negatiivisesti varatusta kuulasta positiivisesti varattuun kuulaan. Kuulat hylkivät toisiaan kosketuksen jälkeen, joten kosketuksen jälkeen niiden varausten täytyy olla samanmerkkisiä. Koska kuuliin jää varausta, niiden varausten itseisarvojen ennen kosketusta täytyi olla eri suuria. <br><br> <p> Pisteytys: On kerrottu, miten kuulien varausten merkit vaikuttavat voiman suuntaan ennen ja jälkeen kosketuksen (2 p.), tunnistettu sähköinen vuorovaikutus (1 p.) ja varauksen siirtyminen kosketuksessa (2 p.) sekä päätelty alkuperäisten varausten erisuuruinen itseisarvo (2 p.). </p> <p> Tyypillisiä virheitä: Väitetty vuorovaikutusta magneettiseksi, tai väitetty protonien tai positronien siirtyvän kuulasta toiseen. </p>\n<p class=\"hvp-sub\"><b>5.2</b></p>\nKuulien alkuperäiset varaukset olkoot <m>q_1</m> ja <m>q_2</m>. Varauksen etumerkkiä ei tunneta. Sovelletaan Coulombin lakia kaksi kertaa. Ennen kosketusta kuulat vaikuttavat toisiinsa voimalla <M>F={{q_1q_2}\\over{4\\pi\\varepsilon_0d^2}},</M> jossa tulo <m>q_1q_2</m> on negatiivinen. Kosketuksen jälkeen nettovaraus jakautuu tasan kuulien kesken eli kummankin kuulan varaus on <m>q=(q_1+q_2)/2</m>. Kosketuksen jälkeen kuulat kohdistavat toisiinsa voiman <M>F'={{(q_1+q_2)^2}\\over{16\\pi\\varepsilon_0d^2}}.</M> Voimat <m>F</m> ja <m>F’</m> ovat vastakkaissuuntaiset ja yhtä suuret, joten <M>{{q_1q_2}\\over{4\\pi\\varepsilon_0d^2}}=-{{(q_1+q_2)^2}\\over{16\\pi\\varepsilon_0d^2}}.</M> Ratkaistaan toisen asteen yhtälö, jolloin varauksien välille saadaan yhtälö <M>q_1=(-3\\pm 2\\sqrt{2})q_2.</M> Sijoitetaan varauksen <m>q_1</m> lauseke Coulombin lakiin ja ratkaistaan <m>q_2</m>: <M>q_2=\\pm\\sqrt{{4\\pi\\varepsilon_0d^2F}\\over{-3\\pm 2\\sqrt{2}}}.</M> Sijoitetaan lukuarvot <m>F=-1,00\\,{\\rm N}</m> ja <m>d=0,100\\,{\\rm m}</m>. Vastaavat varauksen <m>q_1</m> arvot saadaan laskettua yllä esitetyn yhtälön avulla. <br><br> Kun neliöjuurelle valitaan positiivinen etumerkki, saadaan <br> <m>q_1=\\ -0{,}44\\ \\mu\\mathrm{C}\\ \\mathrm{ja}\\ q_2=2{,}55\\ \\mu\\mathrm{C}</m> <br> tai <m>q_1=\\ -2{,}55\\ \\mu\\mathrm{C}\\ \\mathrm{ja}\\ q_2=0{,}44\\ \\mu\\mathrm{C}</m> <p> Kun neliöjuurelle valitaan negatiivinen etumerkki, saadaan </p> <m>q_1=\\ 0{,}44\\ \\mu\\mathrm{C}\\ \\mathrm{ja}\\ q_2=-2{,}55\\ \\mu\\mathrm{C}</m> <br> <m>q_1=\\ 2{,}55\\ \\mu\\mathrm{C}\\ \\mathrm{ja}\\ q_2=-0{,}44\\ \\mu\\mathrm{C}.</m> <br><br> <p> Pisteytys: On annettu Coulombin lain mukainen suureyhtälö ja käytetty sitä ratkaisussa (2 p.), merkitty voimien lausekkeet ennen ja jälkeen kosketuksen yhtä suuriksi (2 p.), ratkaistu yksi oikea varauspari kahden tai kolmen numeron tarkkuudella (2 p.) ja todettu kolmen muun ratkaisun olemassaolo (2 p.). </p> <p> Tyypillisiä virheitä: Ajateltu varausten olevan alussa yhtä suuria. Tällöin tehtävästä on voinut saada korkeintaan kaksi pistettä. </p>",
+   "text": "[5.1]\nCoulombin lain mukaan sähköisesti varatut kappaleet vetävät toisiaan puoleensa, jos niiden varaukset ovat erimerkkiset. Kuulien varaukset ennen kosketusta ovat siis erimerkkiset. Kuulat ovat identtiset, ja ne johtavat sähköä, joten varaukset jakautuvat kosketuksessa tasan niiden kesken elektronien siirtyessä negatiivisesti varatusta kuulasta positiivisesti varattuun kuulaan. Kuulat hylkivät toisiaan kosketuksen jälkeen, joten kosketuksen jälkeen niiden varausten täytyy olla samanmerkkisiä. Koska kuuliin jää varausta, niiden varausten itseisarvojen ennen kosketusta täytyi olla eri suuria.\n\nPisteytys: On kerrottu, miten kuulien varausten merkit vaikuttavat voiman suuntaan ennen ja jälkeen kosketuksen (2 p.), tunnistettu sähköinen vuorovaikutus (1 p.) ja varauksen siirtyminen kosketuksessa (2 p.) sekä päätelty alkuperäisten varausten erisuuruinen itseisarvo (2 p.).\nTyypillisiä virheitä: Väitetty vuorovaikutusta magneettiseksi, tai väitetty protonien tai positronien siirtyvän kuulasta toiseen.\n\n[5.2]\nKuulien alkuperäiset varaukset olkoot $q_1$ ja $q_2$ . Varauksen etumerkkiä ei tunneta. Sovelletaan Coulombin lakia kaksi kertaa. Ennen kosketusta kuulat vaikuttavat toisiinsa voimalla\n$$F={{q_1q_2}\\over{4\\pi\\varepsilon_0d^2}},$$\njossa tulo $q_1q_2$ on negatiivinen. Kosketuksen jälkeen nettovaraus jakautuu tasan kuulien kesken eli kummankin kuulan varaus on $q=(q_1+q_2)/2$ . Kosketuksen jälkeen kuulat kohdistavat toisiinsa voiman\n$$F'={{(q_1+q_2)^2}\\over{16\\pi\\varepsilon_0d^2}}.$$\nVoimat $F$ ja $F’$ ovat vastakkaissuuntaiset ja yhtä suuret, joten\n$${{q_1q_2}\\over{4\\pi\\varepsilon_0d^2}}=-{{(q_1+q_2)^2}\\over{16\\pi\\varepsilon_0d^2}}.$$\nRatkaistaan toisen asteen yhtälö, jolloin varauksien välille saadaan yhtälö\n$$q_1=(-3\\pm 2\\sqrt{2})q_2.$$\nSijoitetaan varauksen $q_1$ lauseke Coulombin lakiin ja ratkaistaan $q_2$ :\n$$q_2=\\pm\\sqrt{{4\\pi\\varepsilon_0d^2F}\\over{-3\\pm 2\\sqrt{2}}}.$$\nSijoitetaan lukuarvot $F=-1,00\\,{\\rm N}$ ja $d=0,100\\,{\\rm m}$ . Vastaavat varauksen $q_1$ arvot saadaan laskettua yllä esitetyn yhtälön avulla.\n\nKun neliöjuurelle valitaan positiivinen etumerkki, saadaan\n$q_1=\\ -0{,}44\\ \\mu\\mathrm{C}\\ \\mathrm{ja}\\ q_2=2{,}55\\ \\mu\\mathrm{C}$\ntai $q_1=\\ -2{,}55\\ \\mu\\mathrm{C}\\ \\mathrm{ja}\\ q_2=0{,}44\\ \\mu\\mathrm{C}$ Kun neliöjuurelle valitaan negatiivinen etumerkki, saadaan\n$q_1=\\ 0{,}44\\ \\mu\\mathrm{C}\\ \\mathrm{ja}\\ q_2=-2{,}55\\ \\mu\\mathrm{C}$\n$q_1=\\ 2{,}55\\ \\mu\\mathrm{C}\\ \\mathrm{ja}\\ q_2=-0{,}44\\ \\mu\\mathrm{C}.$\n\nPisteytys: On annettu Coulombin lain mukainen suureyhtälö ja käytetty sitä ratkaisussa (2 p.), merkitty voimien lausekkeet ennen ja jälkeen kosketuksen yhtä suuriksi (2 p.), ratkaistu yksi oikea varauspari kahden tai kolmen numeron tarkkuudella (2 p.) ja todettu kolmen muun ratkaisun olemassaolo (2 p.).\nTyypillisiä virheitä: Ajateltu varausten olevan alussa yhtä suuria. Tällöin tehtävästä on voinut saada korkeintaan kaksi pistettä."
+  },
+  "6": {
+   "html": "<p class=\"hvp-sub\"><b>6.1</b></p>\n<p>Oikea vaihtoehto: <b>A</b> <span class=\"pts\">(3 p.)</span></p>\n<p class=\"hvp-sub\"><b>6.2</b></p>\n<p>Oikea vaihtoehto: <b>H</b> <span class=\"pts\">(3 p.)</span></p>\n<p class=\"hvp-sub\"><b>6.3</b></p>\n<p>Oikea vaihtoehto: <b>F</b> <span class=\"pts\">(3 p.)</span></p>\n<p class=\"hvp-sub\"><b>6.4</b></p>\n<p>Oikea vaihtoehto: <b>G</b> <span class=\"pts\">(3 p.)</span></p>\n<p class=\"hvp-sub\"><b>6.5</b></p>\n<p>Oikea vaihtoehto: <b>C</b> <span class=\"pts\">(3 p.)</span></p>",
+   "text": "[6.1]\nOikea vaihtoehto: A (3 p.)\n\n[6.2]\nOikea vaihtoehto: H (3 p.)\n\n[6.3]\nOikea vaihtoehto: F (3 p.)\n\n[6.4]\nOikea vaihtoehto: G (3 p.)\n\n[6.5]\nOikea vaihtoehto: C (3 p.)",
+   "choices": [
+    {
+     "n": "6.1",
+     "options": [
+      {
+       "text": "A",
+       "score": 3
+      },
+      {
+       "text": "B",
+       "score": 0
+      },
+      {
+       "text": "C",
+       "score": 0
+      },
+      {
+       "text": "D",
+       "score": 0
+      },
+      {
+       "text": "E",
+       "score": 0
+      },
+      {
+       "text": "F",
+       "score": 0
+      },
+      {
+       "text": "G",
+       "score": 0
+      },
+      {
+       "text": "H",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "6.2",
+     "options": [
+      {
+       "text": "A",
+       "score": 0
+      },
+      {
+       "text": "B",
+       "score": 0
+      },
+      {
+       "text": "C",
+       "score": 0
+      },
+      {
+       "text": "D",
+       "score": 0
+      },
+      {
+       "text": "E",
+       "score": 0
+      },
+      {
+       "text": "F",
+       "score": 0
+      },
+      {
+       "text": "G",
+       "score": 0
+      },
+      {
+       "text": "H",
+       "score": 3
+      }
+     ]
+    },
+    {
+     "n": "6.3",
+     "options": [
+      {
+       "text": "A",
+       "score": 0
+      },
+      {
+       "text": "B",
+       "score": 0
+      },
+      {
+       "text": "C",
+       "score": 0
+      },
+      {
+       "text": "D",
+       "score": 0
+      },
+      {
+       "text": "E",
+       "score": 0
+      },
+      {
+       "text": "F",
+       "score": 3
+      },
+      {
+       "text": "G",
+       "score": 0
+      },
+      {
+       "text": "H",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "6.4",
+     "options": [
+      {
+       "text": "A",
+       "score": 0
+      },
+      {
+       "text": "B",
+       "score": 0
+      },
+      {
+       "text": "C",
+       "score": 0
+      },
+      {
+       "text": "D",
+       "score": 0
+      },
+      {
+       "text": "E",
+       "score": 0
+      },
+      {
+       "text": "F",
+       "score": 0
+      },
+      {
+       "text": "G",
+       "score": 3
+      },
+      {
+       "text": "H",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "6.5",
+     "options": [
+      {
+       "text": "A",
+       "score": 0
+      },
+      {
+       "text": "B",
+       "score": 0
+      },
+      {
+       "text": "C",
+       "score": 3
+      },
+      {
+       "text": "D",
+       "score": 0
+      },
+      {
+       "text": "E",
+       "score": 0
+      },
+      {
+       "text": "F",
+       "score": 0
+      },
+      {
+       "text": "G",
+       "score": 0
+      },
+      {
+       "text": "H",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "7": {
+   "html": "<p class=\"hvp-sub\"><b>7.1</b></p>\nÄäni etenee pitkittäisenä aaltoliikkeenä. <p> Pisteytys: Vastauksessa on kerrottu äänen etenevän pitkittäisenä aaltoliikkeenä (2 p.). </p>\n<p class=\"hvp-sub\"><b>7.2</b></p>\nÄänen nopeus ohuessa messinkilangassa lasketaan käyttäen yhtälöä <m>v = \\sqrt{E /\\rho}</m>, jossa <m>\\rho=8{,}4 \\cdot 10^3</m> kg/m<m>^3</m> ja <m>E =10{,}5 \\cdot 10^{10}</m> N/m<m>^2</m>. Äänen nopeus ilmassa <m>(20~^{\\circ}{\\rm{C}})</m> on <m>v_{\\rm ilma}=343</m> m/s. <br> Ääniaallot etenevät yhtä pitkän matkan ilmassa ja messinkilangassa: <M>x=v_{\\rm ilma} t_{{\\rm ilma}} = v t_{\\rm messinki}.</M> Peltipurkkien pituudet voidaan olettaa mitättömiksi, joten matka on yhtä pitkä kuin messinkilanka eli <m>x=75</m> m. Matka-aikojen <m>t_{\\rm ilma} =x/v_{\\rm ilma}</m> ja <m>t_{\\rm messinki} =x/v</m> erotus on <M>\\Delta t=t_{\\rm ilma}-t_{\\rm messinki} =\\frac{x}{v_{\\rm ilma}} -\\frac{x}{v}=x\\left(\\frac{1}{v_{\\rm ilma}} -\\frac{1}{v}\\right).</M> Sijoittamalla äänen nopeus messinkilangassa saadaan <M>\\Delta t=x\\left(\\frac{1}{v_{\\rm ilma}} - \\frac{1}{\\sqrt{E /\\rho }}\\right)=x\\left(\\frac{1}{v_{\\rm ilma}} -\\sqrt{\\frac{\\rho}{E}}\\right),</M> jolloin <M>\\Delta t=75~{\\rm m} \\left( \\frac{1}{343~{\\rm m/s}}-\\sqrt{\\frac{8{,}4 \\cdot 10^3~{\\rm kg/m}^3}{10{,}5 \\cdot 10^{10}~{\\rm N/m}^2}} \\right)=0{,}197446~{\\rm s} \\approx 0{,}20~{\\rm s}.</M> Ääni saavuttaa kuulijan 0,20 s nopeammin peltipurkkipuhelimen avulla kuin huutamalla. <br><br> <p> Pisteytys: <br> Sanallisesti tai esitettyjen suureyhtälöihin tehtyjen sijoituksien avulla käy ilmi, että aallot kulkevat yhtä pitkän matkan (2 p.). <br> On annettu oikea lopputulos ajalle kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.). </p> <p> Tyypillinen virhe: Laskettu ääniaaltojen nopeuksien suhde. </p>\n<p class=\"hvp-sub\"><b>7.3</b></p>\n<p> Äänen intensiteettitaso <m>L</m> määritellään äänen kuulokynnyksen intensiteetin <m>(I_0)</m> avulla: <M>L=10~{\\rm lg}\\frac{I}{I_0}</M> Kun ääni on edennyt messinkilangassa matkan <m>x=75</m> m, sen intensiteetti on <M>I_2= I_1 e^{-\\alpha x}.</M> jossa <m>I_1</m> on alkuperäinen intensiteetti ja <m>\\alpha = 0{,}086~{\\rm m}^{-1}</m> on messinkilangassa etenevän äänen vaimenemiskerroin. </p> <p> Vaimennetun äänen intensiteettitaso voidaan laskea käyttäen ensimmäistä yhtälöä: </p> <M>\\begin{split} L_2=10~{\\rm lg}\\frac{I_2}{I_0} = 10~{\\rm lg}\\left(\\frac{I_1 e^{-\\alpha x}}{I_0}\\right)= 10~{\\rm lg}\\left(\\frac{I_1}{I_0} \\cdot e^{-\\alpha x}\\right) = 10~{\\rm lg}\\left(\\frac{I_1}{I_0} \\right)+ 10~{\\rm lg}\\left( e^{-\\alpha x}\\right) \\\\ = L_1+10~{\\rm lg}\\left(e^{-\\alpha x}\\right). \\end{split}</M> <m>L_1</m> on alkuperäisen äänen intensiteettitaso (72 dB), joten vaimennetun äänen intensiteettitaso on <M>L_2=72~{\\rm dB}+10~{\\rm lg}\\left( e^{-0{,}086 \\frac{1}{\\rm m}\\cdot 75~{\\rm m}} \\right) {\\rm dB}= 43{,}9880~{\\rm dB} \\approx 44~{\\rm dB}.</M> <p> Ääni etenee ilmassa palloaaltona, joten äänen intensiteetti on kääntäen verrannollinen etäisyyden neliöön, <m>I \\sim 1/r^2</m>, eli <m>I=k \\frac{1}{r^2}</m>, jossa <m>k</m> on verrannollisuuskerroin. </p> <p> Alkuperäisen ja vaimennetun äänen suhde on siten </p> <M>\\frac{I_1}{I_2} =\\frac{k \\frac{1}{r_1^2}}{k \\frac{1}{r_2^2}}=\\left(\\frac{r_2}{r_1}\\right)^2,</M> <p> jolloin vaimennetun äänen intensiteetti on <m>I_2=I_1/\\left(\\frac{r_2}{r_1}\\right)^2</m>. </p> <p> Vaimennetun äänen intensiteettitaso voidaan näin ollen laskea samalla tavalla kuin aikaisemmin: </p> <M>\\begin{split} L_2=10~{\\rm lg}\\frac{I_2}{I_0}=10~{\\rm lg}\\left( \\frac{I_1/\\left(\\frac{r_2}{r_1}\\right)^2}{I_0}\\right) = 10~{\\rm lg}\\left( \\frac{I_1}{I_0}\\cdot \\frac{1}{\\left(\\frac{r_2}{r_1}\\right)^2}\\right) = 10~{\\rm lg}\\left(\\frac{I_1}{I_0}\\right) - 10~{\\rm lg}\\left(\\frac{r_2}{r_1}\\right)^2 \\\\ = L_1-20~{\\rm lg}\\left(\\frac{r_2}{r_1}\\right). \\end{split}</M> <p> Alkuperäisen äänen intensiteettitaso etäisyydellä <m>r_1=7{,}0</m> cm oli <m>L_1=72</m> dB, jolloin intensiteettitaso etäisyydellä <m>r_2=75</m> m on </p> <M>L_2=72~{\\rm dB}-20~{\\rm lg}\\left(\\frac{75~{\\rm m}}{0{,}07~{\\rm m}}\\right)~{\\rm dB} = 11{,}4007~{\\rm dB} \\approx 11~{\\rm dB}.</M> <p> Äänen intensiteettitaso kuulijan kohdalla on suurin piirtein sama kuin ihmisen hengityksen intensiteettitaso (noin 10 dB), kun puhuja puhuu ilman peltipurkkipuhelinta, eli 11 dB. Peltipurkkipuhelimen avulla intensiteettitaso on 44 dB, eli ääni saavuttaa kuulijan suunnilleen samalla intensiteettitasolla kuin hiljainen puhe (noin 40 dB). </p> <p> Pisteytys: <br> On esitetty suureyhtälön avulla oikea yhteys intensiteettitason ja intensiteetin välillä (2 p.). <br> On esitetty sanallisesti tai suureyhtälön avulla ilmassa etenevän äänen intensiteetin riippuvuus etäisyydestä (2 p.). <br> On annettu peltipurkkipuhelimessa etenevän äänen intensiteettitason arvo kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.). <br> On annettu ilmassa etenevän äänen intensiteettitason arvo kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.). <br> On vertailtu oikeiden intensiteettitasojen arvoja (1 p.). </p> <p> Tyypillinen virhe: <br> Intensiteettitason ja intensiteetin välinen yhteys on ymmärretty väärin. </p>",
+   "text": "[7.1]\nÄäni etenee pitkittäisenä aaltoliikkeenä. Pisteytys: Vastauksessa on kerrottu äänen etenevän pitkittäisenä aaltoliikkeenä (2 p.).\n\n[7.2]\nÄänen nopeus ohuessa messinkilangassa lasketaan käyttäen yhtälöä $v = \\sqrt{E /\\rho}$ , jossa $\\rho=8{,}4 \\cdot 10^3$ kg/m $^3$ ja $E =10{,}5 \\cdot 10^{10}$ N/m $^2$ . Äänen nopeus ilmassa $(20~^{\\circ}{\\rm{C}})$ on $v_{\\rm ilma}=343$ m/s.\nÄäniaallot etenevät yhtä pitkän matkan ilmassa ja messinkilangassa:\n$$x=v_{\\rm ilma} t_{{\\rm ilma}} = v t_{\\rm messinki}.$$\nPeltipurkkien pituudet voidaan olettaa mitättömiksi, joten matka on yhtä pitkä kuin messinkilanka eli $x=75$ m. Matka-aikojen $t_{\\rm ilma} =x/v_{\\rm ilma}$ ja $t_{\\rm messinki} =x/v$ erotus on\n$$\\Delta t=t_{\\rm ilma}-t_{\\rm messinki} =\\frac{x}{v_{\\rm ilma}} -\\frac{x}{v}=x\\left(\\frac{1}{v_{\\rm ilma}} -\\frac{1}{v}\\right).$$\nSijoittamalla äänen nopeus messinkilangassa saadaan\n$$\\Delta t=x\\left(\\frac{1}{v_{\\rm ilma}} - \\frac{1}{\\sqrt{E /\\rho }}\\right)=x\\left(\\frac{1}{v_{\\rm ilma}} -\\sqrt{\\frac{\\rho}{E}}\\right),$$\njolloin\n$$\\Delta t=75~{\\rm m} \\left( \\frac{1}{343~{\\rm m/s}}-\\sqrt{\\frac{8{,}4 \\cdot 10^3~{\\rm kg/m}^3}{10{,}5 \\cdot 10^{10}~{\\rm N/m}^2}} \\right)=0{,}197446~{\\rm s} \\approx 0{,}20~{\\rm s}.$$\nÄäni saavuttaa kuulijan 0,20 s nopeammin peltipurkkipuhelimen avulla kuin huutamalla.\n\nPisteytys:\nSanallisesti tai esitettyjen suureyhtälöihin tehtyjen sijoituksien avulla käy ilmi, että aallot kulkevat yhtä pitkän matkan (2 p.).\nOn annettu oikea lopputulos ajalle kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\nTyypillinen virhe: Laskettu ääniaaltojen nopeuksien suhde.\n\n[7.3]\nÄänen intensiteettitaso $L$ määritellään äänen kuulokynnyksen intensiteetin $(I_0)$ avulla:\n$$L=10~{\\rm lg}\\frac{I}{I_0}$$\nKun ääni on edennyt messinkilangassa matkan $x=75$ m, sen intensiteetti on\n$$I_2= I_1 e^{-\\alpha x}.$$\njossa $I_1$ on alkuperäinen intensiteetti ja $\\alpha = 0{,}086~{\\rm m}^{-1}$ on messinkilangassa etenevän äänen vaimenemiskerroin.\nVaimennetun äänen intensiteettitaso voidaan laskea käyttäen ensimmäistä yhtälöä:\n\n$$\\begin{split}\nL_2=10~{\\rm lg}\\frac{I_2}{I_0} = 10~{\\rm lg}\\left(\\frac{I_1 e^{-\\alpha x}}{I_0}\\right)= 10~{\\rm lg}\\left(\\frac{I_1}{I_0} \\cdot e^{-\\alpha x}\\right) = 10~{\\rm lg}\\left(\\frac{I_1}{I_0} \\right)+ 10~{\\rm lg}\\left( e^{-\\alpha x}\\right) \\\\ = L_1+10~{\\rm lg}\\left(e^{-\\alpha x}\\right).\n\\end{split}$$\n$L_1$ on alkuperäisen äänen intensiteettitaso (72 dB), joten vaimennetun äänen intensiteettitaso on\n$$L_2=72~{\\rm dB}+10~{\\rm lg}\\left( e^{-0{,}086 \\frac{1}{\\rm m}\\cdot 75~{\\rm m}} \\right) {\\rm dB}= 43{,}9880~{\\rm dB} \\approx 44~{\\rm dB}.$$\nÄäni etenee ilmassa palloaaltona, joten äänen intensiteetti on kääntäen verrannollinen etäisyyden neliöön, $I \\sim 1/r^2$ , eli $I=k \\frac{1}{r^2}$ , jossa $k$ on verrannollisuuskerroin.\nAlkuperäisen ja vaimennetun äänen suhde on siten\n\n$$\\frac{I_1}{I_2} =\\frac{k \\frac{1}{r_1^2}}{k \\frac{1}{r_2^2}}=\\left(\\frac{r_2}{r_1}\\right)^2,$$\njolloin vaimennetun äänen intensiteetti on $I_2=I_1/\\left(\\frac{r_2}{r_1}\\right)^2$ .\nVaimennetun äänen intensiteettitaso voidaan näin ollen laskea samalla tavalla kuin aikaisemmin:\n\n$$\\begin{split}\nL_2=10~{\\rm lg}\\frac{I_2}{I_0}=10~{\\rm lg}\\left( \\frac{I_1/\\left(\\frac{r_2}{r_1}\\right)^2}{I_0}\\right) = 10~{\\rm lg}\\left( \\frac{I_1}{I_0}\\cdot \\frac{1}{\\left(\\frac{r_2}{r_1}\\right)^2}\\right) = 10~{\\rm lg}\\left(\\frac{I_1}{I_0}\\right) - 10~{\\rm lg}\\left(\\frac{r_2}{r_1}\\right)^2 \\\\ = L_1-20~{\\rm lg}\\left(\\frac{r_2}{r_1}\\right).\n\\end{split}$$\nAlkuperäisen äänen intensiteettitaso etäisyydellä $r_1=7{,}0$ cm oli $L_1=72$ dB, jolloin intensiteettitaso etäisyydellä $r_2=75$ m on\n\n$$L_2=72~{\\rm dB}-20~{\\rm lg}\\left(\\frac{75~{\\rm m}}{0{,}07~{\\rm m}}\\right)~{\\rm dB} = 11{,}4007~{\\rm dB} \\approx 11~{\\rm dB}.$$\nÄänen intensiteettitaso kuulijan kohdalla on suurin piirtein sama kuin ihmisen hengityksen intensiteettitaso (noin 10 dB), kun puhuja puhuu ilman peltipurkkipuhelinta, eli 11 dB. Peltipurkkipuhelimen avulla intensiteettitaso on 44 dB, eli ääni saavuttaa kuulijan suunnilleen samalla intensiteettitasolla kuin hiljainen puhe (noin 40 dB).\nPisteytys:\nOn esitetty suureyhtälön avulla oikea yhteys intensiteettitason ja intensiteetin välillä (2 p.).\nOn esitetty sanallisesti tai suureyhtälön avulla ilmassa etenevän äänen intensiteetin riippuvuus etäisyydestä (2 p.).\nOn annettu peltipurkkipuhelimessa etenevän äänen intensiteettitason arvo kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\nOn annettu ilmassa etenevän äänen intensiteettitason arvo kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\nOn vertailtu oikeiden intensiteettitasojen arvoja (1 p.).\nTyypillinen virhe:\nIntensiteettitason ja intensiteetin välinen yhteys on ymmärretty väärin."
+  },
+  "8": {
+   "html": "<p class=\"hvp-sub\"><b>8.1</b></p>\nReaktioyhtälöt: <M>^1_0{\\rm n}+^{14}_{{\\phantom{x}}7}\\!{\\rm N}\\rightarrow ^{14}_{{\\phantom{x}}6}\\!{\\rm C}+^1_1\\!{\\rm p},</M> <br> <M>^{14}_{{\\phantom{x}}6}{\\rm C}\\rightarrow ^{14}_{{\\phantom{x}}7}\\!{\\rm N} + ^{{\\phantom{x}}0}_{-1}\\!{\\rm e^-} +^0_0\\!{\\bar\\nu_e}.</M> <p> Pisteytys: <br> Oikein kirjoitettu tuottoyhtälö (2 p.) <br> Oikein kirjoitettu hajoamisyhtälö (2 p.) </p>\n<p class=\"hvp-sub\"><b>8.2</b></p>\n<p> Hiilen kolmen isotoopin osuudet ilmakehässä pysyvät kutakuinkin muuttumattomina. Ilmakehän hiili päätyy kasveihin niiden yhteyttäessä ja kasveista edelleen niitä syöviin eläimiin. Radioaktiivisen isotoopin osuus ei ehdi kasvin tai eläimen elinaikana pienentyä merkittävästi radioaktiivisen hajoamisen takia, joten kasvin tai eläimen kuollessa siinä on hiilen isotooppeja samassa suhteessa kuin ilmakehässä. Kuoleman jälkeen isotoopin <m>^{14}</m>C osuus suhteessa pysyviin isotooppeihin <m>^{12}</m>C ja <m>^{13}</m>C pienenee ajan kuluessa eksponentiaalisesti radioaktiivisen hajoamisen takia. </p> <p> Kasvin tai eläimen kuolemasta kulunut aika voidaan määrittää mittaamalla isotooppien lukumääräsuhde. Myös näytteen aktiivisuus pienenee eksponentiaalisesti, joten näytteen ikä voidaan määrittää myös mittaamalla näytteen aktiivisuus. </p> <p> Pisteytys: Vastauksessa on kerrottu, että <ul> <li>isotoopin <m>^{14}</m>C osuus kaikesta hiilestä ilmakehässä on vakio (2 p).</li> <li>isotoopin <m>^{14}</m>C osuus tai määrä eliön jäänteissä pienenee kuoleman jälkeen. (1 p.)</li> <li>aika saadaan vertaamalla isotoopin osuutta näytteessä isotoopin osuuteen ilmakehässä. (1 p.)</li> </ul> </p>\n<p class=\"hvp-sub\"><b>8.3</b></p>\nHiilen isotoopin <m>^{14}</m>C lukumäärä <m>N(^{14}{\\rm C})</m> kuolleen nisäkkään luunäytteessä pienenee radioaktiivisen hajoamisen takia, ja ajan <m>t</m> kuluttua nisäkkään kuolemasta se on <M>N(^{14}{\\rm C})=N_0(^{14}{\\rm C})e^{\\displaystyle{-(\\ln 2/T_{1/2})t}},</M> jossa <m>N_0(^{14}{\\rm C})</m> on isotoopin <m>^{14}</m>C lukumäärä nisäkkään kuollessa ja <m>T_{1/2}</m> on isotoopin <m>^{14}</m>C puoliintumisaika. Isotooppien <m>^{14}</m>C ja <m>^{13}</m>C lukumääräsuhde on näin <M>\\frac{N(^{14}{\\rm C})}{N(^{13}{\\rm C})}=\\frac{N_0(^{14}{\\rm C})\\cdot e^{\\displaystyle{-(\\ln 2/T_{1/2})t}}}{N_0(^{13}{\\rm C})}, %\\frac{1,2\\cdot 10^{-12}}{1,1\\cdot 10^{-2}}\\cdot e^{\\displaystyle{-(\\ln 2/T_{1/2})t}}.</M> jossa <m>N_0(^{13}{\\rm C})</m> on isotoopin lukumäärä näytteessä nisäkkään kuollessa. Lukumääräsuhde nisäkkään kuollessa <m>N_0(^{13}{\\rm C}) /N_0(^{14}{\\rm C})</m> oli yhtä suuri kuin isotooppien <m>^{14}</m>C ja <m>^{13}</m>C lukumääräsuhde ilmakehässä. <p> Lukumääräsuhteeksi saatiin mittauksissa <m>3,5\\cdot 10^{-11}</m>, joten näytteen iäksi saadaan (<m>T_{1/2}=5\\,730\\,{\\rm a}</m>) </p> <M>\\begin{align*} t=&amp;-\\frac{T_{1/2}}{\\ln 2} \\ln\\left(\\frac{N_0(^{13}{\\rm C})}{N_0(^{14}{\\rm C})}\\cdot\\frac{N(^{14}{\\rm C})}{N(^{13}{\\rm C})} \\right)\\\\ =&amp;-\\frac{5\\ 730\\,{\\rm a}}{\\ln 2} \\ln\\left( \\frac{1,1\\cdot 10^{-2}}{1,2\\cdot 10^{-12}}\\cdot 3,5\\cdot 10^{-11} \\right)\\simeq 9400 \\,{\\rm a}. \\end{align*}</M> <p> Asuinpaikkaa käytettiin noin 9400 vuotta sitten. </p> <p> Pisteytys: <br> Vastauksessa on esitetty hajoamislain yhtälö, jossa hajoamisvakiota ei ole käytetty väärin (2 p.), kuluneen ajan suhteen ratkaistu suureyhtälö (2 p.) ja oikea lopputulos (3 p.). </p> <p> Tyypillisiä virheitä: Käytetty isotooppien osuuksia väärin ja saatu iäksi noin 200000 vuotta. Jätetty ajan suhteen ratkaistu suureyhtälö kirjoittamatta. </p>",
+   "text": "[8.1]\nReaktioyhtälöt:\n$$^1_0{\\rm n}+^{14}_{{\\phantom{x}}7}\\!{\\rm N}\\rightarrow ^{14}_{{\\phantom{x}}6}\\!{\\rm C}+^1_1\\!{\\rm p},$$\n\n$$^{14}_{{\\phantom{x}}6}{\\rm C}\\rightarrow ^{14}_{{\\phantom{x}}7}\\!{\\rm N} + ^{{\\phantom{x}}0}_{-1}\\!{\\rm e^-} +^0_0\\!{\\bar\\nu_e}.$$\nPisteytys:\nOikein kirjoitettu tuottoyhtälö (2 p.)\nOikein kirjoitettu hajoamisyhtälö (2 p.)\n\n[8.2]\nHiilen kolmen isotoopin osuudet ilmakehässä pysyvät kutakuinkin muuttumattomina. Ilmakehän hiili päätyy kasveihin niiden yhteyttäessä ja kasveista edelleen niitä syöviin eläimiin. Radioaktiivisen isotoopin osuus ei ehdi kasvin tai eläimen elinaikana pienentyä merkittävästi radioaktiivisen hajoamisen takia, joten kasvin tai eläimen kuollessa siinä on hiilen isotooppeja samassa suhteessa kuin ilmakehässä. Kuoleman jälkeen isotoopin $^{14}$ C osuus suhteessa pysyviin isotooppeihin $^{12}$ C ja $^{13}$ C pienenee ajan kuluessa eksponentiaalisesti radioaktiivisen hajoamisen takia.\nKasvin tai eläimen kuolemasta kulunut aika voidaan määrittää mittaamalla isotooppien lukumääräsuhde. Myös näytteen aktiivisuus pienenee eksponentiaalisesti, joten näytteen ikä voidaan määrittää myös mittaamalla näytteen aktiivisuus.\nPisteytys: Vastauksessa on kerrottu, että\n- isotoopin $^{14}$ C osuus kaikesta hiilestä ilmakehässä on vakio (2 p).\n- isotoopin $^{14}$ C osuus tai määrä eliön jäänteissä pienenee kuoleman jälkeen. (1 p.)\n- aika saadaan vertaamalla isotoopin osuutta näytteessä isotoopin osuuteen ilmakehässä. (1 p.)\n\n[8.3]\nHiilen isotoopin $^{14}$ C lukumäärä $N(^{14}{\\rm C})$ kuolleen nisäkkään luunäytteessä pienenee radioaktiivisen hajoamisen takia, ja ajan $t$ kuluttua nisäkkään kuolemasta se on\n$$N(^{14}{\\rm C})=N_0(^{14}{\\rm C})e^{\\displaystyle{-(\\ln 2/T_{1/2})t}},$$\njossa $N_0(^{14}{\\rm C})$ on isotoopin $^{14}$ C lukumäärä nisäkkään kuollessa ja $T_{1/2}$ on isotoopin $^{14}$ C puoliintumisaika. Isotooppien $^{14}$ C ja $^{13}$ C lukumääräsuhde on näin\n$$\\frac{N(^{14}{\\rm C})}{N(^{13}{\\rm C})}=\\frac{N_0(^{14}{\\rm C})\\cdot e^{\\displaystyle{-(\\ln 2/T_{1/2})t}}}{N_0(^{13}{\\rm C})},\n%\\frac{1,2\\cdot 10^{-12}}{1,1\\cdot 10^{-2}}\\cdot e^{\\displaystyle{-(\\ln 2/T_{1/2})t}}.$$\njossa $N_0(^{13}{\\rm C})$ on isotoopin lukumäärä näytteessä nisäkkään kuollessa. Lukumääräsuhde nisäkkään kuollessa $N_0(^{13}{\\rm C}) /N_0(^{14}{\\rm C})$ oli yhtä suuri kuin isotooppien $^{14}$ C ja $^{13}$ C lukumääräsuhde ilmakehässä. Lukumääräsuhteeksi saatiin mittauksissa $3,5\\cdot 10^{-11}$ , joten näytteen iäksi saadaan ( $T_{1/2}=5\\,730\\,{\\rm a}$ )\n\n$$\\begin{align*}\nt=&-\\frac{T_{1/2}}{\\ln 2} \\ln\\left(\\frac{N_0(^{13}{\\rm C})}{N_0(^{14}{\\rm C})}\\cdot\\frac{N(^{14}{\\rm C})}{N(^{13}{\\rm C})} \\right)\\\\\n=&-\\frac{5\\ 730\\,{\\rm a}}{\\ln 2} \\ln\\left( \\frac{1,1\\cdot 10^{-2}}{1,2\\cdot 10^{-12}}\\cdot 3,5\\cdot 10^{-11} \\right)\\simeq 9400 \\,{\\rm a}.\n\\end{align*}$$\nAsuinpaikkaa käytettiin noin 9400 vuotta sitten.\nPisteytys:\nVastauksessa on esitetty hajoamislain yhtälö, jossa hajoamisvakiota ei ole käytetty väärin (2 p.), kuluneen ajan suhteen ratkaistu suureyhtälö (2 p.) ja oikea lopputulos (3 p.).\nTyypillisiä virheitä: Käytetty isotooppien osuuksia väärin ja saatu iäksi noin 200000 vuotta. Jätetty ajan suhteen ratkaistu suureyhtälö kirjoittamatta."
+  },
+  "9": {
+   "html": "<p class=\"hvp-sub\"><b>9.1</b></p>\nDiodi päästää lävitseen sähkövirtaa päästösuuntaan, kun sille ominainen kynnysjännite ylitetään. Ideaalinen diodi ei päästä läpi sähkövirtaa estosuuntaan. Jännitehäviö päästösuuntaan kytketyssä ideaalisessa diodissa on kynnysjännitteen suuruinen, mikäli diodin läpi kulkee sähkövirtaa. Diodeja käytetään esimerkiksi jännitteen tasasuuntaukseen (Zener-diodeja referenssijännitteen luomiseen) ja ledejä merkkivaloina tai valaistuksessa. <br><br> <p> Pisteytys: <br> Vastauksessa on mainittu, että diodi johtaa sähkövirtaa vain yhteen suuntaan (2 p.) ja diodin kynnysjännite tai jännitehäviö diodin yli on selitetty (2 p.). <br> Kerrottu yksi oikea käyttötarkoitus (2 p.). <br> Mikäli vastaus sisältää karkeita fysikaalisia virheitä, vähennetään 1 piste. </p>\n<p class=\"hvp-sub\"><b>9.2</b></p>\n<p> Diodin ominaiskäyrä on diodin läpi kulkeva sähkövirta diodin jännitehäviön funktiona. Pitää siis saada diodin yli erilaisia jännitteitä ja mitata sen läpi menevä sähkövirta. </p> <p> Rakennetaan virtapiiri, jossa on jännitelähde (jännite U), vastus (resistanssi R) ja diodi. Jännitemittarilla mitataan vastuksen jännitehäviö (mitattu jännite <m>U_\\text{R}</m>), jotta saadaan määritettyä virtapiirin sähkövirta. Oletetaan, että jännitelähteen jännitettä ei tarvitse mitata. Tarvittaessa sen voisi mitata jännitemittarilla. </p> <img src=\"hvp-img:9.2_hvp.png\" alt=\"\"> <p> Ominaiskäyrä mitataan noin välillä -5 V – 5 V. Kuvan virtapiirillä voidaan mitata väli 0 V – 5 V (päästösuunta). Kääntämällä joko diodi tai jännitelähde vidaan mitata väli -5 V – 0 V (estosuunta). Ohmin lain mukaan vastuksen ja diodin läpi kulkeva sähkövirta on </p> <M>I = U_\\text{R}/R.</M> Diodin jännitehäviö on <M>U_\\text{d} = U-U_\\text{R}.</M> <p> Vaihtoehtoisesti jännite <m>U_\\text{d}</m> voidaan myös mitata suoraan jännitemittarilla esim. virranmäärityksen jälkeen. </p> <p> Jännitelähteen jännite U säädetään useille eri arvoille välillä 0 V – 5 V diodin ollessa sekä päästö- että estosuunnassa. Jännitemittarin lukeman ja jännitelähteen jännitteen avulla lasketaan edellä olevilla kaavoilla diodin läpi kulkeva sähkövirta ja sen jännitehäviö jokaiselle jännitelähteen jännitteen arvolle. Estosuunnassa jännitehäviö merkitään negatiivisena. Näin saadut ominaiskäyrän mittauspisteet <m>(U_\\text{d},I)</m> esitetään taulukkona tai kuvaajana. </p> <p> Ennakoitu tulos: Ominaiskäyrässä sähkövirta on lähes nolla, kun jännite on negatiivinen (estosuunta) tai kun jännite on positiivinen (päästösuunta) mutta alle diodin kynnysjännitteen. Kynnysjännitteen jälkeen sähkövirta kasvaa hyvin voimakkaasti jännitteen kasvaessa. </p> <p> Pisteytys: <br> Vastauksessa on kerrottu tai piirretystä kuvaajasta käy ilmi, että ominaiskäyrä esittää diodin läpi kulkevaa virtaa diodin yli olevan jännitehäviön funktiona (2 p.). <br> On esitetty piirikaavio, jossa jännitelähde, diodi ja vastus on kytkettyinä sarjaan (2 p.), jännitemittari on kytkettynä joko vastuksen tai diodin rinnalle (2 p.), ja jännitelähteen napaisuuden vaihto käy ilmi (2 p.). <br> On selitetty, miten diodin läpi kulkeva virta saadaan diodin tai vastuksen yli mitatun jännitteen avulla (2 p.), ja miten diodin yli oleva jännite saadaan selville mittaamalla tai laskemalla (2 p.). <br> Ennakoituna tuloksena on kuvattu tai piirretty ominaiskäyrästä nollavirta, kynnysjännite ja eksponentiaalinen virran kasvu päästösuunnassa (2 p.). Estosuunta saa puuttua, mutta, jos se on piirretty, se ei saa olla selvästi väärin. </p> <p> Tyypillisiä virheitä: Ominaiskäyrässä on jätetty kertomatta, mikä on siinä esiintyvä jännite tai väitetty sitä esimerkiksi jännitelähteen napajännitteeksi. <br> Virtamittarin lisääminen piiriin. <br> Läpilyöntijännitteen piirtäminen yhtä suureksi kynnysjännitteen kanssa. </p>",
+   "text": "[9.1]\nDiodi päästää lävitseen sähkövirtaa päästösuuntaan, kun sille ominainen kynnysjännite ylitetään. Ideaalinen diodi ei päästä läpi sähkövirtaa estosuuntaan. Jännitehäviö päästösuuntaan kytketyssä ideaalisessa diodissa on kynnysjännitteen suuruinen, mikäli diodin läpi kulkee sähkövirtaa. Diodeja käytetään esimerkiksi jännitteen tasasuuntaukseen (Zener-diodeja referenssijännitteen luomiseen) ja ledejä merkkivaloina tai valaistuksessa.\n\nPisteytys:\nVastauksessa on mainittu, että diodi johtaa sähkövirtaa vain yhteen suuntaan (2 p.) ja diodin kynnysjännite tai jännitehäviö diodin yli on selitetty (2 p.).\nKerrottu yksi oikea käyttötarkoitus (2 p.).\nMikäli vastaus sisältää karkeita fysikaalisia virheitä, vähennetään 1 piste.\n\n[9.2]\nDiodin ominaiskäyrä on diodin läpi kulkeva sähkövirta diodin jännitehäviön funktiona. Pitää siis saada diodin yli erilaisia jännitteitä ja mitata sen läpi menevä sähkövirta.\nRakennetaan virtapiiri, jossa on jännitelähde (jännite U), vastus (resistanssi R) ja diodi. Jännitemittarilla mitataan vastuksen jännitehäviö (mitattu jännite $U_\\text{R}$ ), jotta saadaan määritettyä virtapiirin sähkövirta. Oletetaan, että jännitelähteen jännitettä ei tarvitse mitata. Tarvittaessa sen voisi mitata jännitemittarilla.\n[kuva] Ominaiskäyrä mitataan noin välillä -5 V – 5 V. Kuvan virtapiirillä voidaan mitata väli 0 V – 5 V (päästösuunta). Kääntämällä joko diodi tai jännitelähde vidaan mitata väli -5 V – 0 V (estosuunta). Ohmin lain mukaan vastuksen ja diodin läpi kulkeva sähkövirta on\n\n$$I = U_\\text{R}/R.$$\nDiodin jännitehäviö on\n$$U_\\text{d} = U-U_\\text{R}.$$\nVaihtoehtoisesti jännite $U_\\text{d}$ voidaan myös mitata suoraan jännitemittarilla esim. virranmäärityksen jälkeen.\nJännitelähteen jännite U säädetään useille eri arvoille välillä 0 V – 5 V diodin ollessa sekä päästö- että estosuunnassa. Jännitemittarin lukeman ja jännitelähteen jännitteen avulla lasketaan edellä olevilla kaavoilla diodin läpi kulkeva sähkövirta ja sen jännitehäviö jokaiselle jännitelähteen jännitteen arvolle. Estosuunnassa jännitehäviö merkitään negatiivisena. Näin saadut ominaiskäyrän mittauspisteet $(U_\\text{d},I)$ esitetään taulukkona tai kuvaajana.\nEnnakoitu tulos: Ominaiskäyrässä sähkövirta on lähes nolla, kun jännite on negatiivinen (estosuunta) tai kun jännite on positiivinen (päästösuunta) mutta alle diodin kynnysjännitteen. Kynnysjännitteen jälkeen sähkövirta kasvaa hyvin voimakkaasti jännitteen kasvaessa.\nPisteytys:\nVastauksessa on kerrottu tai piirretystä kuvaajasta käy ilmi, että ominaiskäyrä esittää diodin läpi kulkevaa virtaa diodin yli olevan jännitehäviön funktiona (2 p.).\nOn esitetty piirikaavio, jossa jännitelähde, diodi ja vastus on kytkettyinä sarjaan (2 p.), jännitemittari on kytkettynä joko vastuksen tai diodin rinnalle (2 p.), ja jännitelähteen napaisuuden vaihto käy ilmi (2 p.).\nOn selitetty, miten diodin läpi kulkeva virta saadaan diodin tai vastuksen yli mitatun jännitteen avulla (2 p.), ja miten diodin yli oleva jännite saadaan selville mittaamalla tai laskemalla (2 p.).\nEnnakoituna tuloksena on kuvattu tai piirretty ominaiskäyrästä nollavirta, kynnysjännite ja eksponentiaalinen virran kasvu päästösuunnassa (2 p.). Estosuunta saa puuttua, mutta, jos se on piirretty, se ei saa olla selvästi väärin.\nTyypillisiä virheitä: Ominaiskäyrässä on jätetty kertomatta, mikä on siinä esiintyvä jännite tai väitetty sitä esimerkiksi jännitelähteen napajännitteeksi.\nVirtamittarin lisääminen piiriin.\nLäpilyöntijännitteen piirtäminen yhtä suureksi kynnysjännitteen kanssa."
+  },
+  "10": {
+   "html": "<p class=\"hvp-sub\"><b>10.1</b></p>\n<p> Kun auringonvalo osuu ulkopintaan, osa siitä heijastuu ja osa taittuu kalvon sisään. Kalvossa valo etenee, kunnes se saavuttaa sisäpinnan, josta osa valosta heijastuu takaisin. Ulkopinnasta heijastuneessa valossa on puolen aallonpituuden vaihesiirtymä. Ulko- ja sisäpinnasta heijastuneet valonsäteet interferoivat. Valonsäteiden interferenssi on vahvistava, mikäli ehto </p> <M>2d=(m+1/2)\\lambda/n</M> <p> toteutuu. Yhtälössä <m>2d</m> on interferoivien säteiden välinen matkaero, kokonaisluku <m>m=0,1,2,...</m>, <m>\\lambda</m> valon aallonpituus ja <m>n</m> kalvon taitekerroin. Valo, jonka aallonpituus toteuttaa tämän ehdon, heijastuu vahvistavasti kuplasta, kun taas valo, jonka aallonpituus totetuttaa ehdon <m>2d=m\\lambda/n</m>, <m>m=1,2,...</m>, heijastuu vaimentavasti eikä näytä heijastuvan pinnasta. </p> <p> Koska aallon kalvossa kulkema matka riippuu kalvon paksuudesta ja kulmasta, jossa valo osuu saippuakuplaan, eri väriset aallot heijastuvat joko toisiaan vahvistaen tai vaimentaen eri kohdista kuplaa. Tämän takia leijuvan saippuakuplan pinnassa näkyy erivärisiä vyöhykkeitä. </p> <p> Pisteytys: <br> Vastauksesta käy ilmi, että tarkastellaan kalvon etu- ja takapinnasta heijastuneita säteitä (2 p.) ja näiden säteiden vahvistava tai heikentävä interferenssi saa aikaan ilmiön (2 p.). <br> On selitetty, että värit johtuvat kalvon paksuuden vaihtelusta (1 p.). </p> <p> Tyypillisiä virheitä: On puhuttu vain taittuneista säteistä tai dispersiosta tai on käsitelty säteiden heijastumista kalvon takapinnan sijaan kuplan takapinnasta. </p>\n<p class=\"hvp-sub\"><b>10.2</b></p>\nTarkastellaan vahvistavan interferenssin ehtoa valonsäteille, jotka ovat heijastuneet kalvon sisä- ja ulkopinnasta: <m>2d=(m+1/2)\\lambda/n</m>. Vahvistava interferenssi voi tapahtua vain kalvolla, jonka paksuus on vähintään <m>d = \\lambda/4 (m = 0)</m>. Näkyvän valon spektrissä violetilla valolla on lyhin aallonpituus (<m>\\sim 380</m> nm) ja punaisella pisin (<m>\\sim 740</m> nm). Kun haihtuminen ohentaa kalvoa, vahvistava interferenssi ei ole enää mahdollinen. Violetti väri haalistuu viimeisenä kalvon paksuuden alittaessa <m>\\lambda/4 = 95</m> nm. <br><br> <p> Pisteytys: On selitetty värien katoaminen yhdistämällä kalvon oheneminen interferenssiin (3 p.). </p>\n<p class=\"hvp-sub\"><b>10.3</b></p>\nSaippuakuplan pinnasta haihtuu vettä, mikä ohentaa kalvoa. Jossain vaiheessa kalvo ohenee niin paljon, että saippuaveden pintajännitys aiheuttaa repeämän ja kupla puhkeaa. Iso kupla on ohuempi kuin pieni. Siksi iso kupla saavuttaa kriittisen kalvon paksuuden nopeammin kuin pieni kupla ja puhkeaa pientä kuplaa nopeammin. Painon aiheuttama nesteen valuminen ohentaa kuplan yläosaa, muttei kokonaan selitä puhkeamista. <br><br> <p> Pisteytys: <br> On joko kerrottu haihtumisen ohentavan kalvoa tai selitetty kalvon ohenevan suhteellisesti enemmän kuplan yläpinnalla kuin alapinnalla painovoiman vaikutuksesta (2 p.). <br> On selitetty, että isossa kuplassa on ohuemmat seinämät kuin pienessä kuplassa (2 p.). </p>\n<p class=\"hvp-sub\"><b>10.4</b></p>\n<p> Olkoon kalvon paksuus <m>d</m>, <m>d\\ll r</m>, jossa <m>r</m> on kuplan säde. Kalvon massa on <m>m_{\\rm kalvo}=\\rho V=4\\pi \\rho r^2d</m>, jossa <m>\\rho</m> on saippuaveden tiheys. </p> <p> Näissä lämpötiloissa ja paineissa ilma käyttäytyy ideaalikaasun lailla: <m>pV=nRT</m>, jossa <m>V={4\\over 3}\\pi r^3</m> on kuplan tilavuus. Syrjäytetyn ilman ainemäärä on <M>n_{\\rm syrj}={{pV}\\over{RT_{\\rm ulko}}}.</M> </p> <p> Kuplan sisällä olevan kaasun ainemäärä on <M>n_{\\rm kupla}={{pV}\\over{RT_{\\rm kupla}}}.</M> </p> <p> Arkhimedeen lain mukaan syrjäytetyn ilman paino on sama kuin kuplan kokonaispaino. Saadaan siis ehto <M>(0{,}21M_{\\rm O_2}+0{,}79M_{\\rm N_2})n_{\\rm syrj}g=m_{\\rm kalvo}g+(0{,}21M_{\\rm O_2}+0{,}79M_{\\rm N_2})n_{\\rm kupla}g.</M> </p> <p> Ratkaistaan yhtälö <m>d</m>:n suhteen: <m>d={{pV}\\over{4\\pi r^2\\rho R}}(0{,}21M_{\\rm O_2}+0{,}79M_{\\rm N_2})\\left({1\\over{T_{\\rm ulko}}}-{1\\over{T_{\\rm kupla}}}\\right),</m> joka sievenee muotoon <M>d={{pr}\\over{3\\rho}R}\\left(0{,}21M_{\\rm O_2}+0{,}79M_{\\rm N_2}\\right)\\left({1\\over{T_{\\rm ulko}}}-{1\\over{T_{\\rm kupla}}}\\right).</M> Sijoitetaan lukuarvot <m>M_{\\rm O_2}=32{{,}}0</m> g/mol, <m>M_{\\rm N_2}=28{,}0</m> g/mol, <m>T_{\\rm ulko}=294{,}15</m> K, <m>T_{\\rm kupla}=299{,}15</m> K, <m>p=10^5</m> Pa, <m>R=8{,}3145 J/mol \\cdot K, \\rho=10^6 g/m^3</m> ja saadaan vastaukseksi <M>d=0{,}328488\\cdot 10^{-6}~{\\rm m}\\approx ~330\\ {\\rm nm}</M> </p> <p> Pisteytys: <br> On selitetty sanallisesti tai suureyhtälöiden avulla, että kuplan massa koostuu kuplan sisältämästä ilmasta sekä kalvon vedestä (2 p.) ja tätä massaa käyttämällä esitetty kuplan leijailemisehto nosteen ja painovoiman avulla (2 p.). <br> On sanallisesti mainittu ideaalikaasun tilanyhtälö ja käytetty sitä kuplan sisältämän ilman massan määrittämiseen (2 p.). <br> On annettu oikea lukuarvo kalvon paksuudelle yhdestä kolmeen merkitsevän numeron tarkkuudella (2 p.). </p> <p> Tyypillinen virhe: Ei ole huomioitu joko ilman tai veden massaa. </p>",
+   "text": "[10.1]\nKun auringonvalo osuu ulkopintaan, osa siitä heijastuu ja osa taittuu kalvon sisään. Kalvossa valo etenee, kunnes se saavuttaa sisäpinnan, josta osa valosta heijastuu takaisin. Ulkopinnasta heijastuneessa valossa on puolen aallonpituuden vaihesiirtymä. Ulko- ja sisäpinnasta heijastuneet valonsäteet interferoivat. Valonsäteiden interferenssi on vahvistava, mikäli ehto\n\n$$2d=(m+1/2)\\lambda/n$$\ntoteutuu. Yhtälössä $2d$ on interferoivien säteiden välinen matkaero, kokonaisluku $m=0,1,2,...$ , $\\lambda$ valon aallonpituus ja $n$ kalvon taitekerroin. Valo, jonka aallonpituus toteuttaa tämän ehdon, heijastuu vahvistavasti kuplasta, kun taas valo, jonka aallonpituus totetuttaa ehdon $2d=m\\lambda/n$ , $m=1,2,...$ , heijastuu vaimentavasti eikä näytä heijastuvan pinnasta.\nKoska aallon kalvossa kulkema matka riippuu kalvon paksuudesta ja kulmasta, jossa valo osuu saippuakuplaan, eri väriset aallot heijastuvat joko toisiaan vahvistaen tai vaimentaen eri kohdista kuplaa. Tämän takia leijuvan saippuakuplan pinnassa näkyy erivärisiä vyöhykkeitä.\nPisteytys:\nVastauksesta käy ilmi, että tarkastellaan kalvon etu- ja takapinnasta heijastuneita säteitä (2 p.) ja näiden säteiden vahvistava tai heikentävä interferenssi saa aikaan ilmiön (2 p.).\nOn selitetty, että värit johtuvat kalvon paksuuden vaihtelusta (1 p.).\nTyypillisiä virheitä: On puhuttu vain taittuneista säteistä tai dispersiosta tai on käsitelty säteiden heijastumista kalvon takapinnan sijaan kuplan takapinnasta.\n\n[10.2]\nTarkastellaan vahvistavan interferenssin ehtoa valonsäteille, jotka ovat heijastuneet kalvon sisä- ja ulkopinnasta: $2d=(m+1/2)\\lambda/n$ . Vahvistava interferenssi voi tapahtua vain kalvolla, jonka paksuus on vähintään $d = \\lambda/4 (m = 0)$ . Näkyvän valon spektrissä violetilla valolla on lyhin aallonpituus ( $\\sim 380$ nm) ja punaisella pisin ( $\\sim 740$ nm). Kun haihtuminen ohentaa kalvoa, vahvistava interferenssi ei ole enää mahdollinen. Violetti väri haalistuu viimeisenä kalvon paksuuden alittaessa $\\lambda/4 = 95$ nm.\n\nPisteytys: On selitetty värien katoaminen yhdistämällä kalvon oheneminen interferenssiin (3 p.).\n\n[10.3]\nSaippuakuplan pinnasta haihtuu vettä, mikä ohentaa kalvoa. Jossain vaiheessa kalvo ohenee niin paljon, että saippuaveden pintajännitys aiheuttaa repeämän ja kupla puhkeaa. Iso kupla on ohuempi kuin pieni. Siksi iso kupla saavuttaa kriittisen kalvon paksuuden nopeammin kuin pieni kupla ja puhkeaa pientä kuplaa nopeammin. Painon aiheuttama nesteen valuminen ohentaa kuplan yläosaa, muttei kokonaan selitä puhkeamista.\n\nPisteytys:\nOn joko kerrottu haihtumisen ohentavan kalvoa tai selitetty kalvon ohenevan suhteellisesti enemmän kuplan yläpinnalla kuin alapinnalla painovoiman vaikutuksesta (2 p.).\nOn selitetty, että isossa kuplassa on ohuemmat seinämät kuin pienessä kuplassa (2 p.).\n\n[10.4]\nOlkoon kalvon paksuus $d$ , $d\\ll r$ , jossa $r$ on kuplan säde. Kalvon massa on $m_{\\rm kalvo}=\\rho V=4\\pi \\rho r^2d$ , jossa $\\rho$ on saippuaveden tiheys.\nNäissä lämpötiloissa ja paineissa ilma käyttäytyy ideaalikaasun lailla: $pV=nRT$ , jossa $V={4\\over 3}\\pi r^3$ on kuplan tilavuus. Syrjäytetyn ilman ainemäärä on\n$$n_{\\rm syrj}={{pV}\\over{RT_{\\rm ulko}}}.$$\n\nKuplan sisällä olevan kaasun ainemäärä on\n$$n_{\\rm kupla}={{pV}\\over{RT_{\\rm kupla}}}.$$\n\nArkhimedeen lain mukaan syrjäytetyn ilman paino on sama kuin kuplan kokonaispaino. Saadaan siis ehto\n$$(0{,}21M_{\\rm O_2}+0{,}79M_{\\rm N_2})n_{\\rm syrj}g=m_{\\rm kalvo}g+(0{,}21M_{\\rm O_2}+0{,}79M_{\\rm N_2})n_{\\rm kupla}g.$$\n\nRatkaistaan yhtälö $d$ :n suhteen: $d={{pV}\\over{4\\pi r^2\\rho R}}(0{,}21M_{\\rm O_2}+0{,}79M_{\\rm N_2})\\left({1\\over{T_{\\rm ulko}}}-{1\\over{T_{\\rm kupla}}}\\right),$ joka sievenee muotoon\n$$d={{pr}\\over{3\\rho}R}\\left(0{,}21M_{\\rm O_2}+0{,}79M_{\\rm N_2}\\right)\\left({1\\over{T_{\\rm ulko}}}-{1\\over{T_{\\rm kupla}}}\\right).$$\nSijoitetaan lukuarvot $M_{\\rm O_2}=32{{,}}0$ g/mol, $M_{\\rm N_2}=28{,}0$ g/mol, $T_{\\rm ulko}=294{,}15$ K, $T_{\\rm kupla}=299{,}15$ K, $p=10^5$ Pa, $R=8{,}3145 J/mol \\cdot K, \\rho=10^6 g/m^3$ ja saadaan vastaukseksi\n$$d=0{,}328488\\cdot 10^{-6}~{\\rm m}\\approx ~330\\ {\\rm nm}$$\n\nPisteytys:\nOn selitetty sanallisesti tai suureyhtälöiden avulla, että kuplan massa koostuu kuplan sisältämästä ilmasta sekä kalvon vedestä (2 p.) ja tätä massaa käyttämällä esitetty kuplan leijailemisehto nosteen ja painovoiman avulla (2 p.).\nOn sanallisesti mainittu ideaalikaasun tilanyhtälö ja käytetty sitä kuplan sisältämän ilman massan määrittämiseen (2 p.).\nOn annettu oikea lukuarvo kalvon paksuudelle yhdestä kolmeen merkitsevän numeron tarkkuudella (2 p.).\nTyypillinen virhe: Ei ole huomioitu joko ilman tai veden massaa."
+  },
+  "11": {
+   "html": "<p class=\"hvp-sub\"><b>11.1</b></p>\nJuomat ovat erilaisissa astioissa. Metallinen tölkki johtaa paremmin lämpöä kuin lasipullo, joten tölkissä olevasta juomasta siirtyy jääkaappiin nopeammin energiaa kuin lasipullossa olevasta. Muovinen kolapullo johtaa lämpöä lasipulloakin huonommin. Kolapullon sisältämä vesimäärä on myös suurempi kuin muiden astioiden, ja sen pinta-ala suhteessa tilavuuteen on pienempi. Siksi se jäähtyy hitaammin. <br><br> <p> Pisteytys: <br> Vastauksessa on vertailtu metallin ja muovin tai metallin ja lasin lämmönjohtavuuksia oikein (2 p.) ja selitetty, miten nesteen suurempi määrä vaikuttaa jäähtymiseen (2 p.). <br> Mikäli vastaus sisältää karkeita fysikaalisia virheitä, vähennetään 1 piste. </p> <p> Tyypillinen virhe: selitetty jäähtymistä pakkausten ominaislämpökapasiteetilla. </p>\n<p class=\"hvp-sub\"><b>11.2</b></p>\nJuomat jäähtyvät, koska märästä kääreestä haihtuu vettä. Veden höyrystymislämpö on huomattavan suuri. Höyrystymiseen tarvittava energia tulee suureksi osaksi juomasta. Höyrystymistä tapahtuu enemmän lämpimällä parvekkeella kuin jääkaapissa, koska lämpimän ilman suhteellinen kosteus on pienempi kuin kylmän ja myös koska siellä ilmavirtaukset tehostavat höyrystymistä. <br><br> <p> Pisteytys: <br> Vastauksessa on tunnistettu veden haihtumisen vaatima energia (2 p.) ja selitetty suhteellisen ilmankosteuden tai ilman vaihtumisen merkitys haihtumiselle (2 p.). </p> <p> Tyypillinen virhe: selitetty eroja haihtumisessa pelkästään lämpötilan perusteella. </p>\n<p class=\"hvp-sub\"><b>11.3</b></p>\nVesi johtaa lämpöä paremmin kuin ilma. Jääkylvyssä juomat viilenevät tehokkaasti, sillä ne ovat jatkuvasti kosketuksissa veteen, jonka lämpötila on 0 °C, kun kylvyssä on sekä vettä että jäätä. Erityisen nopeasti juomat viilenevät, kun veteen lisätään suolaa, koska suola laskee jään sulamispistettä. Sulamispisteen alenemisen vuoksi jäätä sulaa, jään sulaessa sitoutuu energiaa ja jääkylvyn lämpötila laskee. Siten lämpötilaero juoman ja ympäröivän veden välillä kasvaa ja energiaa siirtyy juomasta veteen nopeammin. <br><br> <p> Pisteytys: <br> Vastauksessa on vertailtu ilman ja veden tai jään lämmönjohtavuuksia oikein (2 p.) ja kerrottu suolan lisäämisen laskevan jään sulamispistettä. (2 p.). </p> <p> Tyypillinen virhe: esitetty, että suolan lisääminen suurentaa veden lämmönjohtavuutta. </p>\n<p class=\"hvp-sub\"><b>11.4</b></p>\n<p> Oletetaan, että jäähdytettävä juoma vastaa ominaisuuksiltaan puhdasta vettä. Veden höyrystymislämpö on <m>r = 2\\,260 \\mbox{ kJ/kg}</m> ja ominaislämpökapasiteetti <m>c = 4{,}19 \\mbox{ kJ/kg K}</m>. Moolimassa on <m>M = 18{,}015\\cdot 10^{-3} \\mbox{ kg/mol}</m>. Tarjoilulämpötila <m>T = 282{,}15 \\mbox{ K}</m> ja lämpötilan muutos <m>\\Delta T = 16 \\mbox{ K}</m>. Kylläisen vesihöyryn paine riippuu lämpötilasta, ja tarjoilulämpötilassa se on 1,1477 kPa. Paine on niin pieni, että voidaan olettaa vesihöyryn käyttäytyvän ideaalikaasun tavoin. </p> <p> Höyrystyessään vesi luovuttaa saman verran energiaa höyrylle kuin se menettää jäähtyessään: </p> <M>Q = cm\\Delta T = rm_2.</M> <p> Höyrystynyt vesimassa on niin pieni, ettei nesteen massan muutosta tarvitse huomioida. Yllä <m>m=1\\mbox{ kg}</m> on nestemäisen veden massa ja <m>m_2</m> höyrystyneen veden massa. Ideaalikaasun tilanyhtälöstä saadaan </p> <M>m_2 = \\frac{pVM}{RT},</M> <p> jossa tilavuus <m>V=Ah</m>. </p> <p> Ratkaistaan yhtälö: </p> <M>h = \\frac{cm(\\Delta T)RT}{ArpM} = 298 \\mbox{ m} \\approx 300 \\mbox{ m}.</M> <p> Pisteytys: <br> Vastauksessa on annettu energiatasapainon yhtälö nesteen jäähtymisen aikana luovuttamalle lämmölle ja höyrystymisen sitomalle lämmölle (2 p.) sekä kylläisen vesihöyryn paine tai tiheys taulukkotietona (2 p.). <br> Höyrystyneen nesteen tiheyttä ja tilavuutta tai ideaalikaasun tilanyhtälöä on käytetty höyrystyneen nesteen massan määrittämiseen (2 p.). <br> On annettu oikea vastaus 2-3 merkitsevän numeron tarkkuudella (2 p.). </p> <p> Tyypillinen virhe: On laskettu työ, joka tehdään isobaarisessa laajenemisessa. </p>",
+   "text": "[11.1]\nJuomat ovat erilaisissa astioissa. Metallinen tölkki johtaa paremmin lämpöä kuin lasipullo, joten tölkissä olevasta juomasta siirtyy jääkaappiin nopeammin energiaa kuin lasipullossa olevasta. Muovinen kolapullo johtaa lämpöä lasipulloakin huonommin. Kolapullon sisältämä vesimäärä on myös suurempi kuin muiden astioiden, ja sen pinta-ala suhteessa tilavuuteen on pienempi. Siksi se jäähtyy hitaammin.\n\nPisteytys:\nVastauksessa on vertailtu metallin ja muovin tai metallin ja lasin lämmönjohtavuuksia oikein (2 p.) ja selitetty, miten nesteen suurempi määrä vaikuttaa jäähtymiseen (2 p.).\nMikäli vastaus sisältää karkeita fysikaalisia virheitä, vähennetään 1 piste.\nTyypillinen virhe: selitetty jäähtymistä pakkausten ominaislämpökapasiteetilla.\n\n[11.2]\nJuomat jäähtyvät, koska märästä kääreestä haihtuu vettä. Veden höyrystymislämpö on huomattavan suuri. Höyrystymiseen tarvittava energia tulee suureksi osaksi juomasta. Höyrystymistä tapahtuu enemmän lämpimällä parvekkeella kuin jääkaapissa, koska lämpimän ilman suhteellinen kosteus on pienempi kuin kylmän ja myös koska siellä ilmavirtaukset tehostavat höyrystymistä.\n\nPisteytys:\nVastauksessa on tunnistettu veden haihtumisen vaatima energia (2 p.) ja selitetty suhteellisen ilmankosteuden tai ilman vaihtumisen merkitys haihtumiselle (2 p.).\nTyypillinen virhe: selitetty eroja haihtumisessa pelkästään lämpötilan perusteella.\n\n[11.3]\nVesi johtaa lämpöä paremmin kuin ilma. Jääkylvyssä juomat viilenevät tehokkaasti, sillä ne ovat jatkuvasti kosketuksissa veteen, jonka lämpötila on 0 °C, kun kylvyssä on sekä vettä että jäätä. Erityisen nopeasti juomat viilenevät, kun veteen lisätään suolaa, koska suola laskee jään sulamispistettä. Sulamispisteen alenemisen vuoksi jäätä sulaa, jään sulaessa sitoutuu energiaa ja jääkylvyn lämpötila laskee. Siten lämpötilaero juoman ja ympäröivän veden välillä kasvaa ja energiaa siirtyy juomasta veteen nopeammin.\n\nPisteytys:\nVastauksessa on vertailtu ilman ja veden tai jään lämmönjohtavuuksia oikein (2 p.) ja kerrottu suolan lisäämisen laskevan jään sulamispistettä. (2 p.).\nTyypillinen virhe: esitetty, että suolan lisääminen suurentaa veden lämmönjohtavuutta.\n\n[11.4]\nOletetaan, että jäähdytettävä juoma vastaa ominaisuuksiltaan puhdasta vettä. Veden höyrystymislämpö on $r = 2\\,260 \\mbox{ kJ/kg}$ ja ominaislämpökapasiteetti $c = 4{,}19 \\mbox{ kJ/kg K}$ . Moolimassa on $M = 18{,}015\\cdot 10^{-3} \\mbox{ kg/mol}$ . Tarjoilulämpötila $T = 282{,}15 \\mbox{ K}$ ja lämpötilan muutos $\\Delta T = 16 \\mbox{ K}$ . Kylläisen vesihöyryn paine riippuu lämpötilasta, ja tarjoilulämpötilassa se on 1,1477 kPa. Paine on niin pieni, että voidaan olettaa vesihöyryn käyttäytyvän ideaalikaasun tavoin.\nHöyrystyessään vesi luovuttaa saman verran energiaa höyrylle kuin se menettää jäähtyessään:\n\n$$Q = cm\\Delta T = rm_2.$$\nHöyrystynyt vesimassa on niin pieni, ettei nesteen massan muutosta tarvitse huomioida. Yllä $m=1\\mbox{ kg}$ on nestemäisen veden massa ja $m_2$ höyrystyneen veden massa. Ideaalikaasun tilanyhtälöstä saadaan\n\n$$m_2 = \\frac{pVM}{RT},$$\njossa tilavuus $V=Ah$ .\nRatkaistaan yhtälö:\n\n$$h = \\frac{cm(\\Delta T)RT}{ArpM} = 298 \\mbox{ m} \\approx 300 \\mbox{ m}.$$\nPisteytys:\nVastauksessa on annettu energiatasapainon yhtälö nesteen jäähtymisen aikana luovuttamalle lämmölle ja höyrystymisen sitomalle lämmölle (2 p.) sekä kylläisen vesihöyryn paine tai tiheys taulukkotietona (2 p.).\nHöyrystyneen nesteen tiheyttä ja tilavuutta tai ideaalikaasun tilanyhtälöä on käytetty höyrystyneen nesteen massan määrittämiseen (2 p.).\nOn annettu oikea vastaus 2-3 merkitsevän numeron tarkkuudella (2 p.).\nTyypillinen virhe: On laskettu työ, joka tehdään isobaarisessa laajenemisessa."
+  }
+ }
+}

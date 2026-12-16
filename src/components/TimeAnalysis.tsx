@@ -6,10 +6,10 @@ import { attemptScore, type Db } from "../store";
 import { TOPICS } from "../topics";
 import { pct } from "../lib/format";
 
-/** A 6-hour exam with 10 answers leaves 36 minutes per question. */
+/** 6 hours for 120 points: a 12-point maths question gets 36 minutes, a 15-point physics one 45. */
 /** Answers finished in under a minute (pasted, or opened and submitted blank) say nothing about pace. */
 const MIN_SEC = 60;
-const BUDGET_MIN = 36;
+const MIN_PER_POINT = 3;
 
 type Pt = {
   id: string;
@@ -26,6 +26,8 @@ type Pt = {
 export default function TimeAnalysis({ index, db }: { index: Index; db: Db }) {
   const { t, lang } = useT();
   const navigate = useNavigate();
+  const physics = index.exams[0]?.subject === "fy";
+  const budget = MIN_PER_POINT * (physics ? 15 : 12);
   const [hover, setHover] = useState<Pt | null>(null);
 
   const qById = useMemo(
@@ -45,7 +47,7 @@ export default function TimeAnalysis({ index, db }: { index: Index; db: Db }) {
             x: a.durationSec / 60,
             y: s / a.maxPoints,
             mock: a.mode === "mock",
-            label: `${q.examId.replace("-kevat", " K").replace("-syksy", " S")} · ${q.number}. ${q.title}`,
+            label: `${q.examId.replace("fy-", "").replace("-kevat", " K").replace("-syksy", " S")} · ${q.number}. ${q.title}`,
             to: `/practice/${q.examId}/${q.number}`,
             score: s,
             max: a.maxPoints,
@@ -81,6 +83,7 @@ export default function TimeAnalysis({ index, db }: { index: Index; db: Db }) {
           topic: tp,
           n: r.n,
           avgMin: r.min / r.n,
+          slow: r.min > r.max * MIN_PER_POINT,
           rate: r.score / r.max,
           per10: (r.score / r.min) * 10,
         };
@@ -122,7 +125,7 @@ export default function TimeAnalysis({ index, db }: { index: Index; db: Db }) {
           <svg width="16" height="12" aria-hidden>
             <line x1="0" x2="16" y1="6" y2="6" className="budget-line" />
           </svg>{" "}
-          {t("timeBudget", { n: BUDGET_MIN })}
+          {t(physics ? "timeBudgetFy" : "timeBudget", { n: budget })}
         </span>
       </div>
       <div className="chart-wrap">
@@ -168,8 +171,8 @@ export default function TimeAnalysis({ index, db }: { index: Index; db: Db }) {
               {t("minutes")}
             </text>
             <line
-              x1={sx(BUDGET_MIN)}
-              x2={sx(BUDGET_MIN)}
+              x1={sx(budget)}
+              x2={sx(budget)}
               y1={m.t}
               y2={H - m.b}
               className="budget-line"
@@ -240,7 +243,7 @@ export default function TimeAnalysis({ index, db }: { index: Index; db: Db }) {
                 <tr key={r.topic.id}>
                   <td>{r.topic.name[lang]}</td>
                   <td className="num">{r.n}</td>
-                  <td className={`num ${r.avgMin > BUDGET_MIN ? "warn" : ""}`}>
+                  <td className={`num ${r.slow ? "warn" : ""}`}>
                     {Math.round(r.avgMin)} min
                   </td>
                   <td className="num">{pct(r.rate)}</td>

@@ -1,0 +1,19 @@
+// The subjects of the site and where their exam notes live.
+// Maths ids have no prefix ("2026-kevat"): every stored record of the site uses them.
+export const SUBJECTS = {
+  ma: {
+    src: 'C:/notes/Matematiikka/YO-kokeet',
+    prefix: '',
+    viewerCode: /(\d{4}-\d{2}-\d{2}_M_fi)/,
+    // Yle's copy first; YTL's server only when Yle's has no grading instructions
+    ytlFirst: false,
+  },
+  fy: {
+    src: 'C:/notes/Fysiikka/YO-kokeet',
+    prefix: 'fy-',
+    viewerCode: /(\d{4}-\d{2}-\d{2}_FY_fi)/,
+    // YTL's server has the final instructions, Yle's copy the preliminary ones
+    ytlFirst: true,
+  },
+}
+export const SEASON_ID = { Kevät: 'kevat', Syksy: 'syksy' }

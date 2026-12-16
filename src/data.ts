@@ -12,6 +12,7 @@ export type QuestionMeta = {
 }
 export type ExamMeta = {
   id: string
+  subject: 'ma' | 'fy'
   year: number
   season: 'kevat' | 'syksy'
   label: string
@@ -34,6 +35,8 @@ export type Question = {
   topics: string[]
   html: string
   md: string
+  /** one per choice group ([data-choice] in html), in document order; points of each option by the official key */
+  choices?: { n: string; points: number[] | null }[]
   /** official grading instructions; html is null when only PDF text exists */
   hvp: { html: string | null; text: string } | null
 }
@@ -45,6 +48,7 @@ export type HvpInfo = {
 }
 export type Exam = {
   id: string
+  subject: 'ma' | 'fy'
   year: number
   season: 'kevat' | 'syksy'
   label: string

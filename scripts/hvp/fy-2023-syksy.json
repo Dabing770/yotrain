@@ -1,0 +1,464 @@
+{
+ "examId": "fy-2023-syksy",
+ "kind": "xml",
+ "from": "https://yle.fi/plus/abitreenit/2023/syksy/fysiikka_fi/main-bundle.js",
+ "general": {
+  "html": "<p>Alustavat hyvän vastauksen piirteet 13.9.2023</p> <p>Alustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.</p> <p> Fysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti. </p> <p> Hyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi. </p> <p> Matemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö. </p>",
+  "text": "Alustavat hyvän vastauksen piirteet 13.9.2023\nAlustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.\nFysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti.\nHyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi.\nMatemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö."
+ },
+ "questions": {
+  "1": {
+   "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b>Fuusiossa yhdistyy kaksi kevyttä ydintä, ja fissiossa hajoaa yksi raskas ydin.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b>naulan lämmönjohtavuus on suurempi kuin lauteen.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b>on nolla.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b><m>\\tfrac{1}{4}R.</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5</b></p>\n<p>Oikea vaihtoehto: <b>Keskinopeutesi koko matkalla oli <m>\\tfrac{4}{3}v</m>.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6</b></p>\n<p>Oikea vaihtoehto: <b>laskee.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7</b></p>\n<p>Oikea vaihtoehto: <b>on negatiivinen.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.8</b></p>\n<p>Oikea vaihtoehto: <b>ei maapallolla esiintyisi vuodenaikoja.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.9</b></p>\n<p>Oikea vaihtoehto: <b>pariston sähköinen kokonaisvaraus ei muutu.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.10</b></p>\n<p>Oikea vaihtoehto: <b>liikahtaa putken suhteen ylöspäin.</b> <span class=\"pts\">(2 p.)</span></p>",
+   "text": "[1.1]\nOikea vaihtoehto: Fuusiossa yhdistyy kaksi kevyttä ydintä, ja fissiossa hajoaa yksi raskas ydin. (2 p.)\n\n[1.2]\nOikea vaihtoehto: naulan lämmönjohtavuus on suurempi kuin lauteen. (2 p.)\n\n[1.3]\nOikea vaihtoehto: on nolla. (2 p.)\n\n[1.4]\nOikea vaihtoehto: $\\tfrac{1}{4}R.$ (2 p.)\n\n[1.5]\nOikea vaihtoehto: Keskinopeutesi koko matkalla oli $\\tfrac{4}{3}v$ . (2 p.)\n\n[1.6]\nOikea vaihtoehto: laskee. (2 p.)\n\n[1.7]\nOikea vaihtoehto: on negatiivinen. (2 p.)\n\n[1.8]\nOikea vaihtoehto: ei maapallolla esiintyisi vuodenaikoja. (2 p.)\n\n[1.9]\nOikea vaihtoehto: pariston sähköinen kokonaisvaraus ei muutu. (2 p.)\n\n[1.10]\nOikea vaihtoehto: liikahtaa putken suhteen ylöspäin. (2 p.)",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "Fuusiossa yhdistyy kaksi kevyttä ydintä, ja fissiossa yhdistyy kaksi raskasta ydintä.",
+       "score": 0
+      },
+      {
+       "text": "Fuusiossa hajoaa yksi raskas ydin, ja fissiossa yhdistyy kaksi kevyttä ydintä.",
+       "score": 0
+      },
+      {
+       "text": "Fuusiossa hajoaa yksi kevyt ydin, ja fissiossa hajoaa yksi raskas ydin.",
+       "score": 0
+      },
+      {
+       "text": "Fuusiossa yhdistyy kaksi kevyttä ydintä, ja fissiossa hajoaa yksi raskas ydin.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "naulan lämpökapasiteetti on suurempi kuin lauteen.",
+       "score": 0
+      },
+      {
+       "text": "naulan lämmönjohtavuus on suurempi kuin lauteen.",
+       "score": 2
+      },
+      {
+       "text": "naula koskettaa lauteeseen verrattuna paljon pienempää pinta-alaa ihollasi.",
+       "score": 0
+      },
+      {
+       "text": "naula on kuumempi kuin laude.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "osoittaa alaspäin.",
+       "score": 0
+      },
+      {
+       "text": "on nolla.",
+       "score": 2
+      },
+      {
+       "text": "osoittaa ylöspäin.",
+       "score": 0
+      },
+      {
+       "text": "osoittaa eteenpäin.",
+       "score": 0
+      },
+      {
+       "text": "osoittaa taaksepäin.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "$\\tfrac{1}{4}R.$",
+       "score": 2
+      },
+      {
+       "text": "$4R.$",
+       "score": 0
+      },
+      {
+       "text": "$2R.$",
+       "score": 0
+      },
+      {
+       "text": "$\\tfrac{1}{2}R.$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.5",
+     "options": [
+      {
+       "text": "Keskinopeutesi koko matkalla oli $3v$ .",
+       "score": 0
+      },
+      {
+       "text": "Keskinopeutesi koko matkalla oli $\\tfrac{3}{2}v$ .",
+       "score": 0
+      },
+      {
+       "text": "Keskinopeutesi koko matkalla oli $\\tfrac{4}{3}v$ .",
+       "score": 2
+      },
+      {
+       "text": "Keskinopeutta ei voi määrittää, koska matkan pituutta ei ole annettu tarkasti.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.6",
+     "options": [
+      {
+       "text": "voi nousta tai laskea riippuen veneen koosta.",
+       "score": 0
+      },
+      {
+       "text": "nousee.",
+       "score": 0
+      },
+      {
+       "text": "laskee.",
+       "score": 2
+      },
+      {
+       "text": "ei muutu.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.7",
+     "options": [
+      {
+       "text": "voi annettujen tietojen perusteella olla joko positiivinen tai negatiivinen.",
+       "score": 0
+      },
+      {
+       "text": "on nolla.",
+       "score": 0
+      },
+      {
+       "text": "on negatiivinen.",
+       "score": 2
+      },
+      {
+       "text": "on positiivinen.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.8",
+     "options": [
+      {
+       "text": "ei maapallolla esiintyisi vuorovesi-ilmiötä.",
+       "score": 0
+      },
+      {
+       "text": "olisi vuorokauden pituus puolen vuoden mittainen.",
+       "score": 0
+      },
+      {
+       "text": "olisi ilmasto kaikkialla maapallolla samanlainen.",
+       "score": 0
+      },
+      {
+       "text": "ei maapallolla esiintyisi vuodenaikoja.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.9",
+     "options": [
+      {
+       "text": "pariston sähköinen kokonaisvaraus ei muutu.",
+       "score": 2
+      },
+      {
+       "text": "paristossa olevien varauksenkuljettajien lukumäärä pienenee, koska lamppu säteilee energiaa.",
+       "score": 0
+      },
+      {
+       "text": "paristo alkaa tuottaa varauksenkuljettajia.",
+       "score": 0
+      },
+      {
+       "text": "paristosta varastoituu varauksenkuljettajia lamppuun.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.10",
+     "options": [
+      {
+       "text": "ei voi liikahtaa putken suhteen ollenkaan, koska nuija ei osu harjaan.",
+       "score": 0
+      },
+      {
+       "text": "liikahtaa putken suhteen joko ylöspäin tai alaspäin.",
+       "score": 0
+      },
+      {
+       "text": "liikahtaa putken suhteen ylöspäin.",
+       "score": 2
+      },
+      {
+       "text": "liikahtaa putken suhteen alaspäin.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "html": "<p class=\"hvp-sub\"><b>2.1</b></p>\n<p> Vuorokaudessa virranneen veden määrä saadaan kertomalla keskivirtaama vuorokauden sekuntien lukumäärällä. Tulos esitetään vuoden alusta lasketun päivän numeron funktiona: </p> [kuva]\n<p class=\"hvp-sub\"><b>2.2</b></p>\n<p> Graafisella integroinnilla tai laskemalla päivittäiset virtaamat yhteen saadaan kuukausivirtaamiksi: </p> <table><thead><tr><td> Kuukausi </td><td> Virtaama (kuutiometriä) </td></tr></thead><tbody><tr><td> Helmikuu </td><td> 772692480 </td></tr><tr><td> Maaliskuu </td><td> 804322656 </td></tr><tr><td> Huhtikuu </td><td> 867906144 </td></tr><tr><td> Toukokuu </td><td> 1606818816 </td></tr><tr><td> Kesäkuu </td><td> 939117888 </td></tr><tr><td> Heinäkuu </td><td> 749441376 </td></tr></tbody></table> <p> Taulukosta nähdään, että suurin kuukausivirtaama oli toukokuussa, noin 1,6 ⋅ 10<sup>9</sup> kuutiometriä. </p>\n<p class=\"hvp-sub\"><b>2.3</b></p>\n<p> Voimalaitoksen sähköenergian tuotanto ei voi olla suurempi kuin virtaavan veden potentiaalienergian muutos. Maaliskuun 13. päivänä veden virtaama oli 30 087 072 kuutiometriä, ja vastaava potentiaalienergian muutos on </p> <m>\\Delta E_p=mg\\Delta h =\\rho Vg\\Delta h=1000\\,\\frac{\\rm kg}{{\\rm m}^3}\\cdot 30087072\\,{\\rm m}^3 \\cdot 9,81\\frac{\\rm m}{{\\rm s}^2}\\cdot 26\\,{\\rm m}=7674008584320\\,{\\rm J}\\approx 7,7\\,{\\rm TJ}.</m>",
+   "text": "[2.1]\nVuorokaudessa virranneen veden määrä saadaan kertomalla keskivirtaama vuorokauden sekuntien lukumäärällä. Tulos esitetään vuoden alusta lasketun päivän numeron funktiona:\n[kuva]\n\n[2.2]\nGraafisella integroinnilla tai laskemalla päivittäiset virtaamat yhteen saadaan kuukausivirtaamiksi:\nKuukausi | Virtaama (kuutiometriä)\nHelmikuu | 772692480\nMaaliskuu | 804322656\nHuhtikuu | 867906144\nToukokuu | 1606818816\nKesäkuu | 939117888\nHeinäkuu | 749441376\n\nTaulukosta nähdään, että suurin kuukausivirtaama oli toukokuussa, noin 1,6 ⋅ 109 kuutiometriä.\n\n[2.3]\nVoimalaitoksen sähköenergian tuotanto ei voi olla suurempi kuin virtaavan veden potentiaalienergian muutos. Maaliskuun 13. päivänä veden virtaama oli 30 087 072 kuutiometriä, ja vastaava potentiaalienergian muutos on\n$\\Delta E_p=mg\\Delta h =\\rho Vg\\Delta h=1000\\,\\frac{\\rm kg}{{\\rm m}^3}\\cdot 30087072\\,{\\rm m}^3 \\cdot 9,81\\frac{\\rm m}{{\\rm s}^2}\\cdot 26\\,{\\rm m}=7674008584320\\,{\\rm J}\\approx 7,7\\,{\\rm TJ}.$"
+  },
+  "3": {
+   "html": "<p> Mittarin lukeman asetuttua jää ja vesi ovat tasapainossa keskenään, joten sillä hetkellä lämpötila on <i>T</i> = 0 ℃ </p> <p> (3 p.) </p> <p> Jääpalan pudottamisen jälkeen jää alkaa lämmetä ja vesi alkaa jäähtyä. Sovelletaan jään lämpenemiseen ja veden jäähtymiseen yhtälöä <m>Q=cm\\Delta T.</m> Lopussa <m>T=0\\,^\\circ{\\rm C}</m>, joten jäälle <m>\\Delta T_j=+18\\,{\\rm K}</m> ja vedelle <m>\\Delta T_v=-1,0\\,{\\rm K}.</m> </p> <p> Jään lämpeneminen nolla-asteiseksi: siirtyvä lämpö jään kannalta katsoen on <m>Q_j=c_jm_j\\Delta T_j\\approx (2090\\,{\\rm J/kg\\,K})\\cdot 0,05\\,{\\rm kg}\\cdot 18\\,{\\rm K}=1881\\,{\\rm J}.</m> Veden jäähtyminen nolla-asteiseksi: siirtyvä lämpö veden kannalta katsoen on <m>Q_v=c_vm_v\\Delta T_v\\approx (4182\\,{\\rm J/kg\\,K})\\cdot 0,40\\,{\\rm kg}\\cdot (-1.0\\,{\\rm K})=-1673\\,{\\rm J}.</m> </p> <p> (4 p.) </p> <p> Koska järjestelmä on eristetty, pitää kaikkien lämpöjen summautua nollaksi (kokonaisenergia säilyy). Huomaamme, että <m>Q_j+Q_v&gt;0.</m> </p> <p> Tarvitaan siis olomuodon muutos, johon liittyy lämpö <m>Q_m</m> siten, että <m>Q_j+Q_v+Q_m=0,</m> joten <m>Q_m=-Q_j-Q_v\\approx -1881\\,{\\rm J}+1673\\,{\\rm J}=-208\\,{\\rm J}.</m> <br> <m>Q_m</m> on negatiivinen, joten osan vedestä pitää jäätyä. Jäätyessään se luovuttaa lämpömäärän <m>Q=-Q_m\\approx 208\\,{\\rm J}.</m> Lasketaan jäätyvän veden massa, joka olkoon <m>m.</m> </p> <p> <m>Q=sm,</m> joten <m>m=Q/s\\approx 208\\,{\\rm J}/(334\\,{\\rm J/g})\\approx0,623\\,{\\rm g}.</m> </p> <p> Jääpalan massan muutos on siis <m>m\\approx 0,62\\,{\\rm g}.</m> </p> <p> (8 p.) </p> <p> Vain pieni osa vedestä jäätyy, joten lopussa astiassa todellakin on sekä vettä että jäätä. </p>",
+   "text": "Mittarin lukeman asetuttua jää ja vesi ovat tasapainossa keskenään, joten sillä hetkellä lämpötila on T = 0 ℃\n(3 p.)\nJääpalan pudottamisen jälkeen jää alkaa lämmetä ja vesi alkaa jäähtyä. Sovelletaan jään lämpenemiseen ja veden jäähtymiseen yhtälöä $Q=cm\\Delta T.$ Lopussa $T=0\\,^\\circ{\\rm C}$ , joten jäälle $\\Delta T_j=+18\\,{\\rm K}$ ja vedelle $\\Delta T_v=-1,0\\,{\\rm K}.$\nJään lämpeneminen nolla-asteiseksi: siirtyvä lämpö jään kannalta katsoen on $Q_j=c_jm_j\\Delta T_j\\approx (2090\\,{\\rm J/kg\\,K})\\cdot 0,05\\,{\\rm kg}\\cdot 18\\,{\\rm K}=1881\\,{\\rm J}.$ Veden jäähtyminen nolla-asteiseksi: siirtyvä lämpö veden kannalta katsoen on $Q_v=c_vm_v\\Delta T_v\\approx (4182\\,{\\rm J/kg\\,K})\\cdot 0,40\\,{\\rm kg}\\cdot (-1.0\\,{\\rm K})=-1673\\,{\\rm J}.$\n(4 p.)\nKoska järjestelmä on eristetty, pitää kaikkien lämpöjen summautua nollaksi (kokonaisenergia säilyy). Huomaamme, että $Q_j+Q_v>0.$\nTarvitaan siis olomuodon muutos, johon liittyy lämpö $Q_m$ siten, että $Q_j+Q_v+Q_m=0,$ joten $Q_m=-Q_j-Q_v\\approx -1881\\,{\\rm J}+1673\\,{\\rm J}=-208\\,{\\rm J}.$\n$Q_m$ on negatiivinen, joten osan vedestä pitää jäätyä. Jäätyessään se luovuttaa lämpömäärän $Q=-Q_m\\approx 208\\,{\\rm J}.$ Lasketaan jäätyvän veden massa, joka olkoon $m.$\n$Q=sm,$ joten $m=Q/s\\approx 208\\,{\\rm J}/(334\\,{\\rm J/g})\\approx0,623\\,{\\rm g}.$\nJääpalan massan muutos on siis $m\\approx 0,62\\,{\\rm g}.$\n(8 p.)\nVain pieni osa vedestä jäätyy, joten lopussa astiassa todellakin on sekä vettä että jäätä."
+  },
+  "4": {
+   "html": "<p class=\"hvp-sub\"><b>4.1</b></p>\n<p>Oikea vaihtoehto: <b><m>V_A=V_B&gt;V_C=V_D</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>4.2</b></p>\n<p>Oikea vaihtoehto: <b><m>I_A=I_B=I_C=I_D</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>4.3</b></p>\n<p>Oikea vaihtoehto: <b><m>I_G=\\tfrac{1}{2}I_C</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>4.4</b></p>\n<p>Oikea vaihtoehto: <b><m>V_G&gt;V_C</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>4.5</b></p>\n<p>Oikea vaihtoehto: <b><m>I_M=I_C</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>4.6</b></p>\n<p>Oikea vaihtoehto: <b><m>I_E=\\tfrac{1}{4}I_K</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>4.7</b></p>\n<p>Oikea vaihtoehto: <b><m>P_3&gt;P_1&gt;P_2</m></b> <span class=\"pts\">(3 p.)</span></p>",
+   "text": "[4.1]\nOikea vaihtoehto: $V_A=V_B>V_C=V_D$ (2 p.)\n\n[4.2]\nOikea vaihtoehto: $I_A=I_B=I_C=I_D$ (2 p.)\n\n[4.3]\nOikea vaihtoehto: $I_G=\\tfrac{1}{2}I_C$ (2 p.)\n\n[4.4]\nOikea vaihtoehto: $V_G>V_C$ (2 p.)\n\n[4.5]\nOikea vaihtoehto: $I_M=I_C$ (2 p.)\n\n[4.6]\nOikea vaihtoehto: $I_E=\\tfrac{1}{4}I_K$ (2 p.)\n\n[4.7]\nOikea vaihtoehto: $P_3>P_1>P_2$ (3 p.)",
+   "choices": [
+    {
+     "n": "4.1",
+     "options": [
+      {
+       "text": "$V_A>V_B>V_C>V_D$",
+       "score": 0
+      },
+      {
+       "text": "$V_A=V_B>V_C=V_D$",
+       "score": 2
+      },
+      {
+       "text": "$V_A<V_B<V_C<V_D$",
+       "score": 0
+      },
+      {
+       "text": "$V_A=V_D>V_B=V_C$",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "4.2",
+     "options": [
+      {
+       "text": "$I_D$ on suurin.",
+       "score": 0
+      },
+      {
+       "text": "$I_A=I_B>I_C=I_D$",
+       "score": 0
+      },
+      {
+       "text": "$I_A=I_B=I_C=I_D$",
+       "score": 2
+      },
+      {
+       "text": "$I_A$ on suurin.",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "4.3",
+     "options": [
+      {
+       "text": "$I_G=4I_C$",
+       "score": 0
+      },
+      {
+       "text": "$I_G=I_C$",
+       "score": 0
+      },
+      {
+       "text": "$I_G=\\tfrac{1}{2}I_C$",
+       "score": 2
+      },
+      {
+       "text": "$I_G=\\tfrac{1}{4}I_C$",
+       "score": 0
+      },
+      {
+       "text": "$I_G=2I_C$",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "4.4",
+     "options": [
+      {
+       "text": "$V_G>V_C$",
+       "score": 2
+      },
+      {
+       "text": "$V_G<V_C$",
+       "score": 0
+      },
+      {
+       "text": "$V_G=V_C=0$",
+       "score": 0
+      },
+      {
+       "text": "$V_G=V_C\\neq 0$",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "4.5",
+     "options": [
+      {
+       "text": "$I_M=\\tfrac{1}{2}I_C$",
+       "score": 0
+      },
+      {
+       "text": "$I_M=2I_C$",
+       "score": 0
+      },
+      {
+       "text": "$I_M=\\tfrac{1}{4}I_C$",
+       "score": 0
+      },
+      {
+       "text": "$I_M=I_C$",
+       "score": 2
+      },
+      {
+       "text": "$I_M=4I_C$",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "4.6",
+     "options": [
+      {
+       "text": "$I_E=\\tfrac{1}{4}I_K$",
+       "score": 2
+      },
+      {
+       "text": "$I_E=\\tfrac{1}{2}I_K$",
+       "score": 0
+      },
+      {
+       "text": "$I_E=I_K$",
+       "score": 0
+      },
+      {
+       "text": "$I_E=2I_K$",
+       "score": 0
+      },
+      {
+       "text": "$I_E=4I_K$",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "4.7",
+     "options": [
+      {
+       "text": "$P_3=P_2>P_1$",
+       "score": 0
+      },
+      {
+       "text": "$P_2>P_3>P_1$",
+       "score": 0
+      },
+      {
+       "text": "$P_3>P_1>P_2$",
+       "score": 3
+      },
+      {
+       "text": "$P_3>P_2>P_1$",
+       "score": 0
+      },
+      {
+       "text": "$P_1=P_2=P_3$",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "5": {
+   "html": "<p class=\"hvp-sub\"><b>5.1</b></p>\n<p> Menomatkalla polttoaineen energiaa kuluu auton potentiaalienergian kasvattamiseen ja vastusvoimien tekemään työhön. </p> <p> <m>E_{\\rm meno}=\\Delta E_p+W=mg\\Delta h+W</m> </p> <p> Paluumatkalla polttoaineen energiaa kuluu yhä vastusvoimien tekemän työn voittamiseen, mutta potentiaalienergia vähenee. </p> <p> <m>E_{\\rm paluu}=-mg\\Delta h+W</m> </p> <p> Meno- ja paluumatkalla kuluneiden energioiden erotus on </p> <p> <m>\\Delta E=E_{\\rm meno}-E_{\\rm paluu}=2mg\\Delta h=2\\,762\\,496\\,{\\rm J}.</m> </p> <p> (4 p.) </p> <p> Energia tuotetaan bensiiniä polttamalla </p> <m>\\Delta E=\\eta H\\Delta V,</m> <p> joten bensiininkulutuksen ero meno- ja paluumatkan välillä on </p> <m>\\Delta V=\\frac{\\Delta E}{\\eta H}=\\frac{2mg\\Delta h}{\\eta H}=0,368923\\,{\\rm l}\\approx 0,37\\,{\\rm l}.</m> <p>(5 p.)</p>\n<p class=\"hvp-sub\"><b>5.2</b></p>\n<p> Kun menomatka ajetaan suuremmalla nopeudella kuin paluumatka, on vastusvoimien tekemä työ menomatkalla suurempi kuin paluumatkalla. Tällöin </p> <p> <m>\\Delta E=E_{\\rm meno}-E_{\\rm paluu}=2mg\\Delta h +W_{\\rm meno}-W_{\\rm paluu}&gt;2mg\\Delta h,</m> </p> <p> eli energiankulutuksen ja samalla bensiininkulutuksen ero kasvaa. </p>",
+   "text": "[5.1]\nMenomatkalla polttoaineen energiaa kuluu auton potentiaalienergian kasvattamiseen ja vastusvoimien tekemään työhön.\n$E_{\\rm meno}=\\Delta E_p+W=mg\\Delta h+W$\nPaluumatkalla polttoaineen energiaa kuluu yhä vastusvoimien tekemän työn voittamiseen, mutta potentiaalienergia vähenee.\n$E_{\\rm paluu}=-mg\\Delta h+W$\nMeno- ja paluumatkalla kuluneiden energioiden erotus on\n$\\Delta E=E_{\\rm meno}-E_{\\rm paluu}=2mg\\Delta h=2\\,762\\,496\\,{\\rm J}.$\n(4 p.)\nEnergia tuotetaan bensiiniä polttamalla\n$\\Delta E=\\eta H\\Delta V,$ joten bensiininkulutuksen ero meno- ja paluumatkan välillä on\n$\\Delta V=\\frac{\\Delta E}{\\eta H}=\\frac{2mg\\Delta h}{\\eta H}=0,368923\\,{\\rm l}\\approx 0,37\\,{\\rm l}.$ (5 p.)\n\n[5.2]\nKun menomatka ajetaan suuremmalla nopeudella kuin paluumatka, on vastusvoimien tekemä työ menomatkalla suurempi kuin paluumatkalla. Tällöin\n$\\Delta E=E_{\\rm meno}-E_{\\rm paluu}=2mg\\Delta h +W_{\\rm meno}-W_{\\rm paluu}>2mg\\Delta h,$\neli energiankulutuksen ja samalla bensiininkulutuksen ero kasvaa."
+  },
+  "6": {
+   "html": "<p class=\"hvp-sub\"><b>6.1</b></p>\n<p> Ääniaalto tarvitsee edetäkseen väliaineen. Oli ajateltu, että Marsin kaasukehän tiheys tai paine tai molemmat ovat liian alhaisia, jotta ääniaalto voisi edetä. </p>\n<p class=\"hvp-sub\"><b>6.2</b></p>\n<p> Maan pinnalla äänen nopeus on (likimain) vakio taajuuden funktiona (kuuloalueen taajuuksilla). </p>\n<p class=\"hvp-sub\"><b>6.3</b></p>\n<p> Käytetään intensiteettitason suureyhtälöä: </p> <m>L=10\\,{\\rm dB}\\cdot\\log\\frac{I}{I_0},</m> <p> jossa </p> <m>I_0=10^{-12}\\,\\frac{\\rm W}{{\\rm m}^2}.</m> <p> Nyt pätee </p> <m>L_1-L_2=10\\,{\\rm dB}\\cdot\\log\\frac{I_1}{I_0}-10\\,{\\rm dB}\\cdot\\log\\frac{I_2}{I_0}=20\\,{\\rm dB}.</m> <p> Tästä saadaan </p> <m>\\log\\frac{I_1}{I_0}-\\log\\frac{I_2}{I_0}=2</m> <p> ja edelleen </p> <m>\\log\\frac{I_1}{I_2}=2\\,\\Rightarrow\\,\\frac{I_1}{I_2}=10^2=100.</m> <p> Intensiteetti pitää siis satakertaistaa, jos intensiteettitasoa halutaan nostaa 20 dB. </p>\n<p class=\"hvp-sub\"><b>6.4</b></p>\n<p> Marsissa kaikki äänet kuultaisiin (20 dB) vaimeampina. Lisäksi, koska korkeat äänet (yli 400 Hz) etenevät noin 4 % nopeammin, ne kuultaisiin aiemmin kuin matalat äänet. Tällöin puhe tai musiikki kuulostaisi epäselvältä. </p>",
+   "text": "[6.1]\nÄäniaalto tarvitsee edetäkseen väliaineen. Oli ajateltu, että Marsin kaasukehän tiheys tai paine tai molemmat ovat liian alhaisia, jotta ääniaalto voisi edetä.\n\n[6.2]\nMaan pinnalla äänen nopeus on (likimain) vakio taajuuden funktiona (kuuloalueen taajuuksilla).\n\n[6.3]\nKäytetään intensiteettitason suureyhtälöä:\n$L=10\\,{\\rm dB}\\cdot\\log\\frac{I}{I_0},$ jossa\n$I_0=10^{-12}\\,\\frac{\\rm W}{{\\rm m}^2}.$ Nyt pätee\n$L_1-L_2=10\\,{\\rm dB}\\cdot\\log\\frac{I_1}{I_0}-10\\,{\\rm dB}\\cdot\\log\\frac{I_2}{I_0}=20\\,{\\rm dB}.$ Tästä saadaan\n$\\log\\frac{I_1}{I_0}-\\log\\frac{I_2}{I_0}=2$ ja edelleen\n$\\log\\frac{I_1}{I_2}=2\\,\\Rightarrow\\,\\frac{I_1}{I_2}=10^2=100.$ Intensiteetti pitää siis satakertaistaa, jos intensiteettitasoa halutaan nostaa 20 dB.\n\n[6.4]\nMarsissa kaikki äänet kuultaisiin (20 dB) vaimeampina. Lisäksi, koska korkeat äänet (yli 400 Hz) etenevät noin 4 % nopeammin, ne kuultaisiin aiemmin kuin matalat äänet. Tällöin puhe tai musiikki kuulostaisi epäselvältä."
+  },
+  "7": {
+   "html": "<p class=\"hvp-sub\"><b>7.1</b></p>\n<p> Homogeenisessa magneettikentässä deuteroni ja elektroni kulkevat ympyrärataa vakiovauhdilla (alkunopeudella) magneettikenttää vastaan kohtisuorassa tasossa. Massaeron takia ympyräratojen säteet ovat erilaiset, ja varauksen vastakkaisen merkin takia kiertosuunnat ovat vastakkaiset. </p>\n<p class=\"hvp-sub\"><b>7.2</b></p>\n<p> Koska deuteroni on varattu hiukkanen, sen liikettä ohjaavat sähkö- ja magneettikenttä. Magneettikentän aiheuttama ympyräliike säilyy kenttää vastaan kohtisuorassa suunnassa. Sähkökenttä synnyttää voiman <m>F=qE=+eE</m>, joka aiheuttaa kiihtyvän liikkeen sähkökentän suunnassa. Yhteisvaikutuksena nähdään kuvan ruuviviivan kaltainen helikaalinen liike. </p>\n<p class=\"hvp-sub\"><b>7.3</b></p>\n<p> Fuusioreaktorin rakennemateriaalit sulaisivat, jos kuuman (10<sup>6</sup>...10<sup>8</sup> K) plasman hiukkaset koskettaisivat niitä, joten plasman koossapito ei onnistu kiinteillä rakenteilla. Kosketukset vältetään käyttämällä ohjaukseen sähkö- ja magneettikenttiä. </p> <p> (2 p.) </p> <p> Jos rakennemateriaalit sekoittuisivat plasmaan, siihen myös tulisi epäpuhtauksia, mikä haittaisi fuusioreaktioita. </p> <p> Fuusioreaktio vaatii, että positiivisesti varatut vetyisotooppien ytimet ylittävät Coulombin vallin, jotta ne voivat fuusioitua. Kun plasman tiheys kasvaa, fuusioreaktioiden todennäköisyys kasvaa. Fuusioreaktorin hyötysuhde riippuu plasman tiheyden, koossapitoajan ja lämpötilan tulosta (Lawsonin kriteeri). </p> <p> (2 p.) </p>",
+   "text": "[7.1]\nHomogeenisessa magneettikentässä deuteroni ja elektroni kulkevat ympyrärataa vakiovauhdilla (alkunopeudella) magneettikenttää vastaan kohtisuorassa tasossa. Massaeron takia ympyräratojen säteet ovat erilaiset, ja varauksen vastakkaisen merkin takia kiertosuunnat ovat vastakkaiset.\n\n[7.2]\nKoska deuteroni on varattu hiukkanen, sen liikettä ohjaavat sähkö- ja magneettikenttä. Magneettikentän aiheuttama ympyräliike säilyy kenttää vastaan kohtisuorassa suunnassa. Sähkökenttä synnyttää voiman $F=qE=+eE$ , joka aiheuttaa kiihtyvän liikkeen sähkökentän suunnassa. Yhteisvaikutuksena nähdään kuvan ruuviviivan kaltainen helikaalinen liike.\n\n[7.3]\nFuusioreaktorin rakennemateriaalit sulaisivat, jos kuuman (106...108 K) plasman hiukkaset koskettaisivat niitä, joten plasman koossapito ei onnistu kiinteillä rakenteilla. Kosketukset vältetään käyttämällä ohjaukseen sähkö- ja magneettikenttiä.\n(2 p.)\nJos rakennemateriaalit sekoittuisivat plasmaan, siihen myös tulisi epäpuhtauksia, mikä haittaisi fuusioreaktioita.\nFuusioreaktio vaatii, että positiivisesti varatut vetyisotooppien ytimet ylittävät Coulombin vallin, jotta ne voivat fuusioitua. Kun plasman tiheys kasvaa, fuusioreaktioiden todennäköisyys kasvaa. Fuusioreaktorin hyötysuhde riippuu plasman tiheyden, koossapitoajan ja lämpötilan tulosta (Lawsonin kriteeri).\n(2 p.)"
+  },
+  "8": {
+   "html": "<p class=\"hvp-sub\"><b>8.1</b></p>\n<m>^{131}{\\rm I}\\,\\rightarrow\\,^{131}{\\rm Xe}+\\beta^-+\\bar\\nu_e</m>\n<p class=\"hvp-sub\"><b>8.2</b></p>\n<p> Heikennyslain <m>I(x)=I_0e^{-\\mu x}</m> mukaan gammasäteilyn intensiteetti kudoksessa pienenee puoleen matkalla </p> <m>x=\\frac{\\ln(I_0/I)}{\\mu}=\\frac{\\ln 2}{\\rm 0,11\\frac{1}{\\rm cm}}\\approx 6\\,{\\rm cm}.</m> <p> Gammasäteilystä puolet absorboituu tällä matkalla, mutta puolet etenee kudoksessa pidemmän matkan, jopa kehon ulkopuolelle. Gammasäteilyn energia absorboituu laajalle alueelle kehoa, joten se ei ole tehokasta syöpäkasvaimen tuhoamiseen. </p> <p> Aineiston mukaan beetahajoamisessa syntyneiden elektronien kantama kudoksessa on noin millimetri, joten niiden liike-energia absorboituu kudokseen paikallisesti. Siten kilpirauhaskudokseen sitoutuneen radiojodin beetasäteily tuhoaa tehokkaasti lähikudoksessa olevia syöpäsoluja. </p>\n<p class=\"hvp-sub\"><b>8.3</b></p>\n<p> Alkuannoksesta <m>A_0=6,5\\,{\\rm GBq}</m> osa <m>x=0,2</m> sitoutuu kilpirauhaskudokseen, jossa radioaktiivisuus vähenee hajoamislain mukaisesti fysikaalisella puoliintumiajalla <m>T_{\\rm fys}=8,02\\,{\\rm d}.</m> Muualla kehossa olevan osuuden <m>1-x=0,8</m> efektiivinen puoliintumisaika on </p> <p> <m>\\frac{1}{T_{\\rm ef}}=\\frac{1}{8,02\\,{\\rm d}}+\\frac{1}{1\\,{\\rm d}}=1,1247\\,\\frac{1}{\\rm d}\\,\\Rightarrow\\,T_{\\rm ef}=0,8891\\,{\\rm d}.</m> </p> <p> Jodin radioaktiivisuus sekä kilpirauhasessa että muualla kehossa pienenee hajoamislain <m>A=A_0e^{\\lambda t}=A_0e^{-(\\ln 2)t/T_{1/2}}</m> mukaisesti. Potilaan kehon radioaktiviisuus on siten <m>A=xA_0e^{-(\\ln 2)t/T_{\\rm fys}}+(1-x)e^{-(\\ln 2)t/T_{\\rm ef}}.</m> </p> <p> Potilaan kehon radioaktiivisuus täysinä vuorokausina radiojodin antamisen hetkestä on <br> A(0d) = 6,50 GBq <br> A(1d) = 3,57 GBq <br> A(2d) = 2,19 GBq <br> A(3d) = 1,50 GBq <br> A(4d) = 1,15 GBq <br> A(5d) = 0,95 GBq. </p> <p> Graafinen esitys potilaan kehon radioaktiivisuuden vähenemisestä: </p> [kuva] <p> Potilas voidaan kotiuttaa, kun radiojodin antamisesta on kulunut viisi vuorokautta. </p>",
+   "text": "[8.1]\n$^{131}{\\rm I}\\,\\rightarrow\\,^{131}{\\rm Xe}+\\beta^-+\\bar\\nu_e$\n\n[8.2]\nHeikennyslain $I(x)=I_0e^{-\\mu x}$ mukaan gammasäteilyn intensiteetti kudoksessa pienenee puoleen matkalla\n$x=\\frac{\\ln(I_0/I)}{\\mu}=\\frac{\\ln 2}{\\rm 0,11\\frac{1}{\\rm cm}}\\approx 6\\,{\\rm cm}.$ Gammasäteilystä puolet absorboituu tällä matkalla, mutta puolet etenee kudoksessa pidemmän matkan, jopa kehon ulkopuolelle. Gammasäteilyn energia absorboituu laajalle alueelle kehoa, joten se ei ole tehokasta syöpäkasvaimen tuhoamiseen.\nAineiston mukaan beetahajoamisessa syntyneiden elektronien kantama kudoksessa on noin millimetri, joten niiden liike-energia absorboituu kudokseen paikallisesti. Siten kilpirauhaskudokseen sitoutuneen radiojodin beetasäteily tuhoaa tehokkaasti lähikudoksessa olevia syöpäsoluja.\n\n[8.3]\nAlkuannoksesta $A_0=6,5\\,{\\rm GBq}$ osa $x=0,2$ sitoutuu kilpirauhaskudokseen, jossa radioaktiivisuus vähenee hajoamislain mukaisesti fysikaalisella puoliintumiajalla $T_{\\rm fys}=8,02\\,{\\rm d}.$ Muualla kehossa olevan osuuden $1-x=0,8$ efektiivinen puoliintumisaika on\n$\\frac{1}{T_{\\rm ef}}=\\frac{1}{8,02\\,{\\rm d}}+\\frac{1}{1\\,{\\rm d}}=1,1247\\,\\frac{1}{\\rm d}\\,\\Rightarrow\\,T_{\\rm ef}=0,8891\\,{\\rm d}.$\nJodin radioaktiivisuus sekä kilpirauhasessa että muualla kehossa pienenee hajoamislain $A=A_0e^{\\lambda t}=A_0e^{-(\\ln 2)t/T_{1/2}}$ mukaisesti. Potilaan kehon radioaktiviisuus on siten $A=xA_0e^{-(\\ln 2)t/T_{\\rm fys}}+(1-x)e^{-(\\ln 2)t/T_{\\rm ef}}.$\nPotilaan kehon radioaktiivisuus täysinä vuorokausina radiojodin antamisen hetkestä on\nA(0d) = 6,50 GBq\nA(1d) = 3,57 GBq\nA(2d) = 2,19 GBq\nA(3d) = 1,50 GBq\nA(4d) = 1,15 GBq\nA(5d) = 0,95 GBq.\nGraafinen esitys potilaan kehon radioaktiivisuuden vähenemisestä:\n[kuva] Potilas voidaan kotiuttaa, kun radiojodin antamisesta on kulunut viisi vuorokautta."
+  },
+  "9": {
+   "html": "<p class=\"hvp-sub\"><b>9.1</b></p>\n<p> Nosturin juoksupyörän ja rummun säteet ovat vastaavasti <i>R</i> = 2,0 m ja <i>r</i> = 0,17 m, kuorman massa <i>m</i><sub>k</sub> = 420 kg ja henkilön massa <i>m</i><sub>h</sub> = 81 kg. Putoamiskiihtyvyys on <i>g</i> = 9,81 m/s<sup>2</sup>, kuorman painovoima <i>G</i><sub>k</sub> = <i>m</i><sub>k</sub><i>g</i> = 4120 N ja ihmisen painovoima <i>G</i><sub>h</sub> = <i>m</i><sub>h</sub><i>g</i> = 794,6 N. </p> [kuva] <p> Oheisissa kuvissa F on köyden jännitysvoima. Kun kuorma on lähtemäisillään liikkeelle, alustan kuormaan kohdistama tukivoima on pienentynyt nollaan ja köysivoima tasapainottaa kuorman painovoiman vasemmanpuoleisen kuvan mukaisesti. Valitaan positiivinen suunta ylöspäin, jolloin voimaehto saadaan muotoon <i>F</i> - <i>G</i><sub>k</sub> = 0. Siis <i>F</i> = <i>G</i><sub>k</sub> = 4120 N. </p> <p> Tarkastellaan sitten juoksupyörän, ihmisen ja rummun yhdistelmää ja valitaan oikeanpuoleisessa kuvassa kiertosuunta myötäpäivään positiiviseksi. Yhdistelmään vaikuttavat ihmisen painovoiman momentti <i>G</i><sub>h</sub><i>R</i> sin <i>α</i> ja rumpuun kohdistuvan köysivoiman momentti -<i>Fr</i>. Ne tasapainottavat toisensa, joten momenttiehto on <i>G</i><sub>h</sub><i>R</i> sin <i>α</i> -<i>Fr</i> = 0. </p> <p> Siten <m>\\sin\\alpha=Fr/G_\\rm{h}R=0,4407,</m> joten <i>α</i> = 26,15°. Kuorma siis alkaa nousta, kun <i>α</i> &gt; 26°. </p> <ul> <li> Kuormaan vaikuttavien voimien tunnistaminen ja kuorman tasapainoehto 4 p. </li> <li> Momenttien tunnistaminen ja momenttiehto 6 p. </li> <li> Tulos 2 p. </li> </ul>\n<p class=\"hvp-sub\"><b>9.2</b></p>\n<p> Juoksupyörän ja rummun pyörimisnopeus on <i>n</i> = 2,0 1/min ja vastaava kulmanopeus <i>ω</i> = 2π<i>n</i> = 0,20941 1/s. Kuorman nopeus on yhtä suuri kuin rummulle kelautuvan köyden nopeus, joka puolestaan on yhtä suuri kuin rummun kehäpisteen nopeus. Siis <i>v</i> = <i>ωr</i> = 35,60 mm/s ≈ 36 mm/s. </p> <ul> <li> Tulos 2 p. </li> </ul> <p> Nosturin teho voidaan määrittää kuormaan vaikuttavan köysivoiman tehona. Koska kuormalla ei ole kiihtyvyyttä, kohdan 9.1 voimaehto pätee nytkin. Kysytty teho on <i>P</i> = <i>Fv</i> = <i>G<sub>k</sub>v</i> = 146,7 W ≈ 150 W. </p> <ul> <li> Tulos 2 p. </li> </ul>\n<p class=\"hvp-sub\"><b>9.3</b></p>\n<p> Riittävän leveään juoksupyörään mahtuu useampi ihminen kävelemään rinnakkain. Laitteiston välityssuhde saadaan suuremmaksi kasvattamalla juoksupyörän ja rummun halkaisijoiden suhdetta tai väkipyörien lukumäärää. </p> <ul> <li> Kaksi järkevää parannusehdotusta 4 p. </li> </ul>",
+   "text": "[9.1]\nNosturin juoksupyörän ja rummun säteet ovat vastaavasti R = 2,0 m ja r = 0,17 m, kuorman massa mk = 420 kg ja henkilön massa mh = 81 kg. Putoamiskiihtyvyys on g = 9,81 m/s2, kuorman painovoima Gk = mkg = 4120 N ja ihmisen painovoima Gh = mhg = 794,6 N.\n[kuva] Oheisissa kuvissa F on köyden jännitysvoima. Kun kuorma on lähtemäisillään liikkeelle, alustan kuormaan kohdistama tukivoima on pienentynyt nollaan ja köysivoima tasapainottaa kuorman painovoiman vasemmanpuoleisen kuvan mukaisesti. Valitaan positiivinen suunta ylöspäin, jolloin voimaehto saadaan muotoon F - Gk = 0. Siis F = Gk = 4120 N.\nTarkastellaan sitten juoksupyörän, ihmisen ja rummun yhdistelmää ja valitaan oikeanpuoleisessa kuvassa kiertosuunta myötäpäivään positiiviseksi. Yhdistelmään vaikuttavat ihmisen painovoiman momentti GhR sin α ja rumpuun kohdistuvan köysivoiman momentti -Fr. Ne tasapainottavat toisensa, joten momenttiehto on GhR sin α -Fr = 0.\nSiten $\\sin\\alpha=Fr/G_\\rm{h}R=0,4407,$ joten α = 26,15°. Kuorma siis alkaa nousta, kun α > 26°.\n\n- Kuormaan vaikuttavien voimien tunnistaminen ja kuorman tasapainoehto 4 p.\n- Momenttien tunnistaminen ja momenttiehto 6 p.\n- Tulos 2 p.\n\n[9.2]\nJuoksupyörän ja rummun pyörimisnopeus on n = 2,0 1/min ja vastaava kulmanopeus ω = 2πn = 0,20941 1/s. Kuorman nopeus on yhtä suuri kuin rummulle kelautuvan köyden nopeus, joka puolestaan on yhtä suuri kuin rummun kehäpisteen nopeus. Siis v = ωr = 35,60 mm/s ≈ 36 mm/s.\n\n- Tulos 2 p.\nNosturin teho voidaan määrittää kuormaan vaikuttavan köysivoiman tehona. Koska kuormalla ei ole kiihtyvyyttä, kohdan 9.1 voimaehto pätee nytkin. Kysytty teho on P = Fv = Gkv = 146,7 W ≈ 150 W.\n\n- Tulos 2 p.\n\n[9.3]\nRiittävän leveään juoksupyörään mahtuu useampi ihminen kävelemään rinnakkain. Laitteiston välityssuhde saadaan suuremmaksi kasvattamalla juoksupyörän ja rummun halkaisijoiden suhdetta tai väkipyörien lukumäärää.\n\n- Kaksi järkevää parannusehdotusta 4 p."
+  },
+  "10": {
+   "html": "<p class=\"hvp-sub\"><b>10.1</b></p>\n<p> Sukeltajan kehoon vaikuttava paine on hydrostaattisen paineen ja ilmanpaineen summa: </p> <p> <i>p</i> = <i>p</i><sub>h</sub> + <i>p</i><sub>0</sub> = <i>ρgh</i> + <i>p</i><sub>0</sub> </p> <p> jossa ρ = 1,0 ⋅ 10<sup>3</sup> kg/m<sup>3</sup> on veden tiheys, <i>g</i> = 9,81 m/s<sup>2</sup> on putoamiskiihtyvyys, <i>h</i> on syvyys veden alla ja <i>p</i><sub>0</sub> = 101,3 kPa on veden pinnalla vaikuttava ilmanpaine. </p> <p> Kokonaispaine 65 metrin syvyydessä on </p> <p> <i>p</i> = <i>ρgh</i> + <i>p</i><sub>0</sub> = 1,0 ⋅ 10<sup>3</sup> kg/m<sup>3</sup>⋅ 9,81 m/s<sup>2</sup> ⋅ 65 m + 101,3 kPa = 738,950 kPa ≈ 740 kPa. </p>\n<p class=\"hvp-sub\"><b>10.2</b></p>\n<p> Veressä liuenneen typen konsentraatio on Henryn lain mukaan suoraan verrannollinen typen osapaineeseen, eli <i>c</i> = <i>H</i><sub>s</sub><i>p</i><sub>N₂</sub>, jossa <i>H</i><sub>s</sub> = 6,0 μmol/m<sup>3</sup> ⋅ Pa on verrannollisuuskerroin ja <i>p</i><sub>N₂</sub> = 0,78⋅ <i>p</i> on typen osapaine tietyllä paineella <i>p</i>. Ainemäärä saadaan kertomalla konsentraatio liuoksen tilavuudella, <i>n</i> = <i>cV</i>, jolloin vereen liuenneen typen ainemäärä 65 metrin syvyydessä on </p> <p> <i>n</i><sub>1</sub> = <i>H</i><sub>s</sub><i>p</i><sub>N₂</sub><i>V</i><sub>0</sub> = 0,78 ⋅ (<i>p</i><sub>h</sub> + <i>p</i><sub>0</sub>)<i>V</i><sub>0</sub>, </p> <p> jossa <i>V</i><sub>0</sub> =5,0 l = 0,005 m<sup>3</sup> on veren tilavuus, <i>p</i><sub>h</sub> on hydrostaattinen paine ja <i>p</i><sub>0</sub> = 101,3 kPa on ilmanpaine meren pinnan tasolla. </p> <p> Pinnan tasolla vereen liuenneen typen ainemäärä on </p> <p> <i>n</i><sub>2</sub> = <i>H</i><sub>s</sub><i>p</i><sub>N₂</sub><i>V</i><sub>0</sub> = <i>H</i><sub>s</sub> ⋅ 0,78 ⋅ <i>p</i><sub>0</sub><i>V</i><sub>0</sub>, </p> <p> jolloin ylimääräisen typen ainemäärä on </p> <p> <i>n</i> = <i>n</i><sub>1</sub> - <i>n</i><sub>2</sub> = <i>H</i><sub>s</sub> ⋅ 0,78 ⋅ (<i>p</i><sub>h</sub> + <i>p</i><sub>0</sub> - <i>p</i><sub>o</sub>)<i>V</i><sub>0</sub> = <i>H</i><sub>s</sub> ⋅ 0,78 ⋅ <i>p</i><sub>h</sub><i>V</i><sub>0</sub>. </p> <p> (3 p.) </p> <p> Typpi on inertti kaasu ja käyttäytyy riittävän pienissä paineissa ideaalikaasun tavoin, jolloin ylimääräisen typen tilavuus voidaan ratkaista käyttäen ideaalikaasun tilanyhtälöä, <i>pV</i> = <i>nRT</i>. </p> <p> (2 p.) </p> <p> Ylimääräisen typen tilavuus on </p> <M>V=\\frac{nRT}{p}=\\frac{1}{p_0}H_s\\cdot 0,78\\cdot p_hV_0RT,</M> <p> jossa <i>R</i> = 8,314510 Pa m<sup>3</sup> / mol ⋅ K ja <i>T</i> = 37°C = 273,15 K + 37°C = 310,15 K on lämpötila. </p> <p> Koska hydrostaattinen paine on <i>p</i><sub>h</sub> = <i>ρgh</i>, jossa <i>ρ</i> =% 1,0 ⋅ 10<sup>3</sup> kg/m<sup>3</sup> on veden tiheys, <i>g</i> = 9,81 m/s<sup>2</sup> on putoamiskiihtyvyys ja <i>h</i> = 65 m on syvyys veden alla, saadaan </p> <M>V=\\frac{1}{p_0}H_s\\cdot 0,78\\cdot \\rho g hV_0RT</M> <M>=\\frac{1}{101300\\,{\\rm Pa}}\\cdot6,0\\cdot 10^{-6}\\frac{\\rm mol}{{\\rm m}^3{\\rm Pa}}\\cdot 0,78\\cdot 1,0\\cdot 10^3\\,\\frac{\\rm kg}{{\\rm m}^3}\\cdot 9,81\\,\\frac{m}{{\\rm s}^2}\\cdot 65\\,{\\rm m}\\cdot 0,005\\,{\\rm m}^3</M> <M>\\cdot 8,314510\\,\\frac{{\\rm Pa}\\,{\\rm m}^3}{{\\rm mol\\,K}}\\cdot 310,15\\,{\\rm K}=0,00037984\\,{\\rm m}^3\\approx 380\\,{\\rm ml}</M> eli veressä syntyneiden typpikuplien kokonaistilavuus on noin 380 ml. <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>10.3</b></p>\n<p> Taulukon 10.B mittausdataan voi sovittaa potenssifunktion syvyys-aika-koordinaatistossa. </p> <p> (2 p.) </p> <p> Enimmäisajan eri syvyyksillä pystyy sitten määrittämään joko ekstrapolaatiolla tai käyttämällä sovitteen yhtälöä: </p> <p> <i>f</i>(10) = 19870 ⋅ 10<sup>-2,026</sup> min = 187,154 ≈ 190 min. </p> [kuva] <p> Syvyydellä 10 m sukelluksen enimmäisaika on 190 min. </p> <p> (Sovitteesta ja laskinohjelmasta riippuen lopputulokset välillä 160 min … 210 min hyväksytään.) </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>10.4</b></p>\n<p> Taulukko 10.C esittää uusintasukelluksen enimmäiskeston sukelluksien välisen taukoajan funktiona. Uusintasukelluksen kesto voi olla pidempi pidemmän tauon jälkeen, koska suurempi määrä typpeä on silloin ehtinyt poistua kehosta. </p> <p> Nopeus, jolla ensimmäisen sukelluksen aikana vereen liuennut ylimääräinen typpi poistuu kehosta, pystytään arvioimaan vertailemalla, kuinka paljon uusintasukelluksen enimmäisaika lyhenee eripituisten taukojen ansiosta. Lyheneminen voidaan laskea alkuperäisen enimmäisajan, <i>t</i><sub>a</sub> = 35 min, ja uusintasukelluksen enimmäiskeston, <i>t</i><sub>u</sub>, erotuksena: <i>t</i> = <i>t</i><sub>a</sub> - <i>t</i><sub>u</sub>. </p> <p> (2 p.) </p> [kuva] <p> Taulukkolaskennan avulla voidaan laskea enimmäisajan lyheneminen jokaiselle uusintasukelluksen enimmäiskestolle, jonka jälkeen lyheneminen voidaan piirtää kuvaajaan tauon pituuden funktiona. Lyheneminen, ja siten myös ylimääräisen typen määrän väheneminen, on eksponentiaalista, joten sovittamalla eksponenttifunktio pistejoukkoon voidaan arvioida ylimääräisen typen puoliintumisaika. </p> <p> Sovituksen yhtälö on samaa muotoa kuin yleinen hajoamislaki, <i>N</i> = <i>N</i><sub>0</sub><i>e</i><sup>-<i>λt</i></sup>, josta puoliintumisaika voidaan laskea hajoamisvakion avulla: </p> <p> (2 p.) </p> <M>T_{1/2}=\\frac{\\ln 2}{\\lambda}=\\frac{\\ln 2}{0,005464\\,\\frac{1}{\\rm min}}=126,857\\,{\\rm min}\\approx 130\\,{\\rm min},</M> <p> eli ylimääräisen typen puoliintumisaika on noin 130 min. </p> <p> (2 p.) </p> <p> (Puoliintumisaika voidaan myös arvioida graafisesti suoraan kuvaajasta. Sovitteesta ja laskinohjelmasta riippuen lopputulokset välillä 100 min … 150 min hyväksytään.) </p>",
+   "text": "[10.1]\nSukeltajan kehoon vaikuttava paine on hydrostaattisen paineen ja ilmanpaineen summa:\np = ph + p0 = ρgh + p0\njossa ρ = 1,0 ⋅ 103 kg/m3 on veden tiheys, g = 9,81 m/s2 on putoamiskiihtyvyys, h on syvyys veden alla ja p0 = 101,3 kPa on veden pinnalla vaikuttava ilmanpaine.\nKokonaispaine 65 metrin syvyydessä on\np = ρgh + p0 = 1,0 ⋅ 103 kg/m3⋅ 9,81 m/s2 ⋅ 65 m + 101,3 kPa = 738,950 kPa ≈ 740 kPa.\n\n[10.2]\nVeressä liuenneen typen konsentraatio on Henryn lain mukaan suoraan verrannollinen typen osapaineeseen, eli c = HspN₂, jossa Hs = 6,0 μmol/m3 ⋅ Pa on verrannollisuuskerroin ja pN₂ = 0,78⋅ p on typen osapaine tietyllä paineella p. Ainemäärä saadaan kertomalla konsentraatio liuoksen tilavuudella, n = cV, jolloin vereen liuenneen typen ainemäärä 65 metrin syvyydessä on\nn1 = HspN₂V0 = 0,78 ⋅ (ph + p0)V0,\njossa V0 =5,0 l = 0,005 m3 on veren tilavuus, ph on hydrostaattinen paine ja p0 = 101,3 kPa on ilmanpaine meren pinnan tasolla.\nPinnan tasolla vereen liuenneen typen ainemäärä on\nn2 = HspN₂V0 = Hs ⋅ 0,78 ⋅ p0V0,\njolloin ylimääräisen typen ainemäärä on\nn = n1 - n2 = Hs ⋅ 0,78 ⋅ (ph + p0 - po)V0 = Hs ⋅ 0,78 ⋅ phV0.\n(3 p.)\nTyppi on inertti kaasu ja käyttäytyy riittävän pienissä paineissa ideaalikaasun tavoin, jolloin ylimääräisen typen tilavuus voidaan ratkaista käyttäen ideaalikaasun tilanyhtälöä, pV = nRT.\n(2 p.)\nYlimääräisen typen tilavuus on\n\n$$V=\\frac{nRT}{p}=\\frac{1}{p_0}H_s\\cdot 0,78\\cdot p_hV_0RT,$$\njossa R = 8,314510 Pa m3 / mol ⋅ K ja T = 37°C = 273,15 K + 37°C = 310,15 K on lämpötila.\nKoska hydrostaattinen paine on ph = ρgh, jossa ρ =% 1,0 ⋅ 103 kg/m3 on veden tiheys, g = 9,81 m/s2 on putoamiskiihtyvyys ja h = 65 m on syvyys veden alla, saadaan\n\n$$V=\\frac{1}{p_0}H_s\\cdot 0,78\\cdot \\rho g hV_0RT$$\n\n$$=\\frac{1}{101300\\,{\\rm Pa}}\\cdot6,0\\cdot 10^{-6}\\frac{\\rm mol}{{\\rm m}^3{\\rm Pa}}\\cdot 0,78\\cdot 1,0\\cdot 10^3\\,\\frac{\\rm kg}{{\\rm m}^3}\\cdot 9,81\\,\\frac{m}{{\\rm s}^2}\\cdot 65\\,{\\rm m}\\cdot 0,005\\,{\\rm m}^3$$\n\n$$\\cdot 8,314510\\,\\frac{{\\rm Pa}\\,{\\rm m}^3}{{\\rm mol\\,K}}\\cdot 310,15\\,{\\rm K}=0,00037984\\,{\\rm m}^3\\approx 380\\,{\\rm ml}$$\neli veressä syntyneiden typpikuplien kokonaistilavuus on noin 380 ml. (2 p.)\n\n[10.3]\nTaulukon 10.B mittausdataan voi sovittaa potenssifunktion syvyys-aika-koordinaatistossa.\n(2 p.)\nEnimmäisajan eri syvyyksillä pystyy sitten määrittämään joko ekstrapolaatiolla tai käyttämällä sovitteen yhtälöä:\nf(10) = 19870 ⋅ 10-2,026 min = 187,154 ≈ 190 min.\n[kuva] Syvyydellä 10 m sukelluksen enimmäisaika on 190 min.\n(Sovitteesta ja laskinohjelmasta riippuen lopputulokset välillä 160 min … 210 min hyväksytään.)\n(2 p.)\n\n[10.4]\nTaulukko 10.C esittää uusintasukelluksen enimmäiskeston sukelluksien välisen taukoajan funktiona. Uusintasukelluksen kesto voi olla pidempi pidemmän tauon jälkeen, koska suurempi määrä typpeä on silloin ehtinyt poistua kehosta.\nNopeus, jolla ensimmäisen sukelluksen aikana vereen liuennut ylimääräinen typpi poistuu kehosta, pystytään arvioimaan vertailemalla, kuinka paljon uusintasukelluksen enimmäisaika lyhenee eripituisten taukojen ansiosta. Lyheneminen voidaan laskea alkuperäisen enimmäisajan, ta = 35 min, ja uusintasukelluksen enimmäiskeston, tu, erotuksena: t = ta - tu.\n(2 p.)\n[kuva] Taulukkolaskennan avulla voidaan laskea enimmäisajan lyheneminen jokaiselle uusintasukelluksen enimmäiskestolle, jonka jälkeen lyheneminen voidaan piirtää kuvaajaan tauon pituuden funktiona. Lyheneminen, ja siten myös ylimääräisen typen määrän väheneminen, on eksponentiaalista, joten sovittamalla eksponenttifunktio pistejoukkoon voidaan arvioida ylimääräisen typen puoliintumisaika.\nSovituksen yhtälö on samaa muotoa kuin yleinen hajoamislaki, N = N0e-λt, josta puoliintumisaika voidaan laskea hajoamisvakion avulla:\n(2 p.)\n\n$$T_{1/2}=\\frac{\\ln 2}{\\lambda}=\\frac{\\ln 2}{0,005464\\,\\frac{1}{\\rm min}}=126,857\\,{\\rm min}\\approx 130\\,{\\rm min},$$\neli ylimääräisen typen puoliintumisaika on noin 130 min.\n(2 p.)\n(Puoliintumisaika voidaan myös arvioida graafisesti suoraan kuvaajasta. Sovitteesta ja laskinohjelmasta riippuen lopputulokset välillä 100 min … 150 min hyväksytään.)"
+  },
+  "11": {
+   "html": "<p class=\"hvp-sub\"><b>11.1</b></p>\n<p> Auton akun jännite on 12 V, joten akun kapasiteetti wattitunneissa ilmoitettuna on <i>E</i> = <i>It</i> ⋅ <i>U</i> = 60 Ah ⋅ 12 V = 720 Wh. Akun ja invertterin tehonkulutus on yhteensä <i>P</i> = <i>P</i><sub>0</sub> / η = 35 W / 0,87 = 40,2 W. Akun varaustila laskee 20 %:iin ajassa <i>t</i> = (0,8 ⋅ <i>E</i>) / <i>P</i> = 14,32 h ≈ 14 h. </p>\n<p class=\"hvp-sub\"><b>11.2</b></p>\n<p> Tehtävä voidaan ratkaista usealla eri tavalla. Alla olevassa taulukossa on kuvattu pääpiirteissään neljän toisistaan eroavan ratkaisutavan vaiheet ja niistä annettavat pisteet. </p> <p> Keskimääräiseksi tehoksi saadaan noin 75 W. </p> <table><thead><tr><th> Menetelmä </th><th> Kuvaaja + keskiarvo </th><th> Kuvaaja + graafinen integrointi </th><th> Taulukkolaskenta, keskiarvo tai pulssisuhde </th><th> Taulukkolaskenta, <i>I</i><sup>2</sup><i>R</i> </th><th> Pisteet </th></tr></thead><tbody><tr><th> Vaihe 1 </th><td> Hetkellisen tehon määritys perusteluineen kertomalla taulukon sarakkeet keskenään </td><td> Hetkellisen tehon määritys perusteluineen kertomalla taulukon sarakkeet keskenään </td><td> Hetkellisen tehon määritys perusteluineen kertomalla taulukon sarakkeet keskenään </td><td> Resistanssin määritys perusteluineen ja suureen <i>I</i><sup>2</sup> laskeminen </td><td> 4 </td></tr><tr><th> Vaihe 2 </th><td> Oikean mittaisen välin valinta kuvaajalta arvojen määrittämistä varten </td><td> Oikean mittaisen välin valinta kuvaajalta arvojen määrittämistä varten </td><td> Oikean mittaisen välin valinta taulukosta TAI Oikean pulssisuhteen määritys </td><td> Oikean mittaisen välin valinta taulukosta arvojen määrittämistä varten </td><td> 2 </td></tr><tr><th> Vaihe 3 </th><td> Keskiarvon määritys perusteluineen </td><td> Graafinen integrointi ja oikealla aikavälillä jakaminen </td><td> Keskiarvon laskenta perusteluineen TAI Lasku pulssisuhteen avulla </td><td> Keskiarvon laskenta neliöidyistä arvoista perusteluineen </td><td> 2 </td></tr><tr><th> Vaihe 4 </th><td> Lopputulos </td><td> Lopputulos </td><td> Lopputulos </td><td> Lopputulos </td><td> 2 </td></tr></tbody></table>\n<p class=\"hvp-sub\"><b>11.3</b></p>\n<p> Sähkövirran kasvaessa hukkalämmöntuotto kasvaa nopeammin kuin viilennysteho. Elementissä lämpötilaerot pääsevät tasoittumaan melko helposti, sillä kuuma ja kylmä puoli ovat hyvin lähellä toisiaan. Lisäksi kuuman ja kylmän puolen välissä on hyvin lämpöä johtavaa ainetta (kun taas ulkopinnoilla aine on heikommin lämpöä johtavaa). </p>",
+   "text": "[11.1]\nAuton akun jännite on 12 V, joten akun kapasiteetti wattitunneissa ilmoitettuna on E = It ⋅ U = 60 Ah ⋅ 12 V = 720 Wh. Akun ja invertterin tehonkulutus on yhteensä P = P0 / η = 35 W / 0,87 = 40,2 W. Akun varaustila laskee 20 %:iin ajassa t = (0,8 ⋅ E) / P = 14,32 h ≈ 14 h.\n\n[11.2]\nTehtävä voidaan ratkaista usealla eri tavalla. Alla olevassa taulukossa on kuvattu pääpiirteissään neljän toisistaan eroavan ratkaisutavan vaiheet ja niistä annettavat pisteet.\nKeskimääräiseksi tehoksi saadaan noin 75 W.\n\nMenetelmä | Kuvaaja + keskiarvo | Kuvaaja + graafinen integrointi | Taulukkolaskenta, keskiarvo tai pulssisuhde | Taulukkolaskenta, I2R | Pisteet\nVaihe 1 | Hetkellisen tehon määritys perusteluineen kertomalla taulukon sarakkeet keskenään | Hetkellisen tehon määritys perusteluineen kertomalla taulukon sarakkeet keskenään | Hetkellisen tehon määritys perusteluineen kertomalla taulukon sarakkeet keskenään | Resistanssin määritys perusteluineen ja suureen I2 laskeminen | 4\nVaihe 2 | Oikean mittaisen välin valinta kuvaajalta arvojen määrittämistä varten | Oikean mittaisen välin valinta kuvaajalta arvojen määrittämistä varten | Oikean mittaisen välin valinta taulukosta TAI Oikean pulssisuhteen määritys | Oikean mittaisen välin valinta taulukosta arvojen määrittämistä varten | 2\nVaihe 3 | Keskiarvon määritys perusteluineen | Graafinen integrointi ja oikealla aikavälillä jakaminen | Keskiarvon laskenta perusteluineen TAI Lasku pulssisuhteen avulla | Keskiarvon laskenta neliöidyistä arvoista perusteluineen | 2\nVaihe 4 | Lopputulos | Lopputulos | Lopputulos | Lopputulos | 2\n\n[11.3]\nSähkövirran kasvaessa hukkalämmöntuotto kasvaa nopeammin kuin viilennysteho. Elementissä lämpötilaerot pääsevät tasoittumaan melko helposti, sillä kuuma ja kylmä puoli ovat hyvin lähellä toisiaan. Lisäksi kuuman ja kylmän puolen välissä on hyvin lämpöä johtavaa ainetta (kun taas ulkopinnoilla aine on heikommin lämpöä johtavaa)."
+  }
+ }
+}

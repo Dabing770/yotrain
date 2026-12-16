@@ -1,21 +1,22 @@
 // Fetch YTL's "hyvän vastauksen piirteet" (grading instructions) for each exam.
-// Usage: node scripts/fetch-hvp.mjs [sourceDir]
+// Usage: node scripts/fetch-hvp.mjs [ma|fy]   (default: both subjects)
 //
 // From spring 2022 on (and autumn 2021 on YTL's own server), the exam viewer's main-bundle.js
 // embeds the exam XML, including <e:answer-grading-instruction> with formulas as LaTeX.
-// Output: scripts/hvp/<examId>.json  { examId, kind: 'xml', pdf, general, questions: { [n]: { html, text } } }
+// Output: scripts/hvp/<examId>.json  { examId, kind: 'xml', pdf, general, questions: { [n]: { html, text, choices } } }
 //   html: small safe HTML subset where formulas are <m>tex</m> (rendered with KaTeX by build-data)
 //   text: plain text for the AI grader, formulas as $tex$
+//   choices: the question's choice items in document order, [{ n: '1.1', options: [{ text, score }] }]
 // Older exams only have PDFs; those files are made by scripts/hvp-from-pdf.py.
 import fs from 'node:fs'
 import path from 'node:path'
 import * as yaml from 'js-yaml'
 import { parseDocument } from 'htmlparser2'
+import { SUBJECTS, SEASON_ID } from './subjects.mjs'
 
-const SRC = process.argv[2] || 'C:/notes/Matematiikka/YO-kokeet'
 const ROOT = path.resolve(import.meta.dirname, '..')
 const OUT = path.join(ROOT, 'scripts', 'hvp')
-const SEASON_ID = { Kevät: 'kevat', Syksy: 'syksy' }
+const IMG = path.join(ROOT, '.cache', 'hvp-img')
 const UA = { 'User-Agent': 'Mozilla/5.0 (Yotrain data build)' }
 fs.mkdirSync(OUT, { recursive: true })
 
@@ -114,7 +115,8 @@ function convert(nodes) {
         continue
       }
       if (name === 'e:image' || name === 'img') {
-        html += ' [kuva] '
+        // resolved to a downloaded file by the caller when the viewer serves it
+        html += n.attribs.src ? ` <img src="${esc(n.attribs.src)}" alt=""> ` : ' [kuva] '
         text += ' [kuva] '
         continue
       }
@@ -194,6 +196,7 @@ function questionGrading(q) {
   const top = q.attribs['display-number']
   const html = []
   const text = []
+  const choices = []
   const visit = (node) => {
     const dn = node.attribs['display-number']
     const label = dn !== top ? dn : null
@@ -244,6 +247,13 @@ function questionGrading(q) {
       }
       if (el.name === 'e:choice-answer' || el.name === 'e:dropdown-answer') {
         const opts = el.children.filter((c) => c.type === 'tag' && /answer-option$/.test(c.name))
+        choices.push({
+          n: el.attribs['display-number'] || dn,
+          options: opts.map((o) => {
+            const img = find(o, 'e:image')[0]?.attribs.src
+            return { text: convert(o.children).text, ...(img ? { img } : {}), score: Number(o.attribs.score) || 0 }
+          }),
+        })
         const right = opts.filter((o) => Number(o.attribs.score) > 0)
         if (right.length) {
           ensureHead()
@@ -262,66 +272,98 @@ function questionGrading(q) {
     }
   }
   visit(q)
-  return { html: html.join('\n'), text: tidy(text.join('\n')) }
+  return { html: html.join('\n'), text: tidy(text.join('\n')), ...(choices.length ? { choices } : {}) }
+}
+
+/** Download the pictures of the instructions (model graphs, force diagrams); keep "[kuva]" where that fails. */
+async function localImages(html, base, examId) {
+  for (const src of new Set([...html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]))) {
+    const name = src.replace(/&amp;/g, '&').split('/').pop()
+    const dir = path.join(IMG, examId)
+    const file = path.join(dir, name)
+    if (!fs.existsSync(file)) {
+      let ok = false
+      for (const u of [`attachments/${src}`, src]) {
+        const res = await fetch(new URL(u, base), { headers: UA }).catch(() => null)
+        if (!res?.ok || !/^image\//.test(res.headers.get('content-type') || '')) continue
+        fs.mkdirSync(dir, { recursive: true })
+        fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()))
+        ok = true
+        break
+      }
+      if (!ok) {
+        console.log(`    kuva puuttuu: ${src}`)
+        html = html.split(`<img src="${src}" alt="">`).join('[kuva]')
+        continue
+      }
+    }
+    html = html.split(`<img src="${src}" alt="">`).join(`<img src="hvp-img:${encodeURIComponent(name)}" alt="">`)
+  }
+  return html
 }
 
 // --- main ---------------------------------------------------------------------
-const files = []
-for (const year of fs.readdirSync(SRC).sort()) {
-  const dir = path.join(SRC, year)
-  if (!fs.statSync(dir).isDirectory()) continue
-  for (const f of fs.readdirSync(dir).sort()) if (f.endsWith('.md')) files.push(path.join(dir, f))
-}
-
+const only = process.argv[2]
 const missing = []
-for (const file of files) {
-  const raw = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
-  const meta = yaml.load(/^---\n([\s\S]*?)\n---\n/.exec(raw)?.[1] || '') || {}
-  const label = String(meta.tutkintokerta || path.basename(file, '.md'))
-  const [y, s] = label.split(' ')
-  const examId = `${y}-${SEASON_ID[s]}`
-  const viewer = meta.katseluversio
-  if (!viewer) continue
-  const candidates = [viewer.replace(/index\.html$/, 'main-bundle.js')]
-  const code = /(\d{4}-\d{2}-\d{2}_M_fi)/.exec(viewer)?.[1]
-  if (code) candidates.push(`https://tiedostot.ylioppilastutkinto.fi/kokeet/${code}/main-bundle.js`)
+for (const [subject, cfg] of Object.entries(SUBJECTS)) {
+  if (only && only !== subject) continue
+  const files = []
+  for (const year of fs.readdirSync(cfg.src).sort()) {
+    const dir = path.join(cfg.src, year)
+    if (!fs.statSync(dir).isDirectory()) continue
+    for (const f of fs.readdirSync(dir).sort()) if (f.endsWith('.md')) files.push(path.join(dir, f))
+  }
+  for (const file of files) {
+    const raw = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
+    const meta = yaml.load(/^---\n([\s\S]*?)\n---\n/.exec(raw)?.[1] || '') || {}
+    const label = String(meta.tutkintokerta || path.basename(file, '.md'))
+    const [y, s] = label.split(' ')
+    const examId = `${cfg.prefix}${y}-${SEASON_ID[s]}`
+    const viewer = meta.katseluversio
+    if (!viewer) continue
+    const candidates = [viewer.replace(/index\.html$/, 'main-bundle.js')]
+    const code = cfg.viewerCode.exec(viewer)?.[1]
+    if (code) candidates[cfg.ytlFirst ? 'unshift' : 'push'](`https://tiedostot.ylioppilastutkinto.fi/kokeet/${code}/main-bundle.js`)
 
-  let doc = null
-  let from = null
-  for (const url of candidates) {
-    const bundle = await get(url)
-    if (!bundle) continue
-    const xml = examXmls(bundle).find((x) => x.includes('e:answer-grading-instruction'))
-    if (xml) {
-      doc = parseDocument(xml.replace(/ svg="[^"]*"/g, ''), { xmlMode: true, decodeEntities: true })
-      from = url
-      break
+    let doc = null
+    let from = null
+    for (const url of candidates) {
+      const bundle = await get(url)
+      if (!bundle) continue
+      const xml = examXmls(bundle).find((x) => /<e:(answer|question)-grading-instruction/.test(x))
+      if (xml) {
+        doc = parseDocument(xml.replace(/ svg="[^"]*"/g, ''), { xmlMode: true, decodeEntities: true })
+        from = url
+        break
+      }
     }
-  }
-  if (!doc) {
-    missing.push(label)
-    console.log(`• ${label}: no grading instructions in the viewer bundle`)
-    continue
-  }
+    if (!doc) {
+      missing.push(examId)
+      console.log(`• ${subject} ${label}: no grading instructions in the viewer bundle`)
+      continue
+    }
 
-  const exam = find(doc, 'e:exam')[0]
-  const general = find(exam, 'e:exam-grading-instruction')[0]
-  const questions = {}
-  for (const section of kids(exam, 'e:section')) {
-    for (const q of kids(section, 'e:question')) {
-      const n = q.attribs['display-number']
-      const g = questionGrading(q)
-      if (g.text) questions[n] = g
+    const exam = find(doc, 'e:exam')[0]
+    const general = find(exam, 'e:exam-grading-instruction')[0]
+    const questions = {}
+    for (const section of kids(exam, 'e:section')) {
+      for (const q of kids(section, 'e:question')) {
+        const n = q.attribs['display-number']
+        const g = questionGrading(q)
+        g.html = await localImages(g.html, from, examId)
+        if (g.text) questions[n] = g
+      }
     }
+    const out = {
+      examId,
+      kind: 'xml',
+      from,
+      general: general ? convert(general.children) : null,
+      questions,
+    }
+    if (out.general) out.general.html = out.general.html.replace(/ <img [^>]*> /g, ' [kuva] ')
+    fs.writeFileSync(path.join(OUT, `${examId}.json`), JSON.stringify(out, null, 1))
+    console.log(`• ${subject} ${label}: ${Object.keys(questions).length} tehtävää (${from.includes('ylioppilastutkinto') ? 'YTL' : 'Yle'})`)
   }
-  const out = {
-    examId,
-    kind: 'xml',
-    from,
-    general: general ? convert(general.children) : null,
-    questions,
-  }
-  fs.writeFileSync(path.join(OUT, `${examId}.json`), JSON.stringify(out, null, 1))
-  console.log(`• ${label}: ${Object.keys(questions).length} tehtävää (${from.includes('ylioppilastutkinto') ? 'YTL' : 'Yle'})`)
 }
 if (missing.length) console.log(`\nPDF only: ${missing.join(', ')} -> run scripts/hvp-from-pdf.py`)

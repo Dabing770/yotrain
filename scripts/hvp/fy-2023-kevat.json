@@ -1,0 +1,445 @@
+{
+ "examId": "fy-2023-kevat",
+ "kind": "xml",
+ "from": "https://tiedostot.ylioppilastutkinto.fi/kokeet/2023-03-24_FY_fi/main-bundle.js",
+ "general": {
+  "html": "<p>Lopulliset hyvän vastauksen piirteet 16.5.2023</p> <p>Lopullisista hyvän vastauksen piirteistä ilmenevät perusteet, joiden mukaan koesuorituksen lopullinen arvostelu on suoritettu. Tieto siitä, miten arvosteluperusteita on sovellettu kokelaan koesuoritukseen, muodostuu kokelaan koesuorituksestaan saamista pisteistä, lopullisista hyvän vastauksen piirteistä ja lautakunnan määräyksissä ja ohjeissa annetuista arvostelua koskevista määräyksistä. Lopulliset hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastausvaihtoehtoja tai hyväksytyn vastauksen kaikkia hyväksyttyjä yksityiskohtia. Koesuorituksessa mahdollisesti olevat arvostelumerkinnät katsotaan muistiinpanoluonteisiksi, eivätkä ne tai niiden puuttuminen näin ollen suoraan kerro arvosteluperusteiden soveltamisesta koesuoritukseen.</p> <p> Fysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti. </p> <p> Hyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi. </p> <p> Matemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö. </p>",
+  "text": "Lopulliset hyvän vastauksen piirteet 16.5.2023\nLopullisista hyvän vastauksen piirteistä ilmenevät perusteet, joiden mukaan koesuorituksen lopullinen arvostelu on suoritettu. Tieto siitä, miten arvosteluperusteita on sovellettu kokelaan koesuoritukseen, muodostuu kokelaan koesuorituksestaan saamista pisteistä, lopullisista hyvän vastauksen piirteistä ja lautakunnan määräyksissä ja ohjeissa annetuista arvostelua koskevista määräyksistä. Lopulliset hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastausvaihtoehtoja tai hyväksytyn vastauksen kaikkia hyväksyttyjä yksityiskohtia. Koesuorituksessa mahdollisesti olevat arvostelumerkinnät katsotaan muistiinpanoluonteisiksi, eivätkä ne tai niiden puuttuminen näin ollen suoraan kerro arvosteluperusteiden soveltamisesta koesuoritukseen.\nFysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti.\nHyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi.\nMatemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö."
+ },
+ "questions": {
+  "1": {
+   "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b>yhtä suuri</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b>kiihtyvässä liikkeessä</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b>liikemäärän</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b>skalaarisuure</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5</b></p>\n<p>Oikea vaihtoehto: <b>nousee</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6</b></p>\n<p>Oikea vaihtoehto: <b>samanmerkkiset</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7</b></p>\n<p>Oikea vaihtoehto: <b>pitkittäisenä</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.8</b></p>\n<p>Oikea vaihtoehto: <b>vaihtojännitteen suuruutta</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.9</b></p>\n<p>Oikea vaihtoehto: <b><m>\\alpha</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p> Ionisaation määrä ohuessa metallikalvossa riippuu kolmesta tekijästä, säteilyn lajista, säteilyn intensiteetistä ja säteilyn energiasta. Näistä intensiteetti ja energia ovat säädettäviä suureita ja valitsemalla yhden säteilylajin kohdalla intensiteetti tai energia suureksi ja muiden kohdalla pieneksi, saadaan suurin annos halutusta säteilystä. Koska näin voidaan toimia kaikkien säteilylajien kohdalla, oikeaa ratkaisua etsiessä tulee osata sivuuttaa intensiteetin ja energian vaikutus ja tarkastella säteilylle tyypillistä ionisointikykyä. </p>\n<p class=\"hvp-sub\"><b>1.10</b></p>\n<p>Oikea vaihtoehto: <b>infrapuna-alueella</b> <span class=\"pts\">(2 p.)</span></p>",
+   "text": "[1.1]\nOikea vaihtoehto: yhtä suuri (2 p.)\n\n[1.2]\nOikea vaihtoehto: kiihtyvässä liikkeessä (2 p.)\n\n[1.3]\nOikea vaihtoehto: liikemäärän (2 p.)\n\n[1.4]\nOikea vaihtoehto: skalaarisuure (2 p.)\n\n[1.5]\nOikea vaihtoehto: nousee (2 p.)\n\n[1.6]\nOikea vaihtoehto: samanmerkkiset (2 p.)\n\n[1.7]\nOikea vaihtoehto: pitkittäisenä (2 p.)\n\n[1.8]\nOikea vaihtoehto: vaihtojännitteen suuruutta (2 p.)\n\n[1.9]\nOikea vaihtoehto: $\\alpha$ (2 p.)\nIonisaation määrä ohuessa metallikalvossa riippuu kolmesta tekijästä, säteilyn lajista, säteilyn intensiteetistä ja säteilyn energiasta. Näistä intensiteetti ja energia ovat säädettäviä suureita ja valitsemalla yhden säteilylajin kohdalla intensiteetti tai energia suureksi ja muiden kohdalla pieneksi, saadaan suurin annos halutusta säteilystä. Koska näin voidaan toimia kaikkien säteilylajien kohdalla, oikeaa ratkaisua etsiessä tulee osata sivuuttaa intensiteetin ja energian vaikutus ja tarkastella säteilylle tyypillistä ionisointikykyä.\n\n[1.10]\nOikea vaihtoehto: infrapuna-alueella (2 p.)",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "pienempi",
+       "score": 0
+      },
+      {
+       "text": "suurempi",
+       "score": 0
+      },
+      {
+       "text": "yhtä suuri",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "tasaisessa liikkeessä",
+       "score": 0
+      },
+      {
+       "text": "kiihtyvässä liikkeessä",
+       "score": 2
+      },
+      {
+       "text": "paikallaan",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "kiihtyvyyden",
+       "score": 0
+      },
+      {
+       "text": "nopeuden",
+       "score": 0
+      },
+      {
+       "text": "voiman",
+       "score": 0
+      },
+      {
+       "text": "liike-energian",
+       "score": 0
+      },
+      {
+       "text": "liikemäärän",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "vektorisuure",
+       "score": 0
+      },
+      {
+       "text": "skalaarisuure",
+       "score": 2
+      },
+      {
+       "text": "energialajista riippuen skalaari- tai vektorisuure",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.5",
+     "options": [
+      {
+       "text": "pysyy vakiona",
+       "score": 0
+      },
+      {
+       "text": "laskee",
+       "score": 0
+      },
+      {
+       "text": "nousee",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.6",
+     "options": [
+      {
+       "text": "yhtä suuret",
+       "score": 0
+      },
+      {
+       "text": "erimerkkiset",
+       "score": 0
+      },
+      {
+       "text": "samanmerkkiset",
+       "score": 2
+      },
+      {
+       "text": "eri suuret",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.7",
+     "options": [
+      {
+       "text": "sähkömagneettisena",
+       "score": 0
+      },
+      {
+       "text": "poikittaisena",
+       "score": 0
+      },
+      {
+       "text": "seisovana",
+       "score": 0
+      },
+      {
+       "text": "pitkittäisenä",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.8",
+     "options": [
+      {
+       "text": "tasajännitteen suuruutta",
+       "score": 0
+      },
+      {
+       "text": "vaihtojännitteen taajuutta",
+       "score": 0
+      },
+      {
+       "text": "vaihtojännitteen suuruutta",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.9",
+     "options": [
+      {
+       "text": "$\\beta^{-}$",
+       "score": 0
+      },
+      {
+       "text": "$\\gamma$",
+       "score": 0
+      },
+      {
+       "text": "$\\beta^{+}$",
+       "score": 0
+      },
+      {
+       "text": "$\\alpha$",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.10",
+     "options": [
+      {
+       "text": "ultraviolettialueella",
+       "score": 0
+      },
+      {
+       "text": "näkyvän valon alueella",
+       "score": 0
+      },
+      {
+       "text": "mikroaaltoalueella",
+       "score": 0
+      },
+      {
+       "text": "infrapuna-alueella",
+       "score": 2
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "html": "<p class=\"hvp-sub\"><b>2.1</b></p>\n<img src=\"hvp-img:2_hvp_kuva_2.1.png\" alt=\"\"> <p> Pisteytys: <br> On esitetty kuvaaja, jossa mitatut vauhdin arvot ajan funktiona näkyvät erillisinä mittauspisteinä. Esityksessä tulee näkyä mittauspisteiden kautta kulkeva yhtenäinen viiva, jolta vauhdin voi lukea millä ajanhetkellä tahansa. Yhtenäinen viiva saadaan parhaiten splini-interpolaatiolla, mutta tässä aineistossa mittauspisteet yhdistävä murtoviiva toimii myös hyvin (5 p.). Puuttuvasta tai pisteistöön sopimattomasta viivasta vähennetään 2 pistettä. Jos mittauspisteet eivät näy erillisinä pisteinä, vähennetään 2 pistettä. <br> Jos suureen tunnus puuttuu tai yksikkö puuttuu tai akselit ovat väärin päin, vähennetään kustakin virheestä 1 piste. </p> <p> Tyypillinen virhe: <br> On piirretty mittauspisteisiin sovitettu funktio, joka ei kulje mittauspisteiden kautta. </p>\n<p class=\"hvp-sub\"><b>2.2</b></p>\nRaketin radallaan kulkema matka saadaan graafisella integroinnilla. Tulokseksi saadaan 9 500 km. <br> <img src=\"hvp-img:2_hvp_kuva_2.2.png\" alt=\"\"> <p> Pisteytys: <br> Ratkaisusta käy ilmi, että matkan määrittämiseen on käytetty graafista integrointia (2 p). <br> Annettu vastauksena 2-3 merkitsevän numeron tarkkuudella matka välillä 9400 km – 9800 km (3 p). Muusta tarkkuudesta vähennetään 1 piste. </p> <p> Tyypillinen virhe: <br> On laskettu kuljettu matka suureyhtälöllä s = vt käyttäen jotain nopeutta ja aikaa. </p>\n<p class=\"hvp-sub\"><b>2.3</b></p>\nAikavälillä 700 s – 1400 s ratanopeuden kuvaaja on suora. Kiihtyvyys on siis vakio, ja se saadaan sovitesuoran kulmakertoimesta kyseisellä aikavälillä. Tulokseksi saadaan 2,6 m/s<sup>2</sup>. <br> <img src=\"hvp-img:2_hvp_kuva_2.3.png\" alt=\"\"> <p> Pisteytys: <br> Ratkaisussa on kerrottu, että raketti on tasaisesti kiihtyvässä liikkeessä tarkasteltavalla aikavälillä, tai ratkaisussa on esitetty välille 700 s – 1400 s sovitettu suora, jonka kulmakerrointa on käytetty ratkaisussa (2 p). <br> Annettu vastauksena 2-3 merkitsevän numeron tarkkuudella kiihtyvyys välillä 2,4 m/s<sup>2</sup> – 2,8 m/s<sup>2</sup> (3 p). Muusta tarkkuudesta vähennetään 1 piste. </p> <p> Tyypillinen virhe: <br> On käytetty hetkellistä kiihtyvyyttä tai keskikiihtyvyyttä. </p>",
+   "text": "[2.1]\n[kuva] Pisteytys:\nOn esitetty kuvaaja, jossa mitatut vauhdin arvot ajan funktiona näkyvät erillisinä mittauspisteinä. Esityksessä tulee näkyä mittauspisteiden kautta kulkeva yhtenäinen viiva, jolta vauhdin voi lukea millä ajanhetkellä tahansa. Yhtenäinen viiva saadaan parhaiten splini-interpolaatiolla, mutta tässä aineistossa mittauspisteet yhdistävä murtoviiva toimii myös hyvin (5 p.). Puuttuvasta tai pisteistöön sopimattomasta viivasta vähennetään 2 pistettä. Jos mittauspisteet eivät näy erillisinä pisteinä, vähennetään 2 pistettä.\nJos suureen tunnus puuttuu tai yksikkö puuttuu tai akselit ovat väärin päin, vähennetään kustakin virheestä 1 piste.\nTyypillinen virhe:\nOn piirretty mittauspisteisiin sovitettu funktio, joka ei kulje mittauspisteiden kautta.\n\n[2.2]\nRaketin radallaan kulkema matka saadaan graafisella integroinnilla. Tulokseksi saadaan 9 500 km.\n[kuva] Pisteytys:\nRatkaisusta käy ilmi, että matkan määrittämiseen on käytetty graafista integrointia (2 p).\nAnnettu vastauksena 2-3 merkitsevän numeron tarkkuudella matka välillä 9400 km – 9800 km (3 p). Muusta tarkkuudesta vähennetään 1 piste.\nTyypillinen virhe:\nOn laskettu kuljettu matka suureyhtälöllä s = vt käyttäen jotain nopeutta ja aikaa.\n\n[2.3]\nAikavälillä 700 s – 1400 s ratanopeuden kuvaaja on suora. Kiihtyvyys on siis vakio, ja se saadaan sovitesuoran kulmakertoimesta kyseisellä aikavälillä. Tulokseksi saadaan 2,6 m/s2.\n[kuva] Pisteytys:\nRatkaisussa on kerrottu, että raketti on tasaisesti kiihtyvässä liikkeessä tarkasteltavalla aikavälillä, tai ratkaisussa on esitetty välille 700 s – 1400 s sovitettu suora, jonka kulmakerrointa on käytetty ratkaisussa (2 p).\nAnnettu vastauksena 2-3 merkitsevän numeron tarkkuudella kiihtyvyys välillä 2,4 m/s2 – 2,8 m/s2 (3 p). Muusta tarkkuudesta vähennetään 1 piste.\nTyypillinen virhe:\nOn käytetty hetkellistä kiihtyvyyttä tai keskikiihtyvyyttä."
+  },
+  "3": {
+   "html": "<p class=\"hvp-sub\"><b>3.1</b></p>\n<p>Oikea vaihtoehto: <b>Aine on kylmempää kuin ulkoilma.</b> <span class=\"pts\">(1 p.)</span></p>\nEnergian siirtyminen lämpönä ilman ulkoista työtä on mahdollista vain kuumasta kylmään.\n<p class=\"hvp-sub\"><b>3.2</b></p>\n<p>Oikea vaihtoehto: <b>Aine höyrystyy ja ottaa vastaan energiaa ympäristöstä.</b> <span class=\"pts\">(2 p.)</span></p>\nHöyrystyminen sitoo energiaa.\n<p class=\"hvp-sub\"><b>3.3</b></p>\n<p>Oikea vaihtoehto: <b>3 000 W</b> <span class=\"pts\">(2 p.)</span></p>\nKoneen käyttämä sähköteho 1 000 W muuttuu myös lämmöksi, joten alle 1 000 W:n vaihtoehdot eivät ole järkeviä. 30 000 W on epärealistisen suuri lämmitysteho.\n<p class=\"hvp-sub\"><b>3.4</b></p>\n<p>Oikea vaihtoehto: <b>Sähkönkulutus nousee.</b> <span class=\"pts\">(2 p.)</span></p>\nSähkönkulutus nousee, koska lämpöä on siirrettävä suuremman lämpötilaeron yli. Tämä vaatii enemmän mekaanista työtä.\n<p class=\"hvp-sub\"><b>3.5</b></p>\n<p>Oikea vaihtoehto: <b>Lämpötila nousee.</b> <span class=\"pts\">(2 p.)</span></p>\nJääkaapin käyttämä sähköinen energia nostaa huoneen lämpötilaa.\n<p class=\"hvp-sub\"><b>3.6</b></p>\n<p>Oikea vaihtoehto: <b><img src=\"hvp-img:3.6.4565.png\" alt=\"\"></b> <span class=\"pts\">(2 p.)</span></p>\nKoneeseen tehdään työtä, jonka avulla lämpöä siirretään kylmästä kuumaan.\n<p class=\"hvp-sub\"><b>3.7</b></p>\n<p>Oikea vaihtoehto: <b><img src=\"hvp-img:3.7.7626.png\" alt=\"\"></b> <span class=\"pts\">(2 p.)</span></p>\n<img src=\"hvp-img:3.7_HVP.png\" alt=\"\"> Lämmönsiirtokone toimii syklisesti, joten joko a- tai b-vaihtoehto on oikein. Graafi b ei voi olla oikein, koska matalammassa lämpötilassa <i>T</i><sub>0</sub> tapahtuvassa työvaiheessa kaasuun tehdään työtä ja se luovuttaa energiaa lämpönä. Graafissa a taas kaasu tekee työtä matalammassa lämpötilassa <i>T</i><sub>0</sub> ja se vastaanottaa energiaa lämpönä, mikä kuvaa lämmönsiirtokonetta.\n<p class=\"hvp-sub\"><b>3.8</b></p>\n<p>Oikea vaihtoehto: <b>Kaasun lämpötila kasvaa ja tilavuus pienenee.</b> <span class=\"pts\">(2 p.)</span></p>\nKoska kaasuun tehdään työtä, sen tilavuus pienenee. Kaasua puristettaessa sen lämpötila myös kasvaa. <p> Ruotsinkielisessä kokeessa olleen virheen vuoksi ruotsinkielisessä kokeessa hyväksytään myös vastaus ”Kaasun lämpötila pysyy samana ja tilavuus pienenee. </p>",
+   "text": "[3.1]\nOikea vaihtoehto: Aine on kylmempää kuin ulkoilma. (1 p.)\nEnergian siirtyminen lämpönä ilman ulkoista työtä on mahdollista vain kuumasta kylmään.\n\n[3.2]\nOikea vaihtoehto: Aine höyrystyy ja ottaa vastaan energiaa ympäristöstä. (2 p.)\nHöyrystyminen sitoo energiaa.\n\n[3.3]\nOikea vaihtoehto: 3 000 W (2 p.)\nKoneen käyttämä sähköteho 1 000 W muuttuu myös lämmöksi, joten alle 1 000 W:n vaihtoehdot eivät ole järkeviä. 30 000 W on epärealistisen suuri lämmitysteho.\n\n[3.4]\nOikea vaihtoehto: Sähkönkulutus nousee. (2 p.)\nSähkönkulutus nousee, koska lämpöä on siirrettävä suuremman lämpötilaeron yli. Tämä vaatii enemmän mekaanista työtä.\n\n[3.5]\nOikea vaihtoehto: Lämpötila nousee. (2 p.)\nJääkaapin käyttämä sähköinen energia nostaa huoneen lämpötilaa.\n\n[3.6]\nOikea vaihtoehto: [kuva] (2 p.)\nKoneeseen tehdään työtä, jonka avulla lämpöä siirretään kylmästä kuumaan.\n\n[3.7]\nOikea vaihtoehto: [kuva] (2 p.)\n[kuva] Lämmönsiirtokone toimii syklisesti, joten joko a- tai b-vaihtoehto on oikein. Graafi b ei voi olla oikein, koska matalammassa lämpötilassa T0 tapahtuvassa työvaiheessa kaasuun tehdään työtä ja se luovuttaa energiaa lämpönä. Graafissa a taas kaasu tekee työtä matalammassa lämpötilassa T0 ja se vastaanottaa energiaa lämpönä, mikä kuvaa lämmönsiirtokonetta.\n\n[3.8]\nOikea vaihtoehto: Kaasun lämpötila kasvaa ja tilavuus pienenee. (2 p.)\nKoska kaasuun tehdään työtä, sen tilavuus pienenee. Kaasua puristettaessa sen lämpötila myös kasvaa. Ruotsinkielisessä kokeessa olleen virheen vuoksi ruotsinkielisessä kokeessa hyväksytään myös vastaus ”Kaasun lämpötila pysyy samana ja tilavuus pienenee.",
+   "choices": [
+    {
+     "n": "3.1",
+     "options": [
+      {
+       "text": "Aine on kylmempää kuin ulkoilma.",
+       "score": 1
+      },
+      {
+       "text": "Aine on kaasua ja lämpimämpää kuin ulkoilma.",
+       "score": 0
+      },
+      {
+       "text": "Aineen lämpötilalla ei ole väliä, koska aineen olomuoto muuttuu.",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.2",
+     "options": [
+      {
+       "text": "Aine höyrystyy ja ottaa vastaan energiaa ympäristöstä.",
+       "score": 2
+      },
+      {
+       "text": "Aine höyrystyy ja luovuttaa energiaa ympäristöönsä.",
+       "score": 0
+      },
+      {
+       "text": "Aine höyrystyy, mutta energiaa ei siirry aineen ja ympäristön välillä.",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.3",
+     "options": [
+      {
+       "text": "30 W",
+       "score": 0
+      },
+      {
+       "text": "300 W",
+       "score": 0
+      },
+      {
+       "text": "3 000 W",
+       "score": 2
+      },
+      {
+       "text": "30 000 W",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.4",
+     "options": [
+      {
+       "text": "Sähkönkulutus laskee.",
+       "score": 0
+      },
+      {
+       "text": "Sähkönkulutus nousee.",
+       "score": 2
+      },
+      {
+       "text": "Sähkönkulutus pysyy samana.",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.5",
+     "options": [
+      {
+       "text": "Lämpötila pysyy samana.",
+       "score": 0
+      },
+      {
+       "text": "Lämpötila nousee.",
+       "score": 2
+      },
+      {
+       "text": "Lämpötila laskee.",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.6",
+     "options": [
+      {
+       "text": "[kuva]",
+       "img": "3.6.4765.png",
+       "score": 0
+      },
+      {
+       "text": "[kuva]",
+       "img": "3.6.5462.png",
+       "score": 0
+      },
+      {
+       "text": "[kuva]",
+       "img": "3.6.7463.png",
+       "score": 0
+      },
+      {
+       "text": "[kuva]",
+       "img": "3.6.4565.png",
+       "score": 2
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.7",
+     "options": [
+      {
+       "text": "[kuva]",
+       "img": "3.7.4651.png",
+       "score": 0
+      },
+      {
+       "text": "[kuva]",
+       "img": "3.7.7626.png",
+       "score": 2
+      },
+      {
+       "text": "[kuva]",
+       "img": "3.7.4653.png",
+       "score": 0
+      },
+      {
+       "text": "[kuva]",
+       "img": "3.7.1654.png",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.8",
+     "options": [
+      {
+       "text": "Kaasun lämpötila pysyy samana ja tilavuus pienenee.",
+       "score": 0
+      },
+      {
+       "text": "Kaasun lämpötila pysyy samana ja tilavuus kasvaa.",
+       "score": 0
+      },
+      {
+       "text": "Kaasun lämpötila kasvaa ja tilavuus pienenee.",
+       "score": 2
+      },
+      {
+       "text": "Kaasun lämpötila kasvaa ja tilavuus kasvaa.",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "4": {
+   "html": "<p class=\"hvp-sub\"><b>4.1</b></p>\n<p> Kuvasta 4.A havaitaan, että kondensaattorin jännite ei muutu äkillisesti vaan eksponentiaalisesti. Tämän saa aikaan kondensaattorin kanssa sarjassa oleva vastus. Koska varaamiseen ja purkamiseen kuluu yhtä paljon aikaa, vastuksen on oltava sama kummassakin tapauksessa. Tällä perusteella rakennetaan oheinen kytkentä, jossa näkyvät vastuksen, kytkimien ja jännitemittarin paikat. <br> <img src=\"hvp-img:4_hvp_kuva.png\" alt=\"\"> </p> <p> Kondensaattorin varaamiseksi suljetaan kytkin 1. Tämän jälkeen avataan kytkin 1 ja suljetaan kytkin 2, jolloin kondensaattori purkautuu. Jännitemittarilla voidaan havaita potentiaaliero kondensaattorin yli. </p> <p> Pisteytys: <br> Komponentit on kytketty siten, että kytkimiä sulkemalla tai avaamalla on mahdollista saada kuvan 4.A mukainen kondensaattorin latautuminen (2 p) ja purkautuminen (2 p). <br> Kytkimien käyttö on kuvattu siten, että saadaan kuvan 4.A mukainen latautuminen (2 p) ja purkautuminen (2 p). <br> Mikäli jännitemittari on kytketty mittaamaan jotain muuta kuin kondensaattorin yli olevaa jännitettä, osiosta ei anneta pisteitä. </p> <p> Tyypillinen virhe: <br> On kytketty vastus kytkimen 2 kanssa sarjaan, jolloin kondensaattori latautuu paljon pienemmällä aikavakiolla kuin purkautuu. Tällaisesta ratkaisusta voi saada korkeintaan 4 pistettä. </p>\n<p class=\"hvp-sub\"><b>4.2</b></p>\n<p> Hetkellä <i>t</i><sub>1</sub> kondensaattori varautuu ja virran suunta on kuvassa alaspäin. Hetkellä <i>t</i><sub>2</sub> kondensaattori purkautuu ja virran suunta on ylöspäin. </p> <p> Pisteytys: <br> On kytketty oikea suunta annetuista suuntavaihtoehdoista oikeaan ajanhetkeen <i>t</i><sub>1</sub> (2 p.) ja <i>t</i><sub>2</sub> (2 p.). </p>\n<p class=\"hvp-sub\"><b>4.3</b></p>\n<p> Varautumis- ja purkautumisnopeutta voidaan hidastaa käyttäen vastusta, jolla on suurempi resistanssi, tai kondensaattoria, jolla on suurempi kapasitanssi. Huippujännite määräytyy edelleen jännitelähteen avoimen piirin napajännitteestä. </p> <p> Pisteytys: <br> On kerrottu joko kapasitanssin kasvattaminen, resistanssin kasvattaminen tai toisen vastuksen lisääminen sarjaan (3 p.). </p> <p> Tyypillinen virhe: <br> On kerrottu, että lisätään toinen vastus mainitsematta, miten se kytketään. </p>",
+   "text": "[4.1]\nKuvasta 4.A havaitaan, että kondensaattorin jännite ei muutu äkillisesti vaan eksponentiaalisesti. Tämän saa aikaan kondensaattorin kanssa sarjassa oleva vastus. Koska varaamiseen ja purkamiseen kuluu yhtä paljon aikaa, vastuksen on oltava sama kummassakin tapauksessa. Tällä perusteella rakennetaan oheinen kytkentä, jossa näkyvät vastuksen, kytkimien ja jännitemittarin paikat.\n[kuva]\nKondensaattorin varaamiseksi suljetaan kytkin 1. Tämän jälkeen avataan kytkin 1 ja suljetaan kytkin 2, jolloin kondensaattori purkautuu. Jännitemittarilla voidaan havaita potentiaaliero kondensaattorin yli.\nPisteytys:\nKomponentit on kytketty siten, että kytkimiä sulkemalla tai avaamalla on mahdollista saada kuvan 4.A mukainen kondensaattorin latautuminen (2 p) ja purkautuminen (2 p).\nKytkimien käyttö on kuvattu siten, että saadaan kuvan 4.A mukainen latautuminen (2 p) ja purkautuminen (2 p).\nMikäli jännitemittari on kytketty mittaamaan jotain muuta kuin kondensaattorin yli olevaa jännitettä, osiosta ei anneta pisteitä.\nTyypillinen virhe:\nOn kytketty vastus kytkimen 2 kanssa sarjaan, jolloin kondensaattori latautuu paljon pienemmällä aikavakiolla kuin purkautuu. Tällaisesta ratkaisusta voi saada korkeintaan 4 pistettä.\n\n[4.2]\nHetkellä t1 kondensaattori varautuu ja virran suunta on kuvassa alaspäin. Hetkellä t2 kondensaattori purkautuu ja virran suunta on ylöspäin.\nPisteytys:\nOn kytketty oikea suunta annetuista suuntavaihtoehdoista oikeaan ajanhetkeen t1 (2 p.) ja t2 (2 p.).\n\n[4.3]\nVarautumis- ja purkautumisnopeutta voidaan hidastaa käyttäen vastusta, jolla on suurempi resistanssi, tai kondensaattoria, jolla on suurempi kapasitanssi. Huippujännite määräytyy edelleen jännitelähteen avoimen piirin napajännitteestä.\nPisteytys:\nOn kerrottu joko kapasitanssin kasvattaminen, resistanssin kasvattaminen tai toisen vastuksen lisääminen sarjaan (3 p.).\nTyypillinen virhe:\nOn kerrottu, että lisätään toinen vastus mainitsematta, miten se kytketään."
+  },
+  "5": {
+   "html": "<p class=\"hvp-sub\"><b>5.1</b></p>\n<img src=\"hvp-img:5.1_HVP_fi.png\" alt=\"\"> <br><br> <p> Malliksi saadaan suora, jonka yhtälö on <i>L(t)</i> = 178<i>mm</i> - 0,37 <i>t mm/min</i>. </p> <p> Malli sopii mittausaineistoon hyvin, paitsi aivan alussa, jossa kynttilän halkaisija ei ole vakio. </p> <p> Pisteytys: <br> On laadittu graafinen esitys, jossa mitatut pituuden arvot ajan funktiona näkyvät erillisinä mittauspisteinä. (3 p.). On esitetty mallina kuvaan piirretty suora yhtenäisellä viivalla ja annettu suoran yhtälö (2 p.). <br> Jos kuvassa on esitetty useampi yhtenäinen viiva, niistä huonoin luetaan malliksi. <br> Jos mittauspisteet eivät näy erillisinä pisteinä, vähennetään 2 pistettä. <br> Jos suureen tunnus puuttuu tai yksikkö puuttuu tai akselit ovat väärin päin, vähennetään kustakin virheestä 1 piste. </p> <p> Tyypillinen virhe: <br> On yhdistetty pisteet murtoviivalla tai sovitettu jokin muu funktio kuin suora. </p>\n<p class=\"hvp-sub\"><b>5.2</b></p>\n<img src=\"hvp-img:5.2_HVP_fi.png\" alt=\"\"> <p> Kynttilään vaikuttavat voimat ovat kynttilän ja metallirenkaan yhteenlaskettu paino <m>G</m> ja noste <m>N</m>. Koska kynttilä kelluu, voimat ovat tasapainossa, <m>G-N=0.</m> </p> <p> Kynttilän massa saadaan sen pituuden <m>L</m>, halkaisijan <m>D</m> ja tiheyden <m>\\rho_k</m> avulla. Kun renkaan massa on <m>m</m>, kynttilän ja renkaan yhteenlasketuksi massaksi saadaan </p> <M>M=\\rho_k\\frac{\\pi D^2}{4}L+m.</M> <p> Kynttilän pituudesta <i>L</i> veden pinnan alla on pituus <i>h</i>. Nosteen suuruus on kynttilän syrjäyttämän veden painon suuruinen. Kynttilän syrjäyttämän vesimäärän tilavuus on <m>V_v=h\\frac{\\pi D^2}{4}</m> , joten nosteen suuruus on <m>\\rho_v\\frac{\\pi D^2}{4}hg</m> , jossa <m>\\rho_v</m> on veden tiheys. Havaitaan, että sekä <i>G</i> että <i>N</i> muuttuvat ajan funktiona. </p> <p> Yhdistämällä nämä voimatasapainon kanssa saadaan <M>\\Bigl(\\rho_k\\frac{\\pi D^2}{4}L+m\\Bigr)g=\\rho_v\\frac{\\pi D^2}{4}hg.</M> </p> <p> Kynttilän palaessa sen pituus pienenee. Kynttilä jää kokonaan pinnan alle, kun kynttilän ja renkaan yhteenlaskettu paino on suurempi kuin noste. Tällöin <m>L = h</m> ja tasapainoyhtälöstä saadaan <m>\\Bigl(\\rho_k\\frac{\\pi D^2}{4}L+m\\Bigr)g=\\rho_v\\frac{\\pi D^2}{4}Lg</m> ja edelleen <m>L=\\frac{4m}{\\pi D^2(\\rho_v-\\rho_k)}\\approx {\\rm 73,2}\\,{\\rm mm}.</m> </p> <p> Graafisesta esityksestä lukemalla tämä tapahtuu 280 minuutin kohdalla. </p> <p> Pisteytys: <br> On esitetty Newtonin II lailla perusteltu skalaari- tai vektorisuureiden avulla kirjoitettu suureyhtälö kynttilään vaikuttaville voimille (2 p.). <br> On esitetty oikeat suureyhtälöt kynttilän painolle käyttäen kynttilän ja renkaan yhteenlaskettua massaa (2 p.) ja nosteelle mainiten tiheydeksi veden tiheys (2 p.). <br> On annettu vastauksena 2-3 merkitsevän numeron tarkkuudella paloajaksi 270 min – 280 min (4 p.). Muusta tarkkuudesta vähennetään 1 piste. Kynttilän uppoamispituutta ei arvostella, mutta mikäli lopputulos on väärin, oikeasta uppoamispituudesta voi saada 2 pistettä. </p> <p> Tyypillisiä virheitä: <br> Vektoreiden ja skalaarien sekoittaminen yhtälön sisällä, nosteen määrittäminen parafiinin tiheyttä käyttäen, kynttilän lyhenemisen unohtaminen joko painon tai nosteen lausekkeesta. </p>",
+   "text": "[5.1]\n[kuva]\n\nMalliksi saadaan suora, jonka yhtälö on L(t) = 178mm - 0,37 t mm/min.\nMalli sopii mittausaineistoon hyvin, paitsi aivan alussa, jossa kynttilän halkaisija ei ole vakio.\nPisteytys:\nOn laadittu graafinen esitys, jossa mitatut pituuden arvot ajan funktiona näkyvät erillisinä mittauspisteinä. (3 p.). On esitetty mallina kuvaan piirretty suora yhtenäisellä viivalla ja annettu suoran yhtälö (2 p.).\nJos kuvassa on esitetty useampi yhtenäinen viiva, niistä huonoin luetaan malliksi.\nJos mittauspisteet eivät näy erillisinä pisteinä, vähennetään 2 pistettä.\nJos suureen tunnus puuttuu tai yksikkö puuttuu tai akselit ovat väärin päin, vähennetään kustakin virheestä 1 piste.\nTyypillinen virhe:\nOn yhdistetty pisteet murtoviivalla tai sovitettu jokin muu funktio kuin suora.\n\n[5.2]\n[kuva] Kynttilään vaikuttavat voimat ovat kynttilän ja metallirenkaan yhteenlaskettu paino $G$ ja noste $N$ . Koska kynttilä kelluu, voimat ovat tasapainossa, $G-N=0.$\nKynttilän massa saadaan sen pituuden $L$ , halkaisijan $D$ ja tiheyden $\\rho_k$ avulla. Kun renkaan massa on $m$ , kynttilän ja renkaan yhteenlasketuksi massaksi saadaan\n\n$$M=\\rho_k\\frac{\\pi D^2}{4}L+m.$$\nKynttilän pituudesta L veden pinnan alla on pituus h. Nosteen suuruus on kynttilän syrjäyttämän veden painon suuruinen. Kynttilän syrjäyttämän vesimäärän tilavuus on $V_v=h\\frac{\\pi D^2}{4}$ , joten nosteen suuruus on $\\rho_v\\frac{\\pi D^2}{4}hg$ , jossa $\\rho_v$ on veden tiheys. Havaitaan, että sekä G että N muuttuvat ajan funktiona.\nYhdistämällä nämä voimatasapainon kanssa saadaan\n$$\\Bigl(\\rho_k\\frac{\\pi D^2}{4}L+m\\Bigr)g=\\rho_v\\frac{\\pi D^2}{4}hg.$$\n\nKynttilän palaessa sen pituus pienenee. Kynttilä jää kokonaan pinnan alle, kun kynttilän ja renkaan yhteenlaskettu paino on suurempi kuin noste. Tällöin $L = h$ ja tasapainoyhtälöstä saadaan $\\Bigl(\\rho_k\\frac{\\pi D^2}{4}L+m\\Bigr)g=\\rho_v\\frac{\\pi D^2}{4}Lg$ ja edelleen $L=\\frac{4m}{\\pi D^2(\\rho_v-\\rho_k)}\\approx {\\rm 73,2}\\,{\\rm mm}.$\nGraafisesta esityksestä lukemalla tämä tapahtuu 280 minuutin kohdalla.\nPisteytys:\nOn esitetty Newtonin II lailla perusteltu skalaari- tai vektorisuureiden avulla kirjoitettu suureyhtälö kynttilään vaikuttaville voimille (2 p.).\nOn esitetty oikeat suureyhtälöt kynttilän painolle käyttäen kynttilän ja renkaan yhteenlaskettua massaa (2 p.) ja nosteelle mainiten tiheydeksi veden tiheys (2 p.).\nOn annettu vastauksena 2-3 merkitsevän numeron tarkkuudella paloajaksi 270 min – 280 min (4 p.). Muusta tarkkuudesta vähennetään 1 piste. Kynttilän uppoamispituutta ei arvostella, mutta mikäli lopputulos on väärin, oikeasta uppoamispituudesta voi saada 2 pistettä.\nTyypillisiä virheitä:\nVektoreiden ja skalaarien sekoittaminen yhtälön sisällä, nosteen määrittäminen parafiinin tiheyttä käyttäen, kynttilän lyhenemisen unohtaminen joko painon tai nosteen lausekkeesta."
+  },
+  "6": {
+   "html": "<p class=\"hvp-sub\"><b>6.1</b></p>\n<p> Äänen havaittua voimakkuutta kuvaa intensiteettitaso <m>L=10\\,{\\rm dB}\\cdot\\log\\frac{I}{I_0}</m> , jossa <m>I</m> on havaittu intensiteetti ja <m>I_0=10^{-12}\\,{\\rm W/m}^{2}</m> ihmisen kuulokynnystä vastaava intensiteetin vertailutaso. </p> <p> Yhden pussin rapistelun intensiteettitaso metrin etäisyydellä on <m>L=10\\,{\\rm dB}\\cdot\\log\\frac{I_p}{I_0}={\\rm 95}\\,{\\rm dB}</m> , jossa <m>I_p</m> on rapistelun intensiteetti. </p> <p> Tästä saadaan rapistelun intensiteetiksi <m>I_p=10^{9,5}I_0=10^{-2,5}\\,{\\rm W/m}^2.</m> </p> <p> Jos rapistelijoita on viisi, intensiteetti on viisinkertainen eli <m>5 I_p=5\\cdot 10^{-2,5}\\,{\\rm W/m}^2.</m> </p> <p> Tällöin intensiteettitaso on <m>L={\\rm 10}\\,{\\rm dB}\\cdot\\log\\frac{5\\cdot 10^{-2,5}\\,{\\rm W/m}^2}{10^{-12}\\,{\\rm W/m}^{2}}={\\rm 102}\\,{\\rm dB}\\approx {\\rm 100}\\,{\\rm dB}</m>. </p> <p> Pisteytys: <br> On annettu 1-3 merkitsevän numeron tarkkuudella intensiteetin viisinkertaistumisen avulla laskettu intensiteettitaso 100 dB – 102 dB (4 p.). Muusta tarkkuudesta vähennetään 1 piste. <br> Ruotsinkielisessä kokeessa hyväksytään oikeaksi vastaukseksi edellisen lisäksi intensiteetin viisinkertaistumisen avulla laskettu intensiteetti. </p> <p> Tyypillinen virhe: <br> On kerrottu yhden pussin intensiteettitaso viidellä. </p>\n<p class=\"hvp-sub\"><b>6.2</b></p>\n<p> Intensiteettitason suureyhtälöstä nähdään, että intensiteetin kymmenkertaistuessa intensiteettitaso kasvaa 10 dB:llä ja intensiteetin satakertaistuessa intensiteettitaso kasvaa 20 dB:llä. Vastaavasti on niin, että jos intensiteettitaso pienenee 20 dB, intensiteetti pienenee sadasosaan. Tuotekehityksen jälkeen rapisteluäänen intensiteetti on siis 1,0 % alkuperäisestä intensiteetistä. </p> <p> Pisteytys: <br> On annettu 1-2 merkitsevän numeron tarkkuudella vastaus 1 % (3 p.). Muusta tarkkuudesta vähennetään 1 piste. </p> <p> Tyypillinen virhe: <br> On verrattu intensiteettitasoja intensiteettien sijaan. </p>\n<p class=\"hvp-sub\"><b>6.3</b></p>\n<p> Tuulen huminan intensiteettitaso voidaan kirjoittaa muodossa <m>L_t=10\\,{\\rm dB}\\cdot \\log\\frac{I_t}{I_0}=30\\,{\\rm dB}.</m> </p> <p> Tästä saadaan huminan intensiteetiksi <m>I_t=10^3I_0=10^{-9}\\,{\\rm W/m}^{2}.</m> </p> <p> Intensiteetti on kääntäen verrannollinen etäisyyden neliöön. Tällöin <m>\\frac{I_p}{I_t}=\\frac{r_t^2}{r_p^2}</m> , josta voidaan ratkaista etäisyydeksi <m>r_t=r_p\\sqrt{\\frac{I_p}{I_t}}={\\rm 1,0}\\,{\\rm m}\\,\\sqrt{\\frac{10^{-2,5}\\,{\\rm W/m}}{10^{-9}\\,{\\rm W/m}}}={\\rm 1}\\,{\\rm 778,3}\\,{\\rm m}\\approx {\\rm 1,8}\\,{\\rm km.}</m> </p> <p> Pisteytys: <br> Ratkaisusta käy ilmi intensiteetin 1/<i>r</i><sup>2</sup> -riippuvuus geometrian perusteella (2 p.). <br> On annettu 2-3 merkitsevän numeron tarkkuudella etäisyys 1,8 km (3 p.). Muusta tarkkuudesta vähennetään 1 piste. </p> <p> Tyypillinen virhe: <br> Perusteltu intensiteetin pieneneminen suureyhtälöllä <m>I = \\frac{P}{A}</m>, missä <i>A</i> on ympyrän pinta-ala. </p>\n<p class=\"hvp-sub\"><b>6.4</b></p>\n<p> Ääniaaltojen energiaa absorboituu ilmaan ja tiellä oleviin esteisiin. Näin ollen ääni vaimenee tehokkaammin kuin edellä kuvatussa ideaalitilanteessa. Etäisyys, jossa intensiteettitaso on vaimentunut 30 desibeliin, on siis käytännössä huomattavasti pienempi kuin kohdassa 6.3 lasketussa ideaalitilanteessa. </p> <p> Pisteytys: <br> On kerrottu ilmiöksi äänen absorptio ilmaan tai esteisiin (3 p.). Mikäli tämä puuttuu heijastuminen esteistä voi tuottaa 1 pisteen. </p> <p> Tyypillisiä virheitä: <br> Perusteltu pelkällä etäisyydellä, vaimenemisella tai hälyäänillä. </p>",
+   "text": "[6.1]\nÄänen havaittua voimakkuutta kuvaa intensiteettitaso $L=10\\,{\\rm dB}\\cdot\\log\\frac{I}{I_0}$ , jossa $I$ on havaittu intensiteetti ja $I_0=10^{-12}\\,{\\rm W/m}^{2}$ ihmisen kuulokynnystä vastaava intensiteetin vertailutaso.\nYhden pussin rapistelun intensiteettitaso metrin etäisyydellä on $L=10\\,{\\rm dB}\\cdot\\log\\frac{I_p}{I_0}={\\rm 95}\\,{\\rm dB}$ , jossa $I_p$ on rapistelun intensiteetti.\nTästä saadaan rapistelun intensiteetiksi $I_p=10^{9,5}I_0=10^{-2,5}\\,{\\rm W/m}^2.$\nJos rapistelijoita on viisi, intensiteetti on viisinkertainen eli $5 I_p=5\\cdot 10^{-2,5}\\,{\\rm W/m}^2.$\nTällöin intensiteettitaso on $L={\\rm 10}\\,{\\rm dB}\\cdot\\log\\frac{5\\cdot 10^{-2,5}\\,{\\rm W/m}^2}{10^{-12}\\,{\\rm W/m}^{2}}={\\rm 102}\\,{\\rm dB}\\approx {\\rm 100}\\,{\\rm dB}$ .\nPisteytys:\nOn annettu 1-3 merkitsevän numeron tarkkuudella intensiteetin viisinkertaistumisen avulla laskettu intensiteettitaso 100 dB – 102 dB (4 p.). Muusta tarkkuudesta vähennetään 1 piste.\nRuotsinkielisessä kokeessa hyväksytään oikeaksi vastaukseksi edellisen lisäksi intensiteetin viisinkertaistumisen avulla laskettu intensiteetti.\nTyypillinen virhe:\nOn kerrottu yhden pussin intensiteettitaso viidellä.\n\n[6.2]\nIntensiteettitason suureyhtälöstä nähdään, että intensiteetin kymmenkertaistuessa intensiteettitaso kasvaa 10 dB:llä ja intensiteetin satakertaistuessa intensiteettitaso kasvaa 20 dB:llä. Vastaavasti on niin, että jos intensiteettitaso pienenee 20 dB, intensiteetti pienenee sadasosaan. Tuotekehityksen jälkeen rapisteluäänen intensiteetti on siis 1,0 % alkuperäisestä intensiteetistä.\nPisteytys:\nOn annettu 1-2 merkitsevän numeron tarkkuudella vastaus 1 % (3 p.). Muusta tarkkuudesta vähennetään 1 piste.\nTyypillinen virhe:\nOn verrattu intensiteettitasoja intensiteettien sijaan.\n\n[6.3]\nTuulen huminan intensiteettitaso voidaan kirjoittaa muodossa $L_t=10\\,{\\rm dB}\\cdot \\log\\frac{I_t}{I_0}=30\\,{\\rm dB}.$\nTästä saadaan huminan intensiteetiksi $I_t=10^3I_0=10^{-9}\\,{\\rm W/m}^{2}.$\nIntensiteetti on kääntäen verrannollinen etäisyyden neliöön. Tällöin $\\frac{I_p}{I_t}=\\frac{r_t^2}{r_p^2}$ , josta voidaan ratkaista etäisyydeksi $r_t=r_p\\sqrt{\\frac{I_p}{I_t}}={\\rm 1,0}\\,{\\rm m}\\,\\sqrt{\\frac{10^{-2,5}\\,{\\rm W/m}}{10^{-9}\\,{\\rm W/m}}}={\\rm 1}\\,{\\rm 778,3}\\,{\\rm m}\\approx {\\rm 1,8}\\,{\\rm km.}$\nPisteytys:\nRatkaisusta käy ilmi intensiteetin 1/r2 -riippuvuus geometrian perusteella (2 p.).\nOn annettu 2-3 merkitsevän numeron tarkkuudella etäisyys 1,8 km (3 p.). Muusta tarkkuudesta vähennetään 1 piste.\nTyypillinen virhe:\nPerusteltu intensiteetin pieneneminen suureyhtälöllä $I = \\frac{P}{A}$ , missä A on ympyrän pinta-ala.\n\n[6.4]\nÄäniaaltojen energiaa absorboituu ilmaan ja tiellä oleviin esteisiin. Näin ollen ääni vaimenee tehokkaammin kuin edellä kuvatussa ideaalitilanteessa. Etäisyys, jossa intensiteettitaso on vaimentunut 30 desibeliin, on siis käytännössä huomattavasti pienempi kuin kohdassa 6.3 lasketussa ideaalitilanteessa.\nPisteytys:\nOn kerrottu ilmiöksi äänen absorptio ilmaan tai esteisiin (3 p.). Mikäli tämä puuttuu heijastuminen esteistä voi tuottaa 1 pisteen.\nTyypillisiä virheitä:\nPerusteltu pelkällä etäisyydellä, vaimenemisella tai hälyäänillä."
+  },
+  "7": {
+   "html": "<p class=\"hvp-sub\"><b>7.1</b></p>\n<p> Käämin pyöriessä sen läpäisevä magneettivuo muuttuu. </p> <p> Käämiin syntyy induktiolain <m>e = -N\\frac{d\\Phi}{dt}</m> mukainen vaihtojännite. </p> <p> Pisteytys: <br> On kerrottu, että magneettivuo käämin läpi muuttuu (2 p.) ja tämä muutos saa aikaan virran tai jännitteen (2 p.). </p> <p> Tyypillisiä virheitä: <br> On väitetty, että magneettikenttä muuttuu. </p>\n<p class=\"hvp-sub\"><b>7.2</b></p>\n<p> Käämin läpäisevä magneettivuo <m>\\Phi = BA \\cos\\varphi = BA \\cos(\\omega t)</m> , jossa <m>\\varphi</m> on magneettikentän ja käämin välinen kulma ja <m>\\omega</m> on käämin pyörimisen kulmanopeus. </p> <M>e = -N\\frac{d\\Phi}{dt} = NAB \\omega\\sin(\\omega t) = NAB\\omega(\\sin\\varphi)</M> <p> <m>\\sin\\varphi</m> saa arvoja väliltä <m>-1…+1</m>, joten jännitteen maksimiarvoa vastaavassa tapauksessa <m>|e|=NAB\\omega.</m> </p> <p> Pisteytys: <br> Magneettivuon suureyhtälöä on derivoitu (2 p.). <br> Huippuarvo on perusteltu sini- tai cosini-funktion maksimiarvoilla (2 p.). </p>\n<p class=\"hvp-sub\"><b>7.3</b></p>\n<p> Kohdan 7.2. yhtälöstä voidaan ratkaista lauseke magneettivuon tiheydelle: <m>B=\\frac{|e|}{NA\\omega}=\\frac{|e|}{Nr^2\\frac{2\\pi}{T}}</m> , jossa <m>T</m> on vaihtojännitteen jaksonaika ja <m>r</m> käämin sivun pituus. </p> <p> Esimerkkikuvassa maksimijännite on noin 7,5 V ja jaksonaika 0,42 s / 5 = 0,084 s. Sijoittamalla kuvaajasta luetut ja tehtävässä annetut arvot yhtälöön, saadaan magneettivuon tiheydeksi <m>B=\\frac{\\rm 7,5 V}{150\\cdot (\\rm 0,06 m)^2\\frac{2\\pi}{0,084 s}}={\\rm 0,1857}\\,{\\rm T}\\approx{\\rm 0,2}\\,{\\rm T}.</m> </p> <img src=\"hvp-img:7.3_hvp_kuva.png\" alt=\"\"> <p> Pyörimisnopeus tulee säätää siten, että kuvaajasta on mahdollista lukea jännitteen ja jaksonajan arvot riittävällä tarkkuudella (n. 0,5...2,5 kierrosta sekunnissa). </p> <p> Pisteytys: <br> On näytetty kuvaaja, josta on luettu kuvaajaan merkitty huippujännite (2 p.) ja jaksonaika (2 p.). <br> On ratkaistu suureyhtälö magneettivuon tiheydelle (1 p.). <br> On annettu 1-2 merkitsevän numeron tarkkuudella magneettivuon tiheys 0,18 T – 0,22 T (2 p.). Muusta tarkkuudesta vähennetään 1 piste. </p> <p> Tyypillisiä virheitä: <br> On käytetty simulaatioon syötettävää pyörimisnopeutta jaksonajan määrittämiseen sen sijaan, että luettaisiin se kuvasta. </p>",
+   "text": "[7.1]\nKäämin pyöriessä sen läpäisevä magneettivuo muuttuu.\nKäämiin syntyy induktiolain $e = -N\\frac{d\\Phi}{dt}$ mukainen vaihtojännite.\nPisteytys:\nOn kerrottu, että magneettivuo käämin läpi muuttuu (2 p.) ja tämä muutos saa aikaan virran tai jännitteen (2 p.).\nTyypillisiä virheitä:\nOn väitetty, että magneettikenttä muuttuu.\n\n[7.2]\nKäämin läpäisevä magneettivuo $\\Phi = BA \\cos\\varphi = BA \\cos(\\omega t)$ , jossa $\\varphi$ on magneettikentän ja käämin välinen kulma ja $\\omega$ on käämin pyörimisen kulmanopeus.\n\n$$e = -N\\frac{d\\Phi}{dt} = NAB \\omega\\sin(\\omega t) = NAB\\omega(\\sin\\varphi)$$\n$\\sin\\varphi$ saa arvoja väliltä $-1…+1$ , joten jännitteen maksimiarvoa vastaavassa tapauksessa $|e|=NAB\\omega.$\nPisteytys:\nMagneettivuon suureyhtälöä on derivoitu (2 p.).\nHuippuarvo on perusteltu sini- tai cosini-funktion maksimiarvoilla (2 p.).\n\n[7.3]\nKohdan 7.2. yhtälöstä voidaan ratkaista lauseke magneettivuon tiheydelle: $B=\\frac{|e|}{NA\\omega}=\\frac{|e|}{Nr^2\\frac{2\\pi}{T}}$ , jossa $T$ on vaihtojännitteen jaksonaika ja $r$ käämin sivun pituus.\nEsimerkkikuvassa maksimijännite on noin 7,5 V ja jaksonaika 0,42 s / 5 = 0,084 s. Sijoittamalla kuvaajasta luetut ja tehtävässä annetut arvot yhtälöön, saadaan magneettivuon tiheydeksi $B=\\frac{\\rm 7,5 V}{150\\cdot (\\rm 0,06 m)^2\\frac{2\\pi}{0,084 s}}={\\rm 0,1857}\\,{\\rm T}\\approx{\\rm 0,2}\\,{\\rm T}.$\n[kuva] Pyörimisnopeus tulee säätää siten, että kuvaajasta on mahdollista lukea jännitteen ja jaksonajan arvot riittävällä tarkkuudella (n. 0,5...2,5 kierrosta sekunnissa).\nPisteytys:\nOn näytetty kuvaaja, josta on luettu kuvaajaan merkitty huippujännite (2 p.) ja jaksonaika (2 p.).\nOn ratkaistu suureyhtälö magneettivuon tiheydelle (1 p.).\nOn annettu 1-2 merkitsevän numeron tarkkuudella magneettivuon tiheys 0,18 T – 0,22 T (2 p.). Muusta tarkkuudesta vähennetään 1 piste.\nTyypillisiä virheitä:\nOn käytetty simulaatioon syötettävää pyörimisnopeutta jaksonajan määrittämiseen sen sijaan, että luettaisiin se kuvasta."
+  },
+  "8": {
+   "html": "<p class=\"hvp-sub\"><b>8.1</b></p>\n<p> Kaikissa kenttäsairaaloissa ei ollut sähköä. Lisäksi Ranskan sähköverkon jännite vaihteli ja se oli paikoin tasa- ja paikoin vaihtojännitettä. </p> <p> Pisteytys: <br> On kerrottu, että sähköä ei ollut kaikkialla (1 p.). <br> On kerrottu, että jännitteen tyyppi tai suuruus vaihteli eri alueilla (1 p.). </p> <p> Tyypillisiä virheitä: <br> Väitettiin, että jännitteen tyyppi ja suuruus vaihteli ajallisesti. </p>\n<p class=\"hvp-sub\"><b>8.2</b></p>\n<p> Fluoroskoopilla lääkäri katsoi vammoja fluoresoivalta levyltä kuvauksen aikana. Se oli nopeampaa, ja siksi sitä suosittiin ensimmäisen maailmansodan aikana, mutta se aiheutti suuremman säteilyannoksen hoitohenkilökunnalle. Erityisen suurelle säteilyannokselle altistui, jos leikkasi potilasta röntgenkuvauksen aikana, kuten valokuvassa 8.B tapahtuu. Valokuvauslevylle kuvaaminen vaati pimiötä kuvan kehittämiseksi. Diagnostiikka oli siis hitaampaa. Etuna oli kuitenkin, että röntgenkuvasta jäi tallenne, johon voitiin palata myöhemmin. </p> <p> Nykyään ionisoivan säteilyn haitat tunnetaan paremmin. Hoitohenkilökunnan ja potilaiden suojelemista säteilyltä painotettaisiin enemmän, ja siksi kuvalevyt olisivat näistä kahdesta vaihtoehdosta nykytiedon valossa parempi valinta. </p> <p> Pisteytys: <br> On valittu kuvalevy (2 p.). <br> On kerrottu, että kuvalevyä käytettäessä röntgenlähteestä saatava säteilyannos on pienempi tai fluoroskopiaa käytettäessä suurempi (3 p.). Mikäli perustellaan pelkästään säteilylle altistumisella, perustelupisteitä ei anneta. </p> <p> Tyypillisiä virheitä: <br> Perusteltiin valinta kuvantamisen hitaudella tai nopeudella. <br> Väitettiin, että säteilyä tulee jostain muualta kuin röntgenlähteestä. </p>\n<p class=\"hvp-sub\"><b>8.3</b></p>\n<p> Röntgenkuvan kontrasti syntyy eroista absorptiossa. Röntgensäteily on suhteellisen suurienergistä sähkömagneettista säteilyä. Röntgensäteily absorboituu aineeseen pääsääntöisesti irrottamalla elektronin atomista. Eri alkuaineilla on eri verran elektroneja. Siksi pehmytkudokset, jotka koostuvat pääosin pienen järjestysluvun alkuaineiden, kuten vedyn, hiilen ja hapen, muodostamista yhdisteistä, absorboivat vähemmän röntgensäteilyä kuin paljon kalsiumia sisältävä luukudos tai metalliset vierasesineet. Röntgenkuvantamisella voi siis havaita parhaiten luunmurtumia tai esimerkiksi sirpaleita. Pehmytkudosten vammoja sillä on vaikeampi nähdä. Toisaalta röntgensäteilyä absorboituu hyvin vähän kaasuun, koska kaasun tiheys on pienempi kuin pehmytkudosten. Röntgenkuvauksella voi siis myös nähdä, jos keuhkoihin on kertynyt kaasun tilalle nestettä. </p> <p> Pisteytys: <br> On selitetty, että havaitaan eroja kehon läpi kulkeneessa säteilyssä (2 p.). Jos väitetään, että röntgensäteet heijastuvat potilaan sisällä, näitä pisteitä ei anneta. <br> On selitetty alkuaineiden järjestysluvun vaikuttavan siihen, miten aine absorboi tai vaimentaa säteilyä (2 p.). <br> On selitetty aineiden tiheyden vaikuttavan siihen, miten aine absorboi tai vaimentaa säteilyä (2 p.). <br> On mainittu yksi kontrastia aiheuttava pari (esimerkiksi pehmytkudos ja luut) ja selitetty niiden erottuvan erilaisen absorption perusteella (2 p.). </p> <p> Tyypillisiä virheitä: <br> Vastattiin kysymykseen mitä röntgenkuvantamisella voidaan nähdä. Selitettiin näytettyjä röntgenkuvia. </p>",
+   "text": "[8.1]\nKaikissa kenttäsairaaloissa ei ollut sähköä. Lisäksi Ranskan sähköverkon jännite vaihteli ja se oli paikoin tasa- ja paikoin vaihtojännitettä.\nPisteytys:\nOn kerrottu, että sähköä ei ollut kaikkialla (1 p.).\nOn kerrottu, että jännitteen tyyppi tai suuruus vaihteli eri alueilla (1 p.).\nTyypillisiä virheitä:\nVäitettiin, että jännitteen tyyppi ja suuruus vaihteli ajallisesti.\n\n[8.2]\nFluoroskoopilla lääkäri katsoi vammoja fluoresoivalta levyltä kuvauksen aikana. Se oli nopeampaa, ja siksi sitä suosittiin ensimmäisen maailmansodan aikana, mutta se aiheutti suuremman säteilyannoksen hoitohenkilökunnalle. Erityisen suurelle säteilyannokselle altistui, jos leikkasi potilasta röntgenkuvauksen aikana, kuten valokuvassa 8.B tapahtuu. Valokuvauslevylle kuvaaminen vaati pimiötä kuvan kehittämiseksi. Diagnostiikka oli siis hitaampaa. Etuna oli kuitenkin, että röntgenkuvasta jäi tallenne, johon voitiin palata myöhemmin.\nNykyään ionisoivan säteilyn haitat tunnetaan paremmin. Hoitohenkilökunnan ja potilaiden suojelemista säteilyltä painotettaisiin enemmän, ja siksi kuvalevyt olisivat näistä kahdesta vaihtoehdosta nykytiedon valossa parempi valinta.\nPisteytys:\nOn valittu kuvalevy (2 p.).\nOn kerrottu, että kuvalevyä käytettäessä röntgenlähteestä saatava säteilyannos on pienempi tai fluoroskopiaa käytettäessä suurempi (3 p.). Mikäli perustellaan pelkästään säteilylle altistumisella, perustelupisteitä ei anneta.\nTyypillisiä virheitä:\nPerusteltiin valinta kuvantamisen hitaudella tai nopeudella.\nVäitettiin, että säteilyä tulee jostain muualta kuin röntgenlähteestä.\n\n[8.3]\nRöntgenkuvan kontrasti syntyy eroista absorptiossa. Röntgensäteily on suhteellisen suurienergistä sähkömagneettista säteilyä. Röntgensäteily absorboituu aineeseen pääsääntöisesti irrottamalla elektronin atomista. Eri alkuaineilla on eri verran elektroneja. Siksi pehmytkudokset, jotka koostuvat pääosin pienen järjestysluvun alkuaineiden, kuten vedyn, hiilen ja hapen, muodostamista yhdisteistä, absorboivat vähemmän röntgensäteilyä kuin paljon kalsiumia sisältävä luukudos tai metalliset vierasesineet. Röntgenkuvantamisella voi siis havaita parhaiten luunmurtumia tai esimerkiksi sirpaleita. Pehmytkudosten vammoja sillä on vaikeampi nähdä. Toisaalta röntgensäteilyä absorboituu hyvin vähän kaasuun, koska kaasun tiheys on pienempi kuin pehmytkudosten. Röntgenkuvauksella voi siis myös nähdä, jos keuhkoihin on kertynyt kaasun tilalle nestettä.\nPisteytys:\nOn selitetty, että havaitaan eroja kehon läpi kulkeneessa säteilyssä (2 p.). Jos väitetään, että röntgensäteet heijastuvat potilaan sisällä, näitä pisteitä ei anneta.\nOn selitetty alkuaineiden järjestysluvun vaikuttavan siihen, miten aine absorboi tai vaimentaa säteilyä (2 p.).\nOn selitetty aineiden tiheyden vaikuttavan siihen, miten aine absorboi tai vaimentaa säteilyä (2 p.).\nOn mainittu yksi kontrastia aiheuttava pari (esimerkiksi pehmytkudos ja luut) ja selitetty niiden erottuvan erilaisen absorption perusteella (2 p.).\nTyypillisiä virheitä:\nVastattiin kysymykseen mitä röntgenkuvantamisella voidaan nähdä. Selitettiin näytettyjä röntgenkuvia."
+  },
+  "9": {
+   "html": "<p class=\"hvp-sub\"><b>9.1</b></p>\n<p> Valosähköilmiössä fotoni katoaa ja lähes koko sen energia siirtyy väliaineen elektronille. </p> <p> Parinmuodostuksessa fotoni katoaa synnyttäen (tavallisimmin) elektronin ja positronin, jotka saavat fotonin energian massana ja kineettisenä energiana. Osa fotonin energiasta (1 022 keV) muuttuu elektronin ja positronin massaksi. </p> <p> Pisteytys: <br> On mainittu, että valosähköilmiössä fotoni katoaa (1 p.) ja sen energia siirtyy elektronille (2 p.). <br> On mainittu, että parinmuodostuksessa fotoni katoaa tai muuttuu aineeksi (1 p.) ja sen energia siirtyy hiukkas-antihiukkasparille (2 p.). </p>\n<p class=\"hvp-sub\"><b>9.2</b></p>\n<p> Kokonaisenergian säilymisen perusteella elektronin saama kineettinen energia on yhtä suuri kuin fotonin energian muutos, eli <m>E_e=E-E^\\ast.</m> </p> <p> Fotonin energianmuutos on suurin, kun <m>\\theta</m> on 180°, koska tällöin <m>E^\\ast</m> saa pienimmän arvonsa. Saadaan </p> <M>E_e=E-E^\\ast = E-\\frac{E}{1+\\frac{2E}{m_ec^2}}=E\\biggl(1-\\frac{1}{1+\\frac{2E}{m_ec^2}}\\biggr)={\\rm 662}\\,{\\rm keV}\\biggl(1-\\frac{1}{1+\\frac{2\\cdot {\\rm 662}\\,{\\rm keV}}{{\\rm 511}\\,{\\rm keV}}}\\biggr)={\\rm 477,65}\\,{\\rm keV}\\approx {\\rm 478}\\,{\\rm keV}.</M> <p> Pisteytys: <br> On kirjoitettu oikea suureyhtälö elektronin energialle fotonien energioiden avulla (2 p.). <br> On todettu, milloin fotonin energia on pienimmillään, tai laskettu fotonin pienimmän energian arvo (2 p.). <br> On annettu 3 merkitsevän numeron tarkkuudella elektronin energia (2 p.). Muusta tarkkuudesta vähennetään 1 piste. </p> <p> Tyypillisiä virheitä: <br> Ajateltiin fotonin energian olevan pienimmillään kulman ollessa 90˚. <br> Ajateltiin sironneen fotonin energian olevan 662 keV. Tällaista Compton-sirontaa ei voi olla, sillä sironneen fotonin energia voi olla korkeintaan puolet elektronin lepoenergiasta. Jos annetusta yhtälöstä yrittää ratkaista alkuperäisen fotonin energiaa sille saa imaginäärisen ratkaisun. </p>\n<p class=\"hvp-sub\"><b>9.3</b></p>\n<p> Koska gammafotonien energia on alle 1 022 keV, parinmuodostusta ei voi tapahtua. Kaikissa tapauksissa osa fotonin energiasta tai kaikki sen energia siirtyy elektronille. Elektroni ionisoi ilmaisimien ainetta, mistä syntyy havaittava valo. </p> <p> Mikäli gammafotoni Compton-siroaa ilmaisimesta, elektronille jää edellisen tehtävän perusteella alle 500 keV energiaa (elektroni absorboituu ilmaisimeen). Mikäli sirontakulma on pienempi, elektronille jää vielä vähemmän energiaa. Tapahtumat alle 400 keV syntyvät, kun fotoni kokee Comptonin sironnan ilmaisimen kanssa. </p> <p> Jos fotoni kokee valosähköilmiön, sen koko energia saadaan havaittua elektronin absorboituessa ilmaisimeen. Tämä vastaa spektrin piikkiä, jonka energia on yhtä suuri kuin fotonin energia. </p> <p> Spektri B on muovisen ilmaisimen tuottama. Muovi koostuu lähinnä hiilestä ja vedystä, joiden järjestysluku on pieni. Kuvan 9.A perusteella 662 keV:n gammafotoni vuorovaikuttaa lähinnä Comptonin sironnalla ilmaisimessa, jolloin havaitaan tapahtumia vain alle 500 keV:n energioilla. Vismutti-germanium-happi-ilmaisimen keskimääräinen järjestyluku on suurempi, joten sillä on nähtävissä myös valosähköisen ilmiön aiheuttama kokonaisabsorptio 660 keV:n kohdalla. </p> <p> Pisteytys: <br> On liitetty ilmaisimessa B alle 400 keV:n kohdalla näkyvä signaali Compton-sirontaan (2 p.). <br> On liitetty ilmaisimessa A näkyvä 662 keV:n kohdalla näkyvä signaali valosähköilmiöön (2 p.). <br> On valittu muovi-ilmaisimeksi B (2 p.) ja perusteltu valinta vertailemalla alkuaineiden järjestyslukuja muovissa ja BiGeO-ilmaisimessa ja kytketty ne Compton-sironnan ja valosähköilmiön todennäköisyyteen (2 p.). </p>",
+   "text": "[9.1]\nValosähköilmiössä fotoni katoaa ja lähes koko sen energia siirtyy väliaineen elektronille.\nParinmuodostuksessa fotoni katoaa synnyttäen (tavallisimmin) elektronin ja positronin, jotka saavat fotonin energian massana ja kineettisenä energiana. Osa fotonin energiasta (1 022 keV) muuttuu elektronin ja positronin massaksi.\nPisteytys:\nOn mainittu, että valosähköilmiössä fotoni katoaa (1 p.) ja sen energia siirtyy elektronille (2 p.).\nOn mainittu, että parinmuodostuksessa fotoni katoaa tai muuttuu aineeksi (1 p.) ja sen energia siirtyy hiukkas-antihiukkasparille (2 p.).\n\n[9.2]\nKokonaisenergian säilymisen perusteella elektronin saama kineettinen energia on yhtä suuri kuin fotonin energian muutos, eli $E_e=E-E^\\ast.$\nFotonin energianmuutos on suurin, kun $\\theta$ on 180°, koska tällöin $E^\\ast$ saa pienimmän arvonsa. Saadaan\n\n$$E_e=E-E^\\ast = E-\\frac{E}{1+\\frac{2E}{m_ec^2}}=E\\biggl(1-\\frac{1}{1+\\frac{2E}{m_ec^2}}\\biggr)={\\rm 662}\\,{\\rm keV}\\biggl(1-\\frac{1}{1+\\frac{2\\cdot {\\rm 662}\\,{\\rm keV}}{{\\rm 511}\\,{\\rm keV}}}\\biggr)={\\rm 477,65}\\,{\\rm keV}\\approx {\\rm 478}\\,{\\rm keV}.$$\nPisteytys:\nOn kirjoitettu oikea suureyhtälö elektronin energialle fotonien energioiden avulla (2 p.).\nOn todettu, milloin fotonin energia on pienimmillään, tai laskettu fotonin pienimmän energian arvo (2 p.).\nOn annettu 3 merkitsevän numeron tarkkuudella elektronin energia (2 p.). Muusta tarkkuudesta vähennetään 1 piste.\nTyypillisiä virheitä:\nAjateltiin fotonin energian olevan pienimmillään kulman ollessa 90˚.\nAjateltiin sironneen fotonin energian olevan 662 keV. Tällaista Compton-sirontaa ei voi olla, sillä sironneen fotonin energia voi olla korkeintaan puolet elektronin lepoenergiasta. Jos annetusta yhtälöstä yrittää ratkaista alkuperäisen fotonin energiaa sille saa imaginäärisen ratkaisun.\n\n[9.3]\nKoska gammafotonien energia on alle 1 022 keV, parinmuodostusta ei voi tapahtua. Kaikissa tapauksissa osa fotonin energiasta tai kaikki sen energia siirtyy elektronille. Elektroni ionisoi ilmaisimien ainetta, mistä syntyy havaittava valo.\nMikäli gammafotoni Compton-siroaa ilmaisimesta, elektronille jää edellisen tehtävän perusteella alle 500 keV energiaa (elektroni absorboituu ilmaisimeen). Mikäli sirontakulma on pienempi, elektronille jää vielä vähemmän energiaa. Tapahtumat alle 400 keV syntyvät, kun fotoni kokee Comptonin sironnan ilmaisimen kanssa.\nJos fotoni kokee valosähköilmiön, sen koko energia saadaan havaittua elektronin absorboituessa ilmaisimeen. Tämä vastaa spektrin piikkiä, jonka energia on yhtä suuri kuin fotonin energia.\nSpektri B on muovisen ilmaisimen tuottama. Muovi koostuu lähinnä hiilestä ja vedystä, joiden järjestysluku on pieni. Kuvan 9.A perusteella 662 keV:n gammafotoni vuorovaikuttaa lähinnä Comptonin sironnalla ilmaisimessa, jolloin havaitaan tapahtumia vain alle 500 keV:n energioilla. Vismutti-germanium-happi-ilmaisimen keskimääräinen järjestyluku on suurempi, joten sillä on nähtävissä myös valosähköisen ilmiön aiheuttama kokonaisabsorptio 660 keV:n kohdalla.\nPisteytys:\nOn liitetty ilmaisimessa B alle 400 keV:n kohdalla näkyvä signaali Compton-sirontaan (2 p.).\nOn liitetty ilmaisimessa A näkyvä 662 keV:n kohdalla näkyvä signaali valosähköilmiöön (2 p.).\nOn valittu muovi-ilmaisimeksi B (2 p.) ja perusteltu valinta vertailemalla alkuaineiden järjestyslukuja muovissa ja BiGeO-ilmaisimessa ja kytketty ne Compton-sironnan ja valosähköilmiön todennäköisyyteen (2 p.)."
+  },
+  "10": {
+   "html": "<p class=\"hvp-sub\"><b>10.1</b></p>\n<p> Oleellista on mitata kuuman veden parafiinille antama lämpömäärä sulamisen aikana. Ennen kuin parafiini voidaan sulattaa, se täytyy lämmittää sulamispisteeseensä. </p> <p> Kuumennetaan vedenkeittimellä vettä kiehumispisteeseen. </p> <p> Punnitaan parafiinipala (massa <m>m_{\\rm p}</m>) ja viedään se styrox-astiaan. (Parafiinipala voi olla ohutseinäisessä alumiiniastiassa tai alumiinifoliossa, joka asetetaan styrox-astiaan, ja kuuma vesi voidaan kaataa sen viereen. Koska parafiini ei missään vaiheessa sekoitu veteen, tämä ei ole välttämätöntä, mutta vähentää sotkua.) Otetaan keittimestä (mahdollisesti mittalasilla) pieni määrä kuumaa vettä. Mitataan veden massa ja alkulämpötila <i>T</i><sub>0</sub> ja kaadetaan vesi styrox-astiaan. Odotetaan hetki, että lämpötila tasaantuu, ja mitataan se. Näin mitattu lämpötila kuvaa sekä veden että parafiinin lämpötilaa. </p> <p> Lisätään pieni määrä kuumaa vettä, jonka massa mitataan ja jonka alkulämpötilaksi pyritään saamaan <i>T</i><sub>0</sub>. Annetaan systeemin lämpötilan tasaantua ja mitataan se. Toistetaan veden lisäämistä ja mitataan samat suureet. Styrox-astiassa olevan veden lämpötila nousee joka kerralla, mikä vastaa parafiinipalan lämpenemistä. Jossain vaiheessa saavutetaan sulamispiste 60 ˚C. Tästä alkaa mittauksen hyödynnettävä osuus, jonka aikana systeemin loppulämpötila ei veden lisäämisestä huolimatta nouse. </p> <p> Jatketaan kuuman veden lisäämistä vaiheittain, kunnes havaitaan loppulämpötilan jälleen alkavan kasvaa. Tässä vaiheessa kaikki parafiini on sulanut ja mittaus voidaan lopettaa. </p> <img src=\"hvp-img:10.1_hvp_kuva.png\" alt=\"\"> <p> Mittaustuloksina saadaan loppulämpötila <i>T</i> veden massan <i>m</i> funktiona. Piirretään (<i>m,T</i>)-käyrä, josta tulee oheisen kuvan kaltainen. Graafisen esityksen perusteella saadaan selville, mistä veden massasta <m>M_a</m> alkaen lämpötila pysyy vakiona ja mistä määrästä <m>M_l</m> alkaen sen lämpötila alkaa jälleen nousta. Näiden massojen erotuksen <m>\\Delta M = M_l – M_a</m> avulla saadaan selville vedestä parafiiniin siirtyvä lämpömäärä <m>Q=c\\Delta M\\Delta T</m>, missä <i>c</i> on veden ominaislämpökapasitetti. Lämpötilaero <m>\\Delta T=T_0-{\\rm 60}\\,^{\\rm o}{\\rm C}</m>. </p> <p> Tämä lämpö käytetään parafiinin sulattamiseen, eli <m>Q=sm_p.</m> </p> <p> Tästä saadaan parafiinin sulamislämpö <m>s=c\\Delta M\\Delta T/m_p.</m> </p> <p> Numeroiduista välineistä mittauksessa tarvitaan vaakaa veden massan ja parafiinin massan mittaamiseen ja lämpömittaria veden lämpötilan mittaamiseen. Mittauksessa voidaan käyttää kelloa, mittalasia ja ohutseinäistä alumiiniastiaa sekä numeroimattomia tarvikkeita. </p> <p> Ratkaisuna voi esittää myös muita tapoja. Yllä esitetyn menetelmän variaationa koko vesimäärä voidaan lisätä kerralla, jos koe sitten toistetaan eri vesimäärillä riittävän monta kertaa. Parafiinin voi myös sulattaa vedenkeittimellä siten, että keittimessä on vettä, parafiini on alumiiniastiassa keittimen sisällä. Tällöin tulee kuvata myös menetelmä vedenkeittimen tehon määrittämiseen. </p> <p> Ratkaisut arvosteltiin luokittelemalla ne neljään ryhmään: <br> A. Sulamislämmön määrittäminen onnistuu hyvin. <br> B. Sulamislämmön määrittäminen saattaa onnistua, mutta tapa on epätarkka tai epäkäytännöllinen. Pisteitä voi saada välineistä ja suureyhtälöistä. <br> C. Määritetään sulamislämpöä tavalla, joka ei voi antaa oikeaa vastausta. Pisteitä voi saada välineistä ja korkeintaan yhdestä suureyhtälöstä. <br> D. Ei määritetä mitään tai määritetään jokin muu suure kuin sulamislämpö. Pisteitä voi saada vain välineistä. </p> <p> Pisteytys: <br> On mainittu numeroidusta listasta vaaka (2 p.) ja lämpömittari (2 p.). Jos on väitetty tarvittavan työntömittaa, ominaispainomittaria tai kosteusmittaria, vähennetään kustakin yksi piste. <br> On selitetty, miten suureyhtälöitä <m>Q_v=c_v\\Delta M_v\\Delta T_v</m> ja <m>Q_s=s_p m_p</m> käytetään ominaislämmön määrittämisessä (2 p.) + (2 p.). Yhtälöiden lisäksi edellytetään käytettyjen suureiden määrittelyä ja kuvausta suureiden mittaamisesta. <br> On annettu suureyhtälö parafiinin ominaislämmölle mitattujen suureiden avulla (2 p.). <br> On kuvattu hyvä menetelmä parafiinin ominaislämmön mittaamiselle (4 p.). Hyvään menetelmään kuuluu esimerkiksi lämpötilan mittaaminen termisessä tasapainossa. </p> <p> Tyypillisiä virheitä: <br> Määritetään sulamispiste, ei sulamislämpö (tyyppi D). <br> Ei oteta huomioon, että parafiini täytyy lämmittää ensin sulamispisteeseen tai lämmitetään parafiinia nestemäisenä (tyyppi C). <br> Sulatetaan parafiinia vedellä, jonka lämpötila on 60˚C (tyyppi C). <br> Lisätään styrox-astiaan kerralla suuri määrä vettä, ja mitataan veden lämpötilaa sen koko ajan muuttuessa. Käytetään veden lämpötilaa sulamisen alkaessa ja päättyessä (tyyppi B). </p>\n<p class=\"hvp-sub\"><b>10.2</b></p>\n<p> Esimerkkejä oikeista poikkeamista </p> <ul> <li> virhe tai epätarkkuus massan punnituksissa </li> <li> kuuman veden lämpötilan vaihtelu </li> <li> lämpöhäviöt sulatusprosessin aikana </li> <li> epämääräisyys sulamisen alkamisessa ja loppumisessa (veden lisääminen portaittain) </li> </ul> <p> Pisteytys: <br> On mainittu lämpöhäviöt jossain prosessin vaiheessa (2 p.). <br> On mainittu epämääräisyys sulamisen alkamisen tai päättymisen havaitsemisessa tai termisessä tasapainossa (2 p.). <br> On mainittu virhe yhdessä nimetyssä mittauksessa tai mittalaitteessa (2 p.). </p> <p> Tyypillisiä virheitä: <br> Väitetään virheen lähteeksi alumiiniastian lämpökapasiteettia, laboratorion lämpötilan tai ilmanpaineen vaihtelua, systemaattista virhettä, laskuvirhettä, toistomittauksen puutetta, epäpuhtauksia tai epämääräistä mittausvirhettä. </p>",
+   "text": "[10.1]\nOleellista on mitata kuuman veden parafiinille antama lämpömäärä sulamisen aikana. Ennen kuin parafiini voidaan sulattaa, se täytyy lämmittää sulamispisteeseensä.\nKuumennetaan vedenkeittimellä vettä kiehumispisteeseen.\nPunnitaan parafiinipala (massa $m_{\\rm p}$ ) ja viedään se styrox-astiaan. (Parafiinipala voi olla ohutseinäisessä alumiiniastiassa tai alumiinifoliossa, joka asetetaan styrox-astiaan, ja kuuma vesi voidaan kaataa sen viereen. Koska parafiini ei missään vaiheessa sekoitu veteen, tämä ei ole välttämätöntä, mutta vähentää sotkua.) Otetaan keittimestä (mahdollisesti mittalasilla) pieni määrä kuumaa vettä. Mitataan veden massa ja alkulämpötila T0 ja kaadetaan vesi styrox-astiaan. Odotetaan hetki, että lämpötila tasaantuu, ja mitataan se. Näin mitattu lämpötila kuvaa sekä veden että parafiinin lämpötilaa.\nLisätään pieni määrä kuumaa vettä, jonka massa mitataan ja jonka alkulämpötilaksi pyritään saamaan T0. Annetaan systeemin lämpötilan tasaantua ja mitataan se. Toistetaan veden lisäämistä ja mitataan samat suureet. Styrox-astiassa olevan veden lämpötila nousee joka kerralla, mikä vastaa parafiinipalan lämpenemistä. Jossain vaiheessa saavutetaan sulamispiste 60 ˚C. Tästä alkaa mittauksen hyödynnettävä osuus, jonka aikana systeemin loppulämpötila ei veden lisäämisestä huolimatta nouse.\nJatketaan kuuman veden lisäämistä vaiheittain, kunnes havaitaan loppulämpötilan jälleen alkavan kasvaa. Tässä vaiheessa kaikki parafiini on sulanut ja mittaus voidaan lopettaa.\n[kuva] Mittaustuloksina saadaan loppulämpötila T veden massan m funktiona. Piirretään (m,T)-käyrä, josta tulee oheisen kuvan kaltainen. Graafisen esityksen perusteella saadaan selville, mistä veden massasta $M_a$ alkaen lämpötila pysyy vakiona ja mistä määrästä $M_l$ alkaen sen lämpötila alkaa jälleen nousta. Näiden massojen erotuksen $\\Delta M = M_l – M_a$ avulla saadaan selville vedestä parafiiniin siirtyvä lämpömäärä $Q=c\\Delta M\\Delta T$ , missä c on veden ominaislämpökapasitetti. Lämpötilaero $\\Delta T=T_0-{\\rm 60}\\,^{\\rm o}{\\rm C}$ .\nTämä lämpö käytetään parafiinin sulattamiseen, eli $Q=sm_p.$\nTästä saadaan parafiinin sulamislämpö $s=c\\Delta M\\Delta T/m_p.$\nNumeroiduista välineistä mittauksessa tarvitaan vaakaa veden massan ja parafiinin massan mittaamiseen ja lämpömittaria veden lämpötilan mittaamiseen. Mittauksessa voidaan käyttää kelloa, mittalasia ja ohutseinäistä alumiiniastiaa sekä numeroimattomia tarvikkeita.\nRatkaisuna voi esittää myös muita tapoja. Yllä esitetyn menetelmän variaationa koko vesimäärä voidaan lisätä kerralla, jos koe sitten toistetaan eri vesimäärillä riittävän monta kertaa. Parafiinin voi myös sulattaa vedenkeittimellä siten, että keittimessä on vettä, parafiini on alumiiniastiassa keittimen sisällä. Tällöin tulee kuvata myös menetelmä vedenkeittimen tehon määrittämiseen.\nRatkaisut arvosteltiin luokittelemalla ne neljään ryhmään:\nA. Sulamislämmön määrittäminen onnistuu hyvin.\nB. Sulamislämmön määrittäminen saattaa onnistua, mutta tapa on epätarkka tai epäkäytännöllinen. Pisteitä voi saada välineistä ja suureyhtälöistä.\nC. Määritetään sulamislämpöä tavalla, joka ei voi antaa oikeaa vastausta. Pisteitä voi saada välineistä ja korkeintaan yhdestä suureyhtälöstä.\nD. Ei määritetä mitään tai määritetään jokin muu suure kuin sulamislämpö. Pisteitä voi saada vain välineistä.\nPisteytys:\nOn mainittu numeroidusta listasta vaaka (2 p.) ja lämpömittari (2 p.). Jos on väitetty tarvittavan työntömittaa, ominaispainomittaria tai kosteusmittaria, vähennetään kustakin yksi piste.\nOn selitetty, miten suureyhtälöitä $Q_v=c_v\\Delta M_v\\Delta T_v$ ja $Q_s=s_p m_p$ käytetään ominaislämmön määrittämisessä (2 p.) + (2 p.). Yhtälöiden lisäksi edellytetään käytettyjen suureiden määrittelyä ja kuvausta suureiden mittaamisesta.\nOn annettu suureyhtälö parafiinin ominaislämmölle mitattujen suureiden avulla (2 p.).\nOn kuvattu hyvä menetelmä parafiinin ominaislämmön mittaamiselle (4 p.). Hyvään menetelmään kuuluu esimerkiksi lämpötilan mittaaminen termisessä tasapainossa.\nTyypillisiä virheitä:\nMääritetään sulamispiste, ei sulamislämpö (tyyppi D).\nEi oteta huomioon, että parafiini täytyy lämmittää ensin sulamispisteeseen tai lämmitetään parafiinia nestemäisenä (tyyppi C).\nSulatetaan parafiinia vedellä, jonka lämpötila on 60˚C (tyyppi C).\nLisätään styrox-astiaan kerralla suuri määrä vettä, ja mitataan veden lämpötilaa sen koko ajan muuttuessa. Käytetään veden lämpötilaa sulamisen alkaessa ja päättyessä (tyyppi B).\n\n[10.2]\nEsimerkkejä oikeista poikkeamista\n\n- virhe tai epätarkkuus massan punnituksissa\n- kuuman veden lämpötilan vaihtelu\n- lämpöhäviöt sulatusprosessin aikana\n- epämääräisyys sulamisen alkamisessa ja loppumisessa (veden lisääminen portaittain)\nPisteytys:\nOn mainittu lämpöhäviöt jossain prosessin vaiheessa (2 p.).\nOn mainittu epämääräisyys sulamisen alkamisen tai päättymisen havaitsemisessa tai termisessä tasapainossa (2 p.).\nOn mainittu virhe yhdessä nimetyssä mittauksessa tai mittalaitteessa (2 p.).\nTyypillisiä virheitä:\nVäitetään virheen lähteeksi alumiiniastian lämpökapasiteettia, laboratorion lämpötilan tai ilmanpaineen vaihtelua, systemaattista virhettä, laskuvirhettä, toistomittauksen puutetta, epäpuhtauksia tai epämääräistä mittausvirhettä."
+  },
+  "11": {
+   "html": "<p class=\"hvp-sub\"><b>11.1</b></p>\n<p> Infrapunasäteilyä havainnoitaessa teleskoopin itsensä tuottama infrapunasäteily saattaisi häiritä mittauksia ja on siksi eliminoitava niin perusteellisesti kuin mahdollista. Tämä toteutetaan pitämällä havaintolaitteet erittäin alhaisessa lämpötilassa. </p> <p> Pisteytys: <br> On mainittu syyksi teleskoopin oma lämpösäteily (3 p.). </p> <p> Tyypillisiä virheitä: <br> Vastataan, että teleskoopin lämpötilan tulee olla alhainen. <br> Mainitaan syyksi ympäristön lähettämä lämpösäteily. </p>\n<p class=\"hvp-sub\"><b>11.2</b></p>\n<p> Jos lämpösuoja olisi yhtenäinen kerros, lämpö pääsisi siirtymään johtumalla sen läpi. Lämpösuojan kerrosten väleissä olevassa tyhjiössä lämmön johtuminen ei ole mahdollista. </p> <p> Pisteytys: <br> On mainittu lämmön johtuminen kerroksessa (2 p.). <br> On mainittu, että levyjen välinen tyhjiö ei johda lämpöä tai että lämpö johtuu kerrosten välissä vain säteilemällä (2 p.). <br> Pohdinta rakenteen painosta ei tuota pisteitä eikä pistevähennyksiä. </p> <p> Tyypillisiä virheitä: <br> Väitetään, että levyjen välissä oleva ilma ei johda lämpöä. <br> Väitetään, että viisi kerrosta eristää paremmin kuin yksi. <br> Vastataan kysymykseen, miksi teleskoopilla on lämpösuoja. </p>\n<p class=\"hvp-sub\"><b>11.3</b></p>\n<img src=\"hvp-img:11_hvp_fi.jpg\" alt=\"\"> <p> Voimakuviossa <m>\\bar{G}_{\\rm A}</m> ja <m>\\bar{G}_{\\rm M}</m> ovat Auringon ja Maan avaruusteleskooppiin kohdistamat gravitaatiovoimat. Auringon avaruusteleskooppiin kohdistaman gravitaatiovoiman suunta on kohti Aurinkoa ja Maan kohdistaman voiman suunta kohti Maata. Voimat ovat lähes yhdensuuntaiset. Tarkempi analyysi osoittaa, että kuvattu ympyrärata on epästabiili, joten käytännössä teleskooppi liikkuu L2:n ympäristössä ja ratakorjaukset ovat välttämättömiä. Tätä ei ratkaisussa oteta huomioon. </p> <p> Pisteytys: <br> Voimakuviossa on esitetty satelliitti ja siihen vaikuttavat kaksi voimaa. Voimat on nimettävä Auringon ja Maan gravitaatiovoimiksi ja niiden symbolien (skalaari tai vektori) on näyttävä kuvassa. Voimien suunta tulee olla joko kohti kuvassa näkyvää Aurinkoa ja Maata tai kohtisuorassa ympyrän kaarella kuvatun radan tangenttia vastaan. (4 p.). <br> Jos jonkin voiman suunta on väärä tai ei käy ilmi tai voiman suuresymboli puuttuu, pisteitä ei anneta. Jos kuviossa on Aurinkoon tai Maahan kohdistuvia voimia, muita ylimääräisiä voimia tai nopeus- tai kiihtyvyysvektori on kiinni satelliitissa, pisteitä ei anneta. <br> Jos voimien nimeäminen gravitaatiovoimiksi puuttuu, vähennetään yksi piste. </p> <p> Tyypillisiä virheitä: <br> Kuvasta ei käy ilmi, missä Maa ja Aurinko ovat, eli voimien suunta ei ole määritetty. <br> Voimakuvioon on merkitty Maahan ja aurinkoon vaikuttavia voimia. </p>\n<p class=\"hvp-sub\"><b>11.4</b></p>\n<p> Gravitaatiovakio, Auringon massa, Maan massa, Auringon ja Maan välinen etäisyys sekä Maan ja avaruusteleskoopin kiertoaika Auringon ympäri ovat </p> <M>\\gamma={\\rm 6,674}\\cdot{\\rm 10}^{\\rm -11}\\,\\frac{{\\rm Nm}^2}{{\\rm kg}^2}</M> <M>m_{\\rm A}={\\rm 1,989}\\cdot{\\rm 10}^{\\rm 30}\\,{\\rm kg}, m_{\\rm M}={\\rm 5,974}\\cdot{\\rm 10}^{\\rm 24}\\,{\\rm kg}</M> <M>r={\\rm 1,4960}\\cdot{\\rm 10}^{\\rm 8}\\,{\\rm km}, T={\\rm 365,2}\\,{\\rm d}</M> <p> Newtonin II laki Lagrangen pisteeseen L2 sijoitetulle avaruusteleskoopille on <m>ma=G_{\\rm A}+G_{\\rm M}</m> , jossa <i>m</i> on teleskoopin massa, <i>a</i> teleskoopin normaalikiihtyvyys ja <m>G_{\\rm A}</m> ja <m>G_{\\rm M}</m> Auringon ja Maan teleskooppiin kohdistamat gravitaatiovoimat. Sijoitetaan tähän <m>a=\\frac{v^2}{r+d}=\\frac{[2\\pi(r+d)/T)]^2}{r+d}=\\Bigl(\\frac{2\\pi}{T}\\Bigr)^2(r+d)</m> jossa <m>v</m> on teleskoopin nopeus ja <m>d</m> L2:n etäisyys Maasta, ja <m>G_{\\rm A}=\\gamma\\frac{m_{\\rm A}m}{(r+d)^2}</m>, <m>G_{\\rm M}=\\gamma\\frac{m_{\\rm M}m}{d^2}</m>, ja supistetaan pois teleskoopin massa. Näin saadaan <m>\\Bigl(\\frac{2\\pi}{T}\\Bigr)^2(r+d)=\\gamma\\Bigl(\\frac{m_{\\rm A}}{(r+d)^2}+\\frac{m_{\\rm M}}{d^2}\\Bigr)</m> </p> <p> Osoitetaan, että tämä toteutuu kun <m>d</m> = 1,5 ∙ 10<sup>6</sup> km. Sijoittamalla suureiden arvot saadaan yhtälön vasemman puolen arvoksi <m>5,9915\\cdot 10^{-3}\\,\\text{m/s}^2</m> ja oikean puolen arvoksi <m>5,9914\\cdot 10^{-3}\\,\\text{m/s}^2</m>. Nämä ovat riittävän tarkasti yhtä suuret, joten annettu <i>d</i>:n arvo toteuttaa Newtonin II lain. </p> <p> Pisteytys: <br> On esitetty Newtonin II lain mukainen suureyhtälö <m>ma=G_{\\rm A}+G_{\\rm M}</m> satelliittiin vaikuttaville voimille (2 p.). <br> On esitetty satelliitin normaalikiihtyvyydelle suureyhtälö, jossa käytetyn radan säteen on kerrottu olevan satelliitin etäisyys Auringosta (2 p.) Auringon ja Maan säteen saa lisätä etäisyyksiin, sillä niiden tuottama virhe on marginaalisen pieni. <br> On ratkaistu teleskoopin ratanopeus sen kiertäessä Auringon kerran vuodessa tai kulmanopeus sen kiertäessä Aurinkoa samalla kulmanopeudella Maan kanssa (2 p.). <br> Edellyttäen, että kaikki edellä esitetyt asiat ovat oikein, todetaan tunnetut suurearvot sijoittamalla yhtälön oikean puolen ja vasemman puolen kiihtyvyyden olevan yhtä suuri (2 p.) ja Newtonin II lain olevan voimassa (1 p.). </p> <p> Tyypillisiä virheitä: <br> Unohdetaan joko Maan tai Auringon aiheuttama gravitaatio. Kierretään Maata Auringon sijaan. </p>",
+   "text": "[11.1]\nInfrapunasäteilyä havainnoitaessa teleskoopin itsensä tuottama infrapunasäteily saattaisi häiritä mittauksia ja on siksi eliminoitava niin perusteellisesti kuin mahdollista. Tämä toteutetaan pitämällä havaintolaitteet erittäin alhaisessa lämpötilassa.\nPisteytys:\nOn mainittu syyksi teleskoopin oma lämpösäteily (3 p.).\nTyypillisiä virheitä:\nVastataan, että teleskoopin lämpötilan tulee olla alhainen.\nMainitaan syyksi ympäristön lähettämä lämpösäteily.\n\n[11.2]\nJos lämpösuoja olisi yhtenäinen kerros, lämpö pääsisi siirtymään johtumalla sen läpi. Lämpösuojan kerrosten väleissä olevassa tyhjiössä lämmön johtuminen ei ole mahdollista.\nPisteytys:\nOn mainittu lämmön johtuminen kerroksessa (2 p.).\nOn mainittu, että levyjen välinen tyhjiö ei johda lämpöä tai että lämpö johtuu kerrosten välissä vain säteilemällä (2 p.).\nPohdinta rakenteen painosta ei tuota pisteitä eikä pistevähennyksiä.\nTyypillisiä virheitä:\nVäitetään, että levyjen välissä oleva ilma ei johda lämpöä.\nVäitetään, että viisi kerrosta eristää paremmin kuin yksi.\nVastataan kysymykseen, miksi teleskoopilla on lämpösuoja.\n\n[11.3]\n[kuva] Voimakuviossa $\\bar{G}_{\\rm A}$ ja $\\bar{G}_{\\rm M}$ ovat Auringon ja Maan avaruusteleskooppiin kohdistamat gravitaatiovoimat. Auringon avaruusteleskooppiin kohdistaman gravitaatiovoiman suunta on kohti Aurinkoa ja Maan kohdistaman voiman suunta kohti Maata. Voimat ovat lähes yhdensuuntaiset. Tarkempi analyysi osoittaa, että kuvattu ympyrärata on epästabiili, joten käytännössä teleskooppi liikkuu L2:n ympäristössä ja ratakorjaukset ovat välttämättömiä. Tätä ei ratkaisussa oteta huomioon.\nPisteytys:\nVoimakuviossa on esitetty satelliitti ja siihen vaikuttavat kaksi voimaa. Voimat on nimettävä Auringon ja Maan gravitaatiovoimiksi ja niiden symbolien (skalaari tai vektori) on näyttävä kuvassa. Voimien suunta tulee olla joko kohti kuvassa näkyvää Aurinkoa ja Maata tai kohtisuorassa ympyrän kaarella kuvatun radan tangenttia vastaan. (4 p.).\nJos jonkin voiman suunta on väärä tai ei käy ilmi tai voiman suuresymboli puuttuu, pisteitä ei anneta. Jos kuviossa on Aurinkoon tai Maahan kohdistuvia voimia, muita ylimääräisiä voimia tai nopeus- tai kiihtyvyysvektori on kiinni satelliitissa, pisteitä ei anneta.\nJos voimien nimeäminen gravitaatiovoimiksi puuttuu, vähennetään yksi piste.\nTyypillisiä virheitä:\nKuvasta ei käy ilmi, missä Maa ja Aurinko ovat, eli voimien suunta ei ole määritetty.\nVoimakuvioon on merkitty Maahan ja aurinkoon vaikuttavia voimia.\n\n[11.4]\nGravitaatiovakio, Auringon massa, Maan massa, Auringon ja Maan välinen etäisyys sekä Maan ja avaruusteleskoopin kiertoaika Auringon ympäri ovat\n\n$$\\gamma={\\rm 6,674}\\cdot{\\rm 10}^{\\rm -11}\\,\\frac{{\\rm Nm}^2}{{\\rm kg}^2}$$\n\n$$m_{\\rm A}={\\rm 1,989}\\cdot{\\rm 10}^{\\rm 30}\\,{\\rm kg}, m_{\\rm M}={\\rm 5,974}\\cdot{\\rm 10}^{\\rm 24}\\,{\\rm kg}$$\n\n$$r={\\rm 1,4960}\\cdot{\\rm 10}^{\\rm 8}\\,{\\rm km}, T={\\rm 365,2}\\,{\\rm d}$$\nNewtonin II laki Lagrangen pisteeseen L2 sijoitetulle avaruusteleskoopille on $ma=G_{\\rm A}+G_{\\rm M}$ , jossa m on teleskoopin massa, a teleskoopin normaalikiihtyvyys ja $G_{\\rm A}$ ja $G_{\\rm M}$ Auringon ja Maan teleskooppiin kohdistamat gravitaatiovoimat. Sijoitetaan tähän $a=\\frac{v^2}{r+d}=\\frac{[2\\pi(r+d)/T)]^2}{r+d}=\\Bigl(\\frac{2\\pi}{T}\\Bigr)^2(r+d)$ jossa $v$ on teleskoopin nopeus ja $d$ L2:n etäisyys Maasta, ja $G_{\\rm A}=\\gamma\\frac{m_{\\rm A}m}{(r+d)^2}$ , $G_{\\rm M}=\\gamma\\frac{m_{\\rm M}m}{d^2}$ , ja supistetaan pois teleskoopin massa. Näin saadaan $\\Bigl(\\frac{2\\pi}{T}\\Bigr)^2(r+d)=\\gamma\\Bigl(\\frac{m_{\\rm A}}{(r+d)^2}+\\frac{m_{\\rm M}}{d^2}\\Bigr)$\nOsoitetaan, että tämä toteutuu kun $d$ = 1,5 ∙ 106 km. Sijoittamalla suureiden arvot saadaan yhtälön vasemman puolen arvoksi $5,9915\\cdot 10^{-3}\\,\\text{m/s}^2$ ja oikean puolen arvoksi $5,9914\\cdot 10^{-3}\\,\\text{m/s}^2$ . Nämä ovat riittävän tarkasti yhtä suuret, joten annettu d:n arvo toteuttaa Newtonin II lain.\nPisteytys:\nOn esitetty Newtonin II lain mukainen suureyhtälö $ma=G_{\\rm A}+G_{\\rm M}$ satelliittiin vaikuttaville voimille (2 p.).\nOn esitetty satelliitin normaalikiihtyvyydelle suureyhtälö, jossa käytetyn radan säteen on kerrottu olevan satelliitin etäisyys Auringosta (2 p.) Auringon ja Maan säteen saa lisätä etäisyyksiin, sillä niiden tuottama virhe on marginaalisen pieni.\nOn ratkaistu teleskoopin ratanopeus sen kiertäessä Auringon kerran vuodessa tai kulmanopeus sen kiertäessä Aurinkoa samalla kulmanopeudella Maan kanssa (2 p.).\nEdellyttäen, että kaikki edellä esitetyt asiat ovat oikein, todetaan tunnetut suurearvot sijoittamalla yhtälön oikean puolen ja vasemman puolen kiihtyvyyden olevan yhtä suuri (2 p.) ja Newtonin II lain olevan voimassa (1 p.).\nTyypillisiä virheitä:\nUnohdetaan joko Maan tai Auringon aiheuttama gravitaatio. Kierretään Maata Auringon sijaan."
+  }
+ }
+}

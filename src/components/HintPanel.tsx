@@ -6,6 +6,7 @@ import { renderMd } from '../lib/markdown'
 import { answerHtmlToText } from '../lib/answer'
 import { gatherPictures } from '../lib/images'
 import { actions, getSettings, useDb } from '../store'
+import { subjectOf } from '../subjects'
 
 function Md({ src }: { src: string }) {
   const html = useMemo(() => renderMd(src), [src])
@@ -27,6 +28,7 @@ export default function HintPanel({ q, answerHtml, hasKey }: { q: Question; answ
       const settings = getSettings()
       const html = answerHtml()
       const hint = await getHint(settings, {
+        subject: subjectOf(q.id),
         questionTitle: `${q.number}. ${q.title} (${q.points} p.)`,
         questionMd: q.md,
         officialText: q.hvp?.text,

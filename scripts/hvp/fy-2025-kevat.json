@@ -1,0 +1,295 @@
+{
+ "examId": "fy-2025-kevat",
+ "kind": "xml",
+ "from": "https://yle.fi/plus/abitreenit/2025/kevat/fysiikka/main-bundle.js",
+ "general": {
+  "html": "<p>Alustavat hyvän vastauksen piirteet 21.3.2025</p> <p>Alustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.</p> <p> Fysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti. </p> <p> Hyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi. </p> <p> Matemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö. </p>",
+  "text": "Alustavat hyvän vastauksen piirteet 21.3.2025\nAlustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.\nFysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti.\nHyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi.\nMatemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö."
+ },
+ "questions": {
+  "1": {
+   "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b>Kappale on tasaisessa liikkeessä.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b>Kappale on tasaisesti kiihtyvässä liikkeessä.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b>Kappale on kiihtyvässä liikkeessä.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b>Kiehuminen</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5</b></p>\n<p>Oikea vaihtoehto: <b>Nestemäisen aineen lämpeneminen</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6</b></p>\n<p>Oikea vaihtoehto: <b>B</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7</b></p>\n<p>Oikea vaihtoehto: <b>C</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.8</b></p>\n<p>Oikea vaihtoehto: <b>1/2 λ.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.9</b></p>\n<p>Oikea vaihtoehto: <b>Kuvassa ylöspäin</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.10</b></p>\n<p>Oikea vaihtoehto: <b>Kuvassa kohti katsojaa</b> <span class=\"pts\">(2 p.)</span></p>",
+   "text": "[1.1]\nOikea vaihtoehto: Kappale on tasaisessa liikkeessä. (2 p.)\n\n[1.2]\nOikea vaihtoehto: Kappale on tasaisesti kiihtyvässä liikkeessä. (2 p.)\n\n[1.3]\nOikea vaihtoehto: Kappale on kiihtyvässä liikkeessä. (2 p.)\n\n[1.4]\nOikea vaihtoehto: Kiehuminen (2 p.)\n\n[1.5]\nOikea vaihtoehto: Nestemäisen aineen lämpeneminen (2 p.)\n\n[1.6]\nOikea vaihtoehto: B (2 p.)\n\n[1.7]\nOikea vaihtoehto: C (2 p.)\n\n[1.8]\nOikea vaihtoehto: 1/2 λ. (2 p.)\n\n[1.9]\nOikea vaihtoehto: Kuvassa ylöspäin (2 p.)\n\n[1.10]\nOikea vaihtoehto: Kuvassa kohti katsojaa (2 p.)",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "Kappale on paikallaan.",
+       "score": 0
+      },
+      {
+       "text": "Kappale on tasaisessa liikkeessä.",
+       "score": 2
+      },
+      {
+       "text": "Kappale on kiihtyvässä liikkeessä.",
+       "score": 0
+      },
+      {
+       "text": "Kappale on hidastuvassa liikkeessä.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "Kappale on paikallaan.",
+       "score": 0
+      },
+      {
+       "text": "Kappale on tasaisessa liikkeessä.",
+       "score": 0
+      },
+      {
+       "text": "Kappale on tasaisesti kiihtyvässä liikkeessä.",
+       "score": 2
+      },
+      {
+       "text": "Kappale on hidastuvassa liikkeessä.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "Kappale on paikallaan.",
+       "score": 0
+      },
+      {
+       "text": "Kappale on tasaisessa liikkeessä.",
+       "score": 0
+      },
+      {
+       "text": "Kappale on kiihtyvässä liikkeessä.",
+       "score": 2
+      },
+      {
+       "text": "Kappale on hidastuvassa liikkeessä.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "Sublimoituminen",
+       "score": 0
+      },
+      {
+       "text": "Nestemäisen aineen lämpeneminen",
+       "score": 0
+      },
+      {
+       "text": "Sulaminen",
+       "score": 0
+      },
+      {
+       "text": "Kiehuminen",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.5",
+     "options": [
+      {
+       "text": "Sublimoituminen",
+       "score": 0
+      },
+      {
+       "text": "Nestemäisen aineen lämpeneminen",
+       "score": 2
+      },
+      {
+       "text": "Sulaminen",
+       "score": 0
+      },
+      {
+       "text": "Kiehuminen",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.6",
+     "options": [
+      {
+       "text": "A",
+       "score": 0
+      },
+      {
+       "text": "B",
+       "score": 2
+      },
+      {
+       "text": "C",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.7",
+     "options": [
+      {
+       "text": "A",
+       "score": 0
+      },
+      {
+       "text": "B",
+       "score": 0
+      },
+      {
+       "text": "C",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.8",
+     "options": [
+      {
+       "text": "1/2 λ.",
+       "score": 2
+      },
+      {
+       "text": "λ.",
+       "score": 0
+      },
+      {
+       "text": "2λ.",
+       "score": 0
+      },
+      {
+       "text": "1/5 λ.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.9",
+     "options": [
+      {
+       "text": "Kuvassa alaspäin",
+       "score": 0
+      },
+      {
+       "text": "Kuvassa ylöspäin",
+       "score": 2
+      },
+      {
+       "text": "Kuvassa kohti katsojaa",
+       "score": 0
+      },
+      {
+       "text": "Kuvassa poispäin katsojasta",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.10",
+     "options": [
+      {
+       "text": "Kuvassa alaspäin",
+       "score": 0
+      },
+      {
+       "text": "Kuvassa ylöspäin",
+       "score": 0
+      },
+      {
+       "text": "Kuvassa kohti katsojaa",
+       "score": 2
+      },
+      {
+       "text": "Kuvassa poispäin katsojasta",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "html": "<p class=\"hvp-sub\"><b>2.1</b></p>\n<p> Akun latausaste 100 % vastaa lataustilaa 3 090 mAh. Tehdään yksikkömuunnos eli kerrotaan taulukon 2.A toinen sarake kertoimella 3090/100 = 30,90, jolloin saadaan lataustila yksiköissä mAh. Myös ajan yksikön voi muuttaa tunneiksi, jolloin latausvirran yksikkö tulee heti oikein suorasovitteesta. Sovitteen perusteella latausvirta on <i>I</i> = 830 mA = 0,83 A. </p> [kuva]\n<p class=\"hvp-sub\"><b>2.2</b></p>\n<p> Sähköteho on <m>P=UI</m> joten latausteho on <m>P=4,2\\,\\rm{W.}</m> </p>\n<p class=\"hvp-sub\"><b>2.3</b></p>\n<p> Tablettiin halutaan ladata Q = (0,80 - 0,20) · 11200 mAh = 6720 mAh. Tähän menee aikaa </p> <m>t=\\frac{Q}{I}=\\frac{6,720\\,{\\rm Ah}}{0,83\\,{\\rm A}}=8,1\\,{\\rm h}</m>",
+   "text": "[2.1]\nAkun latausaste 100 % vastaa lataustilaa 3 090 mAh. Tehdään yksikkömuunnos eli kerrotaan taulukon 2.A toinen sarake kertoimella 3090/100 = 30,90, jolloin saadaan lataustila yksiköissä mAh. Myös ajan yksikön voi muuttaa tunneiksi, jolloin latausvirran yksikkö tulee heti oikein suorasovitteesta. Sovitteen perusteella latausvirta on I = 830 mA = 0,83 A.\n[kuva]\n\n[2.2]\nSähköteho on $P=UI$ joten latausteho on $P=4,2\\,\\rm{W.}$\n\n[2.3]\nTablettiin halutaan ladata Q = (0,80 - 0,20) · 11200 mAh = 6720 mAh. Tähän menee aikaa\n$t=\\frac{Q}{I}=\\frac{6,720\\,{\\rm Ah}}{0,83\\,{\\rm A}}=8,1\\,{\\rm h}$"
+  },
+  "3": {
+   "html": "<p class=\"hvp-sub\"><b>3.1</b></p>\n<p> Mittausdata ja sovite: </p> [kuva] <p> Veden lämpötilan muutosnopeus on </p> <m>\\frac{\\Delta T}{\\Delta t} = {\\rm 0,02567}\\, ^\\circ{\\rm C/s} \\approx {\\rm 0,0257\\, K/s}.</m>\n<p class=\"hvp-sub\"><b>3.2</b></p>\n<p> Taulukkotietoja: <br> Veden ominaislämpökapasiteetti <m>c_V=4,19\\,\\text{kJ/(kg}\\,\\text{K)}</m> <br> Veden tilavuus <m>V=0,20\\,\\rm{L}</m> <br> Veden massa <m>m_v=1,00\\,\\text{kg/L}\\cdot 0,20\\,\\text{L}=0,20\\,\\text{kg}</m> </p> <p> Lämpöenergiaa siirtyy veteen teholla </p> <p> <M>P_{\\rm v} = \\frac{Q}{\\Delta t} = \\frac{c_{\\rm v} m_{\\rm v} \\Delta T}{\\Delta t} = c_{\\rm v} m_{\\rm v} \\frac{\\Delta T}{\\Delta t}</M> </p> <p> <M>P_{\\rm v} = 4,19\\, {\\rm kJ/(kg\\,K)} \\cdot 0,20\\, {\\rm kg} \\cdot 0,02567\\, {\\rm K/s} = 0,02151146\\, {\\rm kJ/s} \\approx 22\\, {\\rm W}.</M> </p>\n<p class=\"hvp-sub\"><b>3.3</b></p>\n<p> Videolta: <br> Hehkulampun jännite <m>U=12,00\\,\\rm{V}</m> <br> Hehkulampun sähkövirta <m>I=2,14\\,\\rm{A}</m> <br> Sähköteho <m>P_s=UI=12,00\\,\\text{V}\\cdot 2,14\\,\\text{A}=25,68\\,\\text{W}</m> </p> <p> Hyötysuhde, kun syöttöteho on sähköteho ja hyötyteho on veden lämpenemisteho: <m>\\eta = \\frac{P_\\text{v}}{P_{\\rm s}} = {\\rm (21,51146}\\,{\\rm W)/(25,68}\\,{\\rm W)} = {\\rm 0,83767368} \\approx {\\rm 84}\\,\\%</m> </p>\n<p class=\"hvp-sub\"><b>3.4</b></p>\n<p> Laitteen hyötysuhde vedenlämmittimenä on alle 100 %, koska </p> <ul> <li> laite lämmittää veden lisäksi myös astiaa, lamppua ja sen kiinnitysosia </li> <li> lämpöeristeestä huolimatta lämpöenergiaa siirtyy pois laitteesta johtumalla kannen ja metallijohtimien läpi </li> <li> osa sähköenergiasta muuntuu sisäenergian kautta säteilyenergiaksi ja laitteen lähettämä terminen säteily, mukaan lukien näkyvä valo, vie mukanaan energiaa. </li> </ul> <p> 1 p./syy </p>",
+   "text": "[3.1]\nMittausdata ja sovite:\n[kuva] Veden lämpötilan muutosnopeus on\n$\\frac{\\Delta T}{\\Delta t} = {\\rm 0,02567}\\, ^\\circ{\\rm C/s} \\approx {\\rm 0,0257\\, K/s}.$\n\n[3.2]\nTaulukkotietoja:\nVeden ominaislämpökapasiteetti $c_V=4,19\\,\\text{kJ/(kg}\\,\\text{K)}$\nVeden tilavuus $V=0,20\\,\\rm{L}$\nVeden massa $m_v=1,00\\,\\text{kg/L}\\cdot 0,20\\,\\text{L}=0,20\\,\\text{kg}$\nLämpöenergiaa siirtyy veteen teholla\n\n$$P_{\\rm v} = \\frac{Q}{\\Delta t} = \\frac{c_{\\rm v} m_{\\rm v} \\Delta T}{\\Delta t} = c_{\\rm v} m_{\\rm v} \\frac{\\Delta T}{\\Delta t}$$\n\n$$P_{\\rm v} = 4,19\\, {\\rm kJ/(kg\\,K)} \\cdot 0,20\\, {\\rm kg} \\cdot 0,02567\\, {\\rm K/s} = 0,02151146\\, {\\rm kJ/s} \\approx 22\\, {\\rm W}.$$\n\n[3.3]\nVideolta:\nHehkulampun jännite $U=12,00\\,\\rm{V}$\nHehkulampun sähkövirta $I=2,14\\,\\rm{A}$\nSähköteho $P_s=UI=12,00\\,\\text{V}\\cdot 2,14\\,\\text{A}=25,68\\,\\text{W}$\nHyötysuhde, kun syöttöteho on sähköteho ja hyötyteho on veden lämpenemisteho: $\\eta = \\frac{P_\\text{v}}{P_{\\rm s}} = {\\rm (21,51146}\\,{\\rm W)/(25,68}\\,{\\rm W)} = {\\rm 0,83767368} \\approx {\\rm 84}\\,\\%$\n\n[3.4]\nLaitteen hyötysuhde vedenlämmittimenä on alle 100 %, koska\n\n- laite lämmittää veden lisäksi myös astiaa, lamppua ja sen kiinnitysosia\n- lämpöeristeestä huolimatta lämpöenergiaa siirtyy pois laitteesta johtumalla kannen ja metallijohtimien läpi\n- osa sähköenergiasta muuntuu sisäenergian kautta säteilyenergiaksi ja laitteen lähettämä terminen säteily, mukaan lukien näkyvä valo, vie mukanaan energiaa.\n1 p./syy"
+  },
+  "4": {
+   "html": "<p class=\"hvp-sub\"><b>4.1</b></p>\n[kuva] <p> Oikein piirretty voimakuvio, jossa on paino (<i>G</i>), tukivoima (<i>N</i>) ja noste (<i>F</i>). </p> <p> Voimakuviot arvostellaan siten, että oikeasta voimakuviosta saa 5 pistettä ja virheistä tehdään seuraavat pistevähennykset: </p> <ul> <li> Vakavasta virheestä (puuttuvat, ylimääräiset tai väärään suuntaan vaikuttavat voimat) vähennetään kolme pistettä. </li> <li> Merkittävästä virheestä (voimien pituudet antavat väärän dynaamisen ennusteen, voimien vaikutuspisteet täysin väärin) vähennetään kaksi pistettä. </li> <li> Vähäisestä virheestä (voimien hieman väärä vaikutuspiste, voimien jättäminen nimeämättä, huolimattomasti piirretty voiman suunta, joka kuitenkin on lähes oikea) vähennetään yksi piste. </li> </ul>\n<p class=\"hvp-sub\"><b>4.2</b></p>\n<p> Newtonin II lain mukaan </p> <m>\\Sigma \\vec{F} = m\\vec{a}</m> <br><br> <m>\\vec{G}+\\vec{N}+\\vec{F}=m\\vec{a}</m> <br><br> <p> Kiihtyvyys on nolla, joten </p> <m>N-F+G=0</m> <br> <m>N=\\rho_iVg-mg</m> <br> <m>=\\rho_iVg-(m_p+\\rho_{He}V)g</m> <br> <m>=1,29\\,\\frac{\\rm kg}{{\\rm m}^3}\\cdot 0,0053\\,{\\rm m}^3\\cdot 9,81\\,\\frac{\\rm m}{{\\rm s}^2} -\\Bigl(0,0038\\,{\\rm kg}+0,178\\,\\frac{\\rm kg}{{\\rm m}^3}\\cdot 0,0053\\,{\\rm m}^3\\Bigr)\\cdot 9,81\\,\\frac{\\rm m}{{\\rm s}^2}=0,02054\\,{\\rm N}.</m> <p> Alaspäin kohdistuvan tukivoiman suuruus on <m>21\\,\\rm{mN}.</m> </p>\n<p class=\"hvp-sub\"><b>4.3</b></p>\n<p> Kuvaajasta nähdään, että pallo liikkuu tasaisella nopeudella ennen osumistaan kattoon. Tällöin voimien summa on nolla ja ilmanvastuksen täytyy voimien tasapainon perusteella olla yhtä suuri kuin osatehtävässä 4.2 laskettu tukivoima eli 21 mN. Voima suuntautuu pallon liikesuuntaa vastaan eli alaspäin. </p>",
+   "text": "[4.1]\n[kuva] Oikein piirretty voimakuvio, jossa on paino (G), tukivoima (N) ja noste (F).\nVoimakuviot arvostellaan siten, että oikeasta voimakuviosta saa 5 pistettä ja virheistä tehdään seuraavat pistevähennykset:\n\n- Vakavasta virheestä (puuttuvat, ylimääräiset tai väärään suuntaan vaikuttavat voimat) vähennetään kolme pistettä.\n- Merkittävästä virheestä (voimien pituudet antavat väärän dynaamisen ennusteen, voimien vaikutuspisteet täysin väärin) vähennetään kaksi pistettä.\n- Vähäisestä virheestä (voimien hieman väärä vaikutuspiste, voimien jättäminen nimeämättä, huolimattomasti piirretty voiman suunta, joka kuitenkin on lähes oikea) vähennetään yksi piste.\n\n[4.2]\nNewtonin II lain mukaan\n$\\Sigma \\vec{F} = m\\vec{a}$\n\n$\\vec{G}+\\vec{N}+\\vec{F}=m\\vec{a}$\n\nKiihtyvyys on nolla, joten\n$N-F+G=0$\n$N=\\rho_iVg-mg$\n$=\\rho_iVg-(m_p+\\rho_{He}V)g$\n$=1,29\\,\\frac{\\rm kg}{{\\rm m}^3}\\cdot 0,0053\\,{\\rm m}^3\\cdot 9,81\\,\\frac{\\rm m}{{\\rm s}^2} -\\Bigl(0,0038\\,{\\rm kg}+0,178\\,\\frac{\\rm kg}{{\\rm m}^3}\\cdot 0,0053\\,{\\rm m}^3\\Bigr)\\cdot 9,81\\,\\frac{\\rm m}{{\\rm s}^2}=0,02054\\,{\\rm N}.$ Alaspäin kohdistuvan tukivoiman suuruus on $21\\,\\rm{mN}.$\n\n[4.3]\nKuvaajasta nähdään, että pallo liikkuu tasaisella nopeudella ennen osumistaan kattoon. Tällöin voimien summa on nolla ja ilmanvastuksen täytyy voimien tasapainon perusteella olla yhtä suuri kuin osatehtävässä 4.2 laskettu tukivoima eli 21 mN. Voima suuntautuu pallon liikesuuntaa vastaan eli alaspäin."
+  },
+  "5": {
+   "html": "<p class=\"hvp-sub\"><b>5.1</b></p>\n[kuva] <p> Auton, puomin ja tiilikuorman yhdistelmään vaikuttavat kuvan mukaisesti painovoimat <m>\\vec{G}_1</m>, <m>\\vec{G}_2</m> ja <m>\\vec{G}_3</m> ja tukivoimat <m>\\vec{N}_{\\rm A}</m> ja <m>\\vec{N}_{\\rm B}</m>. Putoamiskiihtyvyys on <m>g=9,81\\,\\frac{\\rm m}{{\\rm s}^2}</m>. Yhdistelmän osien massat ovat <m>m_1=3200\\,{\\rm kg}</m>, <m>m_2=220\\,{\\rm kg}</m> ja <m>m_3=320\\,{\\rm kg}</m> ja painovoimat siten <m>G_1=m_1g=31,39\\,{\\rm kN}</m>, <m>G_2=m_2g=2,158\\,{\\rm kN}</m> ja <m>G_3=m_3g=3,139\\,{\\rm kN}.</m> Valitaan voimien positiivinen suunta ylöspäin, jolloin voimien tasapainoehto saadaan muotoon </p> <m>N_{\\rm A}+N_{\\rm B}-G_1-G_2-G_3=0.</m> <p> Kirjoitetaan momenttien tasapainoehto kuvaan merkityn akselin B suhteen. Valitaan momenttien positiivinen suunta myötäpäivään. Voimien varret ovat </p> <m>d_1=1,4\\,{\\rm m}</m> <br> <m>d_2=(3,8\\,{\\rm m})\\cos 30^{\\circ}-d_1=1,891\\,{\\rm m}</m> <br> <m>d_3=d_2+(4,2\\,{\\rm m})\\cos 30^{\\circ}=5,528\\,{\\rm m}</m> <br> <m>d_{\\rm A}=2d_1=2,8\\,{\\rm m}.</m> <p> Momenttien tasapainoehdosta </p> <m>\\Sigma M_{\\rm B}=N_{\\rm A}-G_1d_1+G_2d_2+G_3d_3=0</m> <p> saadaan telaketjuun A kohdistuva tukivoima </p> <m>N_A=\\frac{G_1d_1-G_2d_2-G_3d_3}{d_A}=8,040\\,\\rm{kN}\\approx 8,0\\,\\rm{kN}</m> <p> ja voimien tasapainoehdosta saadaan telaketjuun B kohdistuva tukivoima </p> <m>N_{\\rm B}=G_1+G_2+G_3-N_{\\rm A}=28,65\\,{\\rm kN}\\approx 29\\,{\\rm kN}.</m> <p> Newtonin III lain perusteella telaketju <m>A</m> kuormittaa maaperää 8,0 kN:n voimalla ja telaketju <m>B</m> <m>29\\,\\rm{kN}</m>:n voimalla. </p> <p> Voimakuviosta (pelkät voimat riittävät) (3 p.) <br> Voimien tasapainosta ja momenttien tasapainosta (6 p.) <br> Lopputuloksista (2 p.) </p>\n<p class=\"hvp-sub\"><b>5.2</b></p>\n<p> Puomin pidentäminen kasvattaa <m>\\vec{G}_2</m>:n ja <m>\\vec{G}_3</m>:n varsia <m>d_2</m> ja <m>d_3</m> ja edelleen kyseisten voimien momentteja. Jos näiden ”kaatavien” momenttien summa kasvaa suuremmaksi kuin <m>\\vec{G}_1</m>:n tasapainottava, vakiona pysyvä momentti, auto kaatuu. Tämä voidaan estää asentamalla autoon tarpeeksi pitkälle kuorman puolelle ulottuvat tukijalat tai sijoittamalla riittävä vastapaino auton toiselle puolelle. </p> <p> Kaatumisen selitys (2 p.) <br> Jompikumpi parannusehdotus (2 p.) </p>",
+   "text": "[5.1]\n[kuva] Auton, puomin ja tiilikuorman yhdistelmään vaikuttavat kuvan mukaisesti painovoimat $\\vec{G}_1$ , $\\vec{G}_2$ ja $\\vec{G}_3$ ja tukivoimat $\\vec{N}_{\\rm A}$ ja $\\vec{N}_{\\rm B}$ . Putoamiskiihtyvyys on $g=9,81\\,\\frac{\\rm m}{{\\rm s}^2}$ . Yhdistelmän osien massat ovat $m_1=3200\\,{\\rm kg}$ , $m_2=220\\,{\\rm kg}$ ja $m_3=320\\,{\\rm kg}$ ja painovoimat siten $G_1=m_1g=31,39\\,{\\rm kN}$ , $G_2=m_2g=2,158\\,{\\rm kN}$ ja $G_3=m_3g=3,139\\,{\\rm kN}.$ Valitaan voimien positiivinen suunta ylöspäin, jolloin voimien tasapainoehto saadaan muotoon\n$N_{\\rm A}+N_{\\rm B}-G_1-G_2-G_3=0.$ Kirjoitetaan momenttien tasapainoehto kuvaan merkityn akselin B suhteen. Valitaan momenttien positiivinen suunta myötäpäivään. Voimien varret ovat\n$d_1=1,4\\,{\\rm m}$\n$d_2=(3,8\\,{\\rm m})\\cos 30^{\\circ}-d_1=1,891\\,{\\rm m}$\n$d_3=d_2+(4,2\\,{\\rm m})\\cos 30^{\\circ}=5,528\\,{\\rm m}$\n$d_{\\rm A}=2d_1=2,8\\,{\\rm m}.$ Momenttien tasapainoehdosta\n$\\Sigma M_{\\rm B}=N_{\\rm A}-G_1d_1+G_2d_2+G_3d_3=0$ saadaan telaketjuun A kohdistuva tukivoima\n$N_A=\\frac{G_1d_1-G_2d_2-G_3d_3}{d_A}=8,040\\,\\rm{kN}\\approx 8,0\\,\\rm{kN}$ ja voimien tasapainoehdosta saadaan telaketjuun B kohdistuva tukivoima\n$N_{\\rm B}=G_1+G_2+G_3-N_{\\rm A}=28,65\\,{\\rm kN}\\approx 29\\,{\\rm kN}.$ Newtonin III lain perusteella telaketju $A$ kuormittaa maaperää 8,0 kN:n voimalla ja telaketju $B$ $29\\,\\rm{kN}$ :n voimalla.\nVoimakuviosta (pelkät voimat riittävät) (3 p.)\nVoimien tasapainosta ja momenttien tasapainosta (6 p.)\nLopputuloksista (2 p.)\n\n[5.2]\nPuomin pidentäminen kasvattaa $\\vec{G}_2$ :n ja $\\vec{G}_3$ :n varsia $d_2$ ja $d_3$ ja edelleen kyseisten voimien momentteja. Jos näiden ”kaatavien” momenttien summa kasvaa suuremmaksi kuin $\\vec{G}_1$ :n tasapainottava, vakiona pysyvä momentti, auto kaatuu. Tämä voidaan estää asentamalla autoon tarpeeksi pitkälle kuorman puolelle ulottuvat tukijalat tai sijoittamalla riittävä vastapaino auton toiselle puolelle.\nKaatumisen selitys (2 p.)\nJompikumpi parannusehdotus (2 p.)"
+  },
+  "6": {
+   "html": "<p class=\"hvp-sub\"><b>6.1</b></p>\n<p> Virtamittari kytketään sarjaan vastuksen kanssa. </p> <p>(2 p.)</p> <p> Kirchhoffin virtalain mukaan sähkövirta jakautuu virtapiirin eri haaroihin siten, että tiettyyn kohtaan tulevien sähkövirtojen summa on yhtä suuri kuin kohdasta lähtevien sähkövirtojen summa. </p> <p> Jos virtamittari kytketään virheellisesti rinnan vastuksen kanssa, sähkövirta jakautuu virtamittarin ja vastuksen välillä ja virtamittari mittaa kokonaisvirrasta ainoastaan sen osuuden, joka ei kulje vastuksen läpi. </p> <p> Kun virtamittari kytketään oikealla tavalla, sarjaan vastuksen kanssa, sähkövirta ei jakaudu virtamittarin ja vastuksen välillä, jolloin sama sähkövirta kulkee sekä mittarin että vastuksen läpi. </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>6.2</b></p>\n<p> Piirissä olevan etuvastuksen resistanssi, <m>R_0</m>, on paljon suurempi kuin säätövastuksen resistanssi, jolloin etuvastus määrää piirissä kulkevan kokonaissähkövirran <m>I_0</m>. Näin ollen voidaan Kirchhoffin lakien avulla tarkistaa kokonaissähkövirran jakautuminen rinnan kytkettyjen säätövastuksen ja mittarin välillä. </p> <p> Kokonaissähkövirta: <m>I_0=I_{R_{\\rm x}}+I</m>, jossa <m>I_{R_{\\rm x}}</m> on säätövastuksen läpi kulkeva sähkövirta ja <m>I</m> on virtamittarin läpi kulkeva sähkövirta. </p> <p> Potentiaalimuutokset säätövastuksella ja mittarilla: <m>U_{R_{\\rm x}}=U_{\\rm m}</m>, eli <m>R_{\\rm x}I_{R_{\\rm x}}=R_{\\rm m}I</m>, jossa <m>R_{\\rm x}</m> on säätövastuksen resistanssi ja <m>R_{\\rm m}</m> on mittarin sisäinen resistanssi. </p> <p> (4 p.) </p> <p> Yhdistämällä nämä yhtälöt saadaan <m>R_{\\rm x}(I_0-I)=R_{\\rm m}I,</m> josta voidaan ratkaista mittarin läpi kulkeva sähkövirta <m>I=I_0\\bigl(\\frac{R_{\\rm x}}{R_{\\rm x}+R_{\\rm m}}\\bigr).</m> </p> <p> (3 p.) </p>\n<p class=\"hvp-sub\"><b>6.3</b></p>\n<p> Kun mittarin kanssa rinnan kytketyn säätövastuksen resistanssia säädetään mahdollisimman pieneksi, suurin osa sähkövirrasta kulkee säätövastuksen kautta, jolloin mittarin antama lukema on lähellä nollaa. </p> <p> Jos säätövastuksen resistanssia säädetään mahdollisimman suureksi, suurin osa sähkövirrasta kulkee mittarin kautta, jolloin mittarin antama lukema on lähellä kokonaissähkövirran arvoa, <i>I</i><sub>0</sub>. </p> <p> Tästä syystä saadaan aineiston mukainen kuvaaja. </p> <p> (2 p.) </p> <p> Esimerkiksi: Molempien komponenttien kautta kulkee yhtä suuri sähkövirta, kun säätövastuksen resistanssi on säädetty yhtä suureksi kuin virtamittarin sisäinen resistanssi. Virtamittarin sisäinen resistanssi, <i>R</i><sub>m</sub>, voidaan näin ollen lukea säätövastuksen resistanssin arvosta kohdassa, jossa virtamittarin antama arvo on puolet kokonaissähkövirrasta: </p> [kuva] <p> (2 p.) </p> <p> Osatehtävän yhtälöstä voidaan myös huomata, että <m>I=\\tfrac{1}{2}I_0</m>, kun <m>R_{\\rm x}=R_{\\rm m}</m> </p>",
+   "text": "[6.1]\nVirtamittari kytketään sarjaan vastuksen kanssa.\n(2 p.)\nKirchhoffin virtalain mukaan sähkövirta jakautuu virtapiirin eri haaroihin siten, että tiettyyn kohtaan tulevien sähkövirtojen summa on yhtä suuri kuin kohdasta lähtevien sähkövirtojen summa.\nJos virtamittari kytketään virheellisesti rinnan vastuksen kanssa, sähkövirta jakautuu virtamittarin ja vastuksen välillä ja virtamittari mittaa kokonaisvirrasta ainoastaan sen osuuden, joka ei kulje vastuksen läpi.\nKun virtamittari kytketään oikealla tavalla, sarjaan vastuksen kanssa, sähkövirta ei jakaudu virtamittarin ja vastuksen välillä, jolloin sama sähkövirta kulkee sekä mittarin että vastuksen läpi.\n(2 p.)\n\n[6.2]\nPiirissä olevan etuvastuksen resistanssi, $R_0$ , on paljon suurempi kuin säätövastuksen resistanssi, jolloin etuvastus määrää piirissä kulkevan kokonaissähkövirran $I_0$ . Näin ollen voidaan Kirchhoffin lakien avulla tarkistaa kokonaissähkövirran jakautuminen rinnan kytkettyjen säätövastuksen ja mittarin välillä.\nKokonaissähkövirta: $I_0=I_{R_{\\rm x}}+I$ , jossa $I_{R_{\\rm x}}$ on säätövastuksen läpi kulkeva sähkövirta ja $I$ on virtamittarin läpi kulkeva sähkövirta.\nPotentiaalimuutokset säätövastuksella ja mittarilla: $U_{R_{\\rm x}}=U_{\\rm m}$ , eli $R_{\\rm x}I_{R_{\\rm x}}=R_{\\rm m}I$ , jossa $R_{\\rm x}$ on säätövastuksen resistanssi ja $R_{\\rm m}$ on mittarin sisäinen resistanssi.\n(4 p.)\nYhdistämällä nämä yhtälöt saadaan $R_{\\rm x}(I_0-I)=R_{\\rm m}I,$ josta voidaan ratkaista mittarin läpi kulkeva sähkövirta $I=I_0\\bigl(\\frac{R_{\\rm x}}{R_{\\rm x}+R_{\\rm m}}\\bigr).$\n(3 p.)\n\n[6.3]\nKun mittarin kanssa rinnan kytketyn säätövastuksen resistanssia säädetään mahdollisimman pieneksi, suurin osa sähkövirrasta kulkee säätövastuksen kautta, jolloin mittarin antama lukema on lähellä nollaa.\nJos säätövastuksen resistanssia säädetään mahdollisimman suureksi, suurin osa sähkövirrasta kulkee mittarin kautta, jolloin mittarin antama lukema on lähellä kokonaissähkövirran arvoa, I0.\nTästä syystä saadaan aineiston mukainen kuvaaja.\n(2 p.)\nEsimerkiksi: Molempien komponenttien kautta kulkee yhtä suuri sähkövirta, kun säätövastuksen resistanssi on säädetty yhtä suureksi kuin virtamittarin sisäinen resistanssi. Virtamittarin sisäinen resistanssi, Rm, voidaan näin ollen lukea säätövastuksen resistanssin arvosta kohdassa, jossa virtamittarin antama arvo on puolet kokonaissähkövirrasta:\n[kuva] (2 p.)\nOsatehtävän yhtälöstä voidaan myös huomata, että $I=\\tfrac{1}{2}I_0$ , kun $R_{\\rm x}=R_{\\rm m}$"
+  },
+  "7": {
+   "html": "<p class=\"hvp-sub\"><b>7.1</b></p>\n<p>Oikea vaihtoehto: <b>pienempi</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>7.2</b></p>\n<p>Oikea vaihtoehto: <b>yhtä suuri</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>7.3</b></p>\n<p>Hyväksytyt vastaukset: aallonpituus <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>7.4</b></p>\n<p>Hyväksytyt vastaukset: heijastuminen <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>7.5</b></p>\n<p>Hyväksytyt vastaukset: taittuminen <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>7.6</b></p>\n<p>Hyväksytyt vastaukset: taitekerroin <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>7.7</b></p>\n<p>Hyväksytyt vastaukset: taipumiskulma <span class=\"pts\">(3 p.)</span></p>",
+   "text": "[7.1]\nOikea vaihtoehto: pienempi (2 p.)\n\n[7.2]\nOikea vaihtoehto: yhtä suuri (2 p.)\n\n[7.3]\nHyväksytyt vastaukset: aallonpituus (2 p.)\n\n[7.4]\nHyväksytyt vastaukset: heijastuminen (2 p.)\n\n[7.5]\nHyväksytyt vastaukset: taittuminen (2 p.)\n\n[7.6]\nHyväksytyt vastaukset: taitekerroin (2 p.)\n\n[7.7]\nHyväksytyt vastaukset: taipumiskulma (3 p.)",
+   "choices": [
+    {
+     "n": "7.1",
+     "options": [
+      {
+       "text": "suurempi",
+       "score": 0
+      },
+      {
+       "text": "yhtä suuri",
+       "score": 0
+      },
+      {
+       "text": "pienempi",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "7.2",
+     "options": [
+      {
+       "text": "suurempi",
+       "score": 0
+      },
+      {
+       "text": "yhtä suuri",
+       "score": 2
+      },
+      {
+       "text": "pienempi",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "8": {
+   "html": "<p class=\"hvp-sub\"><b>8.1</b></p>\n<m>^{222}_{\\ 86}{\\rm Rn}\\to\\!^{218}_{\\ 84}{\\rm Po}+\\!^4_2\\alpha</m>\n<p class=\"hvp-sub\"><b>8.2</b></p>\n<p> Radon on jalokaasu, joka pääsee hengitysilman seassa keuhkoihin. Keuhkojen kudoksessa ei ole säteilyltä suojaavia solukerroksia kuten ihon pinnalla, joten alfasäteily luovuttaa energiansa suoraan elävään kudokseen ja aiheuttaa siinä säteilyvaurioita. </p>\n<p class=\"hvp-sub\"><b>8.3</b></p>\n<p> Alfahajoamisen massakato <m>\\Delta m</m> lasketaan lähtö- ja lopputuotteiden massojen erotuksena. Koska lopputuotteiden yhteenlaskettu massa on pienempi kuin Rn-222:n massa, prosessissa tapahtuu massakatoa eli vapautuu energiaa: <m>Q=\\Delta m c^2</m> </p> <p> Kaavasta <m>\\Delta m=m_{\\rm Rn}-(m_{\\rm Po}+m_{\\rm He})</m> saadaan <m>\\Delta m\\approx 0,00600175\\,{\\rm u}\\approx 9,96614\\cdot 10^{-30}\\,{\\rm kg}.</m> Tässä laskussa on oleellista käyttää He-4-atomin massaa, koska elektronit säilyvät reaktiossa. Jos käyttää alfahiukkasen massaa, sulkulausekkeeseen tulee lisätä kahden elektronin massa. </p> <p> Kertomalla <m>\\Delta m</m> valon nopeuden neliöllä saadaan <m>Q\\approx 8,95712\\cdot 10^{-13}\\,{\\rm J}=5,590595\\,{\\rm MeV}.</m> Tulos on järkevää pyöristää arvoon <m>5,59\\,{\\rm MeV}</m>, vaikka lukuarvoissa on paljon merkitseviä numeroita, sillä massakadon laskukaavassa on lähellä toisiaan olevien arvojen erotus. </p> <p> (6 p.) </p> <p> Alfahajoamisessa vapautuva energia <m>Q</m> jakautuu alfahiukkasen ja tytärytimen liike-energioiksi. </p> <p> (2 p.) </p>",
+   "text": "[8.1]\n$^{222}_{\\ 86}{\\rm Rn}\\to\\!^{218}_{\\ 84}{\\rm Po}+\\!^4_2\\alpha$\n\n[8.2]\nRadon on jalokaasu, joka pääsee hengitysilman seassa keuhkoihin. Keuhkojen kudoksessa ei ole säteilyltä suojaavia solukerroksia kuten ihon pinnalla, joten alfasäteily luovuttaa energiansa suoraan elävään kudokseen ja aiheuttaa siinä säteilyvaurioita.\n\n[8.3]\nAlfahajoamisen massakato $\\Delta m$ lasketaan lähtö- ja lopputuotteiden massojen erotuksena. Koska lopputuotteiden yhteenlaskettu massa on pienempi kuin Rn-222:n massa, prosessissa tapahtuu massakatoa eli vapautuu energiaa: $Q=\\Delta m c^2$\nKaavasta $\\Delta m=m_{\\rm Rn}-(m_{\\rm Po}+m_{\\rm He})$ saadaan $\\Delta m\\approx 0,00600175\\,{\\rm u}\\approx 9,96614\\cdot 10^{-30}\\,{\\rm kg}.$ Tässä laskussa on oleellista käyttää He-4-atomin massaa, koska elektronit säilyvät reaktiossa. Jos käyttää alfahiukkasen massaa, sulkulausekkeeseen tulee lisätä kahden elektronin massa.\nKertomalla $\\Delta m$ valon nopeuden neliöllä saadaan $Q\\approx 8,95712\\cdot 10^{-13}\\,{\\rm J}=5,590595\\,{\\rm MeV}.$ Tulos on järkevää pyöristää arvoon $5,59\\,{\\rm MeV}$ , vaikka lukuarvoissa on paljon merkitseviä numeroita, sillä massakadon laskukaavassa on lähellä toisiaan olevien arvojen erotus.\n(6 p.)\nAlfahajoamisessa vapautuva energia $Q$ jakautuu alfahiukkasen ja tytärytimen liike-energioiksi.\n(2 p.)"
+  },
+  "9": {
+   "html": "<p class=\"hvp-sub\"><b>9.1.1</b></p>\n<p> Paineen kasvu selittyy ideaalikaasun tilanyhtälöllä <m>\\frac{pV}{T}={\\rm vakio}\\,\\Rightarrow\\, p={\\rm vakio}\\cdot\\frac{T}{V}</m> </p> <p> Lämpötila kasvaa ja tilavuus pienenee, joten paine kasvaa. </p>\n<p class=\"hvp-sub\"><b>9.1.2</b></p>\nTilannetta kuvaa lämpöopin ensimmäinen pääsääntö <m>\\Delta U=Q+W:</m> ilman sisäenergian muutos on yhtä suuri kuin ilman ja ympäristön välillä siirtyvän lämpöenergian ja ilmaan kohdistuvan voiman tekemän työn summa. Männän ilmaan kohdistama voima tekee positiivista työtä. Tilavuuden muutos on nopea, joten lämpöenergiaa ei ehdi siirtyä puristuksen aikana ilmasta pois. Täten <m>Q\\approx 0.</m> Ilman sisäenergia kasvaa tehdyn työn verran, <m>\\Delta U=W&gt;0.</m> Tämä ilmenee ilman lämpötilan nousuna, koska ideaalikaasun sisäenergia on verrannollinen lämpötilaan.\n<p class=\"hvp-sub\"><b>9.2.1</b></p>\n<p> Lämpötila laskee. </p> <p> Lämpötilan lasku johtuu termodynaamisen systeemin taipumuksesta hakeutua termiseen tasapainoon (lämpöopin nollas pääsääntö). Kuuma ilma jäähtyy, koska se on kontaktissa huoneen lämpötilassa olevan sylinterin seinämän kanssa. Tilanne kestää tarpeeksi kauan, että ilma ehtii jäähtyä huoneen lämpötilaan. </p>\n<p class=\"hvp-sub\"><b>9.2.2</b></p>\nMäntä ei liiku, joten ilmaan vaikuttava voima ei tee työtä: <m>W=0.</m> Ilma jäähtyy, joten se luovuttaa lämpöenergiaa. Lämpöopin ensimmäisen pääsäännön mukaan <m>\\Delta U=Q&lt;0,</m> ja ilman sisäenergia pienenee.\n<p class=\"hvp-sub\"><b>9.3.1</b></p>\nTilannetta kuvaa lämpöopin ensimmäinen pääsääntö <m>\\Delta U=Q+W.</m> Nyt ilmaan kohdistuva voima tekee negatiivista työtä, koska voima ja siirtymä ovat vastakkaissuuntaiset. Jälleen tilavuuden muutos on niin nopea, ettei lämpöenergiaa ehdi laajenemisen aikana siirtyä ilmaan, joten <m>Q\\approx 0.</m> Ilman sisäenergia vähenee tehdyn negatiivisen työn verran, <m>\\Delta U=W&lt;0.</m>\n<p class=\"hvp-sub\"><b>9.3.2</b></p>\n<p> Lämpötila laskee. </p> <p> Ideaalikaasun sisäenergia on verrannollinen lämpötilaan. Koska sisäenergia pienenee, ilman lämpötila laskee. </p>\n<p class=\"hvp-sub\"><b>9.4.1</b></p>\n<p> Paine kasvaa. </p> <p> Paineen kasvun selittää jälleen laki <m>p={\\rm vakio}\\cdot\\frac{T}{V}</m>. </p> <p> Paine on aluksi hieman ulkoilman painetta pienempi, koska tilavuus on palannut alkutilanteeseen ja lämpötila on ulkoilman lämpötilaa pienempi. Kun lämpötila nousee huoneen lämpötilaan ja tilavuus pysyy vakiona, myös paine nousee arvoon, jossa se oli mittauksen alkaessa, eli ulkoilman paineeseen. </p>",
+   "text": "[9.1.1]\nPaineen kasvu selittyy ideaalikaasun tilanyhtälöllä $\\frac{pV}{T}={\\rm vakio}\\,\\Rightarrow\\, p={\\rm vakio}\\cdot\\frac{T}{V}$\nLämpötila kasvaa ja tilavuus pienenee, joten paine kasvaa.\n\n[9.1.2]\nTilannetta kuvaa lämpöopin ensimmäinen pääsääntö $\\Delta U=Q+W:$ ilman sisäenergian muutos on yhtä suuri kuin ilman ja ympäristön välillä siirtyvän lämpöenergian ja ilmaan kohdistuvan voiman tekemän työn summa. Männän ilmaan kohdistama voima tekee positiivista työtä. Tilavuuden muutos on nopea, joten lämpöenergiaa ei ehdi siirtyä puristuksen aikana ilmasta pois. Täten $Q\\approx 0.$ Ilman sisäenergia kasvaa tehdyn työn verran, $\\Delta U=W>0.$ Tämä ilmenee ilman lämpötilan nousuna, koska ideaalikaasun sisäenergia on verrannollinen lämpötilaan.\n\n[9.2.1]\nLämpötila laskee.\nLämpötilan lasku johtuu termodynaamisen systeemin taipumuksesta hakeutua termiseen tasapainoon (lämpöopin nollas pääsääntö). Kuuma ilma jäähtyy, koska se on kontaktissa huoneen lämpötilassa olevan sylinterin seinämän kanssa. Tilanne kestää tarpeeksi kauan, että ilma ehtii jäähtyä huoneen lämpötilaan.\n\n[9.2.2]\nMäntä ei liiku, joten ilmaan vaikuttava voima ei tee työtä: $W=0.$ Ilma jäähtyy, joten se luovuttaa lämpöenergiaa. Lämpöopin ensimmäisen pääsäännön mukaan $\\Delta U=Q<0,$ ja ilman sisäenergia pienenee.\n\n[9.3.1]\nTilannetta kuvaa lämpöopin ensimmäinen pääsääntö $\\Delta U=Q+W.$ Nyt ilmaan kohdistuva voima tekee negatiivista työtä, koska voima ja siirtymä ovat vastakkaissuuntaiset. Jälleen tilavuuden muutos on niin nopea, ettei lämpöenergiaa ehdi laajenemisen aikana siirtyä ilmaan, joten $Q\\approx 0.$ Ilman sisäenergia vähenee tehdyn negatiivisen työn verran, $\\Delta U=W<0.$\n\n[9.3.2]\nLämpötila laskee.\nIdeaalikaasun sisäenergia on verrannollinen lämpötilaan. Koska sisäenergia pienenee, ilman lämpötila laskee.\n\n[9.4.1]\nPaine kasvaa.\nPaineen kasvun selittää jälleen laki $p={\\rm vakio}\\cdot\\frac{T}{V}$ .\nPaine on aluksi hieman ulkoilman painetta pienempi, koska tilavuus on palannut alkutilanteeseen ja lämpötila on ulkoilman lämpötilaa pienempi. Kun lämpötila nousee huoneen lämpötilaan ja tilavuus pysyy vakiona, myös paine nousee arvoon, jossa se oli mittauksen alkaessa, eli ulkoilman paineeseen."
+  },
+  "10": {
+   "html": "<p class=\"hvp-sub\"><b>10.1</b></p>\nIlmapatsas on periaatteessa täysin vapaa liikkumaan. Kun putkea pyöritetään, ilmapatsas liikkuu herkästi putken sisällä, koska se ei ole sidottu seuraamaan putken seinämän ympyräliikettä. Ilmapatsaan pyörittämiseen tarvittava normaalivoima puuttuu. Tämä johtaa siihen, että ilmapatsas ei pysty seuraamaan putken pyörimistä, vaan valuu putkesta ulos. Ilmavirtauksen suunta on siis kahvasta kohti vapaata päätä. Ilma poistuu vapaasta päästä, ja kahvan kohdalta putkeen tulee korvaavaa ilmaa. <br> (Oikeasta suunnasta 2 p., perusteluista 2 p.)\n<p class=\"hvp-sub\"><b>10.2</b></p>\nKäytetään molemmista päistä avoimen putken mallia. Perussävelelle putkeen mahtuu puolikas aallonpituus, ensimmäiselle yläsävelelle kokonainen aallonpituus, toiselle yläsävelelle 3/2 aallonpituutta ja niin edelleen. Näin ollen pätee <m>\\lambda_n=2L/n,</m> jossa <m>L</m> on putken pituus <m>\\lambda_n</m> on aallonpituus. Perussävelelle <i>n</i> = 1 ja niin edelleen. <br> Koska <m>v=\\lambda_n f_n,</m> jossa <i>v</i> on äänen nopeus ja <m>f_n</m> on aallonpituutta <m>\\lambda_n</m> vastaava taajuus, saadaan yhdistelemällä kaavoja <m>f_n=nv/(2L).</m> <br> Sijoittamalla putken pituudelle ja äänennopeudelle annetut arvot nähdään, että kolme voimakkainta spektrissä (1) näkyvää taajuutta <m>806\\,\\rm{Hz}</m>, <m>1608\\,\\rm{Hz}</m> ja <m>2400\\,\\rm{Hz}</m> vastaavat yläsäveliä n = 4,01, 8,01 ja 11,95, jotka pyöristyvät kokonaisluvuiksi 4, 8 ja 12. <br> (Malli 2 p., oikeat kertaluvut 2 p.)\n<p class=\"hvp-sub\"><b>10.3</b></p>\nKuvassa 10.B ensimmäinen spektrissä (2) näkyvä voimakas taajuus on kohdassa <m>1176\\,\\rm{Hz}.</m> Tämän lisäksi havaitaan muita yläsäveliä kohdissa <m>2354</m> ja <m>3527\\,\\rm{Hz}.</m> Spektri on siis siirtynyt korkeammille taajuuksille. <br> Kun avoimen putken mallia sovelletaan kolmelle voimakkaimmalle yläsävelelle, saadaan kaavaa <m>f_n=nv/(2L)</m> eli <m>n=2f_nL/v</m> käyttäen yläsävelien kertaluvuille <m>n=5,856,</m> kun <m>f=1176\\,\\rm{Hz},</m> <m>n=11,722,</m> kun <m>f=2354\\,\\rm{Hz},</m> ja <m>n=17,563,</m> kun <m>f=3527\\,\\rm{Hz}.</m> <br> Huomataan, ettei kaava tuota kokonaislukuja yhtä tarkasti kuin edellisessä kohdassa. Tämä voidaan korjata kasvattamalla putken pituutta hieman, koska pituus on suoraan verrannollinen yläsävelen kertalukuun: <br> <m>L=vn/(2f_n).</m> <br> Kaksi ensimmäistä taajuutta ovat hyvin lähellä kokonaislukuja 6 ja 12, ja yläsävelten erotus on noin <m>1150\\,\\rm{Hz},</m> mistä päätellään, että kolmas olisi kertaluvultaan <m>n=12+6=18.</m> Sijoittamalla nämä kokonaisluvut ja spektristä saadut taajuudet edelliseen lausekkeeseen saadaan <br> <i>L</i> = 0,875 m (<i>n</i> = 6), <i>L</i> = 0,874256 m (<i>n</i> = 12) ja <i>L</i> = 0,875248 m (<i>n</i> = 18). Putken pituuden pyöristetty keskiarvo on <m>0,875\\,\\rm{m}</m> ja venymä näin ollen <m>\\Delta L=(0,875-0,854)\\,\\text{m}=2,1\\,\\text{cm}.</m> <br> (Tunnistettu kertaluvut 2 p., korjattu ne kokonaisluvuiksi venyttämällä putkea oikein 2 p.)\n<p class=\"hvp-sub\"><b>10.4</b></p>\nKun putkea pyöritetään nopeasti, putken seinämän normaalikiihtyvyys kasvaa, ja tarvittaisiin entistä suurempi normaalivoima pitämään ilmaa paikallaan putkessa. Koska normaalivoimaa ei ole, ilmavirtauksen nopeus putken sisällä kasvaa entisestään ja sen myötä myös ryppyjen synnyttämien värähtelyjen taajuudet kasvavat, kun virtausnopeuden kasvun myötä kasvaa myös taajuus, jolla ilmavirta ”törmää” ryppyihin. Putkeen virittyy siis korkeampia yläsäveliä (matalataajuuksisia värähtelyjä ei enää esiinny).\n<p class=\"hvp-sub\"><b>10.5</b></p>\nRyppyjen välinen etäisyys olkoon <m>d.</m> Kun ilman virtausnopeus putkessa on <m>u,</m> ilmavirta törmää peräkkäisiin ryppyihin taajuudella <m>f=u/d.</m> <br> Putkessa siis esiintyy mekaanisia värähtelyjä, joiden taajuus on <m>f.</m> Avoimen putken resonanssitaajuudet taas määräytyvät kaavasta <br> <m>f_n=nv/(2L).</m> <br> Yhdistelemällä taajuuksien lausekkeet saadaan <m>nv/(2L)=u/d.</m> <br> Kun kaasuvirtauksen nopeus on u, putkessa soi siis yläsävel <m>n=2Lu/(vd).</m>",
+   "text": "[10.1]\nIlmapatsas on periaatteessa täysin vapaa liikkumaan. Kun putkea pyöritetään, ilmapatsas liikkuu herkästi putken sisällä, koska se ei ole sidottu seuraamaan putken seinämän ympyräliikettä. Ilmapatsaan pyörittämiseen tarvittava normaalivoima puuttuu. Tämä johtaa siihen, että ilmapatsas ei pysty seuraamaan putken pyörimistä, vaan valuu putkesta ulos. Ilmavirtauksen suunta on siis kahvasta kohti vapaata päätä. Ilma poistuu vapaasta päästä, ja kahvan kohdalta putkeen tulee korvaavaa ilmaa.\n(Oikeasta suunnasta 2 p., perusteluista 2 p.)\n\n[10.2]\nKäytetään molemmista päistä avoimen putken mallia. Perussävelelle putkeen mahtuu puolikas aallonpituus, ensimmäiselle yläsävelelle kokonainen aallonpituus, toiselle yläsävelelle 3/2 aallonpituutta ja niin edelleen. Näin ollen pätee $\\lambda_n=2L/n,$ jossa $L$ on putken pituus $\\lambda_n$ on aallonpituus. Perussävelelle n = 1 ja niin edelleen.\nKoska $v=\\lambda_n f_n,$ jossa v on äänen nopeus ja $f_n$ on aallonpituutta $\\lambda_n$ vastaava taajuus, saadaan yhdistelemällä kaavoja $f_n=nv/(2L).$\nSijoittamalla putken pituudelle ja äänennopeudelle annetut arvot nähdään, että kolme voimakkainta spektrissä (1) näkyvää taajuutta $806\\,\\rm{Hz}$ , $1608\\,\\rm{Hz}$ ja $2400\\,\\rm{Hz}$ vastaavat yläsäveliä n = 4,01, 8,01 ja 11,95, jotka pyöristyvät kokonaisluvuiksi 4, 8 ja 12.\n(Malli 2 p., oikeat kertaluvut 2 p.)\n\n[10.3]\nKuvassa 10.B ensimmäinen spektrissä (2) näkyvä voimakas taajuus on kohdassa $1176\\,\\rm{Hz}.$ Tämän lisäksi havaitaan muita yläsäveliä kohdissa $2354$ ja $3527\\,\\rm{Hz}.$ Spektri on siis siirtynyt korkeammille taajuuksille.\nKun avoimen putken mallia sovelletaan kolmelle voimakkaimmalle yläsävelelle, saadaan kaavaa $f_n=nv/(2L)$ eli $n=2f_nL/v$ käyttäen yläsävelien kertaluvuille $n=5,856,$ kun $f=1176\\,\\rm{Hz},$ $n=11,722,$ kun $f=2354\\,\\rm{Hz},$ ja $n=17,563,$ kun $f=3527\\,\\rm{Hz}.$\nHuomataan, ettei kaava tuota kokonaislukuja yhtä tarkasti kuin edellisessä kohdassa. Tämä voidaan korjata kasvattamalla putken pituutta hieman, koska pituus on suoraan verrannollinen yläsävelen kertalukuun:\n$L=vn/(2f_n).$\nKaksi ensimmäistä taajuutta ovat hyvin lähellä kokonaislukuja 6 ja 12, ja yläsävelten erotus on noin $1150\\,\\rm{Hz},$ mistä päätellään, että kolmas olisi kertaluvultaan $n=12+6=18.$ Sijoittamalla nämä kokonaisluvut ja spektristä saadut taajuudet edelliseen lausekkeeseen saadaan\nL = 0,875 m (n = 6), L = 0,874256 m (n = 12) ja L = 0,875248 m (n = 18). Putken pituuden pyöristetty keskiarvo on $0,875\\,\\rm{m}$ ja venymä näin ollen $\\Delta L=(0,875-0,854)\\,\\text{m}=2,1\\,\\text{cm}.$\n(Tunnistettu kertaluvut 2 p., korjattu ne kokonaisluvuiksi venyttämällä putkea oikein 2 p.)\n\n[10.4]\nKun putkea pyöritetään nopeasti, putken seinämän normaalikiihtyvyys kasvaa, ja tarvittaisiin entistä suurempi normaalivoima pitämään ilmaa paikallaan putkessa. Koska normaalivoimaa ei ole, ilmavirtauksen nopeus putken sisällä kasvaa entisestään ja sen myötä myös ryppyjen synnyttämien värähtelyjen taajuudet kasvavat, kun virtausnopeuden kasvun myötä kasvaa myös taajuus, jolla ilmavirta ”törmää” ryppyihin. Putkeen virittyy siis korkeampia yläsäveliä (matalataajuuksisia värähtelyjä ei enää esiinny).\n\n[10.5]\nRyppyjen välinen etäisyys olkoon $d.$ Kun ilman virtausnopeus putkessa on $u,$ ilmavirta törmää peräkkäisiin ryppyihin taajuudella $f=u/d.$\nPutkessa siis esiintyy mekaanisia värähtelyjä, joiden taajuus on $f.$ Avoimen putken resonanssitaajuudet taas määräytyvät kaavasta\n$f_n=nv/(2L).$\nYhdistelemällä taajuuksien lausekkeet saadaan $nv/(2L)=u/d.$\nKun kaasuvirtauksen nopeus on u, putkessa soi siis yläsävel $n=2Lu/(vd).$"
+  },
+  "11": {
+   "html": "<p class=\"hvp-sub\"><b>11.1</b></p>\nYmpyräradan säde voidaan ratanopeuden <m>v</m> ja alkuperäisen kiertoajan <m>T_0</m> avulla ratkaista yhtälöstä <M>v=\\frac{2\\pi r}{T_0}\\,\\Rightarrow\\, r=\\frac{vT_0}{2\\pi}</M> Kuu (massa <m>M_k</m>) kiertää ympyräradalla asteroidia (massa <m>M_a</m>). Ympyräradalla liikkuvan kuun keskeiskiihtyvyyden aiheuttaa gravitaatiovoima, ja Newtonin II laista seuraa <M>\\frac{GM_aM_k}{r^2}=\\frac{M_kv^2}{r}</M> <p>(4 p.)</p> Yhdistämällä yhtälöt ratanopeudeksi saadaan <M>v=\\sqrt[3]{\\frac{2\\pi GM_a}{T_0}}=0,176240\\,\\frac{\\rm m}{\\rm s}\\approx 17,6\\,\\frac{\\rm cm}{\\rm s}.</M> <p>(4 p.)</p>\n<p class=\"hvp-sub\"><b>11.2</b></p>\nTörmäyksen johdosta kuun kiertoaika lyheni arvoon <m>T=11</m> tuntia ja <m>22</m> minuuttia, joten ratanopeuden muutos oli <M>\\Delta v_{\\rm havaittu}=v_{{\\rm j}\\ddot{\\rm a}{\\rm lkeen}}-v_{\\rm ennen}=\\sqrt[3]{\\frac{2\\pi GM_a}{T}}-\\sqrt[3]{\\frac{2\\pi GM_a}{T_0}}=0,0027979\\,\\frac{\\rm m}{\\rm s}\\approx 2,8\\,\\frac{\\rm mm}{\\rm s}.</M>\n<p class=\"hvp-sub\"><b>11.3</b></p>\nTekstin 11.A kuvassa b) luotain liikkuu kuun suhteen suurella nopeudella. Täysin kimmottomassa törmäyksessä luotain vain uppoaa kuuhun eikä kuun ainesta sinkoudu avaruuteen. Törmäyksen jälkeen kuu ja luotain etenevät kuvan mukaan molemmat alaspäin nopeudella <m>\\Delta\\vec{v}</m>. Liikemäärän säilymislain perusteella <M>m_Dv_D=(M_k+m_D)\\Delta v,</M> mistä kuun nopeuden muutokseksi saadaan <M>\\Delta v=\\frac{m_D}{M_k+m_D}v_D=0,0008228\\,\\frac{\\rm m}{\\rm s}\\approx 0,82 \\,\\frac{\\rm mm}{\\rm s}.</M> Havaitun nopeuden ja ennustetun nopeuden muutoksen suhde on <M>\\frac{\\Delta v_{\\rm havaittu}}{\\Delta v}=\\frac{0,0027979\\,\\frac{\\rm m}{\\rm s}}{0,0008228\\,\\frac{\\rm m}{\\rm s}}\\approx 3,4.</M> Kuun nopeuden muutos oli 3,4-kertainen ennusteeseen verrattuna.\n<p class=\"hvp-sub\"><b>11.4</b></p>\nKun törmäyskokeeseen sovelletaan liikemäärän säilymislakia, pitäisi ottaa huomioon myös kuun pinnalta avaruuteen suurella nopeudella sinkoutuneen aineksen liikemäärä. Jos aineksen liikemäärä on merkittävä ja sen suunta on takaisin luotaimen tulosuuntaan, voi kuun nopeus muuttua paljon enemmän kuin täysin kimmottomassa törmäyksessä.",
+   "text": "[11.1]\nYmpyräradan säde voidaan ratanopeuden $v$ ja alkuperäisen kiertoajan $T_0$ avulla ratkaista yhtälöstä\n$$v=\\frac{2\\pi r}{T_0}\\,\\Rightarrow\\, r=\\frac{vT_0}{2\\pi}$$\nKuu (massa $M_k$ ) kiertää ympyräradalla asteroidia (massa $M_a$ ). Ympyräradalla liikkuvan kuun keskeiskiihtyvyyden aiheuttaa gravitaatiovoima, ja Newtonin II laista seuraa\n$$\\frac{GM_aM_k}{r^2}=\\frac{M_kv^2}{r}$$\n(4 p.)\nYhdistämällä yhtälöt ratanopeudeksi saadaan\n$$v=\\sqrt[3]{\\frac{2\\pi GM_a}{T_0}}=0,176240\\,\\frac{\\rm m}{\\rm s}\\approx 17,6\\,\\frac{\\rm cm}{\\rm s}.$$\n(4 p.)\n\n[11.2]\nTörmäyksen johdosta kuun kiertoaika lyheni arvoon $T=11$ tuntia ja $22$ minuuttia, joten ratanopeuden muutos oli\n$$\\Delta v_{\\rm havaittu}=v_{{\\rm j}\\ddot{\\rm a}{\\rm lkeen}}-v_{\\rm ennen}=\\sqrt[3]{\\frac{2\\pi GM_a}{T}}-\\sqrt[3]{\\frac{2\\pi GM_a}{T_0}}=0,0027979\\,\\frac{\\rm m}{\\rm s}\\approx 2,8\\,\\frac{\\rm mm}{\\rm s}.$$\n\n[11.3]\nTekstin 11.A kuvassa b) luotain liikkuu kuun suhteen suurella nopeudella. Täysin kimmottomassa törmäyksessä luotain vain uppoaa kuuhun eikä kuun ainesta sinkoudu avaruuteen. Törmäyksen jälkeen kuu ja luotain etenevät kuvan mukaan molemmat alaspäin nopeudella $\\Delta\\vec{v}$ . Liikemäärän säilymislain perusteella\n$$m_Dv_D=(M_k+m_D)\\Delta v,$$\nmistä kuun nopeuden muutokseksi saadaan\n$$\\Delta v=\\frac{m_D}{M_k+m_D}v_D=0,0008228\\,\\frac{\\rm m}{\\rm s}\\approx 0,82 \\,\\frac{\\rm mm}{\\rm s}.$$\nHavaitun nopeuden ja ennustetun nopeuden muutoksen suhde on\n$$\\frac{\\Delta v_{\\rm havaittu}}{\\Delta v}=\\frac{0,0027979\\,\\frac{\\rm m}{\\rm s}}{0,0008228\\,\\frac{\\rm m}{\\rm s}}\\approx 3,4.$$\nKuun nopeuden muutos oli 3,4-kertainen ennusteeseen verrattuna.\n\n[11.4]\nKun törmäyskokeeseen sovelletaan liikemäärän säilymislakia, pitäisi ottaa huomioon myös kuun pinnalta avaruuteen suurella nopeudella sinkoutuneen aineksen liikemäärä. Jos aineksen liikemäärä on merkittävä ja sen suunta on takaisin luotaimen tulosuuntaan, voi kuun nopeus muuttua paljon enemmän kuin täysin kimmottomassa törmäyksessä."
+  }
+ }
+}

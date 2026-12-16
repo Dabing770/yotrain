@@ -1,0 +1,884 @@
+<Document>
+  <FileCoherence>1</FileCoherence>
+  <Version>3.15</Version>
+  <charset>utf-8</charset>
+  <ApplicationBuildDateTime>Apr  8 2018 20:30:32</ApplicationBuildDateTime>
+  <FileName>2A_fi.cmbl</FileName>
+  <FileIDString>13.3.2023 13:27:562951527775</FileIDString>
+  <CreatorOS>2</CreatorOS>
+  <CreatorApp>1</CreatorApp>
+  <AbsoluteVersion>1</AbsoluteVersion>
+  <Radians>1</Radians>
+  <NumDerivativePoints>7</NumDerivativePoints>
+  <NumSmoothingPoints>7</NumSmoothingPoints>
+  <ShowZeroOnToolbar>0</ShowZeroOnToolbar>
+  <ShowDataMarkOnToolbar>0</ShowDataMarkOnToolbar>
+  <ShowGraphMatchOnToolbar>0</ShowGraphMatchOnToolbar>
+  <GraphMatchUseConstant>1</GraphMatchUseConstant>
+  <GraphMatchUseLinear>1</GraphMatchUseLinear>
+  <GraphMatchUseQuadratic>1</GraphMatchUseQuadratic>
+  <GraphMatchNumSections>0</GraphMatchNumSections>
+  <Stationery>0</Stationery>
+  <CreationDateTime>13.3.2023 13:27:56</CreationDateTime>
+  <ModifiedDateTime>24.3.2023 11:15:54</ModifiedDateTime>
+  <PageBounds>0 0 18.375 8.61458333333</PageBounds>
+  <ScreenResolution>0 0 1919 1079</ScreenResolution>
+  <MathType>0</MathType>
+  <AllowOptionsDialogs>1</AllowOptionsDialogs>
+  <AllowAutoCurveFit>1</AllowAutoCurveFit>
+  <ReplayWindowPosition>0 73 92 337 232 1</ReplayWindowPosition>
+  <ReplayWindowSpeed>1</ReplayWindowSpeed>
+  <ReplayWindowRepeat>0</ReplayWindowRepeat>
+  <SensorConflictEnabled>1</SensorConflictEnabled>
+  <MathConstantValue>3.141592653590</MathConstantValue>
+  <MathConstantNumPlaces>3</MathConstantNumPlaces>
+  <MathConstantIncrement>1.000000000000</MathConstantIncrement>
+  <MathConstantEditable>0</MathConstantEditable>
+  <MathConstantUnits></MathConstantUnits>
+  <MathConstantName>pii</MathConstantName>
+  <Page>
+    <ID>100 </ID>
+    <BroadcastTo>0 </BroadcastTo>
+    <Visible>1</Visible>
+    <PageTitle></PageTitle>
+    <PageColor>0xcccc 0xcccc 0xffff| 0xffff 0xffffffff</PageColor>
+    <PageDisplayPageInfo>0 </PageDisplayPageInfo>
+    <PagePageInfo></PagePageInfo>
+    <PageGraphPaper>0 </PageGraphPaper>
+    <PageGraphPaperLineSpacing>0.25 </PageGraphPaperLineSpacing>
+    <PageGraphPaperLineColor>0x8484 0x7070 0xffff| 0xffff 0xffffffff</PageGraphPaperLineColor>
+    <PageReplayWindowPosition>0 73 92 337 232</PageReplayWindowPosition>
+    <PageTable>
+      <ID>107 </ID>
+      <BroadcastTo>0 </BroadcastTo>
+      <Visible>1</Visible>
+      <Bounds>0.01125 0.0104166666667 6.41369210978 8.60342775779 </Bounds>
+      <SubordinateToID>0</SubordinateToID>
+      <SubordinateOffset>0 0</SubordinateOffset>
+      <BackgroundTransparent>0</BackgroundTransparent>
+      <BackgroundColor>0xdada 0xdada 0xdada| 0xffff 0xffffffff</BackgroundColor>
+      <AddNewData>1</AddNewData>
+      <Locked>0</Locked>
+      <AutoCreated>0</AutoCreated>
+      <GraphLinkedIDs>0 </GraphLinkedIDs>
+      <YLinkedIDs>0 </YLinkedIDs>
+      <Font>
+        <Size> 12 </Size>
+        <Justification> 2 </Justification>
+        <VerticalJustification> 0 </VerticalJustification>
+        <Styles> 0 0 0 0 0 0 </Styles>
+        <Family> 3 </Family>
+        <Color>0x0 0x0 0x0| 0xffff 0x0</Color>
+        <Name>Arial</Name>
+        <Rotation>0</Rotation>
+      </Font>
+      <TableColumn> 102 1.2375 </TableColumn>
+      <TableColumn> 104 2.38333333333 </TableColumn>
+      <TableColumn> 108 1.96666666667 </TableColumn>
+      <StartIndex> 0 </StartIndex>
+      <DisplayBlackAndWhite> 0 </DisplayBlackAndWhite>
+    </PageTable>
+  </Page>
+  <CurrentPageIndex>0</CurrentPageIndex>
+  <DataSet>
+    <ID>101 </ID>
+    <BroadcastTo>1 107 </BroadcastTo>
+    <Visible>1</Visible>
+    <DataSetName> </DataSetName>
+    <DataSetComments></DataSetComments>
+    <DataSetPosition>0</DataSetPosition>
+    <DataSetSourceName></DataSetSourceName>
+    <DataSetShowInDataBrowser>1</DataSetShowInDataBrowser>
+    <DataSetHistogram>0</DataSetHistogram>
+    <DataSetFFT>0</DataSetFFT>
+    <DataSetLatest>0</DataSetLatest>
+    <DataSetAutoCreated>1</DataSetAutoCreated>
+    <DataSetStoredRun>0</DataSetStoredRun>
+    <DataSetPrediction>0</DataSetPrediction>
+    <DataSetVideoAnalysis>0</DataSetVideoAnalysis>
+    <DataSetGraphMatch>0</DataSetGraphMatch>
+    <Metadata>
+      <DataMark>
+      </DataMark>
+      <DataTag>
+      </DataTag>
+    </Metadata>
+    <DataColumn>
+      <ID>102 </ID>
+      <BroadcastTo>2 17 107 </BroadcastTo>
+      <Visible>1</Visible>
+      <DataObjectName>  Päivämäärä	</DataObjectName>
+      <DataObjectShortName>Päivämäärä</DataObjectShortName>
+      <DataObjectColor>0x0 0x0 0x0| 0xffff 0x2e</DataObjectColor>
+      <DataObjectDataSource>0</DataObjectDataSource>
+      <DataObjectPrecisionDecimal>1</DataObjectPrecisionDecimal>
+      <DataObjectPrecision>0</DataObjectPrecision>
+      <DataObjectAutomaticDecimal>1</DataObjectAutomaticDecimal>
+      <DataObjectThickLines>0</DataObjectThickLines>
+      <ColumnUnits></ColumnUnits>
+      <ColumnProtected>0</ColumnProtected>
+      <ColumnUserEditable>1</ColumnUserEditable>
+      <ColumnTreatAsText>0</ColumnTreatAsText>
+      <ColumnDataType>0</ColumnDataType>
+      <StartTime>1678706877</StartTime>
+      <TimeOfDayFormat>hh:mm:ss</TimeOfDayFormat>
+      <ColumnGeoRole>n-a</ColumnGeoRole>
+      <ColumnGeoDisplay>DD</ColumnGeoDisplay>
+      <ColumnUserCreated>1</ColumnUserCreated>
+      <ColumnPPStyle>9</ColumnPPStyle>
+      <ColumnPPSize>2</ColumnPPSize>
+      <ColumnDisplayPPInterval>1</ColumnDisplayPPInterval>
+      <ColumnDisplayPPIntervalAuto>0</ColumnDisplayPPIntervalAuto>
+      <ColumnDisplayPPFromColumn>0</ColumnDisplayPPFromColumn>
+      <ColumnDisplayPPColumnID>0</ColumnDisplayPPColumnID>
+      <ColumnUseErrorCalculations>0</ColumnUseErrorCalculations>
+      <ColumnErrorFixed>1</ColumnErrorFixed>
+      <ColumnErrorConstant>1</ColumnErrorConstant>
+      <ColumnErrorValue>0</ColumnErrorValue>
+      <ColumnErrorColumnID>0</ColumnErrorColumnID>
+      <ColumnForceScientific>0</ColumnForceScientific>
+      <ColumnSensorColumn>0</ColumnSensorColumn>
+      <ColumnSensorInputColumn>0</ColumnSensorInputColumn>
+      <ColumnAllowUserDelete>1</ColumnAllowUserDelete>
+      <ColumnMatchTag></ColumnMatchTag>
+      <ColumnStartCollectTime>0</ColumnStartCollectTime>
+      <ColumnGenerateValues>0</ColumnGenerateValues>
+      <ColumnGenerateType>0</ColumnGenerateType>
+      <ColumnStart>1</ColumnStart>
+      <ColumnEnd>100</ColumnEnd>
+      <ColumnIncrement>1</ColumnIncrement>
+      <ColumnNameStart>0</ColumnNameStart>
+      <ColumnNumber>10</ColumnNumber>
+      <ColumnShowLiveReadout>0</ColumnShowLiveReadout>
+      <ColumnLastDataCollectedMode>0</ColumnLastDataCollectedMode>
+      <ColumnGroupID>103</ColumnGroupID>
+      <ColumnCells>
+Z1 2:1.2.2022
+Z1 2:2.2.2022
+Z1 2:3.2.2022
+Z1 2:4.2.2022
+Z1 2:5.2.2022
+Z1 2:6.2.2022
+Z1 2:7.2.2022
+Z1 2:8.2.2022
+Z1 2:9.2.2022
+Z1 2:10.2.2022
+Z1 2:11.2.2022
+Z1 2:12.2.2022
+Z1 2:13.2.2022
+Z1 2:14.2.2022
+Z1 2:15.2.2022
+Z1 2:16.2.2022
+Z1 2:17.2.2022
+Z1 2:18.2.2022
+Z1 2:19.2.2022
+Z1 2:20.2.2022
+Z1 2:21.2.2022
+Z1 2:22.2.2022
+Z1 2:23.2.2022
+Z1 2:24.2.2022
+Z1 2:25.2.2022
+Z1 2:26.2.2022
+Z1 2:27.2.2022
+Z1 2:28.2.2022
+Z1 2:1.3.2022
+Z1 2:2.3.2022
+Z1 2:3.3.2022
+Z1 2:4.3.2022
+Z1 2:5.3.2022
+Z1 2:6.3.2022
+Z1 2:7.3.2022
+Z1 2:8.3.2022
+Z1 2:9.3.2022
+Z1 2:10.3.2022
+Z1 2:11.3.2022
+Z1 2:12.3.2022
+Z1 2:13.3.2022
+Z1 2:14.3.2022
+Z1 2:15.3.2022
+Z1 2:16.3.2022
+Z1 2:17.3.2022
+Z1 2:18.3.2022
+Z1 2:19.3.2022
+Z1 2:20.3.2022
+Z1 2:21.3.2022
+Z1 2:22.3.2022
+Z1 2:23.3.2022
+Z1 2:24.3.2022
+Z1 2:25.3.2022
+Z1 2:26.3.2022
+Z1 2:27.3.2022
+Z1 2:28.3.2022
+Z1 2:29.3.2022
+Z1 2:30.3.2022
+Z1 2:31.3.2022
+Z1 2:1.4.2022
+Z1 2:2.4.2022
+Z1 2:3.4.2022
+Z1 2:4.4.2022
+Z1 2:5.4.2022
+Z1 2:6.4.2022
+Z1 2:7.4.2022
+Z1 2:8.4.2022
+Z1 2:9.4.2022
+Z1 2:10.4.2022
+Z1 2:11.4.2022
+Z1 2:12.4.2022
+Z1 2:13.4.2022
+Z1 2:14.4.2022
+Z1 2:15.4.2022
+Z1 2:16.4.2022
+Z1 2:17.4.2022
+Z1 2:18.4.2022
+Z1 2:19.4.2022
+Z1 2:20.4.2022
+Z1 2:21.4.2022
+Z1 2:22.4.2022
+Z1 2:23.4.2022
+Z1 2:24.4.2022
+Z1 2:25.4.2022
+Z1 2:26.4.2022
+Z1 2:27.4.2022
+Z1 2:28.4.2022
+Z1 2:29.4.2022
+Z1 2:30.4.2022
+Z1 2:1.5.2022
+Z1 2:2.5.2022
+Z1 2:3.5.2022
+Z1 2:4.5.2022
+Z1 2:5.5.2022
+Z1 2:6.5.2022
+Z1 2:7.5.2022
+Z1 2:8.5.2022
+Z1 2:9.5.2022
+Z1 2:10.5.2022
+Z1 2:11.5.2022
+Z1 2:12.5.2022
+Z1 2:13.5.2022
+Z1 2:14.5.2022
+Z1 2:15.5.2022
+Z1 2:16.5.2022
+Z1 2:17.5.2022
+Z1 2:18.5.2022
+Z1 2:19.5.2022
+Z1 2:20.5.2022
+Z1 2:21.5.2022
+Z1 2:22.5.2022
+Z1 2:23.5.2022
+Z1 2:24.5.2022
+Z1 2:25.5.2022
+Z1 2:26.5.2022
+Z1 2:27.5.2022
+Z1 2:28.5.2022
+Z1 2:29.5.2022
+Z1 2:30.5.2022
+Z1 2:31.5.2022
+Z1 2:1.6.2022
+Z1 2:2.6.2022
+Z1 2:3.6.2022
+Z1 2:4.6.2022
+Z1 2:5.6.2022
+Z1 2:6.6.2022
+Z1 2:7.6.2022
+Z1 2:8.6.2022
+Z1 2:9.6.2022
+Z1 2:10.6.2022
+Z1 2:11.6.2022
+Z1 2:12.6.2022
+Z1 2:13.6.2022
+Z1 2:14.6.2022
+Z1 2:15.6.2022
+Z1 2:16.6.2022
+Z1 2:17.6.2022
+Z1 2:18.6.2022
+Z1 2:19.6.2022
+Z1 2:20.6.2022
+Z1 2:21.6.2022
+Z1 2:22.6.2022
+Z1 2:23.6.2022
+Z1 2:24.6.2022
+Z1 2:25.6.2022
+Z1 2:26.6.2022
+Z1 2:27.6.2022
+Z1 2:28.6.2022
+Z1 2:29.6.2022
+Z1 2:30.6.2022
+Z1 2:1.7.2022
+Z1 2:2.7.2022
+Z1 2:3.7.2022
+Z1 2:4.7.2022
+Z1 2:5.7.2022
+Z1 2:6.7.2022
+Z1 2:7.7.2022
+Z1 2:8.7.2022
+Z1 2:9.7.2022
+Z1 2:10.7.2022
+Z1 2:11.7.2022
+Z1 2:12.7.2022
+Z1 2:13.7.2022
+Z1 2:14.7.2022
+Z1 2:15.7.2022
+Z1 2:16.7.2022
+Z1 2:17.7.2022
+Z1 2:18.7.2022
+Z1 2:19.7.2022
+Z1 2:20.7.2022
+Z1 2:21.7.2022
+Z1 2:22.7.2022
+Z1 2:23.7.2022
+Z1 2:24.7.2022
+Z1 2:25.7.2022
+Z1 2:26.7.2022
+Z1 2:27.7.2022
+Z1 2:28.7.2022
+Z1 2:29.7.2022
+Z1 2:30.7.2022
+Z1 2:31.7.2022
+</ColumnCells>
+    </DataColumn>
+    <DataColumn>
+      <ID>104 </ID>
+      <BroadcastTo>2 17 107 </BroadcastTo>
+      <Visible>1</Visible>
+      <DataObjectName>Päivän numero vuoden alusta	</DataObjectName>
+      <DataObjectShortName>Päivän numero vuoden alusta</DataObjectShortName>
+      <DataObjectColor>0xffff 0x0 0x3333| 0xffff 0xffffffff</DataObjectColor>
+      <DataObjectDataSource>0</DataObjectDataSource>
+      <DataObjectPrecisionDecimal>1</DataObjectPrecisionDecimal>
+      <DataObjectPrecision>0</DataObjectPrecision>
+      <DataObjectAutomaticDecimal>1</DataObjectAutomaticDecimal>
+      <DataObjectThickLines>0</DataObjectThickLines>
+      <ColumnUnits></ColumnUnits>
+      <ColumnProtected>0</ColumnProtected>
+      <ColumnUserEditable>1</ColumnUserEditable>
+      <ColumnTreatAsText>0</ColumnTreatAsText>
+      <ColumnDataType>0</ColumnDataType>
+      <StartTime>1678706877</StartTime>
+      <TimeOfDayFormat>hh:mm:ss</TimeOfDayFormat>
+      <ColumnGeoRole>n-a</ColumnGeoRole>
+      <ColumnGeoDisplay>DD</ColumnGeoDisplay>
+      <ColumnUserCreated>1</ColumnUserCreated>
+      <ColumnPPStyle>8</ColumnPPStyle>
+      <ColumnPPSize>2</ColumnPPSize>
+      <ColumnDisplayPPInterval>1</ColumnDisplayPPInterval>
+      <ColumnDisplayPPIntervalAuto>0</ColumnDisplayPPIntervalAuto>
+      <ColumnDisplayPPFromColumn>0</ColumnDisplayPPFromColumn>
+      <ColumnDisplayPPColumnID>0</ColumnDisplayPPColumnID>
+      <ColumnUseErrorCalculations>0</ColumnUseErrorCalculations>
+      <ColumnErrorFixed>1</ColumnErrorFixed>
+      <ColumnErrorConstant>1</ColumnErrorConstant>
+      <ColumnErrorValue>0</ColumnErrorValue>
+      <ColumnErrorColumnID>0</ColumnErrorColumnID>
+      <ColumnForceScientific>0</ColumnForceScientific>
+      <ColumnSensorColumn>0</ColumnSensorColumn>
+      <ColumnSensorInputColumn>0</ColumnSensorInputColumn>
+      <ColumnAllowUserDelete>1</ColumnAllowUserDelete>
+      <ColumnMatchTag></ColumnMatchTag>
+      <ColumnStartCollectTime>0</ColumnStartCollectTime>
+      <ColumnGenerateValues>0</ColumnGenerateValues>
+      <ColumnGenerateType>0</ColumnGenerateType>
+      <ColumnStart>1</ColumnStart>
+      <ColumnEnd>100</ColumnEnd>
+      <ColumnIncrement>1</ColumnIncrement>
+      <ColumnNameStart>0</ColumnNameStart>
+      <ColumnNumber>10</ColumnNumber>
+      <ColumnShowLiveReadout>0</ColumnShowLiveReadout>
+      <ColumnLastDataCollectedMode>0</ColumnLastDataCollectedMode>
+      <ColumnGroupID>105</ColumnGroupID>
+      <ColumnCells>
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+</ColumnCells>
+    </DataColumn>
+    <DataColumn>
+      <ID>108 </ID>
+      <BroadcastTo>2 17 107 </BroadcastTo>
+      <Visible>1</Visible>
+      <DataObjectName>Keskivirtaama (m^3 / s)	</DataObjectName>
+      <DataObjectShortName>Keskivirtaama (m^3 / s)</DataObjectShortName>
+      <DataObjectColor>0x0 0x0 0xffff| 0xffff 0x0</DataObjectColor>
+      <DataObjectDataSource>0</DataObjectDataSource>
+      <DataObjectPrecisionDecimal>1</DataObjectPrecisionDecimal>
+      <DataObjectPrecision>2</DataObjectPrecision>
+      <DataObjectAutomaticDecimal>0</DataObjectAutomaticDecimal>
+      <DataObjectThickLines>0</DataObjectThickLines>
+      <ColumnUnits></ColumnUnits>
+      <ColumnProtected>0</ColumnProtected>
+      <ColumnUserEditable>1</ColumnUserEditable>
+      <ColumnTreatAsText>0</ColumnTreatAsText>
+      <ColumnDataType>0</ColumnDataType>
+      <StartTime>1678706879</StartTime>
+      <TimeOfDayFormat>hh:mm:ss</TimeOfDayFormat>
+      <ColumnGeoRole>n-a</ColumnGeoRole>
+      <ColumnGeoDisplay>DD</ColumnGeoDisplay>
+      <ColumnUserCreated>1</ColumnUserCreated>
+      <ColumnPPStyle>2</ColumnPPStyle>
+      <ColumnPPSize>2</ColumnPPSize>
+      <ColumnDisplayPPInterval>1</ColumnDisplayPPInterval>
+      <ColumnDisplayPPIntervalAuto>0</ColumnDisplayPPIntervalAuto>
+      <ColumnDisplayPPFromColumn>0</ColumnDisplayPPFromColumn>
+      <ColumnDisplayPPColumnID>0</ColumnDisplayPPColumnID>
+      <ColumnUseErrorCalculations>0</ColumnUseErrorCalculations>
+      <ColumnErrorFixed>1</ColumnErrorFixed>
+      <ColumnErrorConstant>1</ColumnErrorConstant>
+      <ColumnErrorValue>0</ColumnErrorValue>
+      <ColumnErrorColumnID>0</ColumnErrorColumnID>
+      <ColumnForceScientific>0</ColumnForceScientific>
+      <ColumnSensorColumn>0</ColumnSensorColumn>
+      <ColumnSensorInputColumn>0</ColumnSensorInputColumn>
+      <ColumnAllowUserDelete>1</ColumnAllowUserDelete>
+      <ColumnMatchTag></ColumnMatchTag>
+      <ColumnStartCollectTime>0</ColumnStartCollectTime>
+      <ColumnGenerateValues>0</ColumnGenerateValues>
+      <ColumnGenerateType>0</ColumnGenerateType>
+      <ColumnStart>1</ColumnStart>
+      <ColumnEnd>100</ColumnEnd>
+      <ColumnIncrement>1</ColumnIncrement>
+      <ColumnNameStart>0</ColumnNameStart>
+      <ColumnNumber>10</ColumnNumber>
+      <ColumnShowLiveReadout>0</ColumnShowLiveReadout>
+      <ColumnLastDataCollectedMode>0</ColumnLastDataCollectedMode>
+      <ColumnGroupID>109</ColumnGroupID>
+      <ColumnCells>
+459.96
+473.48
+463.01
+375.41
+285.71
+361.29
+361
+315.99
+272.53
+210.36
+309.69
+204.58
+267.6
+353.67
+363.96
+266.98
+199.94
+297.72
+267.85
+314.38
+367.1
+423.65
+409.86
+257.28
+317.59
+284.23
+195.9
+262.48
+219.25
+263.62
+372.96
+443
+260.8
+268.87
+392.45
+458.06
+420.29
+244.8
+287.24
+271.02
+348.23
+352.97
+347.01
+246.8
+200.43
+259.41
+162.15
+199.05
+348.73
+423.42
+293.07
+283.22
+242.56
+175.42
+281.31
+234.57
+315.18
+297.29
+396.11
+353.36
+219.87
+337.97
+268.15
+323.11
+357.15
+264.25
+237.06
+179.96
+202.75
+327.66
+292.88
+290.92
+263.1
+276.39
+164.16
+240
+305.02
+341.61
+351.72
+337.51
+349.33
+251.02
+311.45
+425.36
+499.58
+586.96
+563.52
+549.27
+574.12
+557.95
+552.07
+513.58
+499.13
+500.86
+443.58
+440.54
+458.69
+434.68
+377.25
+355.58
+339.78
+324.9
+340.08
+400.24
+617.23
+803.92
+1016.57
+994.97
+619
+746.35
+823.73
+742.19
+891.59
+889.46
+801.96
+696.27
+610.96
+585.76
+596.94
+621.63
+626.61
+496.66
+463.96
+421.87
+459.11
+439.1
+407.74
+426.81
+419.57
+421.13
+263.05
+287.39
+438.89
+455.96
+373.11
+303.51
+402.27
+180.44
+269.2
+437.61
+404.47
+363.74
+128.55
+140.41
+90.38
+287.39
+391.77
+318.51
+352.73
+397.48
+280.33
+93.65
+183.96
+224.93
+114.23
+270.4
+239.26
+122.77
+157.83
+259.26
+377.03
+434.23
+446.55
+332.48
+393.04
+327.51
+325.63
+412.88
+394.18
+341.53
+341.25
+386.88
+163.38
+312.14
+218.3
+60.37
+262.48
+351.54
+341.23
+189.4
+315.44
+</ColumnCells>
+    </DataColumn>
+  </DataSet>
+  <DataSourceServer>
+    <ID>13 </ID>
+    <BroadcastTo>0 </BroadcastTo>
+    <Visible>1</Visible>
+  </DataSourceServer>
+  <MBLBrain>
+    <MBLCollectionUserCollectMode>0</MBLCollectionUserCollectMode>
+    <MBLCollectionDropCounterMode>0</MBLCollectionDropCounterMode>
+    <MBLCollectionTimeUnit>1</MBLCollectionTimeUnit>
+    <MBLCollectionSampleAtZero>1</MBLCollectionSampleAtZero>
+    <MBLCollectionRepeat>0</MBLCollectionRepeat>
+    <MBLCollectionEnhancedTiming>0</MBLCollectionEnhancedTiming>
+    <MBLFastStart>0</MBLFastStart>
+    <MBLCollectionDeltaT>1</MBLCollectionDeltaT>
+    <MBLCollectionNumSamples>11</MBLCollectionNumSamples>
+    <MBLCollectionMaxDuration>10</MBLCollectionMaxDuration>
+    <MBLCollectionOversampling>1</MBLCollectionOversampling>
+    <MBLCollectionNumEWEColumns>1</MBLCollectionNumEWEColumns>
+    <MBLColumnHeader>
+      <MBLColumnHeaderName>Syöte</MBLColumnHeaderName>
+      <MBLColumnHeaderShortName>Syöte</MBLColumnHeaderShortName>
+      <MBLColumnHeaderUnits></MBLColumnHeaderUnits>
+    </MBLColumnHeader>
+    <MBLColumnHeader>
+      <MBLColumnHeaderName></MBLColumnHeaderName>
+      <MBLColumnHeaderShortName></MBLColumnHeaderShortName>
+      <MBLColumnHeaderUnits></MBLColumnHeaderUnits>
+    </MBLColumnHeader>
+    <MBLColumnHeader>
+      <MBLColumnHeaderName></MBLColumnHeaderName>
+      <MBLColumnHeaderShortName></MBLColumnHeaderShortName>
+      <MBLColumnHeaderUnits></MBLColumnHeaderUnits>
+    </MBLColumnHeader>
+    <MBLCollectionSelectedEventTime>0</MBLCollectionSelectedEventTime>
+    <MBLCollectionSelectedEventName>Tapahtuman numero</MBLCollectionSelectedEventName>
+    <MBLCollectionSelectedEventShortName>Tapahtuma</MBLCollectionSelectedEventShortName>
+    <MBLCollectionSelectedEventUnits></MBLCollectionSelectedEventUnits>
+    <MBLCollectionEndDigitalAfterNum>0</MBLCollectionEndDigitalAfterNum>
+    <MBLCollectionNumDigitalEvents>10</MBLCollectionNumDigitalEvents>
+    <MBLCollectionTriggerEnabled>0</MBLCollectionTriggerEnabled>
+    <MBLTriggerType>0</MBLTriggerType>
+    <MBLTriggerValue>0</MBLTriggerValue>
+    <MBLTriggerUseConstant>0</MBLTriggerUseConstant>
+    <MBLTriggerConstant></MBLTriggerConstant>
+    <MBLTriggerPreTriggerData>0</MBLTriggerPreTriggerData>
+    <MBLRadiationInterval>5</MBLRadiationInterval>
+    <MBLRadiationIntervalTimeUnit>1</MBLRadiationIntervalTimeUnit>
+    <MBLStoreLatestMax>0</MBLStoreLatestMax>
+    <MBLEWEAverageData>0</MBLEWEAverageData>
+    <MBLSEAverageData>0</MBLSEAverageData>
+    <MBLContinuous>0</MBLContinuous>
+    <MBLCollectionMiniGCStartTemp>35</MBLCollectionMiniGCStartTemp>
+    <MBLCollectionMiniGCHoldTime>2</MBLCollectionMiniGCHoldTime>
+    <MBLCollectionMiniGCRampRate>5</MBLCollectionMiniGCRampRate>
+    <MBLCollectionMiniGCFinalTemp>65</MBLCollectionMiniGCFinalTemp>
+    <MBLCollectionMiniGCFinalHoldTime>12</MBLCollectionMiniGCFinalHoldTime>
+    <MBLCollectionMiniGCTotalLength>20</MBLCollectionMiniGCTotalLength>
+    <MBLCollectionMiniGCPressure>7</MBLCollectionMiniGCPressure>
+    <MBLGoogleMapsMarkerOptions>0</MBLGoogleMapsMarkerOptions>
+    <MBLGoogleMapsOpenAnnotations>0</MBLGoogleMapsOpenAnnotations>
+    <GoogleMapsSettings>
+      <GoogleMapsLatitudeColumnID>0</GoogleMapsLatitudeColumnID>
+      <GoogleMapsLongitudeColumnID>0</GoogleMapsLongitudeColumnID>
+      <GoogleMapsShowMarkers>1</GoogleMapsShowMarkers>
+      <GoogleMapsMarkerOptions>0</GoogleMapsMarkerOptions>
+      <GoogleMapsValueColumnID>0</GoogleMapsValueColumnID>
+      <GoogleMapsOpenAnnotations>0</GoogleMapsOpenAnnotations>
+      <GoogleMapsDrawLine>0</GoogleMapsDrawLine>
+      <GoogleMapsDrawLineSingleColor>0</GoogleMapsDrawLineSingleColor>
+      <GoogleMapsingleColor>0x0 0x0 0x0| 0xffff 0x2e</GoogleMapsingleColor>
+      <GoogleMapsDrawLineColumnID>36776040</GoogleMapsDrawLineColumnID>
+      <GoogleMapsDrawLineAutoScale>0</GoogleMapsDrawLineAutoScale>
+      <GoogleMapsDrawLineSmooth>1</GoogleMapsDrawLineSmooth>
+      <GoogleMapsDrawLineMin>0</GoogleMapsDrawLineMin>
+      <GoogleMapsDrawLineMax>0</GoogleMapsDrawLineMax>
+    </GoogleMapsSettings>
+  </MBLBrain>
+  <FileCoherence>1</FileCoherence>
+</Document>

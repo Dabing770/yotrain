@@ -6,9 +6,11 @@ import { actions, attemptScore, getDb, mockDuration, mockLeft, uid, useDb, useSe
 import AnswerEditor from '../components/AnswerEditor'
 import { ErrorBox, ExamHtml, Loading, ScoreRing, examTitle, partLabel, useNow } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
-import { composeAnswer, countBlanks } from '../lib/blanks'
+import { composeAnswer, isKeyed, keyResult } from '../lib/compose'
+import { countBlanks, countChoices, countFilled, type FieldValues } from '../lib/fields'
+import { SUBJECT_NAME } from '../subjects'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
-import { runGrading, AttemptItem } from './Practice'
+import { runGrading, AttemptItem, FieldNote } from './Practice'
 import { RestButton, RestOverlay } from '../components/Rest'
 import HvpPanel from '../components/HvpPanel'
 import { GradeScale } from '../components/GradeBadge'
@@ -80,7 +82,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
       for (const p of exam.parts) {
         const a = p.questions.filter((x) => answered(mock, x.id)).length
         if (p.answerCount && a > p.answerCount) {
-          setWarning(t('overLimit', { part: p.id, a, n: p.answerCount }))
+          setWarning(t('overLimit', { part: partLabel(p.id, t), a, n: p.answerCount }))
           return
         }
       }
@@ -103,9 +105,11 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
         startedAt: m.startedAt,
         submittedAt,
         durationSec: times.current[qq.id] ?? 0,
-        answerHtml: composeAnswer(qq.html, ans.blanks, ans.html),
+        answerHtml: composeAnswer(qq, { blanks: ans.blanks ?? [], choices: ans.choices ?? [] }, ans.html),
         answerText: ans.text,
         maxPoints: qq.points,
+        // an answer written before the choices could be picked has none: it needs the AI
+        ...(ans.choices ? keyResult(qq, ans.choices, exam.hvp?.kind) : {}),
       }
       actions.addAttempt(a)
       attemptIds[qq.id] = a.id
@@ -123,7 +127,9 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
     <div className="mock">
       <div className="mock-bar" ref={bar}>
         <div>
-          <div className="eyebrow">{t('mockTitle')}</div>
+          <div className="eyebrow">
+            {t('mockTitle')} · {SUBJECT_NAME[exam.subject][lang]}
+          </div>
           <strong>{examTitle(exam, t, lang)}</strong>
         </div>
         <div className={`countdown ${left < 1800 ? 'low' : ''}`} aria-live="off">
@@ -219,13 +225,22 @@ function MockQuestion({ mock, q, locked, seconds }: { mock: MockT; q: Question; 
   const stored = useRef(getDb().mocks.find((m) => m.id === mock.id)?.answers[q.id]).current
   const initial = stored?.html ?? ''
   const nBlanks = useMemo(() => countBlanks(q.html), [q.html])
-  const [blanks, setBlanks] = useState<string[]>(stored?.blanks ?? [])
-  const work = useRef({ html: initial, blanks })
+  const nChoices = useMemo(() => countChoices(q.html), [q.html])
+  const nFields = nBlanks + nChoices
+  const keyed = useMemo(() => isKeyed(q), [q])
+  const showEditor = !keyed || !!initial
+  const [fields, setFields] = useState<FieldValues>({ blanks: stored?.blanks ?? [], choices: stored?.choices ?? [] })
+  const work = useRef({ html: initial, fields })
   const save = (patch: Partial<typeof work.current>) => {
     work.current = { ...work.current, ...patch }
-    const { html, blanks: b } = work.current
-    setBlanks(b)
-    actions.setMockAnswer(mock.id, q.id, { html, text: answerHtmlToText(composeAnswer(q.html, b, html)), ...(nBlanks ? { blanks: b } : {}) })
+    const { html, fields: f } = work.current
+    setFields(f)
+    actions.setMockAnswer(mock.id, q.id, {
+      html,
+      text: answerHtmlToText(composeAnswer(q, f, html)),
+      ...(nBlanks ? { blanks: f.blanks } : {}),
+      ...(nChoices ? { choices: f.choices } : {}),
+    })
   }
   return (
     <div className="mock-main">
@@ -240,21 +255,16 @@ function MockQuestion({ mock, q, locked, seconds }: { mock: MockT; q: Question; 
         <h1 className="q-title">
           <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
         </h1>
-        <ExamHtml html={q.html} blanks={nBlanks ? { values: blanks, onChange: (b) => save({ blanks: b }), readOnly: locked } : undefined} />
+        <ExamHtml html={q.html} fields={nFields ? { values: fields, onChange: (f) => save({ fields: f }), readOnly: locked, numbers: q.choices?.map((c) => c.n) } : undefined} />
       </article>
       <section className="card answer-card">
         <div className="answer-head">
           <h2 id="mock-answer-label">{t('yourAnswer')}</h2>
           {locked && <span className="muted small">{t('partLocked')}</span>}
         </div>
-        {nBlanks > 0 && <p className="muted small blank-note">{t('blankNote', { n: blanks.filter((b) => b.trim()).length, m: nBlanks })}</p>}
-        <AnswerEditor
-          initialHtml={initial}
-          readOnly={locked}
-          label="mock-answer-label"
-          onChange={(html) => save({ html })}
-        />
-        {!locked && <p className="muted small hint">{t('editorHint')}</p>}
+        {nFields > 0 && <FieldNote filled={countFilled(fields)} blanks={nBlanks} choices={nChoices} only={!showEditor} />}
+        {showEditor && <AnswerEditor initialHtml={initial} readOnly={locked} label="mock-answer-label" onChange={(html) => save({ html })} />}
+        {showEditor && !locked && <p className="muted small hint">{t('editorHint')}</p>}
       </section>
     </div>
   )
@@ -281,7 +291,7 @@ function MockResult({ mock, exam }: { mock: MockT; exam: Exam }) {
   )
   const done = rows.filter((r) => r.attempt)
   const total = done.reduce((s, r) => s + (attemptScore(r.attempt!) ?? 0), 0)
-  const max = exam.parts.reduce((s, p) => s + (p.answerCount ?? p.questions.length) * 12, 0)
+  const max = exam.parts.reduce((s, p) => s + (p.answerCount ?? p.questions.length) * p.questions[0].points, 0)
   const ungraded = done.filter((r) => attemptScore(r.attempt!) === undefined)
 
   const gradeOne = async (q: Question, a: Attempt) => {
@@ -319,7 +329,9 @@ function MockResult({ mock, exam }: { mock: MockT; exam: Exam }) {
       <section className="card result-hero">
         <ScoreRing score={total} max={max} size={120} />
         <div>
-          <div className="eyebrow">{t('mockResult')}</div>
+          <div className="eyebrow">
+            {t('mockResult')} · {SUBJECT_NAME[exam.subject][lang]}
+          </div>
           <h1>{examTitle(exam, t, lang)}</h1>
           <p className="muted">
             {fmtDate(mock.startedAt, lang)} · {t('duration')} {fmtDuration(duration, lang)} · {t('answered')} {done.length}

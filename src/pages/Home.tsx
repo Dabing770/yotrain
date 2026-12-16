@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
+import { subjectOf, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { activeMock, attemptScore, mockLeft, useDb } from '../store'
 import { ErrorBox, Loading, TopicChips, examTitle, useNow } from '../components/ui'
@@ -12,9 +13,12 @@ import TopicStatsList from '../components/TopicStatsList'
 import { wrongItems } from '../lib/review'
 
 export default function Home() {
-  const { data: index, error } = useIndex()
+  const { data: index, error } = useSubjectIndex()
+  const { data: all } = useIndex()
+  const subject = useSubject()
   const { t, lang } = useT()
-  const db = useDb()
+  const db = useSubjectDb()
+  const fullDb = useDb()
   const now = useNow(1000)
 
   const stats = useMemo(() => (index ? overallStats(index, db) : null), [index, db])
@@ -35,7 +39,9 @@ export default function Home() {
 
   const examById = Object.fromEntries(index.exams.map((e) => [e.id, e]))
   const qById = Object.fromEntries(index.questions.map((q) => [q.id, q]))
-  const mock = activeMock(db)
+  // the running mock exam shows up whichever subject is chosen
+  const mock = activeMock(fullDb)
+  const mockExam = all?.exams.find((e) => e.id === mock?.examId)
   const drafts = Object.entries(db.drafts)
     .filter(([, d]) => d.text.trim())
     .sort((a, b) => b[1].updatedAt - a[1].updatedAt)
@@ -46,7 +52,7 @@ export default function Home() {
     <div className="home">
       <header className="hero">
         <h1>{t('homeTitle')}</h1>
-        <p className="muted">{t('homeSub')}</p>
+        <p className="muted">{t(subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
       </header>
 
       <div className="stat-grid">
@@ -76,11 +82,13 @@ export default function Home() {
 
       <div className="home-grid">
         <div className="home-main">
-          {mock && examById[mock.examId] && (
+          {mock && mockExam && (
             <Link to={`/mock/${mock.id}`} className="card action-card accent">
               <div>
                 <div className="eyebrow">{mock.pausedAt ? `${t('continueMock')} · ${t('resting')}` : t('continueMock')}</div>
-                <strong>{examTitle(examById[mock.examId], t, lang)}</strong>
+                <strong>
+                  {SUBJECT_NAME[subjectOf(mock.examId)][lang]} · {examTitle(mockExam, t, lang)}
+                </strong>
               </div>
               <span className="countdown-value">{fmtClock(mockLeft(mock, now))}</span>
             </Link>

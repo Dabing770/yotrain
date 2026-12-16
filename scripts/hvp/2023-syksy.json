@@ -25,7 +25,291 @@
   },
   "5": {
    "html": "<p class=\"hvp-sub\"><b>5.1</b></p>\n<p>Oikea vaihtoehto: <b><m>\\sqrt[3]{6}</m></b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.2</b></p>\n<p>Oikea vaihtoehto: <b><m>2k,\\ k\\in\\mathbf{Z}</m></b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.3</b></p>\n<p>Oikea vaihtoehto: <b><m>|\\frac{5}{7}+(-\\frac{7}{5})|</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.4</b></p>\n<p>Oikea vaihtoehto: <b><m>A:B=k</m></b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.5</b></p>\n<p>Oikea vaihtoehto: <b><m>x^nx^m=x^{n+m}</m></b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.6</b></p>\n<p>Oikea vaihtoehto: <b><m>0{,}8\\cdot 0{,}9\\cdot 129</m> €</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.7</b></p>\n<p>Oikea vaihtoehto: <b><m>|x-(-2)|=3</m></b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.8</b></p>\n<p>Oikea vaihtoehto: <b><m>\\sqrt{(x-1)^2+(y+3)^2}=4</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.9</b></p>\n<p>Oikea vaihtoehto: <b><m>\\begin{cases} 2x-3y=1\\\\ -x+4y=-2 \\end{cases}</m></b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.10</b></p>\n<p>Oikea vaihtoehto: <b><m>f(2)&gt;g(-3)</m></b> <span class=\"pts\">(1 p.)</span></p>",
-   "text": "[5.1]\nOikea vaihtoehto: $\\sqrt[3]{6}$ (1 p.)\n\n[5.2]\nOikea vaihtoehto: $2k,\\ k\\in\\mathbf{Z}$ (1 p.)\n\n[5.3]\nOikea vaihtoehto: $|\\frac{5}{7}+(-\\frac{7}{5})|$ (2 p.)\n\n[5.4]\nOikea vaihtoehto: $A:B=k$ (1 p.)\n\n[5.5]\nOikea vaihtoehto: $x^nx^m=x^{n+m}$ (1 p.)\n\n[5.6]\nOikea vaihtoehto: $0{,}8\\cdot 0{,}9\\cdot 129$ € (1 p.)\n\n[5.7]\nOikea vaihtoehto: $|x-(-2)|=3$ (1 p.)\n\n[5.8]\nOikea vaihtoehto: $\\sqrt{(x-1)^2+(y+3)^2}=4$ (2 p.)\n\n[5.9]\nOikea vaihtoehto: $\\begin{cases}\n2x-3y=1\\\\\n-x+4y=-2\n\\end{cases}$ (1 p.)\n\n[5.10]\nOikea vaihtoehto: $f(2)>g(-3)$ (1 p.)"
+   "text": "[5.1]\nOikea vaihtoehto: $\\sqrt[3]{6}$ (1 p.)\n\n[5.2]\nOikea vaihtoehto: $2k,\\ k\\in\\mathbf{Z}$ (1 p.)\n\n[5.3]\nOikea vaihtoehto: $|\\frac{5}{7}+(-\\frac{7}{5})|$ (2 p.)\n\n[5.4]\nOikea vaihtoehto: $A:B=k$ (1 p.)\n\n[5.5]\nOikea vaihtoehto: $x^nx^m=x^{n+m}$ (1 p.)\n\n[5.6]\nOikea vaihtoehto: $0{,}8\\cdot 0{,}9\\cdot 129$ € (1 p.)\n\n[5.7]\nOikea vaihtoehto: $|x-(-2)|=3$ (1 p.)\n\n[5.8]\nOikea vaihtoehto: $\\sqrt{(x-1)^2+(y+3)^2}=4$ (2 p.)\n\n[5.9]\nOikea vaihtoehto: $\\begin{cases}\n2x-3y=1\\\\\n-x+4y=-2\n\\end{cases}$ (1 p.)\n\n[5.10]\nOikea vaihtoehto: $f(2)>g(-3)$ (1 p.)",
+   "choices": [
+    {
+     "n": "5.1",
+     "options": [
+      {
+       "text": "$6^3$",
+       "score": 0
+      },
+      {
+       "text": "$\\pm 6^3$",
+       "score": 0
+      },
+      {
+       "text": "$3^6$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt[3]{6}$",
+       "score": 1
+      },
+      {
+       "text": "$\\pm\\sqrt[3]{6}$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt[6]{3}$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.2",
+     "options": [
+      {
+       "text": "$k\\in\\mathbf{Z}$",
+       "score": 0
+      },
+      {
+       "text": "$2k,\\ k\\in\\mathbf{Z}$",
+       "score": 1
+      },
+      {
+       "text": "$2k+1,\\ k\\in\\mathbf{Z}$",
+       "score": 0
+      },
+      {
+       "text": "$k+1,\\ k\\in\\mathbf{Z}$",
+       "score": 0
+      },
+      {
+       "text": "$\\frac{k}{2},\\ k\\in\\mathbf{Z}$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.3",
+     "options": [
+      {
+       "text": "$|\\left(\\frac{5}{7}\\right)^{-1}+\\left(-\\frac{7}{5}\\right)|$",
+       "score": 0
+      },
+      {
+       "text": "$|\\frac{7}{5}+(-\\frac{7}{5})|^{-1}$",
+       "score": 0
+      },
+      {
+       "text": "$|\\frac{5}{7}+(-\\frac{7}{5})|$",
+       "score": 2
+      },
+      {
+       "text": "$|\\frac{5}{7}|+|-\\frac{7}{5}|$",
+       "score": 0
+      },
+      {
+       "text": "$\\frac{5}{7}+\\frac{7}{5}$",
+       "score": 0
+      },
+      {
+       "text": "$\\left(\\frac{7}{5}\\right)^{-1}-\\frac{7}{5}$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.4",
+     "options": [
+      {
+       "text": "$A:B=k$",
+       "score": 1
+      },
+      {
+       "text": "$A:B^{-1}=k$",
+       "score": 0
+      },
+      {
+       "text": "$A:B^{-1}=1:k$",
+       "score": 0
+      },
+      {
+       "text": "$A^{-1}\\cdot B^{-1}=k$",
+       "score": 0
+      },
+      {
+       "text": "$AB=1:k$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.5",
+     "options": [
+      {
+       "text": "$x^nx^m=x^{n+m}$",
+       "score": 1
+      },
+      {
+       "text": "$x^nx^m=x^{nm}$",
+       "score": 0
+      },
+      {
+       "text": "$x^{n+m}=x^n + x^m$",
+       "score": 0
+      },
+      {
+       "text": "$x^{n+m}=x^{nm}$",
+       "score": 0
+      },
+      {
+       "text": "$(x^n)^m = x^{nm}$",
+       "score": 0
+      },
+      {
+       "text": "$(x^n)^m = x^{n+m}$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.6",
+     "options": [
+      {
+       "text": "$0{,}7\\cdot 129$ €",
+       "score": 0
+      },
+      {
+       "text": "$129$ € $-10$ € $-20$ €",
+       "score": 0
+      },
+      {
+       "text": "$(100\\%-10\\%-20\\%)\\cdot 129$ €",
+       "score": 0
+      },
+      {
+       "text": "$0{,}9\\cdot 129$ € $-0{,}8\\cdot 129$ €",
+       "score": 0
+      },
+      {
+       "text": "$99$ €",
+       "score": 0
+      },
+      {
+       "text": "$0{,}8\\cdot 0{,}9\\cdot 129$ €",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "5.7",
+     "options": [
+      {
+       "text": "$|x-2|=3$",
+       "score": 0
+      },
+      {
+       "text": "$|x+3|=2$",
+       "score": 0
+      },
+      {
+       "text": "$x^2+(-2)^2=3^2$",
+       "score": 0
+      },
+      {
+       "text": "$|x-(-2)|=3$",
+       "score": 1
+      },
+      {
+       "text": "$|x-3|=2$",
+       "score": 0
+      },
+      {
+       "text": "$x+5=0$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.8",
+     "options": [
+      {
+       "text": "$|x-1|+|y+3|=4^2$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{(y+1)^2+(x-3)^2}=4$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{(x-1)^2+(y+3)^2}=4$",
+       "score": 2
+      },
+      {
+       "text": "$(x,y)^2+(1,-3)^2=4^2$",
+       "score": 0
+      },
+      {
+       "text": "$(x+1)^2+(y-3)^2=4^2$",
+       "score": 0
+      },
+      {
+       "text": "$|x-3y|=4$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.9",
+     "options": [
+      {
+       "text": "$\\begin{cases}\n2x-3y=0\\\\\n-x+4y=0\n\\end{cases}$",
+       "score": 0
+      },
+      {
+       "text": "$\\begin{cases}\n2x-3y=1\\\\\n-x+4y=-2\n\\end{cases}$",
+       "score": 1
+      },
+      {
+       "text": "$2x-3y-1=-x+4y+2$",
+       "score": 0
+      },
+      {
+       "text": "$(x,y)=(1,-2)$",
+       "score": 0
+      },
+      {
+       "text": "$(2x-3y)\\cdot(-x+4y)=1\\cdot(-2)$",
+       "score": 0
+      },
+      {
+       "text": "$x+y=-1$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.10",
+     "options": [
+      {
+       "text": "$2>-3$",
+       "score": 0
+      },
+      {
+       "text": "$f(x)=2>-3=g(x)$",
+       "score": 0
+      },
+      {
+       "text": "$f(2)>g(-3)$",
+       "score": 1
+      },
+      {
+       "text": "$f(2)\\le g(-3)$",
+       "score": 0
+      },
+      {
+       "text": "$(f(x))^2>(g(x))^{-3}$",
+       "score": 0
+      },
+      {
+       "text": "$f'(2)>g'(-3)$",
+       "score": 0
+      }
+     ]
+    }
+   ]
   },
   "6": {
    "html": "<table><tbody><tr><td>Appelsiinin säde on <m>\\frac{25}{2\\pi}.</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Kuorettoman appelsiinin säde on <m>\\frac{25}{2\\pi}-0\\mathrm{,}6.</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Kuorettoman appelsiinin tilavuus on siis <m>\\left(\\frac{25}{2\\pi}-0\\mathrm{,}6\\right)^3\\pi\\cdot \\frac{4}{3}</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>ja kuorellisen appelsiinin tilavuus <m>\\left(\\frac{25}{2\\pi}\\right)^3\\pi\\cdot \\frac{4}{3}.</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Kuoren osuus appelsiinista on siis <m>\\frac{\\left(\\frac{25}{2\\pi}\\right)^3\\pi\\cdot \\frac{4}{3}-\\left(\\frac{25}{2\\pi}-0\\mathrm{,}6\\right)^3\\pi\\cdot \\frac{4}{3}}{\\left(\\frac{25}{2\\pi}\\right)^3\\pi\\cdot \\frac{4}{3}}\\approx 0\\mathrm{,}387599683\\approx 39</m> %. </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>TAI </td><td class=\"pts-cell\"></td></tr><tr><td>Pallojen tilavuuksien suhde on verrannollinen säteiden kolmansiin potensseihin. </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>Appelsiinin säde on <m>\\frac{25}{2\\pi}.</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Kuorettoman appelsiinin säde on <m>\\frac{25}{2\\pi}-0\\mathrm{,}6.</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Kuoren osuus appelsiinista on siis <m>\\frac{\\left(\\frac{25}{2\\pi}\\right)^3-\\left(\\frac{25}{2\\pi}-0\\mathrm{,}6\\right)^3}{\\left(\\frac{25}{2\\pi}\\right)^3}\\approx 0\\mathrm{,}387599683\\approx 39</m> %. </td><td class=\"pts-cell\">2 p.</td></tr></tbody></table> <table><tbody><tr><td>Jos halutaan valmistaa kilogramma kuorittuja appelsiineja, tarvitaan <m>\\frac{1}{1-0\\mathrm{,}387599683}\\approx 1\\mathrm{,}632918815</m> kilogrammaa kuorellisia appelsiineja. </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>Näiden hinta on <m>1\\mathrm{,}632918815\\cdot 1\\mathrm{,}50\\approx 2\\mathrm{,}4494</m> euroa. </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Kuorimistyön osuus hinnasta euroina on siis <m>9\\mathrm{,}50-2\\mathrm{,}4494=7\\mathrm{,}0506</m> euroa. </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Kuorimistyön osuus prosentteina on siis <m>\\frac{7\\mathrm{,}0506}{9\\mathrm{,}50}\\approx 74</m> %. </td><td class=\"pts-cell\">2 p.</td></tr></tbody></table>",
@@ -45,7 +329,77 @@
   },
   "10": {
    "html": "<p>Oikea vaihtoehto: <b>on pariton</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>on parillinen</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>on parillinen</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>ei ole parillinen eikä pariton</b> <span class=\"pts\">(1 p.)</span></p>\n<table><tbody><tr><td>10.5 Koska funktio on pariton, niin <m>f(-0)=-f(0).</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Lisäksi <m>f(-0)=f(0).</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Siispä <m>f(0)=-f(0),</m> eli <m>2f(0)=0,</m> joten <m>f(0)=0.</m> </td><td class=\"pts-cell\">2 p.</td></tr></tbody></table> <table><tbody><tr><td>10.6 Yhdistetyn funktion derivaatan kaavalla saadaan <m>Dg(-x)=-g'(-x).</m> </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>Koska <m>g(x)</m> on parillinen, niin <m>g(-x)=g(x),</m> joten <m>Dg(-x)=g'(x).</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Siispä <m>g'(x)=-g'(-x).</m> </td><td class=\"pts-cell\">1 p.</td></tr></tbody></table>",
-   "text": "Oikea vaihtoehto: on pariton (1 p.)\nOikea vaihtoehto: on parillinen (1 p.)\nOikea vaihtoehto: on parillinen (1 p.)\nOikea vaihtoehto: ei ole parillinen eikä pariton (1 p.)\n10.5 Koska funktio on pariton, niin $f(-0)=-f(0).$ | 1 p.\nLisäksi $f(-0)=f(0).$ | 1 p.\nSiispä $f(0)=-f(0),$ eli $2f(0)=0,$ joten $f(0)=0.$ | 2 p.\n\n10.6 Yhdistetyn funktion derivaatan kaavalla saadaan $Dg(-x)=-g'(-x).$ | 2 p.\nKoska $g(x)$ on parillinen, niin $g(-x)=g(x),$ joten $Dg(-x)=g'(x).$ | 1 p.\nSiispä $g'(x)=-g'(-x).$ | 1 p."
+   "text": "Oikea vaihtoehto: on pariton (1 p.)\nOikea vaihtoehto: on parillinen (1 p.)\nOikea vaihtoehto: on parillinen (1 p.)\nOikea vaihtoehto: ei ole parillinen eikä pariton (1 p.)\n10.5 Koska funktio on pariton, niin $f(-0)=-f(0).$ | 1 p.\nLisäksi $f(-0)=f(0).$ | 1 p.\nSiispä $f(0)=-f(0),$ eli $2f(0)=0,$ joten $f(0)=0.$ | 2 p.\n\n10.6 Yhdistetyn funktion derivaatan kaavalla saadaan $Dg(-x)=-g'(-x).$ | 2 p.\nKoska $g(x)$ on parillinen, niin $g(-x)=g(x),$ joten $Dg(-x)=g'(x).$ | 1 p.\nSiispä $g'(x)=-g'(-x).$ | 1 p.",
+   "choices": [
+    {
+     "n": "10.1",
+     "options": [
+      {
+       "text": "on parillinen",
+       "score": 0
+      },
+      {
+       "text": "on pariton",
+       "score": 1
+      },
+      {
+       "text": "ei ole parillinen eikä pariton",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "10.2",
+     "options": [
+      {
+       "text": "on parillinen",
+       "score": 1
+      },
+      {
+       "text": "on pariton",
+       "score": 0
+      },
+      {
+       "text": "ei ole parillinen eikä pariton",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "10.3",
+     "options": [
+      {
+       "text": "on parillinen",
+       "score": 1
+      },
+      {
+       "text": "on pariton",
+       "score": 0
+      },
+      {
+       "text": "ei ole parillinen eikä pariton",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "10.4",
+     "options": [
+      {
+       "text": "on parillinen",
+       "score": 0
+      },
+      {
+       "text": "on pariton",
+       "score": 0
+      },
+      {
+       "text": "ei ole parillinen eikä pariton",
+       "score": 1
+      }
+     ]
+    }
+   ]
   },
   "11": {
    "html": "<table><tbody><tr><td>Valitaan <m>f(x)=x.</m> Tällöin <m>f</m> on derivoituva välillä <m>]-1,1[</m> ja jatkuva välillä <m>[-1,1.]</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Nyt <m>\\frac{f(1)-f(-1)}{2}=1</m> ja <m>f'(x)=1</m> kaikkialla. </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>Voidaan valita <m>a=0.</m> </td><td class=\"pts-cell\">1 p.</td></tr></tbody></table> <table><tbody><tr><td>Valitaan <m>f(x)=|x|.</m> Tällöin <m>f</m> ei ole derivoituva pisteessä <m>x=0,</m> mutta se on jatkuva välillä <m>[-1,1].</m> </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>Nyt <m>\\frac{f(1)-f(-1)}{2}=0,</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>mutta <m>f'(x)=1,</m> kun <m>x&gt;0,</m> ja <m>f'(x)=-1,</m> kun <m>x&lt;0.</m> </td><td class=\"pts-cell\">1 p.</td></tr></tbody></table> <table><tbody><tr><td>Valitaan <m>f(x)=x</m>, kun <m>x\\in {]}-1,1{[}, \\,</m> ja <m>f(1)=f(-1)=0</m>. Tällöin funktio on derivoituva välillä <m>]-1,1[</m>, mutta ei jatkuva välillä <m>[-1,1].</m> </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>Nyt <m>\\frac{f(1)-f(-1)}{2}=0,</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>mutta <m>f'(x)=1</m> koko välillä <m>]{}-1,1[.</m> </td><td class=\"pts-cell\">1 p.</td></tr></tbody></table>",

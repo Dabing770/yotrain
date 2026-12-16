@@ -1,0 +1,397 @@
+{
+ "examId": "fy-2022-kevat",
+ "kind": "xml",
+ "from": "https://tiedostot.ylioppilastutkinto.fi/kokeet/2022-03-30_FY_fi/main-bundle.js",
+ "general": {
+  "html": "<p>Lopulliset hyvän vastauksen piirteet 17.5.2022</p> <p>Lopullisista hyvän vastauksen piirteistä ilmenevät perusteet, joiden mukaan koesuorituksen lopullinen arvostelu on suoritettu. Tieto siitä, miten arvosteluperusteita on sovellettu kokelaan koesuoritukseen, muodostuu kokelaan koesuorituksestaan saamista pisteistä, lopullisista hyvän vastauksen piirteistä ja lautakunnan määräyksissä ja ohjeissa annetuista arvostelua koskevista määräyksistä. Lopulliset hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastausvaihtoehtoja tai hyväksytyn vastauksen kaikkia hyväksyttyjä yksityiskohtia. Koesuorituksessa mahdollisesti olevat arvostelumerkinnät katsotaan muistiinpanoluonteisiksi, eivätkä ne tai niiden puuttuminen näin ollen suoraan kerro arvosteluperusteiden soveltamisesta koesuoritukseen.</p> <p> Fysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti. </p> <p> Hyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi. </p> <p> Matemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö. </p> <p> Kevään 2022 kokeessa väärästä määrästä merkitseviä numeroita vähennetään yksi piste jokaisesta väärällä tarkkuudella annetusta vastauksesta ellei tehtäväkohtaisesti muuta ole merkitty. </p>",
+  "text": "Lopulliset hyvän vastauksen piirteet 17.5.2022\nLopullisista hyvän vastauksen piirteistä ilmenevät perusteet, joiden mukaan koesuorituksen lopullinen arvostelu on suoritettu. Tieto siitä, miten arvosteluperusteita on sovellettu kokelaan koesuoritukseen, muodostuu kokelaan koesuorituksestaan saamista pisteistä, lopullisista hyvän vastauksen piirteistä ja lautakunnan määräyksissä ja ohjeissa annetuista arvostelua koskevista määräyksistä. Lopulliset hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastausvaihtoehtoja tai hyväksytyn vastauksen kaikkia hyväksyttyjä yksityiskohtia. Koesuorituksessa mahdollisesti olevat arvostelumerkinnät katsotaan muistiinpanoluonteisiksi, eivätkä ne tai niiden puuttuminen näin ollen suoraan kerro arvosteluperusteiden soveltamisesta koesuoritukseen.\nFysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti.\nHyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi.\nMatemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö.\nKevään 2022 kokeessa väärästä määrästä merkitseviä numeroita vähennetään yksi piste jokaisesta väärällä tarkkuudella annetusta vastauksesta ellei tehtäväkohtaisesti muuta ole merkitty."
+ },
+ "questions": {
+  "1": {
+   "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b>Kokonaisvoima suuntautuu vinosti eteen- ja ylöspäin.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b>Autolla B on nelinkertainen kiihtyvyys autoon A verrattuna.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b>Sen tilavuus kasvaa ja lämpötila laskee.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b>Kaikki kolme lamppua ovat yhtä kirkkaita.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5</b></p>\n<p>Oikea vaihtoehto: <b>Elektronin rata kaareutuu, kunnes sen liike on likimain kenttäviivojen suuntaista.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6</b></p>\n<p>Oikea vaihtoehto: <b>Liikemäärä ja liike-energia säilyvät.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7</b></p>\n<p>Oikea vaihtoehto: <b>1 600 m</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.8</b></p>\n<p>Oikea vaihtoehto: <b>103 dB</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.9</b></p>\n<p>Oikea vaihtoehto: <b>Pyöritysnopeuden nelinkertaistaminen.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.10</b></p>\n<p>Oikea vaihtoehto: <b>Kasvattamalla laserpulssin valon taajuutta.</b> <span class=\"pts\">(2 p.)</span></p>\n<p> Pisteitys: <br> Oikea vastaus (2 p.). </p>",
+   "text": "[1.1]\nOikea vaihtoehto: Kokonaisvoima suuntautuu vinosti eteen- ja ylöspäin. (2 p.)\n\n[1.2]\nOikea vaihtoehto: Autolla B on nelinkertainen kiihtyvyys autoon A verrattuna. (2 p.)\n\n[1.3]\nOikea vaihtoehto: Sen tilavuus kasvaa ja lämpötila laskee. (2 p.)\n\n[1.4]\nOikea vaihtoehto: Kaikki kolme lamppua ovat yhtä kirkkaita. (2 p.)\n\n[1.5]\nOikea vaihtoehto: Elektronin rata kaareutuu, kunnes sen liike on likimain kenttäviivojen suuntaista. (2 p.)\n\n[1.6]\nOikea vaihtoehto: Liikemäärä ja liike-energia säilyvät. (2 p.)\n\n[1.7]\nOikea vaihtoehto: 1 600 m (2 p.)\n\n[1.8]\nOikea vaihtoehto: 103 dB (2 p.)\n\n[1.9]\nOikea vaihtoehto: Pyöritysnopeuden nelinkertaistaminen. (2 p.)\n\n[1.10]\nOikea vaihtoehto: Kasvattamalla laserpulssin valon taajuutta. (2 p.)\nPisteitys:\nOikea vastaus (2 p.).",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "Kokonaisvoima on nolla.",
+       "score": 0
+      },
+      {
+       "text": "Kokonaisvoima suuntautuu vinosti eteen- ja ylöspäin.",
+       "score": 2
+      },
+      {
+       "text": "Kokonaisvoima suuntautuu suoraan ylöspäin.",
+       "score": 0
+      },
+      {
+       "text": "Kokonaisvoima suuntautuu suoraan eteenpäin.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "Autolla B on nelinkertainen kiihtyvyys autoon A verrattuna.",
+       "score": 2
+      },
+      {
+       "text": "Autolla B on noin 1,4-kertainen kiihtyvyys autoon A verrattuna.",
+       "score": 0
+      },
+      {
+       "text": "Autolla B on kaksinkertainen kiihtyvyys autoon A verrattuna.",
+       "score": 0
+      },
+      {
+       "text": "Autoilla on yhtä suuri kiihtyvyys.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "Sen tilavuus ja lämpötila kasvavat.",
+       "score": 0
+      },
+      {
+       "text": "Sen tilavuus kasvaa ja lämpötila laskee.",
+       "score": 2
+      },
+      {
+       "text": "Sen tilavuus kasvaa ja lämpötila pysyy vakiona.",
+       "score": 0
+      },
+      {
+       "text": "Sen tilavuus pysyy vakiona ja lämpötila kasvaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "Kaikki kolme lamppua ovat yhtä kirkkaita.",
+       "score": 2
+      },
+      {
+       "text": "Virtapiirin 2 lampuilla on eri kirkkaudet.",
+       "score": 0
+      },
+      {
+       "text": "Virtapiirin 1 lamppu on kirkkain, ja virtapiirin 2 lamput ovat keskenään yhtä kirkkaita.",
+       "score": 0
+      },
+      {
+       "text": "Virtapiirin 1 lamppu on himmein, ja virtapiirin 2 lamput ovat keskenään yhtä kirkkaita.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.5",
+     "options": [
+      {
+       "text": "Elektroni alkaa liikkua pitkin ympyrärataa.",
+       "score": 0
+      },
+      {
+       "text": "Elektroni jatkaa liikettään suoraviivaisesti.",
+       "score": 0
+      },
+      {
+       "text": "Elektronin rata kaareutuu, kunnes sen liike on likimain kenttäviivojen suuntaista.",
+       "score": 2
+      },
+      {
+       "text": "Elektroni pysähtyy.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.6",
+     "options": [
+      {
+       "text": "Liikemäärä ja liike-energia eivät kumpikaan säily.",
+       "score": 0
+      },
+      {
+       "text": "Liikemäärä säilyy, mutta liike-energia ei säily.",
+       "score": 0
+      },
+      {
+       "text": "Liikemäärä ja liike-energia säilyvät.",
+       "score": 2
+      },
+      {
+       "text": "Liikemäärä ei säily, ja liike-energia säilyy.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.7",
+     "options": [
+      {
+       "text": "1 600 m",
+       "score": 2
+      },
+      {
+       "text": "400 m",
+       "score": 0
+      },
+      {
+       "text": "800 m",
+       "score": 0
+      },
+      {
+       "text": "200 m",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.8",
+     "options": [
+      {
+       "text": "110 dB",
+       "score": 0
+      },
+      {
+       "text": "103 dB",
+       "score": 2
+      },
+      {
+       "text": "200 dB",
+       "score": 0
+      },
+      {
+       "text": "141 dB",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.9",
+     "options": [
+      {
+       "text": "Johdinsilmukan pinta-alan kolminkertaistaminen.",
+       "score": 0
+      },
+      {
+       "text": "Pyöritysajan viisinkertaistaminen.",
+       "score": 0
+      },
+      {
+       "text": "Pyöritysnopeuden nelinkertaistaminen.",
+       "score": 2
+      },
+      {
+       "text": "Magneettivuon tiheyden kaksinkertaistaminen.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.10",
+     "options": [
+      {
+       "text": "Kasvattamalla laserpulssin valon aallonpituutta.",
+       "score": 0
+      },
+      {
+       "text": "Kasvattamalla laserpulssin valon taajuutta.",
+       "score": 2
+      },
+      {
+       "text": "Kasvattamalla laserpulssin kestoa.",
+       "score": 0
+      },
+      {
+       "text": "Kasvattamalla laserpulssin valon intensiteettiä.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "html": "<p class=\"hvp-sub\"><b>2.1</b></p>\n<p> Roottorin pyyhkäisypinta-ala kullekin taulukon tuulivoimalalle voidaan laskea roottorin halkaisijan <m>d</m> avulla: </p> <p> <m>A= \\pi \\cdot \\left(\\displaystyle{\\frac{d}{2}}\\right)^2.</m> </p> <p> Voimaloiden tehon riippuvuus pyyhkäisypinta-alasta nähdään sijoittamalla datapisteet <i>A,P</i> -koordinaatistoon. </p> <img src=\"hvp-img:T2_hvp_kuvaaja.png\" alt=\"\"> <p> Pistejoukkoon sovitetun suoran kulmakerroin kertoo tehon muutoksen pyyhkäisypinta-alan kasvaessa: </p> <p> <m>k = \\displaystyle{\\frac{\\Delta P}{\\Delta A}} = 0{,}3633 \\ \\frac{\\rm kW}{\\rm m^2}.</m> </p> <p> Tästä saadaan tehon kasvuksi </p> <p> <m>\\Delta P = k \\cdot \\Delta A = 0{,}3633 \\ \\displaystyle{\\frac{\\rm kW}{\\rm m^2}} \\cdot 25 \\rm \\ m^2 = 9{,}083 \\ \\rm kW \\approx 9{,}1 \\rm \\ kW.</m> </p> <p> Tyypillisen tuulivoimalan teho kasvaa noin 9,1 kW, kun pyyhkäisypinta-ala kasvaa 25 m<sup>2</sup>. </p> <p> Pisteitys: <ul> <li>On esitetty suureyhtälö, jolla halkaisijan avulla määritetään pyyhkäisypinta-ala (2 p.)</li> <li>On esitetty kuvaaja, jossa tehon arvot pinta-alan funktiona näkyvät erillisinä mittauspisteinä ja mittauspisteisiin on sovitettu suora (6 p.). Puuttuvasta sovitesuorasta, murtoviivasta tai muusta kuin suorasta sovitteena vähennetään 2 pistettä. Jos kaikki datapisteet eivät ole näkyvissä vähennetään 2 pistettä. Jos asteikoissa on virheitä, suureen tunnus puuttuu tai yksikkö puuttuu, vähennetään kustakin virheestä 1 piste.</li> <li>On annettu tulos 9,1 kW kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).</li> <li>Vastauksessa on mainittu, että tulos on saatu sovitesuoran kulmakerrointa käyttäen ja näytetty siihen liittyvä lasku (2 p.)</li> </ul> <br> Tyypillinen virhe: <ul> <li>Piirretty teho halkaisijan funktiona, jolloin kuvaajasta tulee paraabeli. Mikäli tehon muutoksen linearisointi jää tämän jälkeen tekemättä on ratkaisu epätarkoituksenmukainen (0 p.)</li> </ul> </p>\n<p class=\"hvp-sub\"><b>2.2</b></p>\n<p> Tuulivoimalan suunnittelussa tai rakentamisessa tarvittavia fysikaalisten tieteiden osa-alueita ovat esimerkiksi </p> <ul> <li>aalto(liike)oppi</li> <li>aerodynamiikka</li> <li>akustiikka</li> <li>energiatekniikka</li> <li>geofysiikka/geologia</li> <li>lujuusoppi</li> <li>lämpöoppi/termodynamiikka/termofysiikka</li> <li>materiaalitiede/-tekniikka</li> <li>mekaniikka</li> <li>meteorologia</li> <li>sähkötekniikka/sähköoppi/sähkömagnetismi</li> <li>virtausmekaniikka</li> <li>ympäristötekniikka.</li> </ul> <p> Pisteitys: <ul> <li>Kolme ensimmäistä erilaista osa-aluetta arvioidaan, jokainen oikea (1 p.).</li> </ul> Tyypillinen virhe: <ul> <li>On tarjottu osa-alueena magnetismia tai ydinfysiikkaa.</li> </ul> </p>",
+   "text": "[2.1]\nRoottorin pyyhkäisypinta-ala kullekin taulukon tuulivoimalalle voidaan laskea roottorin halkaisijan $d$ avulla:\n$A= \\pi \\cdot \\left(\\displaystyle{\\frac{d}{2}}\\right)^2.$\nVoimaloiden tehon riippuvuus pyyhkäisypinta-alasta nähdään sijoittamalla datapisteet A,P -koordinaatistoon.\n[kuva] Pistejoukkoon sovitetun suoran kulmakerroin kertoo tehon muutoksen pyyhkäisypinta-alan kasvaessa:\n$k = \\displaystyle{\\frac{\\Delta P}{\\Delta A}} = 0{,}3633 \\ \\frac{\\rm kW}{\\rm m^2}.$\nTästä saadaan tehon kasvuksi\n$\\Delta P = k \\cdot \\Delta A = 0{,}3633 \\ \\displaystyle{\\frac{\\rm kW}{\\rm m^2}} \\cdot 25 \\rm \\ m^2 = 9{,}083 \\ \\rm kW \\approx 9{,}1 \\rm \\ kW.$\nTyypillisen tuulivoimalan teho kasvaa noin 9,1 kW, kun pyyhkäisypinta-ala kasvaa 25 m2.\nPisteitys:\n- On esitetty suureyhtälö, jolla halkaisijan avulla määritetään pyyhkäisypinta-ala (2 p.)\n- On esitetty kuvaaja, jossa tehon arvot pinta-alan funktiona näkyvät erillisinä mittauspisteinä ja mittauspisteisiin on sovitettu suora (6 p.). Puuttuvasta sovitesuorasta, murtoviivasta tai muusta kuin suorasta sovitteena vähennetään 2 pistettä. Jos kaikki datapisteet eivät ole näkyvissä vähennetään 2 pistettä. Jos asteikoissa on virheitä, suureen tunnus puuttuu tai yksikkö puuttuu, vähennetään kustakin virheestä 1 piste.\n- On annettu tulos 9,1 kW kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\n- Vastauksessa on mainittu, että tulos on saatu sovitesuoran kulmakerrointa käyttäen ja näytetty siihen liittyvä lasku (2 p.)\n\nTyypillinen virhe:\n- Piirretty teho halkaisijan funktiona, jolloin kuvaajasta tulee paraabeli. Mikäli tehon muutoksen linearisointi jää tämän jälkeen tekemättä on ratkaisu epätarkoituksenmukainen (0 p.)\n\n[2.2]\nTuulivoimalan suunnittelussa tai rakentamisessa tarvittavia fysikaalisten tieteiden osa-alueita ovat esimerkiksi\n\n- aalto(liike)oppi\n- aerodynamiikka\n- akustiikka\n- energiatekniikka\n- geofysiikka/geologia\n- lujuusoppi\n- lämpöoppi/termodynamiikka/termofysiikka\n- materiaalitiede/-tekniikka\n- mekaniikka\n- meteorologia\n- sähkötekniikka/sähköoppi/sähkömagnetismi\n- virtausmekaniikka\n- ympäristötekniikka.\nPisteitys:\n- Kolme ensimmäistä erilaista osa-aluetta arvioidaan, jokainen oikea (1 p.).\nTyypillinen virhe:\n- On tarjottu osa-alueena magnetismia tai ydinfysiikkaa."
+  },
+  "3": {
+   "html": "<p class=\"hvp-sub\"><b>3.1</b></p>\n<p> Ilman voidaan ajatella käyttäytyvän ideaalikasun tavoin annetuissa olosuhteissa, joten käytetään ideaalikaasun tilanyhtälöä <m>pV = nRT</m>, jossa <m>R</m> on kaasuvakio ja <m>n</m> kaasun ainemäärä. Riittää tarkastella alkutilannetta ja lopputilannetta. Kaasun (ilman) alkulämpötila on <m>T_1 = 5 \\,^{\\circ}\\mathrm{C}</m> = 278,15 K ja loppulämpötila <m>T_2 = 24\\,^{\\circ}\\mathrm{C}</m> = 297,15 K, ja tilavuus alussa on <m>V_1 = 1{,}1\\cdot 10^{-3}\\, {\\rm m}^3</m> ja tilavuus lopussa <m>V_2 = 0{,}38\\cdot 10^{-3}\\, {\\rm m}^3</m>. Kaasun paine alussa on <m>p_1 = 101</m> kPa. Merkitään painetta lopussa <m>p_2</m>:lla. </p> <p> Koska kaasun ainemäärä ei muutu, voidaan ideaalikaasun tilanyhtälön perusteella kirjoittaa </p> <p> <m>p_1 \\displaystyle{\\frac{V_1 }{T_1}} = p_2 \\displaystyle{\\frac{V_2 }{T_2}}.</m> </p> Kaasun paine lopussa on <p> <m>p_2 = p_1 \\displaystyle{\\frac{ V_1 T_2}{ V_2 T_1}} \\approx 310\\, {\\rm kPa}.</m> </p> <p> Pisteitys: <ul> <li>On mainittu sekä ilman käyttäytyvän ideaalikaasun tavoin (2 p.) että ainemäärän säilyminen prosessien aikana (2 p.). On annettu paineen suureyhtälö (2 p.) ja oikea tulos 310 kPa kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).</li> </ul> Tyypillinen virhe: <ul> <li>Oletettu, että kaasu ei lämpene puristuksen aikana.</li> </ul> </p>\n<p class=\"hvp-sub\"><b>3.2</b></p>\n<p> Termodynamiikan ensimmäisen pääsäännön mukaan kaasun sisäenergia <m>U</m> muuttuu, kun energiaa siirtyy lämpönä (<m>Q</m>) kaasun ja ympäristön välillä tai kun kaasu tekee työtä (<m>W</m>) ympäristöön tai ympäristö kaasuun. Suureyhtälönä ilmaistuna pätee <m>\\Delta U = Q + W</m>. </p> <p> Kun mäntää työnnetään sisään, voima tekee työtä, jolloin kaasun sisäenergia kasvaa ja kaasun lämpötila nousee. Ideaalikaasun tilanyhtälön avulla saadaan kaasun lämpötilaksi heti puristuksen jälkeen 150 ˚C. Lämpötilan tasoittuminen 24 ˚C:seen tarkoittaa lämpötilan laskua. Tällöin kaasusta siirtyy energiaa lämpönä ympäristöön ja kaasun sisäenergia pienenee. Kaasun sisäenergia lopussa on hiukan suurempi kuin alussa. </p> <p> Pisteitys: <ul> <li>On esitetty termodynamiikan ensimmäinen pääsääntö sanallisesti tai kaavan avulla (2 p.).</li> <li>On mainittu, että puristuksen aikana kaasuun tehdään työtä ja kaasun sisäenergia kasvaa (2 p.).</li> <li>On mainittu, että lämpötilan muuttuessa lämpöä siirtyy kaasusta ympäristöön ja kaasun sisäenergia pienenee (3 p.).</li> <li>Jos lämpöä siirtyy tai työtä tehdään väärässä prosessissa, tai selityksessä on käytetty lämmön, työn tai sisäenergian käsitteitä väärin, kyseisen prosessin kuvauksesta ei saa pisteitä.</li> </ul> Tyypillisiä virheitä: <ul> <li>Oletettu, että kaasu lämpenee, kun sen lämpötila muuttuu kohti laboratorion lämpötilaa.</li> <li>Selitetty prosesseja käyttämättä kysymyksessä vaadittuja käsitteitä.</li> <li>Käytetty lämpöä tai työtä tilamuuttujana tai lämpöä lämpötilan synonyyminä.</li> </ul> </p>",
+   "text": "[3.1]\nIlman voidaan ajatella käyttäytyvän ideaalikasun tavoin annetuissa olosuhteissa, joten käytetään ideaalikaasun tilanyhtälöä $pV = nRT$ , jossa $R$ on kaasuvakio ja $n$ kaasun ainemäärä. Riittää tarkastella alkutilannetta ja lopputilannetta. Kaasun (ilman) alkulämpötila on $T_1 = 5 \\,^{\\circ}\\mathrm{C}$ = 278,15 K ja loppulämpötila $T_2 = 24\\,^{\\circ}\\mathrm{C}$ = 297,15 K, ja tilavuus alussa on $V_1 = 1{,}1\\cdot 10^{-3}\\, {\\rm m}^3$ ja tilavuus lopussa $V_2 = 0{,}38\\cdot 10^{-3}\\, {\\rm m}^3$ . Kaasun paine alussa on $p_1 = 101$ kPa. Merkitään painetta lopussa $p_2$ :lla.\nKoska kaasun ainemäärä ei muutu, voidaan ideaalikaasun tilanyhtälön perusteella kirjoittaa\n$p_1 \\displaystyle{\\frac{V_1 }{T_1}} = p_2 \\displaystyle{\\frac{V_2 }{T_2}}.$\nKaasun paine lopussa on $p_2 = p_1 \\displaystyle{\\frac{ V_1 T_2}{ V_2 T_1}} \\approx 310\\, {\\rm kPa}.$\nPisteitys:\n- On mainittu sekä ilman käyttäytyvän ideaalikaasun tavoin (2 p.) että ainemäärän säilyminen prosessien aikana (2 p.). On annettu paineen suureyhtälö (2 p.) ja oikea tulos 310 kPa kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\nTyypillinen virhe:\n- Oletettu, että kaasu ei lämpene puristuksen aikana.\n\n[3.2]\nTermodynamiikan ensimmäisen pääsäännön mukaan kaasun sisäenergia $U$ muuttuu, kun energiaa siirtyy lämpönä ( $Q$ ) kaasun ja ympäristön välillä tai kun kaasu tekee työtä ( $W$ ) ympäristöön tai ympäristö kaasuun. Suureyhtälönä ilmaistuna pätee $\\Delta U = Q + W$ .\nKun mäntää työnnetään sisään, voima tekee työtä, jolloin kaasun sisäenergia kasvaa ja kaasun lämpötila nousee. Ideaalikaasun tilanyhtälön avulla saadaan kaasun lämpötilaksi heti puristuksen jälkeen 150 ˚C. Lämpötilan tasoittuminen 24 ˚C:seen tarkoittaa lämpötilan laskua. Tällöin kaasusta siirtyy energiaa lämpönä ympäristöön ja kaasun sisäenergia pienenee. Kaasun sisäenergia lopussa on hiukan suurempi kuin alussa.\nPisteitys:\n- On esitetty termodynamiikan ensimmäinen pääsääntö sanallisesti tai kaavan avulla (2 p.).\n- On mainittu, että puristuksen aikana kaasuun tehdään työtä ja kaasun sisäenergia kasvaa (2 p.).\n- On mainittu, että lämpötilan muuttuessa lämpöä siirtyy kaasusta ympäristöön ja kaasun sisäenergia pienenee (3 p.).\n- Jos lämpöä siirtyy tai työtä tehdään väärässä prosessissa, tai selityksessä on käytetty lämmön, työn tai sisäenergian käsitteitä väärin, kyseisen prosessin kuvauksesta ei saa pisteitä.\nTyypillisiä virheitä:\n- Oletettu, että kaasu lämpenee, kun sen lämpötila muuttuu kohti laboratorion lämpötilaa.\n- Selitetty prosesseja käyttämättä kysymyksessä vaadittuja käsitteitä.\n- Käytetty lämpöä tai työtä tilamuuttujana tai lämpöä lämpötilan synonyyminä."
+  },
+  "4": {
+   "html": "<p class=\"hvp-sub\"><b>4.1</b></p>\n<p> Simulaation perusteella ledi syttyy, kun valaistusvoimakkuus on 24,3 lx tai vähemmän. </p> <p> Pisteitys: <ul> <li>On annettu oikea vastaus kahdesta viiteen merkitsevän numeron tarkkuudella (3 p.).</li> </ul> Tyypillinen virhe: <ul> <li>Yksikkö puuttuu.</li> </ul> </p>\n<p class=\"hvp-sub\"><b>4.2</b></p>\n<p> Ledin jännite etuvastuksen yli on <m>U_1 = 2,9</m> V. Koska pariston lähdejännite on <m>E = 5,0</m> V, ledin kynnysjännite on <m>U_2 = E-U_1 = 2,1</m> V. </p> <p> Pisteitys: <ul> <li> On annettu oikea vastaus yhdestä neljään merkitsevän numeron tarkkuudella (3 p.). </li> </ul> Tyypillinen virhe: <ul> <li> Annettu kynnysjännitteenä etuvastuksen yli mitattu jännite. </li> </ul> </p>\n<p class=\"hvp-sub\"><b>4.3</b></p>\nVastuksen <m>\\mathrm{R_1}</m> resistanssi on <m>R_1 = U_1/I_1</m>, jossa <m>U_1</m> ja <m>I_1</m> ovat mitatut jännite ja sähkövirta. Kun valaistusvoimakkuus on 540 lx, vastuksen <m>\\mathrm{R_1}</m> resistanssi on <p> <m>R_1 = \\displaystyle{\\frac{4{,}591\\, \\mbox{V}}{0{,}675 \\,\\mbox{mA}}}=6{,}8\\, \\mbox{ k}\\Omega.</m> </p> <p> Tällöin kynnysjännite on <m>U_2 = E-U_1 = 0{,}409\\, \\mbox{V}</m>. Vastuksissa on sama sähkövirta, joten valovastuksen resistanssi on </p> <p> <m>R_{\\rm LDR} = \\displaystyle{\\frac{0{,}409\\,\\mbox{V}}{0{,}675\\, \\mbox{mA}}} = 610\\, \\Omega.</m> </p> <p> Pisteitys: <ul> <li>On annettu oikeat vastaukset kahdesta neljään merkitsevän numeron tarkkuudella vastukselle <m>R_1</m> (2 p.) ja vastukselle <m>R_{\\rm LDR}</m> (2 p.).</li> </ul> </p>\n<p class=\"hvp-sub\"><b>4.4</b></p>\n<p> Edellä laskettiin, että valaistusvoimakkuuden ollessa 540 lx, on <m>R_{\\rm LDR} = 610\\, \\Omega</m>. Tarkastellaan tilannetta valovoimakkuuden ollessa 900 lx. Tällöin on </p> <p> <m>R_{\\rm LDR}(900\\mbox{ lx}) = \\displaystyle{\\frac{(5{,}0-4{,}703)\\, \\mbox{V}}{0{,}692\\, \\mbox{mA}}} = 430\\, \\Omega,</m> </p> <p> eli resistanssi pienenee valaistusvoimakkuuden kasvaessa. Simulaatiota kokeilemalla havaitaan, että kun ledi ei pala, suurempi valovoimakkuus johtaa aina suurempaan mitattuun jännitteeseen. Täten valovastuksen resistanssin on pienennyttävä valovoimakkuuden lisääntyessä. </p> <p> Pisteitys: <ul> <li>On annettu oikea vastaus oikein perusteltuna (5 p.). Perustelun toi tehdä esimerkiksi määrittämällä valovastuksen resistanssin eri valaistusvoimakkuuksien arvoilla tai hyödyntämällä Kirchhoffin II lakia.</li> </ul> Tyypillinen virhe: <ul> <li>Lasketaan jotain, jossa saadaan vastuksen <m>R_1</m> arvoon muutos.</li> </ul> </p>",
+   "text": "[4.1]\nSimulaation perusteella ledi syttyy, kun valaistusvoimakkuus on 24,3 lx tai vähemmän.\nPisteitys:\n- On annettu oikea vastaus kahdesta viiteen merkitsevän numeron tarkkuudella (3 p.).\nTyypillinen virhe:\n- Yksikkö puuttuu.\n\n[4.2]\nLedin jännite etuvastuksen yli on $U_1 = 2,9$ V. Koska pariston lähdejännite on $E = 5,0$ V, ledin kynnysjännite on $U_2 = E-U_1 = 2,1$ V.\nPisteitys:\n- On annettu oikea vastaus yhdestä neljään merkitsevän numeron tarkkuudella (3 p.).\nTyypillinen virhe:\n- Annettu kynnysjännitteenä etuvastuksen yli mitattu jännite.\n\n[4.3]\nVastuksen $\\mathrm{R_1}$ resistanssi on $R_1 = U_1/I_1$ , jossa $U_1$ ja $I_1$ ovat mitatut jännite ja sähkövirta. Kun valaistusvoimakkuus on 540 lx, vastuksen $\\mathrm{R_1}$ resistanssi on $R_1 = \\displaystyle{\\frac{4{,}591\\, \\mbox{V}}{0{,}675 \\,\\mbox{mA}}}=6{,}8\\, \\mbox{ k}\\Omega.$\nTällöin kynnysjännite on $U_2 = E-U_1 = 0{,}409\\, \\mbox{V}$ . Vastuksissa on sama sähkövirta, joten valovastuksen resistanssi on\n$R_{\\rm LDR} = \\displaystyle{\\frac{0{,}409\\,\\mbox{V}}{0{,}675\\, \\mbox{mA}}} = 610\\, \\Omega.$\nPisteitys:\n- On annettu oikeat vastaukset kahdesta neljään merkitsevän numeron tarkkuudella vastukselle $R_1$ (2 p.) ja vastukselle $R_{\\rm LDR}$ (2 p.).\n\n[4.4]\nEdellä laskettiin, että valaistusvoimakkuuden ollessa 540 lx, on $R_{\\rm LDR} = 610\\, \\Omega$ . Tarkastellaan tilannetta valovoimakkuuden ollessa 900 lx. Tällöin on\n$R_{\\rm LDR}(900\\mbox{ lx}) = \\displaystyle{\\frac{(5{,}0-4{,}703)\\, \\mbox{V}}{0{,}692\\, \\mbox{mA}}} = 430\\, \\Omega,$\neli resistanssi pienenee valaistusvoimakkuuden kasvaessa. Simulaatiota kokeilemalla havaitaan, että kun ledi ei pala, suurempi valovoimakkuus johtaa aina suurempaan mitattuun jännitteeseen. Täten valovastuksen resistanssin on pienennyttävä valovoimakkuuden lisääntyessä.\nPisteitys:\n- On annettu oikea vastaus oikein perusteltuna (5 p.). Perustelun toi tehdä esimerkiksi määrittämällä valovastuksen resistanssin eri valaistusvoimakkuuksien arvoilla tai hyödyntämällä Kirchhoffin II lakia.\nTyypillinen virhe:\n- Lasketaan jotain, jossa saadaan vastuksen $R_1$ arvoon muutos."
+  },
+  "5": {
+   "html": "<p class=\"hvp-sub\"><b>5.1</b></p>\n<p> Piirretään kännykän voimakuvio hissin ollessa paikallaan. Tällöin kännykän kiihtyvyys on nolla, joten dynamiikan peruslaista <m>\\Sigma{\\vec F} =m{\\vec a}</m> seuraa skalaariyhtälö (valitaan suunta ylöspäin positiiviseksi suunnaksi) </p> <p> <m>T_1-mg=0,</m> </p> <p> jossa <m>T_1</m> on jousivaa'an kännykkään kohdistama voima ja <m>m</m> kännykän massa. Tästä saadaan kännykän massaksi </p> <p> <m>m=\\displaystyle{\\frac{T_1}{g}} = \\displaystyle{\\frac{1{,}93\\; {\\rm N}}{9{,}81\\; {\\rm m/s^2}}}=0{,}196738\\; {\\rm kg}</m>. </p> <p> Kun hissi on lähtenyt liikkeelle, sillä ja kännykällä on kiihtyvyys <m>\\vec a</m>. Dynamiikan peruslaki on skalaarimuodossa </p> <p> <m>T_2-mg=T_2-T_1 =ma,</m> </p> <p> jossa <m>T_2</m> on jousivaa'an kännykkään kiihtyvän liikkeen aikana kohdistama jousivoima. Kiihtyvyydeksi saadaan </p> <p> <m>a=\\displaystyle{\\frac{T_2-T_1}{m}}=\\frac{2{,}23\\; {\\rm N}-1{,}93\\; {\\rm N}}{0{,}196738\\; {\\rm kg}}\\approx 1{,}52\\; \\frac{\\rm m}{\\rm s^2}</m>. </p> <p> Koska <m>a</m> on positiivinen, suuntautuu hissin kiihtyvyys ylöspäin. Hissi lähtee paikaltaan ja liikkuu ylöspäin. </p> <p> Pisteitys: <ul> <li>On piirretty joko paikallaan olevan tai kiihtyvässä liikkeessä olevan kännykän voimakuvio, jossa on oikeat voimat nimettyinä (2 p.). Voimakuviosta ei saa pisteitä, jos yksikin voima puuttuu tai siinä on ylimääräisiä voimia. Jos voimakuviossa voimanuolien pituudet ovat selvästi väärin tai voimanuolien paikat eivät vastaa voimien vaikutuspisteitä vähennetään 1 piste.</li> <li>On annettu kiihtyvässä liikkeessä olevalle kännykälle dynamiikan peruslain mukainen suureyhtälö (2 p.).</li> <li>On annettu oikea vastaus kahdesta neljään merkitsevän numeron tarkkuudella (2 p.).</li> <li>On kerrottu hissin liikkuvan ylöspäin (2 p.).</li> </ul> Tyypillinen virhe: <ul> <li>Jätetty vastaamatta kysymykseen hissin liikesuunnasta.</li> </ul> </p>\n<p class=\"hvp-sub\"><b>5.2</b></p>\n<p> Newtonin II lain perusteella kännykälle voidaan kirjoittaa jousivoimaa käyttäen tasapainossa </p> <M>kx_{\\rm 1} – mg = 0</M> <p> ja kiihtyvässä liikeessä </p> <M>kx_{\\rm 2} – mg = ma</M> <p> missä <m>x_{\\rm 1}</m> on jousen venymä hissin ollessa paikallaan ja <m>x_2 = x_1+\\Delta x</m> venymä hissin ollessa kiihtyvässä liikkeessä. Lisävenymä on <m>\\Delta x = 4{,}5\\;{\\rm cm}</m>. Yhtälöryhmästä saadaan </p> <M>k \\Delta x = ma</M> <p> Sijoittamalla edellissä osiossa määritetty lauseke </p> <M>ma = T_{\\rm 2} – T_{\\rm 1}</M> <p> saadaan jousivakioksi </p> <M>k = \\frac{T_2-T_1}{x}=\\frac{2{,}23\\; {\\rm N}-1{,}93\\; {\\rm N}}{0{,}045\\; {\\rm m}}\\approx 6{,}7\\; \\frac{\\rm N}{\\rm m}.</M> <p> Vaihtoehtoinen tapa: <br> Muodostetaan yhtälöryhmä Hooke:n lain avulla </p> <M>T_{\\rm 1} = kx_{\\rm 1}</M> <M>T_{\\rm 2} = kx_{\\rm 2} = k(x_{\\rm 1} + \\Delta x).</M> <p> Ratkaisemalla saadaan sama suureyhtälö jousivakiolle kuin edellä. </p> <p> Pisteitys: <ul> <li>Ratkaisu on perusteltu käyttämällä dynamiikan peruslakiin tai Hooken lakiin perustuvaa yhtälöryhmää tai yhtälöryhmää vastaavaa sanallista selitystä (3 p.).</li> <li>On annettu laskun perusteella määritetty oikean vastauksen antava suureyhtälö jousivakiolle (2 p.).</li> <li>On annettu oikea vastaus kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).</li> </ul> Tyypillisiä virheitä: <ul> <li>Käytetty Hooken laissa perustelematta voiman paikalla jousivaa’an lukemien erotusta.</li> <li>Määritetty jousivakiolle negatiivinen arvo.</li> </ul> </p>",
+   "text": "[5.1]\nPiirretään kännykän voimakuvio hissin ollessa paikallaan. Tällöin kännykän kiihtyvyys on nolla, joten dynamiikan peruslaista $\\Sigma{\\vec F} =m{\\vec a}$ seuraa skalaariyhtälö (valitaan suunta ylöspäin positiiviseksi suunnaksi)\n$T_1-mg=0,$\njossa $T_1$ on jousivaa'an kännykkään kohdistama voima ja $m$ kännykän massa. Tästä saadaan kännykän massaksi\n$m=\\displaystyle{\\frac{T_1}{g}} = \\displaystyle{\\frac{1{,}93\\; {\\rm N}}{9{,}81\\; {\\rm m/s^2}}}=0{,}196738\\; {\\rm kg}$ .\nKun hissi on lähtenyt liikkeelle, sillä ja kännykällä on kiihtyvyys $\\vec a$ . Dynamiikan peruslaki on skalaarimuodossa\n$T_2-mg=T_2-T_1 =ma,$\njossa $T_2$ on jousivaa'an kännykkään kiihtyvän liikkeen aikana kohdistama jousivoima. Kiihtyvyydeksi saadaan\n$a=\\displaystyle{\\frac{T_2-T_1}{m}}=\\frac{2{,}23\\; {\\rm N}-1{,}93\\; {\\rm N}}{0{,}196738\\; {\\rm kg}}\\approx 1{,}52\\; \\frac{\\rm m}{\\rm s^2}$ .\nKoska $a$ on positiivinen, suuntautuu hissin kiihtyvyys ylöspäin. Hissi lähtee paikaltaan ja liikkuu ylöspäin.\nPisteitys:\n- On piirretty joko paikallaan olevan tai kiihtyvässä liikkeessä olevan kännykän voimakuvio, jossa on oikeat voimat nimettyinä (2 p.). Voimakuviosta ei saa pisteitä, jos yksikin voima puuttuu tai siinä on ylimääräisiä voimia. Jos voimakuviossa voimanuolien pituudet ovat selvästi väärin tai voimanuolien paikat eivät vastaa voimien vaikutuspisteitä vähennetään 1 piste.\n- On annettu kiihtyvässä liikkeessä olevalle kännykälle dynamiikan peruslain mukainen suureyhtälö (2 p.).\n- On annettu oikea vastaus kahdesta neljään merkitsevän numeron tarkkuudella (2 p.).\n- On kerrottu hissin liikkuvan ylöspäin (2 p.).\nTyypillinen virhe:\n- Jätetty vastaamatta kysymykseen hissin liikesuunnasta.\n\n[5.2]\nNewtonin II lain perusteella kännykälle voidaan kirjoittaa jousivoimaa käyttäen tasapainossa\n\n$$kx_{\\rm 1} – mg = 0$$\nja kiihtyvässä liikeessä\n\n$$kx_{\\rm 2} – mg = ma$$\nmissä $x_{\\rm 1}$ on jousen venymä hissin ollessa paikallaan ja $x_2 = x_1+\\Delta x$ venymä hissin ollessa kiihtyvässä liikkeessä. Lisävenymä on $\\Delta x = 4{,}5\\;{\\rm cm}$ . Yhtälöryhmästä saadaan\n\n$$k \\Delta x = ma$$\nSijoittamalla edellissä osiossa määritetty lauseke\n\n$$ma = T_{\\rm 2} – T_{\\rm 1}$$\nsaadaan jousivakioksi\n\n$$k = \\frac{T_2-T_1}{x}=\\frac{2{,}23\\; {\\rm N}-1{,}93\\; {\\rm N}}{0{,}045\\; {\\rm m}}\\approx 6{,}7\\; \\frac{\\rm N}{\\rm m}.$$\nVaihtoehtoinen tapa:\nMuodostetaan yhtälöryhmä Hooke:n lain avulla\n\n$$T_{\\rm 1} = kx_{\\rm 1}$$\n\n$$T_{\\rm 2} = kx_{\\rm 2} = k(x_{\\rm 1} + \\Delta x).$$\nRatkaisemalla saadaan sama suureyhtälö jousivakiolle kuin edellä.\nPisteitys:\n- Ratkaisu on perusteltu käyttämällä dynamiikan peruslakiin tai Hooken lakiin perustuvaa yhtälöryhmää tai yhtälöryhmää vastaavaa sanallista selitystä (3 p.).\n- On annettu laskun perusteella määritetty oikean vastauksen antava suureyhtälö jousivakiolle (2 p.).\n- On annettu oikea vastaus kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\nTyypillisiä virheitä:\n- Käytetty Hooken laissa perustelematta voiman paikalla jousivaa’an lukemien erotusta.\n- Määritetty jousivakiolle negatiivinen arvo."
+  },
+  "6": {
+   "html": "<p class=\"hvp-sub\"><b>6.1</b></p>\n<p>Hyväksytyt vastaukset: 7 <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>6.2</b></p>\n<p>Hyväksytyt vastaukset: 0,2 <span class=\"pts\">(2 p.)</span></p>\n<p> Hyväksytään oikeana myös 0.2 Hz </p>\n<p class=\"hvp-sub\"><b>6.3</b></p>\n<p>Hyväksytyt vastaukset: 8 <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>6.4</b></p>\n<p>Oikea vaihtoehto: <b>130 m</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>6.5</b></p>\n<p>Oikea vaihtoehto: <b>20 m</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>6.6</b></p>\n<p>Oikea vaihtoehto: <b>Matka, jolla tuuli on voinut vapaasti kasvattaa aallokkoa havaintopaikalle asti</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>6.7</b></p>\n<p>Oikea vaihtoehto: <b>Taajuus</b> <span class=\"pts\">(3 p.)</span></p>\n<p> Pisteitys: <ul> <li>Oikea lukuarvo vastauksena osioissa 6.1 — 6.3 (2 p.). Jos vastauksessa annettu myös yksikkö tai jos vastaus annettu useammalla kuin yhdellä merkitsevällä numerolla, vähennetty 1 piste.</li> </ul> </p>",
+   "text": "[6.1]\nHyväksytyt vastaukset: 7 (2 p.)\n\n[6.2]\nHyväksytyt vastaukset: 0,2 (2 p.)\nHyväksytään oikeana myös 0.2 Hz\n\n[6.3]\nHyväksytyt vastaukset: 8 (2 p.)\n\n[6.4]\nOikea vaihtoehto: 130 m (2 p.)\n\n[6.5]\nOikea vaihtoehto: 20 m (2 p.)\n\n[6.6]\nOikea vaihtoehto: Matka, jolla tuuli on voinut vapaasti kasvattaa aallokkoa havaintopaikalle asti (2 p.)\n\n[6.7]\nOikea vaihtoehto: Taajuus (3 p.)\nPisteitys:\n- Oikea lukuarvo vastauksena osioissa 6.1 — 6.3 (2 p.). Jos vastauksessa annettu myös yksikkö tai jos vastaus annettu useammalla kuin yhdellä merkitsevällä numerolla, vähennetty 1 piste.",
+   "choices": [
+    {
+     "n": "6.4",
+     "options": [
+      {
+       "text": "10 m",
+       "score": 0
+      },
+      {
+       "text": "20 m",
+       "score": 0
+      },
+      {
+       "text": "40 m",
+       "score": 0
+      },
+      {
+       "text": "80 m",
+       "score": 0
+      },
+      {
+       "text": "130 m",
+       "score": 2
+      },
+      {
+       "text": "260 m",
+       "score": 0
+      },
+      {
+       "text": "520 m",
+       "score": 0
+      },
+      {
+       "text": "En vastaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "6.5",
+     "options": [
+      {
+       "text": "10 m",
+       "score": 0
+      },
+      {
+       "text": "20 m",
+       "score": 2
+      },
+      {
+       "text": "40 m",
+       "score": 0
+      },
+      {
+       "text": "80 m",
+       "score": 0
+      },
+      {
+       "text": "130 m",
+       "score": 0
+      },
+      {
+       "text": "260 m",
+       "score": 0
+      },
+      {
+       "text": "520 m",
+       "score": 0
+      },
+      {
+       "text": "En vastaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "6.6",
+     "options": [
+      {
+       "text": "Merialueen leveys havaintopaikan kohdalla",
+       "score": 0
+      },
+      {
+       "text": "Matka, jolla tuuli on voinut vapaasti kasvattaa aallokkoa havaintopaikalle asti",
+       "score": 2
+      },
+      {
+       "text": "Matka, jonka aallot voivat vapaasti edetä havaintopaikalta rantaan asti",
+       "score": 0
+      },
+      {
+       "text": "Havaintopaikan tuulen nopeuden ja kestoajan tulo",
+       "score": 0
+      },
+      {
+       "text": "En vastaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "6.7",
+     "options": [
+      {
+       "text": "Aallonpituus",
+       "score": 0
+      },
+      {
+       "text": "Amplitudi",
+       "score": 0
+      },
+      {
+       "text": "Etenemisnopeus",
+       "score": 0
+      },
+      {
+       "text": "Etenemissuunta",
+       "score": 0
+      },
+      {
+       "text": "Taajuus",
+       "score": 3
+      },
+      {
+       "text": "En vastaa",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "7": {
+   "html": "<p class=\"hvp-sub\"><b>7.1</b></p>\n<p> Hiukkaseen kohdistuva voima <m>\\vec F</m> on kohtisuorassa sekä hiukkasen nopeutta <m>\\vec v</m> että magneettikenttää <m>\\vec B</m> vastaan. Positiivisesti varattuun hiukkaseen kohdistuu magneettisen voiman suuntasäännön perusteella voima vasemmalle ja negatiivisesti varattuun oikealle. Jotta hiukkanen kulkisi ympyränkaarta pitkin, siihen kohdistuvan voiman suunnan tulee olla kaarevuuskeskipistettä kohti eli vasemmalle. Hiukkasen varaus on siis positiivinen. Oheisesta voimakuviosta ilmenee positiivisesti varattuun hiukkaseen kohdistuvan voiman suunta. </p> <img src=\"hvp-img:T7-hvp-kuva.png\" alt=\"\"> <p> Voiman <m>\\vec F</m> suuruus on <m>F=qvB</m>, koska hiukkasen nopeus on kohtisuorassa magneettikenttää vastaan. Newtonin II lain perusteella voidaan kirjoittaa <m>qvB=ma</m>. Kiihtyvyys tasaisessa ympyräliikkeessä on <m>a=v^2/r</m>. Saadaan yhtälö <m>qvB=mv^2/r</m> ja edelleen <m>qBr=mv</m>. </p> <p> Liike-energian lausekkeesta <m>E=1/2 mv^2</m> saadaan nopeudelle lauseke <m>v=\\sqrt{2E/m}</m>, joten <m>qBr=m\\sqrt{2E/m}</m> eli <m>q^2 B^2 r^2=2mE</m>. Hiukkasen massaksi saadaan </p> <p> <m>m=\\displaystyle{\\frac{q^2 B^2 r^2}{2E}}=\\frac{(1{,}6\\cdot 10^{-19}\\, {\\rm C})^2 (0{,}0038\\, {\\rm T})^2 (0{,}045\\, {\\rm m})^2}{2\\cdot 1{,}6\\cdot 10^{-19}\\cdot 2\\,500\\, {\\rm J}}=9{,}4\\cdot 10^{-31}\\, {\\rm kg}.</m> </p> <p> Tämä on yhtä suuri kuin elektronin massa, joten hiukkanen on positroni. </p> <p> Pisteitys: <ul> <li>On tunnistettu hiukkasen varaus positiiviseksi (2 p.) ja perustelusta käy ilmi voiman suunta (2 p.). Perustelusta annetaan pisteet vain, mikäli varaus oli tunnistettu positiiviseksi.</li> <li>On annettu dynamiikan peruslain, magneettisen voiman ja tasaisen ympyräliikkeen yhdistävä suureyhtälö <m>qvB = \\frac{mv^2}{r}</m> (2 p.), liike-energian suureyhtälö (1 p.) ja kysytyn massan suhteen ratkaistu suureyhtälö (2 p.).</li> <li>On annettu oikea vastaus kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).</li> </ul> </p>\n<p class=\"hvp-sub\"><b>7.2</b></p>\n<p> Hiukkasen radan kaarevuussäde on pienempi kuvan yläosassa kuin kuvan alaosassa. Pienempi kaarevuussäde vastaa pienempää nopeutta. Kulkeminen muovikalvon läpi ei voi kasvattaa hiukkasen liike-energiaa eikä nopeutta, mutta se voi pienentää niitä. Näin kulkusuunnan pitää olla kuvassa esitetyn mukainen. </p> <p> Pisteitys: <ul> <li>On tunnistettu radan kaarevuussäteen muutos (2 p.) ja yhdistetty se energian pienenemiseen kuljettaessa kalvon läpi (2 p.).</li> </ul> Tyypillinen virhe: <ul> <li>Tarkasteltu pelkästään kaartumista magneettikentässä.</li> </ul> </p>",
+   "text": "[7.1]\nHiukkaseen kohdistuva voima $\\vec F$ on kohtisuorassa sekä hiukkasen nopeutta $\\vec v$ että magneettikenttää $\\vec B$ vastaan. Positiivisesti varattuun hiukkaseen kohdistuu magneettisen voiman suuntasäännön perusteella voima vasemmalle ja negatiivisesti varattuun oikealle. Jotta hiukkanen kulkisi ympyränkaarta pitkin, siihen kohdistuvan voiman suunnan tulee olla kaarevuuskeskipistettä kohti eli vasemmalle. Hiukkasen varaus on siis positiivinen. Oheisesta voimakuviosta ilmenee positiivisesti varattuun hiukkaseen kohdistuvan voiman suunta.\n[kuva] Voiman $\\vec F$ suuruus on $F=qvB$ , koska hiukkasen nopeus on kohtisuorassa magneettikenttää vastaan. Newtonin II lain perusteella voidaan kirjoittaa $qvB=ma$ . Kiihtyvyys tasaisessa ympyräliikkeessä on $a=v^2/r$ . Saadaan yhtälö $qvB=mv^2/r$ ja edelleen $qBr=mv$ .\nLiike-energian lausekkeesta $E=1/2 mv^2$ saadaan nopeudelle lauseke $v=\\sqrt{2E/m}$ , joten $qBr=m\\sqrt{2E/m}$ eli $q^2 B^2 r^2=2mE$ . Hiukkasen massaksi saadaan\n$m=\\displaystyle{\\frac{q^2 B^2 r^2}{2E}}=\\frac{(1{,}6\\cdot 10^{-19}\\, {\\rm C})^2 (0{,}0038\\, {\\rm T})^2 (0{,}045\\, {\\rm m})^2}{2\\cdot 1{,}6\\cdot 10^{-19}\\cdot 2\\,500\\, {\\rm J}}=9{,}4\\cdot 10^{-31}\\, {\\rm kg}.$\nTämä on yhtä suuri kuin elektronin massa, joten hiukkanen on positroni.\nPisteitys:\n- On tunnistettu hiukkasen varaus positiiviseksi (2 p.) ja perustelusta käy ilmi voiman suunta (2 p.). Perustelusta annetaan pisteet vain, mikäli varaus oli tunnistettu positiiviseksi.\n- On annettu dynamiikan peruslain, magneettisen voiman ja tasaisen ympyräliikkeen yhdistävä suureyhtälö $qvB = \\frac{mv^2}{r}$ (2 p.), liike-energian suureyhtälö (1 p.) ja kysytyn massan suhteen ratkaistu suureyhtälö (2 p.).\n- On annettu oikea vastaus kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\n\n[7.2]\nHiukkasen radan kaarevuussäde on pienempi kuvan yläosassa kuin kuvan alaosassa. Pienempi kaarevuussäde vastaa pienempää nopeutta. Kulkeminen muovikalvon läpi ei voi kasvattaa hiukkasen liike-energiaa eikä nopeutta, mutta se voi pienentää niitä. Näin kulkusuunnan pitää olla kuvassa esitetyn mukainen.\nPisteitys:\n- On tunnistettu radan kaarevuussäteen muutos (2 p.) ja yhdistetty se energian pienenemiseen kuljettaessa kalvon läpi (2 p.).\nTyypillinen virhe:\n- Tarkasteltu pelkästään kaartumista magneettikentässä."
+  },
+  "8": {
+   "html": "<p class=\"hvp-sub\"><b>8.1</b></p>\n<p> Reaktioyhtälö: </p> <p> <m>^{10}\\text{B} + \\text{n}\\rightarrow {^{11}\\text{B}}^{*} \\rightarrow { ^7\\text{Li}} + { ^4\\text{He}} + \\gamma</m> </p> <p> Pisteitys: <ul> <li>On annettu oikein reaktioyhtälön vasen puoli (1 p.), välivaihe (2 p.) ja oikea puoli (2 p.).</li> </ul> </p>\n<p class=\"hvp-sub\"><b>8.2</b></p>\n<p> Alfahiukkanen saa suurimman osan vapautuvasta kineettisestä energiasta (2,31 MeV), mutta myös <m>^7</m>Li-ydin saa kineettistä energiaa. Molempien kantama on hyvin lyhyt, ja niiden energia absorboituu syöpäsolukkoon. Vapautuvat gammahiukkaset vuorovaikuttavat heikommin kudoksen kanssa, joten niitä pääsee etenemään myös syöpäkasvainta ympäröivään terveeseen solukkoon sitä vaurioittaen. </p> <p> Pisteitys: <ul> <li>On tunnistettu alfasäteilyn lyhyt kantama ja suuri merkitys syöpäsolujen tuhoamisessa (2 p.).</li> <li>On tunnistettu tytärydinten lyhyt kantama ja suuri merkitys syöpäsolujen tuhoamisessa (2 p.).</li> <li>On tunnistettu gammasäteilyn pitkä kantama ja vaikutus terveeseen kudokseen (2 p.).</li> </ul> Tyypillisiä virheitä: <ul> <li>Väitetty gammasäteilyn olevan tärkein tai tytärydinten olevan merkityksettömiä syöpäsolujen paikallisessa tuhoamisessa.</li> </ul> </p>\n<p class=\"hvp-sub\"><b>8.3</b></p>\n<p> Ydinreaktorissa neutroneiden tuotto perustuu siihen, että ydinpolttoaineessa on raskaita, helposti fissioituvia isotooppeja, kuten <m>^{235}</m>U tai <m>^{239}</m>Pu. Absorboidessaan neutronin ne halkeavat kahdeksi tai useammaksi tytärytimeksi. Samalla vapautuu lisää neutroneita, jotka voivat ylläpitää ketjureaktiota. Boori-neutronikaappaushoidossa käytetään näitä fissiossa vapautuneita neutroneita. Reaktioiden määrää voidaan säädellä moderaattorilla, kuten vedellä, joka hidastaa neutroneita, sekä säätösauvoilla, jotka voivat absorboida niitä. </p> <p> Uudessa tekniikassa käytetään hiukkaskiihdytintä ja litiumista eli kevyestä alkuaineesta tehtyä kohtiota. Hiukkaskiihdytin kiihdyttää protoneja kohtioon. Näin syntyneet isotoopit tuottavat hajotessaan vapaita neutroneita. Reaktioiden tapahtumiseen vaaditaan energiaa, joka tulee hiukkaskiihdyttimestä. Reaktiot loppuvat, kun hiukkassuihku pysäytetään. </p> <p> Pisteitys: <ul> <li>On selitetty ydinreaktorissa tapahtuva neutronien tuottaminen raskaan ytimen fissioreaktiona, jossa syntyy ketjureaktiota ylläpitäviä neutroneita (2 p.). On selitetty uudesta tekniikasta protonien kiihdyttäminen, reaktio kohtiossa ja neutronin syntyminen (2 p.). Vaihtoehtona jälkimmäiselle on mainittu vähintään kaksi järkevää eroa laitteiden käytettävyyksille.</li> </ul> </p>",
+   "text": "[8.1]\nReaktioyhtälö:\n$^{10}\\text{B} + \\text{n}\\rightarrow {^{11}\\text{B}}^{*} \\rightarrow { ^7\\text{Li}} + { ^4\\text{He}} + \\gamma$\nPisteitys:\n- On annettu oikein reaktioyhtälön vasen puoli (1 p.), välivaihe (2 p.) ja oikea puoli (2 p.).\n\n[8.2]\nAlfahiukkanen saa suurimman osan vapautuvasta kineettisestä energiasta (2,31 MeV), mutta myös $^7$ Li-ydin saa kineettistä energiaa. Molempien kantama on hyvin lyhyt, ja niiden energia absorboituu syöpäsolukkoon. Vapautuvat gammahiukkaset vuorovaikuttavat heikommin kudoksen kanssa, joten niitä pääsee etenemään myös syöpäkasvainta ympäröivään terveeseen solukkoon sitä vaurioittaen.\nPisteitys:\n- On tunnistettu alfasäteilyn lyhyt kantama ja suuri merkitys syöpäsolujen tuhoamisessa (2 p.).\n- On tunnistettu tytärydinten lyhyt kantama ja suuri merkitys syöpäsolujen tuhoamisessa (2 p.).\n- On tunnistettu gammasäteilyn pitkä kantama ja vaikutus terveeseen kudokseen (2 p.).\nTyypillisiä virheitä:\n- Väitetty gammasäteilyn olevan tärkein tai tytärydinten olevan merkityksettömiä syöpäsolujen paikallisessa tuhoamisessa.\n\n[8.3]\nYdinreaktorissa neutroneiden tuotto perustuu siihen, että ydinpolttoaineessa on raskaita, helposti fissioituvia isotooppeja, kuten $^{235}$ U tai $^{239}$ Pu. Absorboidessaan neutronin ne halkeavat kahdeksi tai useammaksi tytärytimeksi. Samalla vapautuu lisää neutroneita, jotka voivat ylläpitää ketjureaktiota. Boori-neutronikaappaushoidossa käytetään näitä fissiossa vapautuneita neutroneita. Reaktioiden määrää voidaan säädellä moderaattorilla, kuten vedellä, joka hidastaa neutroneita, sekä säätösauvoilla, jotka voivat absorboida niitä.\nUudessa tekniikassa käytetään hiukkaskiihdytintä ja litiumista eli kevyestä alkuaineesta tehtyä kohtiota. Hiukkaskiihdytin kiihdyttää protoneja kohtioon. Näin syntyneet isotoopit tuottavat hajotessaan vapaita neutroneita. Reaktioiden tapahtumiseen vaaditaan energiaa, joka tulee hiukkaskiihdyttimestä. Reaktiot loppuvat, kun hiukkassuihku pysäytetään.\nPisteitys:\n- On selitetty ydinreaktorissa tapahtuva neutronien tuottaminen raskaan ytimen fissioreaktiona, jossa syntyy ketjureaktiota ylläpitäviä neutroneita (2 p.). On selitetty uudesta tekniikasta protonien kiihdyttäminen, reaktio kohtiossa ja neutronin syntyminen (2 p.). Vaihtoehtona jälkimmäiselle on mainittu vähintään kaksi järkevää eroa laitteiden käytettävyyksille."
+  },
+  "9": {
+   "html": "<p class=\"hvp-sub\"><b>9.1</b></p>\n<p> Maissinviljelyn keskisato on <m>s_m=7\\,980\\; {\\rm kg/ha} = 0{,}7980\\; {\\rm kg/m^2}</m>, ja etanolin tiheys on <m>\\rho_e=790\\; {\\rm kg/m^2}=0{,}790\\; {\\rm kg/l}</m>. Pellosta tuotetun etanolin massa pinta-alaa kohden on </p> <p> <m>m_e= s_m \\varepsilon_e \\rho_e=0{,}262885\\; {\\rm kg/m^2},</m> </p> <p> jossa <m>\\varepsilon_e=0{,}417\\; {\\rm l/kg}</m> on etanolituotanto yhtä kilogrammaa maissia kohden. Tuotetun etanolin hyödynnettävä energia pinta-alaa kohden on </p> <p> <m>E_e= m_e H_e \\eta_e= s_m \\varepsilon_e \\rho_e H_e \\eta_e=3\\,111{,}51\\; {\\rm kJ/m^2},</m> </p> <p> jossa <m>H_e=26{,}9\\; {\\rm MJ/kg}</m> on etanolin lämpöarvo ja <m>\\eta_e=0{,}44</m> on etanolilla toimivan polttomoottorin hyötysuhde. Auringon säteilyn vuosittainen kokonaisenergia pinta-alaa kohden on </p> <p> <m>E_a=1{,}46\\; {\\rm MWh/m^2} \\cdot 3\\,600\\; {\\rm s/h}=5\\,256\\,000\\; {\\rm kJ/m^2}.</m> </p> <p> Energiatuoton maksimaalinen hyötysuhde on </p> <p> <m>\\eta=\\displaystyle{\\frac{E_e}{E_a}} =\\frac{s_m \\varepsilon_e \\rho_e H_e \\eta_e}{E_a} =0{,}000591992 \\approx 5{,}9 \\cdot 10^{-4}.</m> </p> <p> Pisteitys: <ul> <li>On annettu jokin oikea suureyhtälö maissista saatavalle energialle tai sanallisesti kerrottu miten lasketaan maissista saatava energia (2 p.). On annettu suureyhtälö hyötysuhteelle (2 p.) ja oikea lopputulos kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).</li> </ul> Tyypillinen virhe: <ul> <li>On laskettu käyttäen maissin satona arvoa 480 kg/ha. Tällöin lopputulos on 0,0036%. Mikäli tehtävä muilta osin on oikein, vähennetään virheestä vain 1 piste.</li> </ul> </p>\n<p class=\"hvp-sub\"><b>9.2</b></p>\n<p> Tuotto kuvaa, kuinka moninkertaisesti prosessista saadaan energiaa verrattuna tarvittavaan prosessienergiaan, eli tuotto on </p> <p> <m>y=\\displaystyle{\\frac{E_e-E_p}{E_p}} ,</m> </p> <p> jossa <m>E_e</m> on etanolista saatava energia pinta-alaa kohti ja <m>E_p</m> on prosessienergia pinta-alaa kohti. </p> <p> Etanolista saatava energia on sama kuin kohdassa 9.1 eli <m>E_e= s_m \\varepsilon_e \\rho_e H_e \\eta_e=3\\,111{,}51\\ \\mathrm{kJ/m^2}</m>. Etanolivalmistukseen kulunut prosessienergia yhtä litraa kohti on <m>E_l=7\\,460\\ \\mathrm{kJ/l}</m>. </p> <p> Prosessienergia pinta-alaa kohden saadaan seuraavasti: </p> <p> <m>E_p=E_l s_m \\varepsilon_e=2\\,482{,}43\\, {\\rm kJ/m^2},</m> </p> <p> jossa <m>s_m</m> on maissin vuosittainen keskisato pinta-alaa kohden ja <m>\\varepsilon_e</m> on etanolituotanto maissista. </p> <p> Tästä seuraa, että tuotto on </p> <p> <m>y=\\displaystyle{\\frac{E_e-E_p}{E_p}} = \\frac{s_m \\varepsilon_e \\rho_e H_e \\eta_e}{E_l s_m \\varepsilon_e }-1=\\frac{\\rho_e H_e \\eta_e}{E_l} -1=0{,}253410 \\approx 25\\, \\%.</m> </p> <p> Pisteitys: <ul> <li>On tehty energiasuureiden muunnos vertailtavissa oleviin yksikköihin. (2 p.). On annettu suureyhtälö tuotolle (2 p.) ja oikea lopputulos kahden tai kolmen merkitsevän numeron tarkkuudella (1 p.).</li> </ul> Tyypillinen virhe: <ul> <li>Suureyhtälöiden puuttuminen.</li> </ul> </p>\n<p class=\"hvp-sub\"><b>9.3</b></p>\n<p> Kun biojätteistä saatu kaukolämpö lasketaan mukaan, saadaan vuosittain tuotetuksi bioenergian kokonaismääräksi pinta-alaa kohden </p> <p> <m>E_b=E_e+E_j=s_m \\varepsilon_e \\rho_e H_e \\eta_e+ s_j H_j \\eta_j,</m> </p> <p> jossa <m>s_j=7\\,500\\,{\\rm kg/ha}=0{,}7500</m> kg/m<m>^2</m> on biojätteiden keskimääräinen massa pinta-alaa kohden, <m>H_j=19{,}0</m> MJ/kg on jätteiden lämpöarvo ja <m>\\eta_j=0{,}85</m> on kaukolämpötuotannon hyötysuhde. </p> <p> Etanolin hyödynnettävä energia on sama kuin kohdassa 9.1 eli <m>E_e= s_m \\varepsilon_e \\rho_e H_e \\eta_e=3\\,111{,}51\\ \\mathrm{kJ/m^2}</m>, ja biojätteistä saatu energia on <m>E_j= s_j H_j \\eta_j=12\\,112{,}5\\ \\mathrm{kJ/m^2}</m>. </p> <p> Kokonaisbioenergiaa voidaan verrata aurinkoenergiaan, joka on 18 % auringonsäteilyn kokonaisenergiasta (<m>E_a=5\\,256\\,000 \\mathrm{kJ/m^2}</m>, kohdasta 9.1). Aurinkoenergian määrä suhteessa kokonaisbioenergiaan on </p> <p> <m>n=\\displaystyle{\\frac{0{,}18\\cdot E_a}{E_e+E_j}}= \\frac{0{,}18\\cdot E_a}{s_m \\varepsilon_e \\rho_e H_e \\eta_e+ s_j H_j \\eta_j }=62{,}1439 \\approx 62.</m> </p> <p> Aurinkoenergian määrä on siis 62-kertainen kokonaisbioenergian määrään verrattuna. </p> <p> Pisteitys: <ul> <li>Käy ilmi suureyhtälöiden tai selitysten perusteella, että verrataan auringosta saatavaa energiaa etanolista ja jätteistä saatavaan energiaan (2 p.). On annettu oikea lopputulos kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).</li> <li>Jos on laskettu käyttäen maissin satona arvoa 480 kg/ha ja saatu lopputuloksena 77 kertainen, annetaan lopputuloksesta kahden pisteen sijasta yksi piste.</li> </ul> Tyypillisiä virheitä: <ul> <li>Ratkaisusta puuttuu etanolista tai jätteestä saatava energia.</li> <li>Jonkin hyötysuhdetermin unohtuminen.</li> </ul> </p>\n<p class=\"hvp-sub\"><b>9.4</b></p>\n<p> Etanoliauton tankissa olevasta etanolista saadaan energiaa </p> <p> <m>E_{ea}= m_e H_e \\eta_e=V\\rho_e H_e \\eta_e,</m> </p> <p> jossa <m>V=65\\, {\\rm l}</m> on etanolin tilavuus, <m>\\rho_e</m> on etanolin tiheys, <m>H_e</m> on etanolin lämpöarvo ja <m>\\eta_e</m> on etanolilla toimivan polttomoottorin hyötysuhde. </p> <p> Sähköautossa hyödynnettävä energia on </p> <p> <m>E_{sa}=m_a \\omega_a \\eta_s,</m> </p> <p> jossa <m>m_a</m> on sähköauton akun massa, <m>\\omega_a</m> on akun energiatiheys ja <m>\\eta_s</m> on sähkömoottorin hyötysuhde. </p> <p> Akun energiatiheys on <m>\\omega_a=150\\, {\\rm Wh/kg}=540\\ \\mathrm{kJ/kg}</m>. </p> <p> Jos etanoli- ja sähköautojen hyödynnettävät energiat ovat yhtä suuret, eli <m>E_{ea}=E_{sa}</m>, niin saadaan yhtälö </p> <p> <m>V\\rho_e H_e \\eta_e=m_a \\omega_a \\eta_s.</m> </p> <p> Sähköauton akun massaksi saadaan </p> <p> <m>m_a=\\displaystyle{\\frac{V\\rho_e H_e \\eta_e}{\\omega_a \\eta_s }}=\\frac{65\\, {\\rm l} \\cdot 0{,}790\\,{\\rm kg/l}\\cdot 26\\,900\\,{\\rm kJ/kg} \\cdot 0{,}44}{540\\,{\\rm kJ/kg} \\cdot 0{,}89}=1\\,264{,}62\\,{\\rm kg} \\approx 1\\,300\\,{\\rm kg}.</m> </p> <p> Pisteitys: <ul> <li>On annettu suureyhtälö energioiden yhtäsuuruudelle tai ilmaistu asia sanallisesti (2 p.). On annettu suureyhtälö akun massalle (1 p.) ja oikea lopputulos kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).</li> </ul> Tyypillinen virhe: <ul> <li>Suureyhtälöiden puuttuminen.</li> </ul> </p>",
+   "text": "[9.1]\nMaissinviljelyn keskisato on $s_m=7\\,980\\; {\\rm kg/ha} = 0{,}7980\\; {\\rm kg/m^2}$ , ja etanolin tiheys on $\\rho_e=790\\; {\\rm kg/m^2}=0{,}790\\; {\\rm kg/l}$ . Pellosta tuotetun etanolin massa pinta-alaa kohden on\n$m_e= s_m \\varepsilon_e \\rho_e=0{,}262885\\; {\\rm kg/m^2},$\njossa $\\varepsilon_e=0{,}417\\; {\\rm l/kg}$ on etanolituotanto yhtä kilogrammaa maissia kohden. Tuotetun etanolin hyödynnettävä energia pinta-alaa kohden on\n$E_e= m_e H_e \\eta_e= s_m \\varepsilon_e \\rho_e H_e \\eta_e=3\\,111{,}51\\; {\\rm kJ/m^2},$\njossa $H_e=26{,}9\\; {\\rm MJ/kg}$ on etanolin lämpöarvo ja $\\eta_e=0{,}44$ on etanolilla toimivan polttomoottorin hyötysuhde. Auringon säteilyn vuosittainen kokonaisenergia pinta-alaa kohden on\n$E_a=1{,}46\\; {\\rm MWh/m^2} \\cdot 3\\,600\\; {\\rm s/h}=5\\,256\\,000\\; {\\rm kJ/m^2}.$\nEnergiatuoton maksimaalinen hyötysuhde on\n$\\eta=\\displaystyle{\\frac{E_e}{E_a}} =\\frac{s_m \\varepsilon_e \\rho_e H_e \\eta_e}{E_a} =0{,}000591992 \\approx 5{,}9 \\cdot 10^{-4}.$\nPisteitys:\n- On annettu jokin oikea suureyhtälö maissista saatavalle energialle tai sanallisesti kerrottu miten lasketaan maissista saatava energia (2 p.). On annettu suureyhtälö hyötysuhteelle (2 p.) ja oikea lopputulos kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\nTyypillinen virhe:\n- On laskettu käyttäen maissin satona arvoa 480 kg/ha. Tällöin lopputulos on 0,0036%. Mikäli tehtävä muilta osin on oikein, vähennetään virheestä vain 1 piste.\n\n[9.2]\nTuotto kuvaa, kuinka moninkertaisesti prosessista saadaan energiaa verrattuna tarvittavaan prosessienergiaan, eli tuotto on\n$y=\\displaystyle{\\frac{E_e-E_p}{E_p}} ,$\njossa $E_e$ on etanolista saatava energia pinta-alaa kohti ja $E_p$ on prosessienergia pinta-alaa kohti.\nEtanolista saatava energia on sama kuin kohdassa 9.1 eli $E_e= s_m \\varepsilon_e \\rho_e H_e \\eta_e=3\\,111{,}51\\ \\mathrm{kJ/m^2}$ . Etanolivalmistukseen kulunut prosessienergia yhtä litraa kohti on $E_l=7\\,460\\ \\mathrm{kJ/l}$ .\nProsessienergia pinta-alaa kohden saadaan seuraavasti:\n$E_p=E_l s_m \\varepsilon_e=2\\,482{,}43\\, {\\rm kJ/m^2},$\njossa $s_m$ on maissin vuosittainen keskisato pinta-alaa kohden ja $\\varepsilon_e$ on etanolituotanto maissista.\nTästä seuraa, että tuotto on\n$y=\\displaystyle{\\frac{E_e-E_p}{E_p}} = \\frac{s_m \\varepsilon_e \\rho_e H_e \\eta_e}{E_l s_m \\varepsilon_e }-1=\\frac{\\rho_e H_e \\eta_e}{E_l} -1=0{,}253410 \\approx 25\\, \\%.$\nPisteitys:\n- On tehty energiasuureiden muunnos vertailtavissa oleviin yksikköihin. (2 p.). On annettu suureyhtälö tuotolle (2 p.) ja oikea lopputulos kahden tai kolmen merkitsevän numeron tarkkuudella (1 p.).\nTyypillinen virhe:\n- Suureyhtälöiden puuttuminen.\n\n[9.3]\nKun biojätteistä saatu kaukolämpö lasketaan mukaan, saadaan vuosittain tuotetuksi bioenergian kokonaismääräksi pinta-alaa kohden\n$E_b=E_e+E_j=s_m \\varepsilon_e \\rho_e H_e \\eta_e+ s_j H_j \\eta_j,$\njossa $s_j=7\\,500\\,{\\rm kg/ha}=0{,}7500$ kg/m $^2$ on biojätteiden keskimääräinen massa pinta-alaa kohden, $H_j=19{,}0$ MJ/kg on jätteiden lämpöarvo ja $\\eta_j=0{,}85$ on kaukolämpötuotannon hyötysuhde.\nEtanolin hyödynnettävä energia on sama kuin kohdassa 9.1 eli $E_e= s_m \\varepsilon_e \\rho_e H_e \\eta_e=3\\,111{,}51\\ \\mathrm{kJ/m^2}$ , ja biojätteistä saatu energia on $E_j= s_j H_j \\eta_j=12\\,112{,}5\\ \\mathrm{kJ/m^2}$ .\nKokonaisbioenergiaa voidaan verrata aurinkoenergiaan, joka on 18 % auringonsäteilyn kokonaisenergiasta ( $E_a=5\\,256\\,000 \\mathrm{kJ/m^2}$ , kohdasta 9.1). Aurinkoenergian määrä suhteessa kokonaisbioenergiaan on\n$n=\\displaystyle{\\frac{0{,}18\\cdot E_a}{E_e+E_j}}= \\frac{0{,}18\\cdot E_a}{s_m \\varepsilon_e \\rho_e H_e \\eta_e+ s_j H_j \\eta_j }=62{,}1439 \\approx 62.$\nAurinkoenergian määrä on siis 62-kertainen kokonaisbioenergian määrään verrattuna.\nPisteitys:\n- Käy ilmi suureyhtälöiden tai selitysten perusteella, että verrataan auringosta saatavaa energiaa etanolista ja jätteistä saatavaan energiaan (2 p.). On annettu oikea lopputulos kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\n- Jos on laskettu käyttäen maissin satona arvoa 480 kg/ha ja saatu lopputuloksena 77 kertainen, annetaan lopputuloksesta kahden pisteen sijasta yksi piste.\nTyypillisiä virheitä:\n- Ratkaisusta puuttuu etanolista tai jätteestä saatava energia.\n- Jonkin hyötysuhdetermin unohtuminen.\n\n[9.4]\nEtanoliauton tankissa olevasta etanolista saadaan energiaa\n$E_{ea}= m_e H_e \\eta_e=V\\rho_e H_e \\eta_e,$\njossa $V=65\\, {\\rm l}$ on etanolin tilavuus, $\\rho_e$ on etanolin tiheys, $H_e$ on etanolin lämpöarvo ja $\\eta_e$ on etanolilla toimivan polttomoottorin hyötysuhde.\nSähköautossa hyödynnettävä energia on\n$E_{sa}=m_a \\omega_a \\eta_s,$\njossa $m_a$ on sähköauton akun massa, $\\omega_a$ on akun energiatiheys ja $\\eta_s$ on sähkömoottorin hyötysuhde.\nAkun energiatiheys on $\\omega_a=150\\, {\\rm Wh/kg}=540\\ \\mathrm{kJ/kg}$ .\nJos etanoli- ja sähköautojen hyödynnettävät energiat ovat yhtä suuret, eli $E_{ea}=E_{sa}$ , niin saadaan yhtälö\n$V\\rho_e H_e \\eta_e=m_a \\omega_a \\eta_s.$\nSähköauton akun massaksi saadaan\n$m_a=\\displaystyle{\\frac{V\\rho_e H_e \\eta_e}{\\omega_a \\eta_s }}=\\frac{65\\, {\\rm l} \\cdot 0{,}790\\,{\\rm kg/l}\\cdot 26\\,900\\,{\\rm kJ/kg} \\cdot 0{,}44}{540\\,{\\rm kJ/kg} \\cdot 0{,}89}=1\\,264{,}62\\,{\\rm kg} \\approx 1\\,300\\,{\\rm kg}.$\nPisteitys:\n- On annettu suureyhtälö energioiden yhtäsuuruudelle tai ilmaistu asia sanallisesti (2 p.). On annettu suureyhtälö akun massalle (1 p.) ja oikea lopputulos kahden tai kolmen merkitsevän numeron tarkkuudella (2 p.).\nTyypillinen virhe:\n- Suureyhtälöiden puuttuminen."
+  },
+  "10": {
+   "html": "<p class=\"hvp-sub\"><b>10.1</b></p>\n<p> Lieriöön vaikuttaa kolme voimaa: paino <m>{\\vec G}</m>, alustan tukivoima <m>{\\vec N}</m> ja kitka <m>{\\vec F}_{\\mu}</m>. </p> <img src=\"hvp-img:T10_voimakuvio.png\" alt=\"\"> <p> Pisteitys: <ul> <li>On piirretty voimakuvio, jossa on oikeat voimat nimettyinä (4 p.).</li> <li>Voimakuviosta ei saa pisteitä, jos yksikin voima puuttuu, jos kuvassa on ylimääräisiä voimia, jos yhdenkin voiman suunta on väärin tai jos voimia on jaettu komponentteihin, jotka eivät erotu voimista. Voimakuvion pisteistä vähennetään yksi piste, jos voimat vaikuttavat väärään pisteeseen tai jos voimanuolien pituudet ovat selvästi väärin. Kitkan suunnan tulee olla pinnan suuntainen. Vierimisen alkaessa kitka vaikuttaa kuvan mukaisesti, mutta jossain myöhemmässä vaiheessa sen suunta kääntyy vastakkaiseksi.</li> </ul> Tyypillisiä virheitä: <ul> <li>Tukivoima ja painovoima ovat vastakkaissuuntaisia tai tukivoima ei ole kohtisuorassa pintaa vastaan. Kalteva taso on piirretty vaakasuoraan.</li> </ul> </p>\n<p class=\"hvp-sub\"><b>10.2</b></p>\n<p> Lieriö vierii liukumatta, eli lieriön tasoa koskettava piste (oikeastaan jana) ei liu’u tason suhteen, joten kyseessä on lepokitka. </p> <p> Pisteitys: <ul> <li>Vastauksena on annettu lepokitka (2 p.).</li> </ul> </p>\n<p class=\"hvp-sub\"><b>10.3</b></p>\n<p> Tarkastellaan lieriön massakeskipisteen liikettä tason normaalin suunnassa. Massakeskipisteen etäisyys tasosta vaihtelee jaksollisesti, joten massakeskipiste on tason normaalin suunnassa kiihtyvässä liikkeessä ja Newtonin toisen lain mukaan siihen vaikuttaa nollasta poikkeava kokonaisvoima tason normaalin suunnassa. Lieriöön kohdistuva paino on vakio, joten tukivoiman on muututtava jaksollisesti, jotta lieriön kiihtyvyys muuttuisi jaksollisesti. Tukivoimalla on jokaisella kierroksella paikallinen maksimi silloin, kun lieriön massakeskipisteen kiihtyvyys saavuttaa maksimiarvon, eli massakeskipisteen nopeus tasosta poispäin kasvaa voimakkaimmin. Paikallinen minimiarvo sillä on silloin, kun kiihtyvyys saavuttaa minimiarvon, eli kun massakeskipisteen nopeus tasoa kohti kasvaa voimakkaimmin. </p> <p> Pisteitys: <ul> <li>On mainittu, että lieriön keskipisteen etäisyys tasosta vaihtelee (2 p.).</li> <li>On selitetty tukivoiman vaihtelu käyttäen Newtonin II lakia, massakeskipisteen kiihtyvää liikettä ja vakiona pysyvää painoa (3 p.).</li> </ul> </p>\n<p class=\"hvp-sub\"><b>10.4</b></p>\n<p> Kun tukivoiman minimi saavuttaa nollan, lieriö irtoaa alustasta. Tämä voidaan havaita kuvassa 10.C ajanhetken 1,91s tai 1,99 s jälkeen (molemmat hyväksytään). </p> <p> Pisteitys: <ul> <li>On mainittu perusteluna tukivoiman arvo 0 N (2 p.) ja annettu oikeana vastauksena kahden tai kolmen merkitsevän numeron tarkkuudella 1,9 s tai 2,0 s (2 p.). Yhden merkitsevän numeron tarkkuudella annettu vastaus 2 s arvostellaan vääränä vastauksena.</li> </ul> </p>\n<p class=\"hvp-sub\"><b>10.5</b></p>\n<p> Tehdään lineaarinen sovitus nopeusdatan loppupäähän. Sovituksen kulmakertoimesta saadaan keskimääräisen kiihtyvyyden arvoksi </p> <p> <m>\\displaystyle{\\frac{\\Delta v}{\\Delta t}}\\approx 0{,}39\\, \\frac{m}{s^2}.</m> </p> <p> Kiihtyvyys lähestyy tätä arvoa, kun nopeusvaihtelut pienenevät liikkeen edetessä. </p> <img src=\"hvp-img:T10_hvp_Suoran%20sovitus.png\" alt=\"\"> <p> Voidaan myös piirtää lineaariset verhokäyrät, jotka yhdistävät paikalliset maksimit ja minimit (ensimmäinen minimi jätetään pois). Keskiarvo verhokäyrien kulmakertoimista on myös 0,39 m/s<m>^2</m>. </p> <p> Pisteitys: <ul> <li>On laadittu graafinen esitys nopeudesta ajan funktiona ja näytetty siinä, miten kiihtyvyyden raja-arvo voidaan määrittää (2 p.). On annettu oikea lopputulos kahden tai kolmen merkitsevän numeron tarkkuudella (3 p.).</li> </ul> </p>",
+   "text": "[10.1]\nLieriöön vaikuttaa kolme voimaa: paino ${\\vec G}$ , alustan tukivoima ${\\vec N}$ ja kitka ${\\vec F}_{\\mu}$ .\n[kuva] Pisteitys:\n- On piirretty voimakuvio, jossa on oikeat voimat nimettyinä (4 p.).\n- Voimakuviosta ei saa pisteitä, jos yksikin voima puuttuu, jos kuvassa on ylimääräisiä voimia, jos yhdenkin voiman suunta on väärin tai jos voimia on jaettu komponentteihin, jotka eivät erotu voimista. Voimakuvion pisteistä vähennetään yksi piste, jos voimat vaikuttavat väärään pisteeseen tai jos voimanuolien pituudet ovat selvästi väärin. Kitkan suunnan tulee olla pinnan suuntainen. Vierimisen alkaessa kitka vaikuttaa kuvan mukaisesti, mutta jossain myöhemmässä vaiheessa sen suunta kääntyy vastakkaiseksi.\nTyypillisiä virheitä:\n- Tukivoima ja painovoima ovat vastakkaissuuntaisia tai tukivoima ei ole kohtisuorassa pintaa vastaan. Kalteva taso on piirretty vaakasuoraan.\n\n[10.2]\nLieriö vierii liukumatta, eli lieriön tasoa koskettava piste (oikeastaan jana) ei liu’u tason suhteen, joten kyseessä on lepokitka.\nPisteitys:\n- Vastauksena on annettu lepokitka (2 p.).\n\n[10.3]\nTarkastellaan lieriön massakeskipisteen liikettä tason normaalin suunnassa. Massakeskipisteen etäisyys tasosta vaihtelee jaksollisesti, joten massakeskipiste on tason normaalin suunnassa kiihtyvässä liikkeessä ja Newtonin toisen lain mukaan siihen vaikuttaa nollasta poikkeava kokonaisvoima tason normaalin suunnassa. Lieriöön kohdistuva paino on vakio, joten tukivoiman on muututtava jaksollisesti, jotta lieriön kiihtyvyys muuttuisi jaksollisesti. Tukivoimalla on jokaisella kierroksella paikallinen maksimi silloin, kun lieriön massakeskipisteen kiihtyvyys saavuttaa maksimiarvon, eli massakeskipisteen nopeus tasosta poispäin kasvaa voimakkaimmin. Paikallinen minimiarvo sillä on silloin, kun kiihtyvyys saavuttaa minimiarvon, eli kun massakeskipisteen nopeus tasoa kohti kasvaa voimakkaimmin.\nPisteitys:\n- On mainittu, että lieriön keskipisteen etäisyys tasosta vaihtelee (2 p.).\n- On selitetty tukivoiman vaihtelu käyttäen Newtonin II lakia, massakeskipisteen kiihtyvää liikettä ja vakiona pysyvää painoa (3 p.).\n\n[10.4]\nKun tukivoiman minimi saavuttaa nollan, lieriö irtoaa alustasta. Tämä voidaan havaita kuvassa 10.C ajanhetken 1,91s tai 1,99 s jälkeen (molemmat hyväksytään).\nPisteitys:\n- On mainittu perusteluna tukivoiman arvo 0 N (2 p.) ja annettu oikeana vastauksena kahden tai kolmen merkitsevän numeron tarkkuudella 1,9 s tai 2,0 s (2 p.). Yhden merkitsevän numeron tarkkuudella annettu vastaus 2 s arvostellaan vääränä vastauksena.\n\n[10.5]\nTehdään lineaarinen sovitus nopeusdatan loppupäähän. Sovituksen kulmakertoimesta saadaan keskimääräisen kiihtyvyyden arvoksi\n$\\displaystyle{\\frac{\\Delta v}{\\Delta t}}\\approx 0{,}39\\, \\frac{m}{s^2}.$\nKiihtyvyys lähestyy tätä arvoa, kun nopeusvaihtelut pienenevät liikkeen edetessä.\n[kuva] Voidaan myös piirtää lineaariset verhokäyrät, jotka yhdistävät paikalliset maksimit ja minimit (ensimmäinen minimi jätetään pois). Keskiarvo verhokäyrien kulmakertoimista on myös 0,39 m/s $^2$ .\nPisteitys:\n- On laadittu graafinen esitys nopeudesta ajan funktiona ja näytetty siinä, miten kiihtyvyyden raja-arvo voidaan määrittää (2 p.). On annettu oikea lopputulos kahden tai kolmen merkitsevän numeron tarkkuudella (3 p.)."
+  },
+  "11": {
+   "html": "<p class=\"hvp-sub\"><b>11.1</b></p>\n<p> Kuvasta nähdään, että kuoppa A alkaa kohdasta <m>(1/\\lambda)_{\\rm min}\\approx 570\\,{\\rm cm}^{-1}</m> ja päättyy kohtaan <m>(1/\\lambda)_{\\rm max}\\approx 770\\,{\\rm cm}^{-1}</m>. Vastaavat aallonpituudet ovat <m>\\lambda_{\\rm min}=(1/770)\\,{\\rm cm}\\approx 13\\,\\mu {\\rm m}</m> ja <m>\\lambda_{\\rm max}=(1/570)\\,{\\rm cm}\\approx 18\\,\\mu {\\rm m}</m>. </p> <p> Kuoppaa A vastaava aallonpituusväli on siis noin 13-18 <m>\\,\\mu {\\rm m}</m>. </p> <p> Kuoppia vastaavat vajeet intensiteetissä johtuvat maapallon lähettämän lämpösäteilyn absorboitumisesta ilmakehän kaasuihin. </p> <p> Pisteitys: <ul> <li>On annettu oikea aallonpituusväli, jossa minimi on 13–14 μm ja maksimi 17–18 μm, yhden tai kahden merkitsevän numeron tarkkuudella (3 p.). Jos toinen raja on väärin, koko tulos on väärin.</li> <li>On annettu selityksenä absorptio ilmakehän kaasuihin (3 p.). Jos vastauksessa puhutaan auringon säteilyn absorptiosta, vastaus on väärin.</li> </ul> </p>\n<p class=\"hvp-sub\"><b>11.2</b></p>\n<p> Wienin siirtymälaki ilmaisee intensitettijakauman maksimikohdan riippuvuuden säteilevän kappaleen lämpötilasta. Tehtävässä annetussa Wienin siirtymälaissa <m>f_{\\max}</m> on intensiteetin maksimia vastaava taajuus. Tämä taajuus voidaan laskea aaltoluvusta, joka vastaa intensitettin maksimiarvoa. Sovitteen perusteella <m>(1/\\lambda)_{\\rm max}\\approx 580\\,{\\rm cm}^{-1}</m>. Aaltoliikkeen perusyhtälöstä saadaan </p> <p> <m>f_{\\rm max}=c\\left(\\displaystyle{\\frac{1}{\\lambda}}\\right)_{\\rm max}.</m> </p> <p> Wienin siirtymälaki voidaan nyt kirjoittaa muodossa </p> <p> <m>c\\left(\\displaystyle{\\frac{1}{\\lambda}}\\right)_{\\rm max}=\\displaystyle{\\frac{\\alpha}{h}}k\\,T,</m> </p> <p> josta saadaan lämpötilalle suureyhtälö </p> <p> <m>T=\\displaystyle{\\frac{c\\,h}{\\alpha\\,k}}\\left(\\frac{1}{\\lambda}\\right)_{\\rm max}.</m> </p> <p> Sijoittamalla lukuarvot saadaan </p> <p> <m>T=\\displaystyle{\\frac{2{,}9979\\times 10^{8}\\,{\\rm m/s}\\cdot 6{,}6261\\times 10^{-34} {\\rm Js}}{2{,}8214\\cdot 1{,}3806 \\times 10^{-23}\\,{\\rm m}^2\\,{\\rm kg}\\,{\\rm s}^{-2}\\,{\\rm K}^{-1}}}\\cdot 580\\times 10^2\\,{\\rm m}^{-1}\\approx 296\\,{\\rm K} \\approx 22{,}6^{\\circ}{\\rm C}.</m> </p> <p> Maapallon pintalämpötila on noin 300 <m>\\mathrm{K}</m> (noin <m>23\\ ^{\\circ}{\\rm C}</m>). </p> <p> Pisteitys: <ul> <li>Käy ilmi, että on käytetty kuvan maksimia vastaavaa aaltoluvun arvoa oikeissa yksiköissä (2 p.). On annettu aallonpituuden, taajuuden ja valon nopeuden välinen suureyhtälö (2 p.), ratkaistu kysytyn lämpötilan suureyhtälö aallonpituuden, aaltoluvun tai sen avulla määritetyn taajuuden avulla (2 p.). On annettu oikea lopputulos yhden tai kymmenen asteen tarkkuudella välillä 7… 33 ˚C tai yhdestä kolmeen merkitsevän numeron tarkkuudella välillä 280 …306 K. (2 p.).</li> </ul> Tyypillinen virhe: <ul> <li>Käytetty aaltolukuna arvoa 2000 cm<sup>-1</sup>.</li> </ul> </p>\n<p class=\"hvp-sub\"><b>11.3</b></p>\n<p> Yläilmakehästä mitatun lämpösäteilyn alueellisiin vaihteluihin vaikuttavat ensinnäkin alueiden <i>lämpötilaerot</i>. Auringon säteilyä kohdistuu keskimääräisesti eniten päiväntasaajan alueelle, ja sen määrä vähenee leveysasteen kasvaessa. Siksi esimerkiksi napa-alueet ovat viileitä ja lähettävät vähemmän lämpösäteilyä kuin päiväntasaajan seutu. </p> <p> Toinen merkittävä tekijä on <i>pilvipeitteen vaihtelu</i>. Esimerkiksi päiväntasaajan alueella on keskimäärin selvästi pilvisempää kuin aavikkoalueilla, kuten Saharassa ja Lähi-idässä. Pilvisillä alueilla pitkäaaltoisen lämpösäteilyn absorboituminen vesihöyryyn korostuu, mikä pienentää yläilmakehässä mitattua lämpösäteilyä. </p> <p> Pisteitys: <ul> <li>On mainittu lämpötilaero napojen ja päiväntasaajan välillä (2 p.).</li> <li>On mainittu pilvien vaikutus (2 p.) ja niiden yhteys absorptioon (2 p.) tarkasteltaessa Maan lähettämää säteilyä.</li> </ul> Tyypillinen virhe: <ul> <li>Tarkasteltu Auringosta Maahan tulevaa säteilyä Maan lähettämän säteilyn sijaan.</li> </ul> </p>",
+   "text": "[11.1]\nKuvasta nähdään, että kuoppa A alkaa kohdasta $(1/\\lambda)_{\\rm min}\\approx 570\\,{\\rm cm}^{-1}$ ja päättyy kohtaan $(1/\\lambda)_{\\rm max}\\approx 770\\,{\\rm cm}^{-1}$ . Vastaavat aallonpituudet ovat $\\lambda_{\\rm min}=(1/770)\\,{\\rm cm}\\approx 13\\,\\mu {\\rm m}$ ja $\\lambda_{\\rm max}=(1/570)\\,{\\rm cm}\\approx 18\\,\\mu {\\rm m}$ .\nKuoppaa A vastaava aallonpituusväli on siis noin 13-18 $\\,\\mu {\\rm m}$ .\nKuoppia vastaavat vajeet intensiteetissä johtuvat maapallon lähettämän lämpösäteilyn absorboitumisesta ilmakehän kaasuihin.\nPisteitys:\n- On annettu oikea aallonpituusväli, jossa minimi on 13–14 μm ja maksimi 17–18 μm, yhden tai kahden merkitsevän numeron tarkkuudella (3 p.). Jos toinen raja on väärin, koko tulos on väärin.\n- On annettu selityksenä absorptio ilmakehän kaasuihin (3 p.). Jos vastauksessa puhutaan auringon säteilyn absorptiosta, vastaus on väärin.\n\n[11.2]\nWienin siirtymälaki ilmaisee intensitettijakauman maksimikohdan riippuvuuden säteilevän kappaleen lämpötilasta. Tehtävässä annetussa Wienin siirtymälaissa $f_{\\max}$ on intensiteetin maksimia vastaava taajuus. Tämä taajuus voidaan laskea aaltoluvusta, joka vastaa intensitettin maksimiarvoa. Sovitteen perusteella $(1/\\lambda)_{\\rm max}\\approx 580\\,{\\rm cm}^{-1}$ . Aaltoliikkeen perusyhtälöstä saadaan\n$f_{\\rm max}=c\\left(\\displaystyle{\\frac{1}{\\lambda}}\\right)_{\\rm max}.$\nWienin siirtymälaki voidaan nyt kirjoittaa muodossa\n$c\\left(\\displaystyle{\\frac{1}{\\lambda}}\\right)_{\\rm max}=\\displaystyle{\\frac{\\alpha}{h}}k\\,T,$\njosta saadaan lämpötilalle suureyhtälö\n$T=\\displaystyle{\\frac{c\\,h}{\\alpha\\,k}}\\left(\\frac{1}{\\lambda}\\right)_{\\rm max}.$\nSijoittamalla lukuarvot saadaan\n$T=\\displaystyle{\\frac{2{,}9979\\times 10^{8}\\,{\\rm m/s}\\cdot 6{,}6261\\times 10^{-34} {\\rm Js}}{2{,}8214\\cdot 1{,}3806 \\times 10^{-23}\\,{\\rm m}^2\\,{\\rm kg}\\,{\\rm s}^{-2}\\,{\\rm K}^{-1}}}\\cdot 580\\times 10^2\\,{\\rm m}^{-1}\\approx 296\\,{\\rm K} \\approx 22{,}6^{\\circ}{\\rm C}.$\nMaapallon pintalämpötila on noin 300 $\\mathrm{K}$ (noin $23\\ ^{\\circ}{\\rm C}$ ).\nPisteitys:\n- Käy ilmi, että on käytetty kuvan maksimia vastaavaa aaltoluvun arvoa oikeissa yksiköissä (2 p.). On annettu aallonpituuden, taajuuden ja valon nopeuden välinen suureyhtälö (2 p.), ratkaistu kysytyn lämpötilan suureyhtälö aallonpituuden, aaltoluvun tai sen avulla määritetyn taajuuden avulla (2 p.). On annettu oikea lopputulos yhden tai kymmenen asteen tarkkuudella välillä 7… 33 ˚C tai yhdestä kolmeen merkitsevän numeron tarkkuudella välillä 280 …306 K. (2 p.).\nTyypillinen virhe:\n- Käytetty aaltolukuna arvoa 2000 cm-1.\n\n[11.3]\nYläilmakehästä mitatun lämpösäteilyn alueellisiin vaihteluihin vaikuttavat ensinnäkin alueiden lämpötilaerot. Auringon säteilyä kohdistuu keskimääräisesti eniten päiväntasaajan alueelle, ja sen määrä vähenee leveysasteen kasvaessa. Siksi esimerkiksi napa-alueet ovat viileitä ja lähettävät vähemmän lämpösäteilyä kuin päiväntasaajan seutu.\nToinen merkittävä tekijä on pilvipeitteen vaihtelu. Esimerkiksi päiväntasaajan alueella on keskimäärin selvästi pilvisempää kuin aavikkoalueilla, kuten Saharassa ja Lähi-idässä. Pilvisillä alueilla pitkäaaltoisen lämpösäteilyn absorboituminen vesihöyryyn korostuu, mikä pienentää yläilmakehässä mitattua lämpösäteilyä.\nPisteitys:\n- On mainittu lämpötilaero napojen ja päiväntasaajan välillä (2 p.).\n- On mainittu pilvien vaikutus (2 p.) ja niiden yhteys absorptioon (2 p.) tarkasteltaessa Maan lähettämää säteilyä.\nTyypillinen virhe:\n- Tarkasteltu Auringosta Maahan tulevaa säteilyä Maan lähettämän säteilyn sijaan."
+  }
+ }
+}

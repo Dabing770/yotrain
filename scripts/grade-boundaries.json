@@ -1,5 +1,5 @@
 {
- "_source": "https://www.ylioppilastutkinto.fi/fi/tutkinnon-suorittaminen/pisterajat (Matematiikka, pitkä oppimäärä; lowest score for each grade, max 120)",
+ "_source": "https://www.ylioppilastutkinto.fi/fi/tutkinnon-suorittaminen/pisterajat (Matematiikka, pitkä oppimäärä, and Fysiikka (fy-); lowest score for each grade, max 120)",
  "2019-kevat": {
   "L": 93,
   "E": 68,
@@ -127,5 +127,133 @@
   "C": 31,
   "B": 21,
   "A": 13
+ },
+ "fy-2019-kevat": {
+  "L": 93,
+  "E": 75,
+  "M": 61,
+  "C": 48,
+  "B": 35,
+  "A": 25
+ },
+ "fy-2019-syksy": {
+  "L": 90,
+  "E": 68,
+  "M": 50,
+  "C": 34,
+  "B": 25,
+  "A": 20
+ },
+ "fy-2020-kevat": {
+  "L": 95,
+  "E": 76,
+  "M": 59,
+  "C": 42,
+  "B": 31,
+  "A": 23
+ },
+ "fy-2020-syksy": {
+  "L": 95,
+  "E": 67,
+  "M": 49,
+  "C": 30,
+  "B": 21,
+  "A": 13
+ },
+ "fy-2021-kevat": {
+  "L": 91,
+  "E": 71,
+  "M": 54,
+  "C": 38,
+  "B": 26,
+  "A": 17
+ },
+ "fy-2021-syksy": {
+  "L": 85,
+  "E": 65,
+  "M": 48,
+  "C": 33,
+  "B": 22,
+  "A": 13
+ },
+ "fy-2022-kevat": {
+  "L": 85,
+  "E": 62,
+  "M": 44,
+  "C": 28,
+  "B": 18,
+  "A": 12
+ },
+ "fy-2022-syksy": {
+  "L": 83,
+  "E": 58,
+  "M": 42,
+  "C": 29,
+  "B": 23,
+  "A": 15
+ },
+ "fy-2023-kevat": {
+  "L": 81,
+  "E": 61,
+  "M": 47,
+  "C": 35,
+  "B": 26,
+  "A": 19
+ },
+ "fy-2023-syksy": {
+  "L": 86,
+  "E": 64,
+  "M": 45,
+  "C": 30,
+  "B": 20,
+  "A": 15
+ },
+ "fy-2024-kevat": {
+  "L": 89,
+  "E": 69,
+  "M": 52,
+  "C": 37,
+  "B": 26,
+  "A": 17
+ },
+ "fy-2024-syksy": {
+  "L": 85,
+  "E": 63,
+  "M": 44,
+  "C": 28,
+  "B": 18,
+  "A": 13
+ },
+ "fy-2025-kevat": {
+  "L": 93,
+  "E": 72,
+  "M": 53,
+  "C": 38,
+  "B": 25,
+  "A": 16
+ },
+ "fy-2025-syksy": {
+  "L": 86,
+  "E": 65,
+  "M": 49,
+  "C": 32,
+  "B": 20,
+  "A": 12
+ },
+ "fy-2026-kevat": {
+  "L": 91,
+  "E": 71,
+  "M": 54,
+  "C": 40,
+  "B": 29,
+  "A": 20
+ },
+ "fy-2026-syksy": {
+  "L": 88,
+  "E": 68,
+  "M": 54,
+  "C": 38,
+  "B": 24,
+  "A": 17
  }
 }

@@ -10,8 +10,14 @@ const bad = (m) => problems.push(m)
 let questions = 0
 let hvpHtml = 0
 let hvpText = 0
+let groups = 0
+let keyed = 0
+let auto = 0
+/** What a full-score question is worth in each part. */
+const POINTS = { ma: { A: 12, B1: 12, B2: 12 }, fy: { 1: 20, 2: 15, 3: 20 } }
 
 for (const meta of index.exams) {
+  if (!POINTS[meta.subject]) bad(`${meta.id}: unknown subject ${meta.subject}`)
   const exam = JSON.parse(fs.readFileSync(path.join(DATA, 'exams', `${meta.id}.json`), 'utf8'))
   const b = exam.boundaries
   if (!b || !meta.boundaries) bad(`${meta.id}: grade boundaries missing (exam ${!!b}, index ${!!meta.boundaries})`)
@@ -25,10 +31,12 @@ for (const meta of index.exams) {
   const nums = exam.parts.flatMap((p) => p.questions.map((q) => q.number))
   if (nums.join() !== Array.from({ length: nums.length }, (_, i) => i + 1).join()) bad(`${meta.id}: question numbers ${nums}`)
   if (nums.length !== meta.questionCount) bad(`${meta.id}: questionCount ${meta.questionCount} != ${nums.length}`)
-  let answers = 0
+  let total = 0
   for (const p of exam.parts) {
     if (!p.answerCount) bad(`${meta.id} ${p.id}: answerCount missing`)
-    answers += p.answerCount ?? 0
+    const worth = POINTS[meta.subject]?.[p.id]
+    if (!worth) bad(`${meta.id}: unknown part ${p.id}`)
+    total += (p.answerCount ?? 0) * worth
     for (const q of p.questions) {
       questions++
       const where = `${meta.id} #${q.number}`
@@ -36,21 +44,33 @@ for (const meta of index.exams) {
       for (const [k, v] of [['html', q.html], ['titleHtml', q.titleHtml], ['hvp', q.hvp?.html ?? '']])
         if (/katex-error|\$\$?[^$<]*\\[a-z]+[^$<]*\$/.test(v)) bad(`${where}: unrendered/garbled math in ${k}`)
       if (!q.md) bad(`${where}: md missing`)
-      if (q.points !== 12) bad(`${where}: points ${q.points}`)
+      if (q.points !== worth) bad(`${where}: points ${q.points}`)
       if (!q.topics?.length) bad(`${where}: no topics`)
       if (!q.hvp?.text) bad(`${where}: no grading guidelines`)
       if (q.hvp?.html) hvpHtml++
       else if (q.hvp?.text) hvpText++
       if (!index.questions.some((x) => x.id === q.id)) bad(`${where}: not in index`)
-      for (const m of q.html.matchAll(/src="(assets\/[^"]+)"/g))
-        if (!fs.existsSync(path.join(ROOT, 'public', decodeURIComponent(m[1])))) bad(`${where}: missing image ${m[1]}`)
+      const marked = (q.html.match(/ data-choice>/g) || []).length
+      if (marked !== (q.choices?.length ?? 0)) bad(`${where}: ${marked} choice groups in the text, ${q.choices?.length ?? 0} in the data`)
+      const worthOf = (q.choices ?? []).reduce((n, c) => n + (c.points ? Math.max(...c.points) : 0), 0)
+      if (worthOf > q.points) bad(`${where}: choice items worth ${worthOf} of ${q.points}`)
+      for (const c of q.choices ?? []) {
+        groups++
+        if (c.points) keyed++
+        if (c.points && !(Math.max(...c.points) > 0)) bad(`${where} ${c.n}: no correct option`)
+      }
+      if (q.choices?.length && q.choices.every((c) => c.points) && worthOf === q.points) auto++
+      if (/\[ \]|［|］|＿/.test(q.html.replace(/<[^>]+>/g, ''))) bad(`${where}: option or field marks left in the text`)
+      if (/(src|href)="https:\/\/yle\.fi\/plus[^"]*\.(png|jpe?g|gif|svg|mp4)"/i.test(q.html)) bad(`${where}: picture or video not local`)
+      for (const m of (q.html + (q.hvp?.html ?? '')).matchAll(/(?:src|href)="(assets\/[^"]+)"/g))
+        if (!fs.existsSync(path.join(ROOT, 'public', decodeURIComponent(m[1])))) bad(`${where}: missing file ${m[1]}`)
     }
   }
-  if (answers * 12 !== 120) bad(`${meta.id}: answers ${answers} -> max ${answers * 12}, expected 120`)
+  if (total !== 120) bad(`${meta.id}: max ${total}, expected 120`)
 }
 if (questions !== index.questions.length) bad(`index has ${index.questions.length} questions, exams ${questions}`)
 
-console.log(`${index.exams.length} exams, ${questions} questions; guidelines: ${hvpHtml} rendered, ${hvpText} PDF text`)
+console.log(`${index.exams.length} exams, ${questions} questions; guidelines: ${hvpHtml} rendered, ${hvpText} PDF text; ${groups} choice items, ${keyed} with the official key, ${auto} questions gradable from it`)
 if (problems.length) {
   console.log(`${problems.length} problems:`)
   for (const p of problems) console.log('  - ' + p)

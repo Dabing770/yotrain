@@ -1,0 +1,377 @@
+{
+ "examId": "fy-2024-syksy",
+ "kind": "xml",
+ "from": "https://yle.fi/plus/abitreenit/2024/syksy/fysiikka/fysiikka/main-bundle.js",
+ "general": {
+  "html": "<p>Alustavat hyvän vastauksen piirteet 24.9.2024</p> <p>Alustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.</p> <p> Fysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti. </p> <p> Hyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi. </p> <p> Matemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö. </p>",
+  "text": "Alustavat hyvän vastauksen piirteet 24.9.2024\nAlustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.\nFysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti.\nHyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi.\nMatemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö."
+ },
+ "questions": {
+  "1": {
+   "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b>veden pinnan korkeus ei muutu.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b>se sitoo lämpöä ilmakehästä ja laskee ympärillään olevan ilman lämpötilaa.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b>kielen molemmissa päissä on solmu.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b>äänen nopeus ilmassa ei muutu.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5</b></p>\n<p>Oikea vaihtoehto: <b>sähkövirran suunta ja elektronien kulkusuunta ovat vastakkaiset siten, että elektronit kulkevat pariston negatiiviselta navalta positiiviselle navalle.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6</b></p>\n<p>Oikea vaihtoehto: <b>0,75 V.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7</b></p>\n<p>Oikea vaihtoehto: <b>Kitkavoima on vektorisuure ja kitkakerroin on skalaarisuure.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.8</b></p>\n<p>Oikea vaihtoehto: <b>Liike-energia on skalaarisuure ja liikemäärä on vektorisuure.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.9</b></p>\n<p>Oikea vaihtoehto: <b>heliumytimen.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.10</b></p>\n<p>Oikea vaihtoehto: <b>fotoni vuorovaikuttaa atomiytimen kanssa ja syntyy elektroni ja positroni.</b> <span class=\"pts\">(2 p.)</span></p>",
+   "text": "[1.1]\nOikea vaihtoehto: veden pinnan korkeus ei muutu. (2 p.)\n\n[1.2]\nOikea vaihtoehto: se sitoo lämpöä ilmakehästä ja laskee ympärillään olevan ilman lämpötilaa. (2 p.)\n\n[1.3]\nOikea vaihtoehto: kielen molemmissa päissä on solmu. (2 p.)\n\n[1.4]\nOikea vaihtoehto: äänen nopeus ilmassa ei muutu. (2 p.)\n\n[1.5]\nOikea vaihtoehto: sähkövirran suunta ja elektronien kulkusuunta ovat vastakkaiset siten, että elektronit kulkevat pariston negatiiviselta navalta positiiviselle navalle. (2 p.)\n\n[1.6]\nOikea vaihtoehto: 0,75 V. (2 p.)\n\n[1.7]\nOikea vaihtoehto: Kitkavoima on vektorisuure ja kitkakerroin on skalaarisuure. (2 p.)\n\n[1.8]\nOikea vaihtoehto: Liike-energia on skalaarisuure ja liikemäärä on vektorisuure. (2 p.)\n\n[1.9]\nOikea vaihtoehto: heliumytimen. (2 p.)\n\n[1.10]\nOikea vaihtoehto: fotoni vuorovaikuttaa atomiytimen kanssa ja syntyy elektroni ja positroni. (2 p.)",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "veden pinta laskee.",
+       "score": 0
+      },
+      {
+       "text": "veden pinnan korkeus ei muutu.",
+       "score": 2
+      },
+      {
+       "text": "veden pinta nousee.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "se sitoo lämpöä ilmakehästä ja laskee ympärillään olevan ilman lämpötilaa.",
+       "score": 2
+      },
+      {
+       "text": "se vapauttaa lämpöä ilmakehään ja laskee ympärillään olevan ilman lämpötilaa.",
+       "score": 0
+      },
+      {
+       "text": "se sitoo lämpöä ilmakehästä ja nostaa ympärillään olevan ilman lämpötilaa.",
+       "score": 0
+      },
+      {
+       "text": "se vapauttaa lämpöä ilmakehään ja nostaa ympärillään olevan ilman lämpötilaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "kielen molemmissa päissä on solmu.",
+       "score": 2
+      },
+      {
+       "text": "kielen molemmissa päissä on kupu.",
+       "score": 0
+      },
+      {
+       "text": "kielen toisessa päässä on solmu ja toisessa kupu.",
+       "score": 0
+      },
+      {
+       "text": "kielen päissä voi olla solmu tai kupu riippuen värähtelyn taajuudesta.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "äänen nopeus ilmassa pienenee puoleen.",
+       "score": 0
+      },
+      {
+       "text": "äänen nopeus ilmassa kasvaa kaksinkertaiseksi.",
+       "score": 0
+      },
+      {
+       "text": "äänen nopeus ilmassa ei muutu.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.5",
+     "options": [
+      {
+       "text": "sähkövirran suunta ja elektronien kulkusuunta ovat samat, pariston negatiiviselta navalta positiiviselle navalle.",
+       "score": 0
+      },
+      {
+       "text": "sähkövirran suunta ja elektronien kulkusuunta ovat vastakkaiset siten, että elektronit kulkevat pariston negatiiviselta navalta positiiviselle navalle.",
+       "score": 2
+      },
+      {
+       "text": "sähkövirran suunta ja elektronien kulkusuunta ovat samat, pariston positiiviselta navalta negatiiviselle navalle.",
+       "score": 0
+      },
+      {
+       "text": "sähkövirran suunta ja elektronien kulkusuunta ovat vastakkaiset siten, että elektronit kulkevat pariston positiiviselta navalta negatiiviselle navalle.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.6",
+     "options": [
+      {
+       "text": "3,0 V.",
+       "score": 0
+      },
+      {
+       "text": "0,75 V.",
+       "score": 2
+      },
+      {
+       "text": "0,375 V.",
+       "score": 0
+      },
+      {
+       "text": "1,5 V.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.7",
+     "options": [
+      {
+       "text": "Kitkakerroin on vektorisuure ja kitkavoima on skalaarisuure.",
+       "score": 0
+      },
+      {
+       "text": "Kitkavoima ja kitkakerroin ovat molemmat skalaarisuureita.",
+       "score": 0
+      },
+      {
+       "text": "Kitkavoima on vektorisuure ja kitkakerroin on skalaarisuure.",
+       "score": 2
+      },
+      {
+       "text": "Kitkavoima ja kitkakerroin ovat molemmat vektorisuureita.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.8",
+     "options": [
+      {
+       "text": "Liike-energia ja liikemäärä ovat molemmat skalaarisuureita.",
+       "score": 0
+      },
+      {
+       "text": "Liike-energia ja liikemäärä ovat molemmat vektorisuureita.",
+       "score": 0
+      },
+      {
+       "text": "Liike-energia on skalaarisuure ja liikemäärä on vektorisuure.",
+       "score": 2
+      },
+      {
+       "text": "Liike-energia on vektorisuure ja liikemäärä on skalaarisuure.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.9",
+     "options": [
+      {
+       "text": "elektronin.",
+       "score": 0
+      },
+      {
+       "text": "neutronin.",
+       "score": 0
+      },
+      {
+       "text": "positronin.",
+       "score": 0
+      },
+      {
+       "text": "heliumytimen.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.10",
+     "options": [
+      {
+       "text": "fotoni virittää atomin puolijohteessa ja syntyy elektroni ja aukko.",
+       "score": 0
+      },
+      {
+       "text": "fotoni vuorovaikuttaa atomiytimen kanssa ja syntyy elektroni ja positroni.",
+       "score": 2
+      },
+      {
+       "text": "elektroni ja positroni törmäävät ja syntyy kaksi fotonia.",
+       "score": 0
+      },
+      {
+       "text": "atomiytimestä emittoituu elektroni ja positroni.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "html": "<p class=\"hvp-sub\"><b>2.1</b></p>\n[kuva] <p> (Kuvaaja 5 p.) </p> <p> Lineaarinen sovite kysytylle alueelle antaa McLauglinille kiihtyvyyden <i>a</i> = −0,03796 m/s<sup>2</sup> ≈ −0,038 m/s<sup>2</sup>. McLaughlinin vauhti siis hidastui noin 0,038 m/s<sup>2</sup> matkan keskivaiheilla. </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>2.2</b></p>\n<p> Graafisella tai numeerisella integroinnilla on mahdollista määrittää molempien juoksijoiden kulkema matka tietyllä ajan hetkellä. Muhammadin kunkin ajan hetken vauhti lisätään samaan kuvaan McLaughlinin vastaavan vauhdin kanssa, jolloin saadaan seuraava kuva ja integraalit: </p> [kuva] <p> Integraaleista nähdään, että McLaughlin oli 26 sekunnissa juossut matkan 197,3 m, kun taas Muhammad oli samassa ajassa juossut 198,1 m. </p> <p> (3 p.) </p> <p> Näin ollen Muhammadin johto oli x = 198,1 m – 197,3 m = 0,8 m, kun matkasta oli juostu 26 s. </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>2.3</b></p>\n<p> Graafisella tai numeerisella integroinnilla on mahdollista verrata molempien juoksijoiden samassa ajassa juoksemia matkoja myöhempinäkin ajankohtina. </p> [kuva] <p> Vertailemalla molempien käyrien alla olevia pinta-aloja huomataan, että molemmat kilpailijat olivat juosseet samassa ajassa yhtä pitkän matkan, kun noin 329 metriä kokonaismatkasta oli takana. (3 p.) Aikaisemmissa ajankohdissa Muhammad oli juossut pidemmän matkan, kun taas myöhemmissä ajankohdissa McLaughlin oli selvässä johdossa. Näin ollen McLaughlin ohitti Muhammadin, kun matkasta oli juostu <i>x</i> = 329 m. </p>",
+   "text": "[2.1]\n[kuva] (Kuvaaja 5 p.)\nLineaarinen sovite kysytylle alueelle antaa McLauglinille kiihtyvyyden a = −0,03796 m/s2 ≈ −0,038 m/s2. McLaughlinin vauhti siis hidastui noin 0,038 m/s2 matkan keskivaiheilla.\n(2 p.)\n\n[2.2]\nGraafisella tai numeerisella integroinnilla on mahdollista määrittää molempien juoksijoiden kulkema matka tietyllä ajan hetkellä. Muhammadin kunkin ajan hetken vauhti lisätään samaan kuvaan McLaughlinin vastaavan vauhdin kanssa, jolloin saadaan seuraava kuva ja integraalit:\n[kuva] Integraaleista nähdään, että McLaughlin oli 26 sekunnissa juossut matkan 197,3 m, kun taas Muhammad oli samassa ajassa juossut 198,1 m.\n(3 p.)\nNäin ollen Muhammadin johto oli x = 198,1 m – 197,3 m = 0,8 m, kun matkasta oli juostu 26 s.\n(2 p.)\n\n[2.3]\nGraafisella tai numeerisella integroinnilla on mahdollista verrata molempien juoksijoiden samassa ajassa juoksemia matkoja myöhempinäkin ajankohtina.\n[kuva] Vertailemalla molempien käyrien alla olevia pinta-aloja huomataan, että molemmat kilpailijat olivat juosseet samassa ajassa yhtä pitkän matkan, kun noin 329 metriä kokonaismatkasta oli takana. (3 p.) Aikaisemmissa ajankohdissa Muhammad oli juossut pidemmän matkan, kun taas myöhemmissä ajankohdissa McLaughlin oli selvässä johdossa. Näin ollen McLaughlin ohitti Muhammadin, kun matkasta oli juostu x = 329 m."
+  },
+  "3": {
+   "html": "<p class=\"hvp-sub\"><b>3.1</b></p>\n<p> Suorituskyky <m>\\varepsilon</m> on määritelmän mukaan </p> <M>\\varepsilon=\\frac{Q_0}{W},</M> <p> joten <i>Q</i><sub>0</sub> = ε<i>W</i> = 3,2 * 1,6 kWh = 5,12 kWh ≈ 5,1 kWh. </p>\n<p class=\"hvp-sub\"><b>3.2</b></p>\n<p> Lämpöopin ensimmäisen pääsäännön (energian säilyminen, aineiston kuva) mukaan </p> <M>Q_1=W+Q_0,</M> <p> joten <i>Q</i><sub>1</sub> = <i>W</i> + ε<i>W</i> = 1,6 kWh + 5,12 kWh = 6,72 kWh ≈ 6,7 kWh. </p>\n<p class=\"hvp-sub\"><b>3.3</b></p>\n<p> Jotta talon sisälämpötila ei muuttuisi, tulee pumpun siirtää lämpöä talosta yhtä suurella teholla kuin sitä johtuu ulkoa sisään. Lämmönjohtumisen teho talon ja ulkoilman välillä on suoraan verrannollinen lämpötilaeroon <i>P</i><sub>0</sub> = <i>UA</i>∆<i>T</i>, missä <i>U</i> on lämmönläpäisykerroin ja <i>A</i> johtumisen pinta-ala. Kun lämpötilaero kasvaa 4 ⁰C:sta 11 ⁰C:een, tarve siirtää lämpöä pois talosta kasvaa lämpötilaerojen suhteessa. Tähän tarvittava sähköteho kasvaa samassa suhteessa eli </p> <M>P_{\\rm uusi}=P\\frac{\\Delta T_{\\rm uusi}}{\\Delta T}=1,6\\,{\\rm kW}\\,\\frac{11\\, ^\\circ{\\rm C}}{4\\, ^\\circ{\\rm C}}=4,4\\,{\\rm kW}.</M> <p> (5 p.) </p>",
+   "text": "[3.1]\nSuorituskyky $\\varepsilon$ on määritelmän mukaan\n\n$$\\varepsilon=\\frac{Q_0}{W},$$\njoten Q0 = εW = 3,2 * 1,6 kWh = 5,12 kWh ≈ 5,1 kWh.\n\n[3.2]\nLämpöopin ensimmäisen pääsäännön (energian säilyminen, aineiston kuva) mukaan\n\n$$Q_1=W+Q_0,$$\njoten Q1 = W + εW = 1,6 kWh + 5,12 kWh = 6,72 kWh ≈ 6,7 kWh.\n\n[3.3]\nJotta talon sisälämpötila ei muuttuisi, tulee pumpun siirtää lämpöä talosta yhtä suurella teholla kuin sitä johtuu ulkoa sisään. Lämmönjohtumisen teho talon ja ulkoilman välillä on suoraan verrannollinen lämpötilaeroon P0 = UA∆T, missä U on lämmönläpäisykerroin ja A johtumisen pinta-ala. Kun lämpötilaero kasvaa 4 ⁰C:sta 11 ⁰C:een, tarve siirtää lämpöä pois talosta kasvaa lämpötilaerojen suhteessa. Tähän tarvittava sähköteho kasvaa samassa suhteessa eli\n\n$$P_{\\rm uusi}=P\\frac{\\Delta T_{\\rm uusi}}{\\Delta T}=1,6\\,{\\rm kW}\\,\\frac{11\\, ^\\circ{\\rm C}}{4\\, ^\\circ{\\rm C}}=4,4\\,{\\rm kW}.$$\n(5 p.)"
+  },
+  "4": {
+   "html": "<p class=\"hvp-sub\"><b>4.1</b></p>\n[kuva] <p> Lohkareen massa on <m>m=2200\\,{\\rm kg}</m> ja kallionrinteen kaltevuuskulma <m>\\alpha=28^\\circ</m>. Lohkareen kiihtyvyys on <m>\\alpha</m>. Lohkareeseen vaikuttavat painovoima <m>\\bar G</m>, pinnan tukivoima <m>\\bar N</m> ja kitkavoima <m>\\bar F_\\mu</m>. Kirjoitetaan Newtonin II laki komponenttimuodossa: </p> <p> <i>x</i>-suunta: <m>ma=G\\sin\\alpha-F_\\mu</m> <br> <i>y</i>-suunta: <m>N-G\\cos\\alpha=0.</m> </p> <p> (6 p.) </p> <p> Painovoima on <m>G=mg</m>, jossa <m>g=9,81\\,{\\rm m/s}^2</m> on putoamiskiihtyvyys. Liukukitkaa kuvataan yksinkertaisella kitkakerroinmallilla, <m>F_\\mu=\\mu N</m>, jossa <m>\\mu=0,40</m> on lohkareen ja kalliorinteen välinen liukukitkakerroin. Koska y-suunnan liikeyhtälön mukaan <m>N=G\\cos\\alpha=mg\\cos\\alpha</m>, saadaan kitkavoimaksi <m>F_\\mu=\\mu mg\\cos\\alpha</m>. Nyt x-suunnan liikeyhtälöstä voidaan määrittää lohkareen kiihtyvyys: </p> <M>a=g(\\sin\\alpha-\\mu\\cos\\alpha)=1,141\\,{\\rm m/s}^2\\approx 1,1\\,{\\rm m/s}^2.</M> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>4.2</b></p>\nLohkareen liike on tasaisesti muuttuvaa. Lohkareen nopeus on siis <m>v(t)=v_0+at</m>, jossa alkunopeus on <m>v_0=0</m>. Lohkareen liike-energiaksi saadaan <M>E_k(t)=\\tfrac{1}{2}m[v(t)]^2=\\tfrac{1}{2}m(at)^2=\\tfrac{1}{2}ma^2t^2=(1432\\,{\\rm kg\\,m}^2/{\\rm s}^4)t^2=({\\rm 1,432}\\,{\\rm kJ/s}^2)t^2.</M> <p> (2 p.) </p> <p> Kuvaaja: </p> [kuva] <p> (5 p.) </p>",
+   "text": "[4.1]\n[kuva] Lohkareen massa on $m=2200\\,{\\rm kg}$ ja kallionrinteen kaltevuuskulma $\\alpha=28^\\circ$ . Lohkareen kiihtyvyys on $\\alpha$ . Lohkareeseen vaikuttavat painovoima $\\bar G$ , pinnan tukivoima $\\bar N$ ja kitkavoima $\\bar F_\\mu$ . Kirjoitetaan Newtonin II laki komponenttimuodossa:\nx-suunta: $ma=G\\sin\\alpha-F_\\mu$\ny-suunta: $N-G\\cos\\alpha=0.$\n(6 p.)\nPainovoima on $G=mg$ , jossa $g=9,81\\,{\\rm m/s}^2$ on putoamiskiihtyvyys. Liukukitkaa kuvataan yksinkertaisella kitkakerroinmallilla, $F_\\mu=\\mu N$ , jossa $\\mu=0,40$ on lohkareen ja kalliorinteen välinen liukukitkakerroin. Koska y-suunnan liikeyhtälön mukaan $N=G\\cos\\alpha=mg\\cos\\alpha$ , saadaan kitkavoimaksi $F_\\mu=\\mu mg\\cos\\alpha$ . Nyt x-suunnan liikeyhtälöstä voidaan määrittää lohkareen kiihtyvyys:\n\n$$a=g(\\sin\\alpha-\\mu\\cos\\alpha)=1,141\\,{\\rm m/s}^2\\approx 1,1\\,{\\rm m/s}^2.$$\n(2 p.)\n\n[4.2]\nLohkareen liike on tasaisesti muuttuvaa. Lohkareen nopeus on siis $v(t)=v_0+at$ , jossa alkunopeus on $v_0=0$ . Lohkareen liike-energiaksi saadaan\n$$E_k(t)=\\tfrac{1}{2}m[v(t)]^2=\\tfrac{1}{2}m(at)^2=\\tfrac{1}{2}ma^2t^2=(1432\\,{\\rm kg\\,m}^2/{\\rm s}^4)t^2=({\\rm 1,432}\\,{\\rm kJ/s}^2)t^2.$$\n(2 p.)\nKuvaaja:\n[kuva] (5 p.)"
+  },
+  "5": {
+   "html": "<p class=\"hvp-sub\"><b>5.1</b></p>\n<p> Lyhin etäisyys Phobosin ja Deimosin välillä on <i>R</i> = <i>r</i><sub>D</sub> - <i>r</i><sub>P</sub>, missä <i>r</i><sub>D</sub> on Deimosin kiertoradan säde ja <i>r</i><sub>P</sub> Phobosin kiertoradan säde. Tällä etäisyydellä ne vetävät toisiaan puoleensa voimalla <m>G_{\\rm DP}=\\gamma m_{\\rm D}m_{\\rm P}/R^2.</m> </p> <p> (4 p.) </p> <p> Mars ja Deimos ovat toisistaan etäisyydellä <i>r</i><sub>D</sub> ja vetävät toisiaan puoleensa voimalla <m>G_{\\rm DM}=\\gamma m_{\\rm D}m_{\\rm M}/r_{\\rm D}^2.</m> </p> <p> Sijoittamalla lukuarvot aineistosta 5.A ja gravitaatiovakio <m>(\\gamma = 6,67428\\cdot 10^{-11}\\,{\\rm Nm}^2/{\\rm kg}^2)</m> saadaan lukuarvot <m>G_{\\rm DP}=6,539\\cdot 10^{6}\\,{\\rm N}</m> ja <m>G_{\\rm DM}=1,400\\cdot 10^{14}\\,{\\rm N}</m>. Voimien suuruuksien suhteeksi saadaan <m>G_{\\rm DM}/G_{\\rm DP}=2,14\\cdot 10^7</m> tai sen käänteisluku <m>4,67\\cdot 10^{-8}.</m> </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>5.2</b></p>\n[kuva] <p> Voimakuviossa esitetään Phobos, jossa on kiinni voimavektori <i>G</i><sub>PM</sub>. Vektori osoittaa kohti Marsia (<i>G</i><sub>DP</sub> voidaan jättää huomiotta osatehtävän 5.1 perusteella). Kuvassa näkyy Marsin sijainti tai radan kaarevuus; nopeus- ja kiihtyvyysvektorit eivät ole pakollisia, mutta jos kokelas on piirtänyt ne, ne eivät saa olla kiinni Phobosissa. </p> <p> (voimakuvio 3 p.) </p> <p> Mars ja Phobos vetävät toisiaan voimalla <m>G_{\\rm PM}=\\gamma m_{\\rm P}m_{\\rm M}/r_{\\rm P}^2.</m> </p> <p> Tämä voima aiheuttaa Phobosille keskeiskiihtyvyyden <i>a</i><sub>n</sub>, koska se on ainoa Phobosiin kohdistuva voima. Newtonin II lain mukaisesti <m>G_{\\rm PM}=m_{\\rm P}a_n.</m> </p> <p> Toisaalta ympyräliikkeen keskeiskiihtyvyys saadaan kaavasta <m>a_n=v^2/r_{\\rm P}.</m> </p> <p> Kiertoaika <i>T</i><sub>P</sub> on vakio, joten ratanopeus <i>v</i> on vakio: <m>v=2\\pi r_{\\rm P}^3/(\\gamma T_{\\rm P}^2).</m> </p> <p> Yhdistämällä kaavat voidaan ratkaista Marsin massan yhtälöksi <m>m_{\\rm M}=4\\pi^2 r_{\\rm P}^3/(\\gamma T_{\\rm P}^2).</m> </p> <p> (4 p.) </p> <p> Sijoittamalla lukuarvot saadaan Marsin massalle arvio <m>m_{\\rm M}=6,4205\\cdot 10^{23}\\,{\\rm kg.}</m> (Huomaa, että aika on muunnettava päivistä sekunneiksi.) </p> <p> Tekemällä sama lasku käyttäen Deimosin ratasädettä ja kiertoaikaa saadaan Marsin massalle puolestaan arvio <m>m_{\\rm M}=6,4163\\cdot 10^{23}\\,{\\rm kg.}</m> </p> <p> Kahden saadun arvion nähdään täsmäävän kolmen numeron tarkkuudella, joten Marsin massaksi voidaan ilmoittaa <m>m_{\\rm M}=6,42\\cdot 10^{23}\\,{\\rm kg.}</m> Luku täsmää aineiston ja MAOL-taulukon kanssa. </p> <p> (2 p.) </p>",
+   "text": "[5.1]\nLyhin etäisyys Phobosin ja Deimosin välillä on R = rD - rP, missä rD on Deimosin kiertoradan säde ja rP Phobosin kiertoradan säde. Tällä etäisyydellä ne vetävät toisiaan puoleensa voimalla $G_{\\rm DP}=\\gamma m_{\\rm D}m_{\\rm P}/R^2.$\n(4 p.)\nMars ja Deimos ovat toisistaan etäisyydellä rD ja vetävät toisiaan puoleensa voimalla $G_{\\rm DM}=\\gamma m_{\\rm D}m_{\\rm M}/r_{\\rm D}^2.$\nSijoittamalla lukuarvot aineistosta 5.A ja gravitaatiovakio $(\\gamma = 6,67428\\cdot 10^{-11}\\,{\\rm Nm}^2/{\\rm kg}^2)$ saadaan lukuarvot $G_{\\rm DP}=6,539\\cdot 10^{6}\\,{\\rm N}$ ja $G_{\\rm DM}=1,400\\cdot 10^{14}\\,{\\rm N}$ . Voimien suuruuksien suhteeksi saadaan $G_{\\rm DM}/G_{\\rm DP}=2,14\\cdot 10^7$ tai sen käänteisluku $4,67\\cdot 10^{-8}.$\n(2 p.)\n\n[5.2]\n[kuva] Voimakuviossa esitetään Phobos, jossa on kiinni voimavektori GPM. Vektori osoittaa kohti Marsia (GDP voidaan jättää huomiotta osatehtävän 5.1 perusteella). Kuvassa näkyy Marsin sijainti tai radan kaarevuus; nopeus- ja kiihtyvyysvektorit eivät ole pakollisia, mutta jos kokelas on piirtänyt ne, ne eivät saa olla kiinni Phobosissa.\n(voimakuvio 3 p.)\nMars ja Phobos vetävät toisiaan voimalla $G_{\\rm PM}=\\gamma m_{\\rm P}m_{\\rm M}/r_{\\rm P}^2.$\nTämä voima aiheuttaa Phobosille keskeiskiihtyvyyden an, koska se on ainoa Phobosiin kohdistuva voima. Newtonin II lain mukaisesti $G_{\\rm PM}=m_{\\rm P}a_n.$\nToisaalta ympyräliikkeen keskeiskiihtyvyys saadaan kaavasta $a_n=v^2/r_{\\rm P}.$\nKiertoaika TP on vakio, joten ratanopeus v on vakio: $v=2\\pi r_{\\rm P}^3/(\\gamma T_{\\rm P}^2).$\nYhdistämällä kaavat voidaan ratkaista Marsin massan yhtälöksi $m_{\\rm M}=4\\pi^2 r_{\\rm P}^3/(\\gamma T_{\\rm P}^2).$\n(4 p.)\nSijoittamalla lukuarvot saadaan Marsin massalle arvio $m_{\\rm M}=6,4205\\cdot 10^{23}\\,{\\rm kg.}$ (Huomaa, että aika on muunnettava päivistä sekunneiksi.)\nTekemällä sama lasku käyttäen Deimosin ratasädettä ja kiertoaikaa saadaan Marsin massalle puolestaan arvio $m_{\\rm M}=6,4163\\cdot 10^{23}\\,{\\rm kg.}$\nKahden saadun arvion nähdään täsmäävän kolmen numeron tarkkuudella, joten Marsin massaksi voidaan ilmoittaa $m_{\\rm M}=6,42\\cdot 10^{23}\\,{\\rm kg.}$ Luku täsmää aineiston ja MAOL-taulukon kanssa.\n(2 p.)"
+  },
+  "6": {
+   "html": "<p class=\"hvp-sub\"><b>6.1</b></p>\n<p> Pisara on tasapainossa. Paino osoittaa alaspäin. Sähköisen voiman täytyy siis osoittaa ylöspäin. Koska pisara on negatiivisesti varautunut, alemman levyn B tulee olla negatiivinen ja ylemmän positiivinen, jotta pisaraan kohdistuva sähköinen voima osoittaisi ylöspäin. </p> <p> Vastaus: B </p> [kuva] <p> (5 p.) </p>\n<p class=\"hvp-sub\"><b>6.2</b></p>\n<p> Pisara on pallon muotoinen, joten sen massa <m>m=\\tfrac{4}{3}\\pi r^3\\rho</m>, jossa <i>r</i> on pisaran säde ja <i>ρ</i> sen tiheys. Pisaran paino on näin ollen <m>\\vec G=m\\vec g=\\tfrac{4}{3}\\pi r^3\\rho\\vec g</m>. </p> <p> Koska pisarassa on varaus, siihen vaikuttaa sähköinen voima <m>\\vec F=q\\vec E</m>, jossa <i>q</i> on pisaran nettovaraus ja <i>E</i> on alaspäin osoittavan sähkökentän voimakkuus. </p> <p> Pisaran leijuessa ovat voimat yhtä suuret, <m>\\vec F+\\vec G=0</m>. </p> <p> (4 p.) </p> <p> Kondensaattorilevyille pätee <i>E</i>=<i>U</i>/<i>d</i>, jossa <i>U</i> on jännite ja <i>d</i> levyjen välinen etäisyys. </p> <p> Tasapainotilanteessa painovoima ja sähköinen voima ovat yhtäsuuret ja vastakkaissuuntaiset, joten <i>qU</i>/<i>d</i>=(4/3)π<i>r</i><sup>3</sup><i>ρg</i>. Ratkaistaan varaus: <i>q</i>= (4/3)π<i>r</i><sup>3</sup><i>ρgd</i>/<i>U</i>. </p> <p> Sijoittamalla lukuarvot saadaan varauksen itseisarvolle │<i>q</i>│= 1,631057 · 10<sup>-18</sup> C </p> <p> Pisara on edellisen kohdan mukaan negatiivisesti varautunut, joten <i>q</i> = −1,631057 · 10<sup>-18</sup> C, joka vastaa varaukseltaan 10,18 elektronin varausta. </p> <p> (4 p.) </p> <p> Pyöristetään lähimpään kokonaislukuun, koska varauksen on oltava yksikkövarauksen monikerta. </p> <p> Vastaus: 10 elektronia. </p> <p> (2 p.) </p>",
+   "text": "[6.1]\nPisara on tasapainossa. Paino osoittaa alaspäin. Sähköisen voiman täytyy siis osoittaa ylöspäin. Koska pisara on negatiivisesti varautunut, alemman levyn B tulee olla negatiivinen ja ylemmän positiivinen, jotta pisaraan kohdistuva sähköinen voima osoittaisi ylöspäin.\nVastaus: B\n[kuva] (5 p.)\n\n[6.2]\nPisara on pallon muotoinen, joten sen massa $m=\\tfrac{4}{3}\\pi r^3\\rho$ , jossa r on pisaran säde ja ρ sen tiheys. Pisaran paino on näin ollen $\\vec G=m\\vec g=\\tfrac{4}{3}\\pi r^3\\rho\\vec g$ .\nKoska pisarassa on varaus, siihen vaikuttaa sähköinen voima $\\vec F=q\\vec E$ , jossa q on pisaran nettovaraus ja E on alaspäin osoittavan sähkökentän voimakkuus.\nPisaran leijuessa ovat voimat yhtä suuret, $\\vec F+\\vec G=0$ .\n(4 p.)\nKondensaattorilevyille pätee E=U/d, jossa U on jännite ja d levyjen välinen etäisyys.\nTasapainotilanteessa painovoima ja sähköinen voima ovat yhtäsuuret ja vastakkaissuuntaiset, joten qU/d=(4/3)πr3ρg. Ratkaistaan varaus: q= (4/3)πr3ρgd/U.\nSijoittamalla lukuarvot saadaan varauksen itseisarvolle │q│= 1,631057 · 10-18 C\nPisara on edellisen kohdan mukaan negatiivisesti varautunut, joten q = −1,631057 · 10-18 C, joka vastaa varaukseltaan 10,18 elektronin varausta.\n(4 p.)\nPyöristetään lähimpään kokonaislukuun, koska varauksen on oltava yksikkövarauksen monikerta.\nVastaus: 10 elektronia.\n(2 p.)"
+  },
+  "7": {
+   "html": "<p class=\"hvp-sub\"><b>7.1</b></p>\nLukulaite luo ajassa muuttuvan magneettikentän. Käämin läpäisevä magneettivuo muuttuu ajassa ja induktiolain mukaan käämiin indusoituu jännite, joka havaitaan vastuksen päiden välillä.\n<p class=\"hvp-sub\"><b>7.2</b></p>\nIndusoitunut jännite riippuu induktiolain mukaan vain käämin ja kentän ominaisuuksista. Jännitteen amplitudi ei muutu, vaan se on edelleen 1,2 V. (Käämissä tapahtuvat jännitehäviöt ovat pieniä.)\n<p class=\"hvp-sub\"><b>7.3</b></p>\nMagneettivuon tiheys on pienempi kauempana lukulaitteesta. Tällöin käämin läpäisevä magneettivuokin on pienempi ja siten sen muutosnopeus on pienempi. Induktiolain mukaisesti, indusoitunut jännite on pienempi.\n<p class=\"hvp-sub\"><b>7.4</b></p>\n<p>Oikea vaihtoehto: <b>7.4.7865.png <img src=\"hvp-img:7.4.7865.png\" alt=\"\"> YTL</b> <span class=\"pts\">(3 p.)</span></p>",
+   "text": "[7.1]\nLukulaite luo ajassa muuttuvan magneettikentän. Käämin läpäisevä magneettivuo muuttuu ajassa ja induktiolain mukaan käämiin indusoituu jännite, joka havaitaan vastuksen päiden välillä.\n\n[7.2]\nIndusoitunut jännite riippuu induktiolain mukaan vain käämin ja kentän ominaisuuksista. Jännitteen amplitudi ei muutu, vaan se on edelleen 1,2 V. (Käämissä tapahtuvat jännitehäviöt ovat pieniä.)\n\n[7.3]\nMagneettivuon tiheys on pienempi kauempana lukulaitteesta. Tällöin käämin läpäisevä magneettivuokin on pienempi ja siten sen muutosnopeus on pienempi. Induktiolain mukaisesti, indusoitunut jännite on pienempi.\n\n[7.4]\nOikea vaihtoehto: 7.4.7865.png [kuva] YTL (3 p.)",
+   "choices": [
+    {
+     "n": "7.4",
+     "options": [
+      {
+       "text": "7.4.5463.png [kuva] YTL",
+       "img": "7.4.5463.png",
+       "score": 0
+      },
+      {
+       "text": "7.4.6542.png [kuva] YTL",
+       "img": "7.4.6542.png",
+       "score": 0
+      },
+      {
+       "text": "7.4.1347.png [kuva] YTL",
+       "img": "7.4.1347.png",
+       "score": 0
+      },
+      {
+       "text": "7.4.8391.png [kuva] YTL",
+       "img": "7.4.8391.png",
+       "score": 0
+      },
+      {
+       "text": "7.4.1043.png [kuva] YTL",
+       "img": "7.4.1043.png",
+       "score": 0
+      },
+      {
+       "text": "7.4.7865.png [kuva] YTL",
+       "img": "7.4.7865.png",
+       "score": 3
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "8": {
+   "html": "<p class=\"hvp-sub\"><b>8.1</b></p>\n<p> Tehtävässä tarvitaan tiedot </p> <M>m_{\\rm n}=1,67492747\\cdot 10^{-27}\\,{\\rm kg}</M> <M>m_{\\rm p}=1,67261898\\cdot 10^{-27}\\,{\\rm kg}</M> <M>c=3,0\\cdot 10^8\\,{\\rm m/s}</M> <M>k=1,380649\\cdot 10^{-23}\\,{\\rm J/K}</M> <M>T=1,0\\cdot 10^{10}\\,{\\rm K}</M> <p> sekä neutronin ja protonin massojen erotus </p> <M>\\Delta m=m_{\\rm n}-m_{\\rm p}&gt;0.</M> <p> Käytetään aineistossa annettua yhtälöä </p> <M>\\frac{N_{\\rm n}}{N_{\\rm p}}=\\exp\\Bigl[-\\frac{(m_{\\rm n}-m_{\\rm p})c^2}{kT}\\Bigr]=0,2225\\approx 0,22.</M> <p> Näistä saadaan </p> <M>R=\\frac{N_{\\rm n}}{N_{\\rm n}+N_{\\rm p}}=\\frac{\\frac{N_{\\rm n}}{N_{\\rm p}}}{\\frac{N_{\\rm n}}{N_{\\rm p}}+1}=0,1820\\approx 0,18.</M> <p>(5 p.)</p> <p> (Huomautus: <m>\\Delta m</m>:n laskemisessa on käytettävä riittävän tarkkoja arvoja massoille.) </p>\n<p class=\"hvp-sub\"><b>8.2</b></p>\nKysytty reaktio on <m>{\\rm n}+\\nu_{\\rm e}\\to {\\rm p}+{\\rm e}</m> tai <m>{\\rm n}\\to {\\rm p}+{\\rm e}+\\bar\\nu_{\\rm e}</m>. (Neutriinoa ei vaadita.)\n<p class=\"hvp-sub\"><b>8.3</b></p>\nHelim-4:n tuottaminen onnistuu esimerkiksi seuraavasti: ensin tuotetaan kaksi deuteronia kahdella reaktiolla <m>{\\rm p}+{\\rm n}\\to {\\rm D}</m> ja sitten niistä heliumydin reaktiolla <m>{\\rm D}+{\\rm D}\\to {\\rm He}.</m>\n<p class=\"hvp-sub\"><b>8.4</b></p>\n<p> Alkuräjähdysteoriaan perustuva teoreettinen malli ennustaa kevyiden isotooppien havaitut suhteelliset osuudet avaruudessa hyvin. </p> <p> (3 p.) </p> <p> Jos <m>M_1</m> on vedyn massaosuus ja <m>M_2</m> on heliumin massaosuus, niin kuvan perusteella <m>\\frac{M_1}{M_2}\\approx \\frac{1}{0,2}=5.</m> </p> <p> (2 p.) </p>",
+   "text": "[8.1]\nTehtävässä tarvitaan tiedot\n\n$$m_{\\rm n}=1,67492747\\cdot 10^{-27}\\,{\\rm kg}$$\n\n$$m_{\\rm p}=1,67261898\\cdot 10^{-27}\\,{\\rm kg}$$\n\n$$c=3,0\\cdot 10^8\\,{\\rm m/s}$$\n\n$$k=1,380649\\cdot 10^{-23}\\,{\\rm J/K}$$\n\n$$T=1,0\\cdot 10^{10}\\,{\\rm K}$$\nsekä neutronin ja protonin massojen erotus\n\n$$\\Delta m=m_{\\rm n}-m_{\\rm p}>0.$$\nKäytetään aineistossa annettua yhtälöä\n\n$$\\frac{N_{\\rm n}}{N_{\\rm p}}=\\exp\\Bigl[-\\frac{(m_{\\rm n}-m_{\\rm p})c^2}{kT}\\Bigr]=0,2225\\approx 0,22.$$\nNäistä saadaan\n\n$$R=\\frac{N_{\\rm n}}{N_{\\rm n}+N_{\\rm p}}=\\frac{\\frac{N_{\\rm n}}{N_{\\rm p}}}{\\frac{N_{\\rm n}}{N_{\\rm p}}+1}=0,1820\\approx 0,18.$$\n(5 p.)\n(Huomautus: $\\Delta m$ :n laskemisessa on käytettävä riittävän tarkkoja arvoja massoille.)\n\n[8.2]\nKysytty reaktio on ${\\rm n}+\\nu_{\\rm e}\\to {\\rm p}+{\\rm e}$ tai ${\\rm n}\\to {\\rm p}+{\\rm e}+\\bar\\nu_{\\rm e}$ . (Neutriinoa ei vaadita.)\n\n[8.3]\nHelim-4:n tuottaminen onnistuu esimerkiksi seuraavasti: ensin tuotetaan kaksi deuteronia kahdella reaktiolla ${\\rm p}+{\\rm n}\\to {\\rm D}$ ja sitten niistä heliumydin reaktiolla ${\\rm D}+{\\rm D}\\to {\\rm He}.$\n\n[8.4]\nAlkuräjähdysteoriaan perustuva teoreettinen malli ennustaa kevyiden isotooppien havaitut suhteelliset osuudet avaruudessa hyvin.\n(3 p.)\nJos $M_1$ on vedyn massaosuus ja $M_2$ on heliumin massaosuus, niin kuvan perusteella $\\frac{M_1}{M_2}\\approx \\frac{1}{0,2}=5.$\n(2 p.)"
+  },
+  "9": {
+   "html": "<p class=\"hvp-sub\"><b>9.1</b></p>\n<p> Paikan mittaus on tehty tasaisella aikavälillä <m>\\Delta t=20\\,{\\rm ms}.</m> Lasketaan keskinopeus <m>v=\\frac{\\Delta y}{\\Delta t}</m> jokaiselle aikavälille. Vaihtoehtoisesti paikkadata voidaan derivoida ajan suhteen esimerkiksi LoggerPro-ohjelmalla. </p> [kuva] <p> (2 p.) </p> <p> Piirretään näin saatu nopeusdata ajan funktiona. <br> Kuvaaja: </p> [kuva] <p> (4 p.) </p>\n<p class=\"hvp-sub\"><b>9.2</b></p>\n<p>Oikea vaihtoehto: <b>harmoninen värähdysliike</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>9.3</b></p>\n<p>Oikea vaihtoehto: <b>tasaisesti kiihtyvä liike</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>9.4</b></p>\n<p>Oikea vaihtoehto: <b>1,7 s</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>9.5</b></p>\n<p> Fyysikon suurin kiihtyvyys saavutetaan pisteessä, jossa nopeuden kulmakerroin on suurin. Kiihtyvyys saadaan kuvaajan tangentista tällaisessa pisteessä. Vaihtoehtoisesti voidaan derivoida data toistamiseen ajan suhteen ja lukea uudesta kuvaajasta maksimikiihtyvyys. Fyysikon suurin kiihtyvyys on 55–58 m/s<sup>2</sup>. </p> [kuva]\n<p class=\"hvp-sub\"><b>9.6</b></p>\n<p> Suurin amplitudi voidaan ratkaista joko paikasta tai voimien avulla. Värähdysliikkeessä paikka on tekstin 9.B mukaisesti </p> <M>y(t)=-\\frac{mg}{k}-A\\cos 2\\pi ft.</M> <p> Koska trampoliini ei voi kohdistaa hyppijään voimaa alaspäin, harmonisessa liikkeessä paikka voi olla korkeintaan kuormittamattoman trampoliinin taso <m>A.</m> Siksi </p> <m>-\\frac{mg}{k}-A\\cos 2\\pi ft=0.</m> <p> Amplitudi ei voi olla negatiiviinen, ja suurin amplitudi saadaan ratkaistua, kun <m>y=0</m>: </p> <M>A=\\frac{mg}{k}.</M> <p> Sijoittamalla <m>f=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}</m> saadaan </p> <M>A=\\frac{g}{4\\pi^2f^2}.</M> <p> Vaihtoehtoisesti voidaan todeta, että tasapainoasemassa </p> <M>\\Sigma F=-ky_0-mg=0.</M> <p> Tällöin tasapainoasema on </p> <M>y_0=-\\frac{mg}{k}.</M> <p> Hyppijä irtoaa trampoliinista, kun <m>\\cos(2\\pi f t)=-1</m> jolloin jousivoima </p> <M>F_j=-ky=0.</M> <p> Tästä syystä suurin mahdollinen amplitudi on tasapainoaseman etäisyys kuormittamattoman trampoliinin nollatasosta </p> <M>A=|y_0|=-\\frac{mg}{k}.</M> <p> Annetulla massan ja \"jousivakion\" arvolla, </p> <M>A=\\frac{68\\,{\\rm kg}\\cdot 9,81\\,{\\rm m}/{{\\rm s}^2}}{4600\\,{\\rm N/m}}=0,15\\,{\\rm m}.</M>",
+   "text": "[9.1]\nPaikan mittaus on tehty tasaisella aikavälillä $\\Delta t=20\\,{\\rm ms}.$ Lasketaan keskinopeus $v=\\frac{\\Delta y}{\\Delta t}$ jokaiselle aikavälille. Vaihtoehtoisesti paikkadata voidaan derivoida ajan suhteen esimerkiksi LoggerPro-ohjelmalla.\n[kuva] (2 p.)\nPiirretään näin saatu nopeusdata ajan funktiona.\nKuvaaja:\n[kuva] (4 p.)\n\n[9.2]\nOikea vaihtoehto: harmoninen värähdysliike (1 p.)\n\n[9.3]\nOikea vaihtoehto: tasaisesti kiihtyvä liike (1 p.)\n\n[9.4]\nOikea vaihtoehto: 1,7 s (1 p.)\n\n[9.5]\nFyysikon suurin kiihtyvyys saavutetaan pisteessä, jossa nopeuden kulmakerroin on suurin. Kiihtyvyys saadaan kuvaajan tangentista tällaisessa pisteessä. Vaihtoehtoisesti voidaan derivoida data toistamiseen ajan suhteen ja lukea uudesta kuvaajasta maksimikiihtyvyys. Fyysikon suurin kiihtyvyys on 55–58 m/s2.\n[kuva]\n\n[9.6]\nSuurin amplitudi voidaan ratkaista joko paikasta tai voimien avulla. Värähdysliikkeessä paikka on tekstin 9.B mukaisesti\n\n$$y(t)=-\\frac{mg}{k}-A\\cos 2\\pi ft.$$\nKoska trampoliini ei voi kohdistaa hyppijään voimaa alaspäin, harmonisessa liikkeessä paikka voi olla korkeintaan kuormittamattoman trampoliinin taso $A.$ Siksi\n$-\\frac{mg}{k}-A\\cos 2\\pi ft=0.$ Amplitudi ei voi olla negatiiviinen, ja suurin amplitudi saadaan ratkaistua, kun $y=0$ :\n\n$$A=\\frac{mg}{k}.$$\nSijoittamalla $f=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$ saadaan\n\n$$A=\\frac{g}{4\\pi^2f^2}.$$\nVaihtoehtoisesti voidaan todeta, että tasapainoasemassa\n\n$$\\Sigma F=-ky_0-mg=0.$$\nTällöin tasapainoasema on\n\n$$y_0=-\\frac{mg}{k}.$$\nHyppijä irtoaa trampoliinista, kun $\\cos(2\\pi f t)=-1$ jolloin jousivoima\n\n$$F_j=-ky=0.$$\nTästä syystä suurin mahdollinen amplitudi on tasapainoaseman etäisyys kuormittamattoman trampoliinin nollatasosta\n\n$$A=|y_0|=-\\frac{mg}{k}.$$\nAnnetulla massan ja \"jousivakion\" arvolla,\n\n$$A=\\frac{68\\,{\\rm kg}\\cdot 9,81\\,{\\rm m}/{{\\rm s}^2}}{4600\\,{\\rm N/m}}=0,15\\,{\\rm m}.$$",
+   "choices": [
+    {
+     "n": "9.2",
+     "options": [
+      {
+       "text": "tasainen liike",
+       "score": 0
+      },
+      {
+       "text": "tasaisesti kiihtyvä liike",
+       "score": 0
+      },
+      {
+       "text": "harmoninen värähdysliike",
+       "score": 1
+      },
+      {
+       "text": "pyörimisliike",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "9.3",
+     "options": [
+      {
+       "text": "tasainen liike",
+       "score": 0
+      },
+      {
+       "text": "tasaisesti kiihtyvä liike",
+       "score": 1
+      },
+      {
+       "text": "harmoninen värähdysliike",
+       "score": 0
+      },
+      {
+       "text": "pyörimisliike",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "9.4",
+     "options": [
+      {
+       "text": "0,9 s",
+       "score": 0
+      },
+      {
+       "text": "1,7 s",
+       "score": 1
+      },
+      {
+       "text": "1,9 s",
+       "score": 0
+      },
+      {
+       "text": "2,1 s",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "10": {
+   "html": "<p class=\"hvp-sub\"><b>10.1</b></p>\n[kuva] <p> (5 p.) </p> <p> Ekstrapoloimalla (tai sovitetusta funktiosta) todetaan, että sovitusfunktion arvo pienenee alle 0,05 °C noin 580–610 minuutissa. Lämpötilaero siis saavuttaa nollan lämpömittarin 0,1 °C:n tarkkuudella noin 580–610 minuutin jälkeen. </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>10.2</b></p>\n<p> Mittausaineistosta: <m>\\Delta T_{\\rm 90\\,min}=15,0\\,^\\circ{\\rm C}-5,3\\,^\\circ{\\rm C}=9,7\\,^\\circ{\\rm C}.</m> </p> <p> 1,5 tunnin aikana vesi on lämmennyt <m>9,7\\,^\\circ{\\rm C}</m>, eli vesi on vastaanottanut lämpömäärän <m>Q=cm\\Delta T=20,04288\\,{\\rm kJ}\\approx 20\\,{\\rm kJ},</m> jossa veden ominaislämpökapasiteetti c = 4,1819 kJ/(kg·K) ja massa <m>m=\\rho V=998,20\\,\\frac{\\rm kg}{{\\rm m}^3}\\cdot 0,5\\,{\\rm dm}^3.</m> Suorituskyky saadaan määritettyä ideaalisesta hyötysuhteesta: <m>\\varepsilon_{\\rm max}=\\frac{Q}{W}=\\frac{1}{\\eta_{\\rm max}}-1=\\frac{T_2}{T_1-T_2}\\approx 16,77410,</m> jossa <m>T_1=273,17\\,{\\rm K}+21,9\\,{\\rm K}</m> ja <m>T_2=273,17\\,{\\rm K}+5,3\\,{\\rm K}.</m> </p> <p> Jääkaapin kuluttama sähköenergia on <m>W=\\frac{Q}{\\varepsilon_{\\rm max}}=1,19487\\,{\\rm kJ}\\approx 1,19\\,{\\rm kJ}.</m> </p>\n<p class=\"hvp-sub\"><b>10.3</b></p>\n<p> Pullossa olevan ilman voidaan olettaa käyttäytyvän kuten ideaalikaasu, eli voidaan käyttää ideaalikaasun tilanyhtälöä: <m>PV=nRT.</m> </p> <p> Ainemäärä säilyy, joten <m>\\frac{p_1V_1}{T_1}=\\frac{p_2V_2}{T_2},</m> josta saadaan lopullinen tilavuusero: <m>\\Delta V = V_1-\\frac{p_1V_1T_2}{T_1p_2}=V_1\\Bigl(1-\\frac{p_1T_2}{T_1(p_1-\\Delta p)}\\Bigr)</m> </p> <p> Alkuperäinen tilavuus oli <m>V_1=0,5\\,{\\rm dm}^3</m>, paine <m>p_1=101325\\,{\\rm Pa}</m>, paine-ero <m>\\Delta p=2,0\\,{\\rm mbar}=200\\,{\\rm Pa}</m> ja lämpötilat olivat <m>T_1=21,9\\,{^\\circ}{\\rm C}=295,05\\,{\\rm K}</m> ja <m>T_2=5,3\\,{^\\circ}{\\rm C}=278,45\\,{\\rm K}</m> , jolloin <m>\\Delta V=0,0271976\\,{\\rm dm}^3</m> eli noin 5,4 % alkuperäisestä tilavuudesta. </p> <p> (4 p.) </p> <p> Paine pysyy muuttamattomana koko puristuksen aikana, jolloin työ on <m>W=p_2\\Delta V=(p_1-\\Delta p)\\Delta V=(p_1-\\Delta p)V_1\\Bigl(1-\\frac{p_1T_2}{T_1(p_1-\\Delta p)}\\Bigr)=V_1\\Bigl((p_1-\\Delta p)-p_1\\frac{T_1}{T_2}\\Bigr).</m> <m>W=2,750356\\,{\\rm kJ}\\approx 2,75\\,{\\rm kJ}.</m> </p> <p> Pullossa olevaan ilmaan tehdään työtä. Lämpöopin ensimmäisen pääsäännön mukaan työ pyrkii kasvattamaan pullossa olevan ilman sisäenergiaa, jota ilman jäähtyminen samaan aikaan vähentää. Tästä syystä pullossa olevasta ilmasta täytyy sen jäähtyessä siirtyä pois suurempi lämpömäärä. Jäähtymiseen kuluu enemmän aikaa kuin tilanteessa, jossa ilma olisi vakiotilavuudessa. </p> <p> (4 p.) </p>",
+   "text": "[10.1]\n[kuva] (5 p.)\nEkstrapoloimalla (tai sovitetusta funktiosta) todetaan, että sovitusfunktion arvo pienenee alle 0,05 °C noin 580–610 minuutissa. Lämpötilaero siis saavuttaa nollan lämpömittarin 0,1 °C:n tarkkuudella noin 580–610 minuutin jälkeen.\n(2 p.)\n\n[10.2]\nMittausaineistosta: $\\Delta T_{\\rm 90\\,min}=15,0\\,^\\circ{\\rm C}-5,3\\,^\\circ{\\rm C}=9,7\\,^\\circ{\\rm C}.$\n1,5 tunnin aikana vesi on lämmennyt $9,7\\,^\\circ{\\rm C}$ , eli vesi on vastaanottanut lämpömäärän $Q=cm\\Delta T=20,04288\\,{\\rm kJ}\\approx 20\\,{\\rm kJ},$ jossa veden ominaislämpökapasiteetti c = 4,1819 kJ/(kg·K) ja massa $m=\\rho V=998,20\\,\\frac{\\rm kg}{{\\rm m}^3}\\cdot 0,5\\,{\\rm dm}^3.$ Suorituskyky saadaan määritettyä ideaalisesta hyötysuhteesta: $\\varepsilon_{\\rm max}=\\frac{Q}{W}=\\frac{1}{\\eta_{\\rm max}}-1=\\frac{T_2}{T_1-T_2}\\approx 16,77410,$ jossa $T_1=273,17\\,{\\rm K}+21,9\\,{\\rm K}$ ja $T_2=273,17\\,{\\rm K}+5,3\\,{\\rm K}.$\nJääkaapin kuluttama sähköenergia on $W=\\frac{Q}{\\varepsilon_{\\rm max}}=1,19487\\,{\\rm kJ}\\approx 1,19\\,{\\rm kJ}.$\n\n[10.3]\nPullossa olevan ilman voidaan olettaa käyttäytyvän kuten ideaalikaasu, eli voidaan käyttää ideaalikaasun tilanyhtälöä: $PV=nRT.$\nAinemäärä säilyy, joten $\\frac{p_1V_1}{T_1}=\\frac{p_2V_2}{T_2},$ josta saadaan lopullinen tilavuusero: $\\Delta V = V_1-\\frac{p_1V_1T_2}{T_1p_2}=V_1\\Bigl(1-\\frac{p_1T_2}{T_1(p_1-\\Delta p)}\\Bigr)$\nAlkuperäinen tilavuus oli $V_1=0,5\\,{\\rm dm}^3$ , paine $p_1=101325\\,{\\rm Pa}$ , paine-ero $\\Delta p=2,0\\,{\\rm mbar}=200\\,{\\rm Pa}$ ja lämpötilat olivat $T_1=21,9\\,{^\\circ}{\\rm C}=295,05\\,{\\rm K}$ ja $T_2=5,3\\,{^\\circ}{\\rm C}=278,45\\,{\\rm K}$ , jolloin $\\Delta V=0,0271976\\,{\\rm dm}^3$ eli noin 5,4 % alkuperäisestä tilavuudesta.\n(4 p.)\nPaine pysyy muuttamattomana koko puristuksen aikana, jolloin työ on $W=p_2\\Delta V=(p_1-\\Delta p)\\Delta V=(p_1-\\Delta p)V_1\\Bigl(1-\\frac{p_1T_2}{T_1(p_1-\\Delta p)}\\Bigr)=V_1\\Bigl((p_1-\\Delta p)-p_1\\frac{T_1}{T_2}\\Bigr).$ $W=2,750356\\,{\\rm kJ}\\approx 2,75\\,{\\rm kJ}.$\nPullossa olevaan ilmaan tehdään työtä. Lämpöopin ensimmäisen pääsäännön mukaan työ pyrkii kasvattamaan pullossa olevan ilman sisäenergiaa, jota ilman jäähtyminen samaan aikaan vähentää. Tästä syystä pullossa olevasta ilmasta täytyy sen jäähtyessä siirtyä pois suurempi lämpömäärä. Jäähtymiseen kuluu enemmän aikaa kuin tilanteessa, jossa ilma olisi vakiotilavuudessa.\n(4 p.)"
+  },
+  "11": {
+   "html": "Jokaisen osatehtävän vastauksessa saa olla mainittuna vain yksi virhe. Ehdotetun korjauksen tulee koskea tätä virhettä.\n<p class=\"hvp-sub\"><b>11.1</b></p>\n<p> Merkittävin virhe: Mittaukset suoritettiin (taulu)viivaimella, joka on lukematarkkuudeltaan turhan karkea. </p> <p> Oikea menettely: Mittaukset tehdään mitalla, jota voi lukea 1 mm:n tarkkuudella, esimerkiksi rullamitalla tai viivoittimella. </p>\n<p class=\"hvp-sub\"><b>11.2</b></p>\n<p> Merkittävin virhe: Katkennut kuminauha korvattiin toisella, mutta mittauksia ei aloitettu uudelleen alusta. </p> <p> Oikea menettely: Mittaussarja aloitetaan uudelleen alusta kuminauhan katkettua, koska kuminauhoissa saattaa olla yksilöllisiä eroja / koko mittaussarjassa käytetään samaa kuminauhaa. </p>\n<p class=\"hvp-sub\"><b>11.3</b></p>\n<p> Merkittävin virhe: Kuvaajassa on piirretty origoon ylimääräinen mittauspiste, jota ei vastaa mikään todellinen mittaustulos / on ajateltu, että kuminauhan pituus ilman venyttävää voimaa on nolla. </p> <p> Oikea menettely: Kuvaajaan ei lisätä ylimääräistä pistettä, vaan esitetään vain todelliset mittauspisteet. Kuvaaja olisi parempi piirtää kuminauhan venymästä kuin sen pituudesta, mutta tämä ei ole sinänsä virhe, sillä jousivakio on määritettävissä kummallakin tavalla. </p>\n<p class=\"hvp-sub\"><b>11.4</b></p>\n<p> Merkittävin virhe: Tulos (jousivakio) laskettiin yksittäisestä mittauspisteparista. </p> <p> Oikea menettely: Mittausdataa hyödynnetään jousivakion määrittämisessä laajemmin, esimerkiksi kuvaajan kulmakertoimen avulla. </p>\n<p class=\"hvp-sub\"><b>11.5</b></p>\n<p> Merkittävin virhe: Tulokset yleistettiin koskemaan kaikkia venytyspituuksia. </p> <p> Oikea menettely: Työselostuksessa ilmoitetaan, että tulos pätee vain rajallisella venymäalueella. </p>",
+   "text": "Jokaisen osatehtävän vastauksessa saa olla mainittuna vain yksi virhe. Ehdotetun korjauksen tulee koskea tätä virhettä.\n\n[11.1]\nMerkittävin virhe: Mittaukset suoritettiin (taulu)viivaimella, joka on lukematarkkuudeltaan turhan karkea.\nOikea menettely: Mittaukset tehdään mitalla, jota voi lukea 1 mm:n tarkkuudella, esimerkiksi rullamitalla tai viivoittimella.\n\n[11.2]\nMerkittävin virhe: Katkennut kuminauha korvattiin toisella, mutta mittauksia ei aloitettu uudelleen alusta.\nOikea menettely: Mittaussarja aloitetaan uudelleen alusta kuminauhan katkettua, koska kuminauhoissa saattaa olla yksilöllisiä eroja / koko mittaussarjassa käytetään samaa kuminauhaa.\n\n[11.3]\nMerkittävin virhe: Kuvaajassa on piirretty origoon ylimääräinen mittauspiste, jota ei vastaa mikään todellinen mittaustulos / on ajateltu, että kuminauhan pituus ilman venyttävää voimaa on nolla.\nOikea menettely: Kuvaajaan ei lisätä ylimääräistä pistettä, vaan esitetään vain todelliset mittauspisteet. Kuvaaja olisi parempi piirtää kuminauhan venymästä kuin sen pituudesta, mutta tämä ei ole sinänsä virhe, sillä jousivakio on määritettävissä kummallakin tavalla.\n\n[11.4]\nMerkittävin virhe: Tulos (jousivakio) laskettiin yksittäisestä mittauspisteparista.\nOikea menettely: Mittausdataa hyödynnetään jousivakion määrittämisessä laajemmin, esimerkiksi kuvaajan kulmakertoimen avulla.\n\n[11.5]\nMerkittävin virhe: Tulokset yleistettiin koskemaan kaikkia venytyspituuksia.\nOikea menettely: Työselostuksessa ilmoitetaan, että tulos pätee vain rajallisella venymäalueella."
+  }
+ }
+}

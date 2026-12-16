@@ -5,6 +5,7 @@ import { fmtClock } from '../lib/format'
 import { actions, activeMock, questionStatus, useDb } from '../store'
 import { Collapsible, ErrorBox, ExamHtml, Loading, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
 import { fmtDate } from '../lib/format'
+import { SUBJECT_EXAM } from '../subjects'
 import { GradeBadge } from '../components/GradeBadge'
 import { gradeFor, mockTotal } from '../lib/grades'
 
@@ -33,7 +34,7 @@ export default function ExamPage() {
       </Link>
       <header className="page-head">
         <div>
-          <div className="eyebrow">Matematiikka, pitkä oppimäärä</div>
+          <div className="eyebrow">{SUBJECT_EXAM[exam.subject]}</div>
           <h1>{examTitle(exam, t, lang)}</h1>
           <p className="muted">
             {exam.date && (
@@ -61,7 +62,7 @@ export default function ExamPage() {
         </div>
       </header>
 
-      {!running && <p className="muted small">{t('mockIntro')}</p>}
+      {!running && <p className="muted small">{t(exam.subject === 'fy' ? 'mockIntroFy' : 'mockIntro')}</p>}
       {exam.boundaries && (
         <p className="boundary-strip small">
           <span className="muted">{t('boundaries')}</span>

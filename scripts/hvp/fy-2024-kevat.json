@@ -1,0 +1,267 @@
+{
+ "examId": "fy-2024-kevat",
+ "kind": "xml",
+ "from": "https://yle.fi/plus/abitreenit/2024/kevat/fysiikka/main-bundle.js",
+ "general": {
+  "html": "<p>Alustavat hyvän vastauksen piirteet 27.3.2024</p> <p>Alustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.</p> <p> Fysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti. </p> <p> Hyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi. </p> <p> Matemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö. </p>",
+  "text": "Alustavat hyvän vastauksen piirteet 27.3.2024\nAlustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.\nFysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti.\nHyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi.\nMatemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö."
+ },
+ "questions": {
+  "1": {
+   "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b>0,1 s</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b>2,2 kg ± 0,2 kg</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b>8 kWh</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b>Lentokone</b> <span class=\"pts\">(2 p.)</span></p>\n(Lentokoneella energiankulutus on noin 3 km/kW, bussilla 5 km/kW, junalla 13 km/kW ja sähköpolkupyörällä 100 km/kW.)\n<p class=\"hvp-sub\"><b>1.5</b></p>\n<p>Oikea vaihtoehto: <b>Ne absorboivat maapallon pinnan säteilyä, joten ilmakehä lämpenee ja maapallon lämpötila nousee.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6</b></p>\n<p>Oikea vaihtoehto: <b>Tuulivoimalaitokset</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7</b></p>\n<p>Oikea vaihtoehto: <b>Vahva vuorovaikutus</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.8</b></p>\n<p>Oikea vaihtoehto: <b>5 %</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.9</b></p>\n<p>Oikea vaihtoehto: <b>Ei, koska jousta ei voi venyttää niin pitkäksi.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.10</b></p>\n<p>Oikea vaihtoehto: <b>Jos kokeen suorituksesta ei löydy ilmeistä virhettä, luotua mallia on muutettava.</b> <span class=\"pts\">(2 p.)</span></p>",
+   "text": "[1.1]\nOikea vaihtoehto: 0,1 s (2 p.)\n\n[1.2]\nOikea vaihtoehto: 2,2 kg ± 0,2 kg (2 p.)\n\n[1.3]\nOikea vaihtoehto: 8 kWh (2 p.)\n\n[1.4]\nOikea vaihtoehto: Lentokone (2 p.)\n(Lentokoneella energiankulutus on noin 3 km/kW, bussilla 5 km/kW, junalla 13 km/kW ja sähköpolkupyörällä 100 km/kW.)\n\n[1.5]\nOikea vaihtoehto: Ne absorboivat maapallon pinnan säteilyä, joten ilmakehä lämpenee ja maapallon lämpötila nousee. (2 p.)\n\n[1.6]\nOikea vaihtoehto: Tuulivoimalaitokset (2 p.)\n\n[1.7]\nOikea vaihtoehto: Vahva vuorovaikutus (2 p.)\n\n[1.8]\nOikea vaihtoehto: 5 % (2 p.)\n\n[1.9]\nOikea vaihtoehto: Ei, koska jousta ei voi venyttää niin pitkäksi. (2 p.)\n\n[1.10]\nOikea vaihtoehto: Jos kokeen suorituksesta ei löydy ilmeistä virhettä, luotua mallia on muutettava. (2 p.)",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "0,0001 s",
+       "score": 0
+      },
+      {
+       "text": "0,1 s",
+       "score": 2
+      },
+      {
+       "text": "0,01 s",
+       "score": 0
+      },
+      {
+       "text": "0,001 s",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "1,013 bar ± 0,003 bar",
+       "score": 0
+      },
+      {
+       "text": "472 N ± 5 N",
+       "score": 0
+      },
+      {
+       "text": "9,8 m/s2 ± 0,3 m/s2",
+       "score": 0
+      },
+      {
+       "text": "2,2 kg ± 0,2 kg",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "8 kWh",
+       "score": 2
+      },
+      {
+       "text": "0,8 kWh",
+       "score": 0
+      },
+      {
+       "text": "80 kWh",
+       "score": 0
+      },
+      {
+       "text": "800 kWh",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "Linja-auto",
+       "score": 0
+      },
+      {
+       "text": "Sähköpolkupyörä",
+       "score": 0
+      },
+      {
+       "text": "Juna",
+       "score": 0
+      },
+      {
+       "text": "Lentokone",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.5",
+     "options": [
+      {
+       "text": "Ne absorboivat maapallon pinnan säteilyä, joten ilmakehä lämpenee ja maapallon lämpötila nousee.",
+       "score": 2
+      },
+      {
+       "text": "Ne heijastavat maapallon pinnasta heijastuneen auringon säteilyn takaisin maapallolle, jolloin maapallon lämpötila nousee.",
+       "score": 0
+      },
+      {
+       "text": "Ne absorboivat auringon säteilyä, joten ilmakehä lämpenee ja maapallon lämpötila nousee.",
+       "score": 0
+      },
+      {
+       "text": "Ne reagoivat muiden ilmakehän kaasujen kanssa synnyttäen lämpöä, jolloin maapallon lämpötila nousee.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.6",
+     "options": [
+      {
+       "text": "Hiilivoimalaitokset",
+       "score": 0
+      },
+      {
+       "text": "Tuulivoimalaitokset",
+       "score": 2
+      },
+      {
+       "text": "Aurinkovoimalaitokset",
+       "score": 0
+      },
+      {
+       "text": "Vesivoimalaitokset",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.7",
+     "options": [
+      {
+       "text": "Heikko vuorovaikutus",
+       "score": 0
+      },
+      {
+       "text": "Sähkömagneettinen vuorovaikutus",
+       "score": 0
+      },
+      {
+       "text": "Vahva vuorovaikutus",
+       "score": 2
+      },
+      {
+       "text": "Gravitaatiovuorovaikutus",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.8",
+     "options": [
+      {
+       "text": "50 %",
+       "score": 0
+      },
+      {
+       "text": "5 %",
+       "score": 2
+      },
+      {
+       "text": "100 %",
+       "score": 0
+      },
+      {
+       "text": "95 %",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.9",
+     "options": [
+      {
+       "text": "Ei, koska jousivoiman lain mukaan jousen venyttäminen vaatii vähemmän voimaa kuin kokoonpuristaminen.",
+       "score": 0
+      },
+      {
+       "text": "Kyllä, koska päätelmä on jousivoiman lain mukainen.",
+       "score": 0
+      },
+      {
+       "text": "Ei, koska jousivoiman lain mukaan jousen venyttäminen vaatii enemmän voimaa kuin kokoonpuristaminen.",
+       "score": 0
+      },
+      {
+       "text": "Ei, koska jousta ei voi venyttää niin pitkäksi.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.10",
+     "options": [
+      {
+       "text": "Kokeen mittaustuloksista täytyy valita vain ne, jotka sopivat malliin.",
+       "score": 0
+      },
+      {
+       "text": "Jos kokeen suorituksesta ei löydy ilmeistä virhettä, luotua mallia on muutettava.",
+       "score": 2
+      },
+      {
+       "text": "Sama koe on toistettava uudestaan niin monta kertaa, että ennuste ja kokeellinen tulos saadaan vastaamaan toisiaan.",
+       "score": 0
+      },
+      {
+       "text": "On hylättävä saadut tulokset ja luotava uudenlainen koe, jotta ennuste ja kokeellinen tulos vastaavat toisiaan.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "html": "<p class=\"hvp-sub\"><b>2.1</b></p>\n<p> Taulukkolaskennan avulla luodaan uusi taulukko, jossa sarakkeina on männän yläasennosta kulkema matka ja mehun tilavuus. Piirretään kuvaaja. </p> [kuva] <p> (Kuvaajasta 5 p.) </p>\n<p class=\"hvp-sub\"><b>2.2</b></p>\n<p> Graafisessa esityksessä näkyy kaksi osaa, joita kumpaakin voi approksimoida suoralla. Suorien leikkauspiste asettuu noin 500 ml:n kohdalle. (2 p.) </p> <p> Mehua saadaan puristamatta noin 0,5 litraa. (2 p.) </p> [kuva]\n<p class=\"hvp-sub\"><b>2.3</b></p>\n<p> Sovitetaan mittauspisteistön loppuosaan suora, josta luetaan 316 mm:n kohdalta saadun mehun määräksi 3,8 litraa. </p> <p> Vaihtoehtoisesti graafisesta esityksestä saadaan suoran yhtälöksi <i>V</i>(x) = 14,5 l/m · x – 0,768 l. Tästä saadaan arvolla x = 316 mm 3,8 litraa. </p> [kuva]",
+   "text": "[2.1]\nTaulukkolaskennan avulla luodaan uusi taulukko, jossa sarakkeina on männän yläasennosta kulkema matka ja mehun tilavuus. Piirretään kuvaaja.\n[kuva] (Kuvaajasta 5 p.)\n\n[2.2]\nGraafisessa esityksessä näkyy kaksi osaa, joita kumpaakin voi approksimoida suoralla. Suorien leikkauspiste asettuu noin 500 ml:n kohdalle. (2 p.)\nMehua saadaan puristamatta noin 0,5 litraa. (2 p.)\n[kuva]\n\n[2.3]\nSovitetaan mittauspisteistön loppuosaan suora, josta luetaan 316 mm:n kohdalta saadun mehun määräksi 3,8 litraa.\nVaihtoehtoisesti graafisesta esityksestä saadaan suoran yhtälöksi V(x) = 14,5 l/m · x – 0,768 l. Tästä saadaan arvolla x = 316 mm 3,8 litraa.\n[kuva]"
+  },
+  "3": {
+   "html": "<p class=\"hvp-sub\"><b>3.1</b></p>\n<p> Sokerin sulattamiseen tarvittava energiamäärä kuluu sen lämmittämiseen ja sulattamiseen: <m>Q = cm\\Delta T + sm</m> , missä <m>c</m> on sokerin ominaislämpökapasiteetti ja <m>s</m> sokerin ominaissulamislämpö. </p> <p> Aineistossa on annettu molaarinen lämpökapasiteetti c’ ja molaarinen sulamislämpö s’. Näiden avulla yhtälö tulee kirjoittaa </p> <m>Q = c’ n \\Delta T + s’ n.</m> <p> Sokerin massa on <m>m=\\rho V =30\\,{\\rm ml}\\cdot (80\\,{\\rm g})/(100\\,{\\rm ml})=24\\,{\\rm g}.</m> </p> <p> Sokerin ainemäärä on <m>n = \\frac{m}{M} = \\frac{24\\,{\\rm g}}{342,3\\,{\\rm g/mol} } = 0,070 {\\rm mol}.</m> </p> <p> Sokerin lämpötilan muutos huoneenlämpötilasta sulamispisteeseen on <m>\\Delta T=462\\,{\\rm K} - (273,15+21)\\, {\\rm K}=167,85\\,{\\rm K}.</m> </p> <p> Tarvittava energia on <m>Q = 422,5\\,{\\rm kJ/(mol \\cdot K)} \\cdot 0,070 {\\rm mol} \\cdot 167,85\\,{\\rm K} + 46,2\\,{\\rm kJ/mol} \\cdot 0,070 {\\rm mol} = 8198 {\\rm kJ}.</m> </p>\n<p class=\"hvp-sub\"><b>3.2</b></p>\n<p> Kohdan 3.1 perusteella sokerin sulattaminen vaatii <m>Q=8\\,212\\,{\\rm J}</m> energiaa. Sähkölieden levyn teho on <m>P=1\\,200\\,{\\rm W}</m>, joten lieden tuottama energia on <m>E=Pt</m>. Hyötysuhde on </p> <p> <m>\\eta=\\frac{Q}{Pt}=\\frac{8212\\,{\\rm J}}{1200\\,{\\rm W}\\cdot 2,5\\cdot 60\\,{\\rm s}}=0,046</m>. </p> <p> Hyötysuhde on siis 4,6 %. </p>\n<p class=\"hvp-sub\"><b>3.3</b></p>\n<p> Ero johtuu eroista aineiden lämmönjohtavuudessa. Metalli johtaa lämpöä paremmin kuin sokeri. Lisäksi lämpö johtuu kappaleesta toiseen, eli sokerikiteestä toiseen, huomattavasti heikommin kuin yhtenäisen metallikappaleen sisällä. </p>",
+   "text": "[3.1]\nSokerin sulattamiseen tarvittava energiamäärä kuluu sen lämmittämiseen ja sulattamiseen: $Q = cm\\Delta T + sm$ , missä $c$ on sokerin ominaislämpökapasiteetti ja $s$ sokerin ominaissulamislämpö.\nAineistossa on annettu molaarinen lämpökapasiteetti c’ ja molaarinen sulamislämpö s’. Näiden avulla yhtälö tulee kirjoittaa\n$Q = c’ n \\Delta T + s’ n.$ Sokerin massa on $m=\\rho V =30\\,{\\rm ml}\\cdot (80\\,{\\rm g})/(100\\,{\\rm ml})=24\\,{\\rm g}.$\nSokerin ainemäärä on $n = \\frac{m}{M} = \\frac{24\\,{\\rm g}}{342,3\\,{\\rm g/mol} } = 0,070 {\\rm mol}.$\nSokerin lämpötilan muutos huoneenlämpötilasta sulamispisteeseen on $\\Delta T=462\\,{\\rm K} - (273,15+21)\\, {\\rm K}=167,85\\,{\\rm K}.$\nTarvittava energia on $Q = 422,5\\,{\\rm kJ/(mol \\cdot K)} \\cdot 0,070 {\\rm mol} \\cdot 167,85\\,{\\rm K} + 46,2\\,{\\rm kJ/mol} \\cdot 0,070 {\\rm mol} = 8198 {\\rm kJ}.$\n\n[3.2]\nKohdan 3.1 perusteella sokerin sulattaminen vaatii $Q=8\\,212\\,{\\rm J}$ energiaa. Sähkölieden levyn teho on $P=1\\,200\\,{\\rm W}$ , joten lieden tuottama energia on $E=Pt$ . Hyötysuhde on\n$\\eta=\\frac{Q}{Pt}=\\frac{8212\\,{\\rm J}}{1200\\,{\\rm W}\\cdot 2,5\\cdot 60\\,{\\rm s}}=0,046$ .\nHyötysuhde on siis 4,6 %.\n\n[3.3]\nEro johtuu eroista aineiden lämmönjohtavuudessa. Metalli johtaa lämpöä paremmin kuin sokeri. Lisäksi lämpö johtuu kappaleesta toiseen, eli sokerikiteestä toiseen, huomattavasti heikommin kuin yhtenäisen metallikappaleen sisällä."
+  },
+  "4": {
+   "html": "<p class=\"hvp-sub\"><b>4.1</b></p>\n<ul> <li>C (2 p.)</li> <li> <m>\\vec{F}_4</m> painovoima (1 p.) </li> <li> <m>\\vec{F}_2</m> ilmanvastus (1 p.) </li> </ul>\n<p class=\"hvp-sub\"><b>4.2</b></p>\n<ul> <li>A (2 p.)</li> <li> <m>\\vec{F}_3</m> kitka (1 p.) </li> <li> <m>\\vec{F}_5</m> jään tukivoima (1 p.) </li> <li> <m>\\vec{F}_6</m> painovoima (1 p.) </li> </ul>\n<p class=\"hvp-sub\"><b>4.3</b></p>\n<ul> <li> C (2 p.) </li> <li> <m>\\vec{F}_1</m> hihnan jännitysvoima (1 p.) </li> <li> <m>\\vec{F}_3</m> veden vastusvoima (1 p.) </li> <li> <m>\\vec{F}_4</m> noste (1 p.) </li> <li> <m>\\vec{F}_5</m> painovoima (1 p.) </li> </ul>",
+   "text": "[4.1]\n- C (2 p.)\n- $\\vec{F}_4$ painovoima (1 p.)\n- $\\vec{F}_2$ ilmanvastus (1 p.)\n\n[4.2]\n- A (2 p.)\n- $\\vec{F}_3$ kitka (1 p.)\n- $\\vec{F}_5$ jään tukivoima (1 p.)\n- $\\vec{F}_6$ painovoima (1 p.)\n\n[4.3]\n- C (2 p.)\n- $\\vec{F}_1$ hihnan jännitysvoima (1 p.)\n- $\\vec{F}_3$ veden vastusvoima (1 p.)\n- $\\vec{F}_4$ noste (1 p.)\n- $\\vec{F}_5$ painovoima (1 p.)"
+  },
+  "5": {
+   "html": "<p class=\"hvp-sub\"><b>5.1</b></p>\n[kuva] Tähdestä havaittu valon suhteellinen intensiteetti on verrannollinen tähden näkyvään pinta-alaan. Kuvasta 5.B nähdään, että peittotapahtumissa valon suhteellinen intensiteetti on pienentynyt keskimäärin arvoon 99,775 %. Tällöin tähden pinta-alasta on peittyneenä 0,225 %.\n<p class=\"hvp-sub\"><b>5.2</b></p>\nTähti himmenee 7 kertaa ajassa 1 240 h −100 h = 1 140 h, joten eksoplaneetan kiertoaika on <m>T=1140\\,{\\rm h}/7=162,86\\,{\\rm h}\\approx 163\\,{\\rm h}</m>\n<p class=\"hvp-sub\"><b>5.3</b></p>\n<p> Ympyräradalla kulkevaan eksoplaneettaan vaikuttaa vain tähden gravitaatiovetovoima <m>\\vec{F}_G</m> </p> [kuva] <p> Liikeyhtälö on voimakuvion perusteella </p> <m>\\frac{GMm}{r^2}=\\frac{mv^2}{r}</m> <p> (4 p.) </p> <p> jossa <m>M</m> on tähden massa, <m>m</m> on planeetan massa, <m>r</m> on radan säde, <m>G</m> on gravitaatiovakio ja <m>v</m> on ratanopeus. </p> <p> Planeetan ratanopeus kiertoajan <m>T</m> avulla lausuttuna on <m>v=2\\pi r/T</m>. Sijoittamalla tämä liikeyhtälöön saadaan radan säteen lausekkeeksi </p> <m>r=\\sqrt[3]{\\frac{GMT^2}{4\\pi^2}}</m> <p> ja radan säteeksi <m>r = 1,21\\cdot 10^{10}\\,{\\rm m}</m>. </p> <p> (4 p.) </p>",
+   "text": "[5.1]\n[kuva] Tähdestä havaittu valon suhteellinen intensiteetti on verrannollinen tähden näkyvään pinta-alaan. Kuvasta 5.B nähdään, että peittotapahtumissa valon suhteellinen intensiteetti on pienentynyt keskimäärin arvoon 99,775 %. Tällöin tähden pinta-alasta on peittyneenä 0,225 %.\n\n[5.2]\nTähti himmenee 7 kertaa ajassa 1 240 h −100 h = 1 140 h, joten eksoplaneetan kiertoaika on $T=1140\\,{\\rm h}/7=162,86\\,{\\rm h}\\approx 163\\,{\\rm h}$\n\n[5.3]\nYmpyräradalla kulkevaan eksoplaneettaan vaikuttaa vain tähden gravitaatiovetovoima $\\vec{F}_G$\n[kuva] Liikeyhtälö on voimakuvion perusteella\n$\\frac{GMm}{r^2}=\\frac{mv^2}{r}$ (4 p.)\njossa $M$ on tähden massa, $m$ on planeetan massa, $r$ on radan säde, $G$ on gravitaatiovakio ja $v$ on ratanopeus.\nPlaneetan ratanopeus kiertoajan $T$ avulla lausuttuna on $v=2\\pi r/T$ . Sijoittamalla tämä liikeyhtälöön saadaan radan säteen lausekkeeksi\n$r=\\sqrt[3]{\\frac{GMT^2}{4\\pi^2}}$ ja radan säteeksi $r = 1,21\\cdot 10^{10}\\,{\\rm m}$ .\n(4 p.)"
+  },
+  "6": {
+   "html": "<p class=\"hvp-sub\"><b>6.1</b></p>\nLevyjen välisen sähkökentän voimakkuuden suunta on positiivisesti varautuneelta levyltä negatiivisesti varautuneelle. Kentän voimakkuuden suuruus on <m>E = U/d = 13846,15\\,{\\rm V/m} \\approx 14\\,{\\rm kV/m}</m>.\n<p class=\"hvp-sub\"><b>6.2</b></p>\nPölyhiukkaseen kohdistuvan sähköisen voiman suuruus on <m>F=QE=0,0000000789231\\,{\\rm N}\\approx 79\\,{\\rm nN}</m>.\n<p class=\"hvp-sub\"><b>6.3</b></p>\n<p> Sähkökenttä on homogeeninen, joten hiukkaseen kohdistuu vakiovoima ja hiukkasen liike on Newtonin II lain nojalla tasaisesti kiihtyvää. </p> <p> (4 p.) </p> <p> Hiukkasen kiihtyvyys on <m>a=F/m=QE/m=QU/(dm)</m> ja sen ajassa <i>t</i> kulkema matka on <m>d=\\tfrac{1}{2}at^2</m>. Ratkaisemalla yhtälöstä aika saadaan <m>t=\\sqrt{2d/a}=\\sqrt{2d^2 m/(QU)} = 0,466290575\\,{\\rm s} \\approx 0,47\\,{\\rm s}</m>. </p> <p> (4 p.) </p> <p> (Nopeus, jolla pölyhiukkanen törmää negatiivisesti varautuneeseen levyyn, on <m>v=at=0,011151845\\,{\\rm m/s}.</m>) </p>",
+   "text": "[6.1]\nLevyjen välisen sähkökentän voimakkuuden suunta on positiivisesti varautuneelta levyltä negatiivisesti varautuneelle. Kentän voimakkuuden suuruus on $E = U/d = 13846,15\\,{\\rm V/m} \\approx 14\\,{\\rm kV/m}$ .\n\n[6.2]\nPölyhiukkaseen kohdistuvan sähköisen voiman suuruus on $F=QE=0,0000000789231\\,{\\rm N}\\approx 79\\,{\\rm nN}$ .\n\n[6.3]\nSähkökenttä on homogeeninen, joten hiukkaseen kohdistuu vakiovoima ja hiukkasen liike on Newtonin II lain nojalla tasaisesti kiihtyvää.\n(4 p.)\nHiukkasen kiihtyvyys on $a=F/m=QE/m=QU/(dm)$ ja sen ajassa t kulkema matka on $d=\\tfrac{1}{2}at^2$ . Ratkaisemalla yhtälöstä aika saadaan $t=\\sqrt{2d/a}=\\sqrt{2d^2 m/(QU)} = 0,466290575\\,{\\rm s} \\approx 0,47\\,{\\rm s}$ .\n(4 p.)\n(Nopeus, jolla pölyhiukkanen törmää negatiivisesti varautuneeseen levyyn, on $v=at=0,011151845\\,{\\rm m/s}.$ )"
+  },
+  "7": {
+   "html": "<p class=\"hvp-sub\"><b>7.1</b></p>\nLaudan pyörivät magneetit saavat aikaan paikallisia magneettivuon muutoksia. Ne indusoivat kuparilattiaan pyörrevirtoja, joiden suunnat ovat Lenzin lain mukaan sellaiset, että niiden synnyttämät magneettikentät vastustavat magneettivuon muutoksia. Näin syntyvät lautaan vaikuttavat magneettiset voimat voidaan saada yhtä voimakkaiksi kuin lautaan ja lautailijaan vaikuttavat gravitaatiovoimat, jolloin leijuminen onnistuu.\n<p class=\"hvp-sub\"><b>7.2</b></p>\nAsfaltissa ei muodostu pyörrevirtoja, koska siinä ei ole vapaita elektroneja (varauksenkuljettajia).\n<p class=\"hvp-sub\"><b>7.3</b></p>\nLautaan vaikuttavat lautailijan lautaan kohdistama (tuki)voima, laudan paino sekä lattian pyörrevirtojen synnyttämät magneettiset voimat.\n<p class=\"hvp-sub\"><b>7.4</b></p>\nPyörrevirrat lämmittävät lattiaa kuparin resistiivisyyden vuoksi. Toisin sanoen pyörrevirrat synnyttävät resistanssista johtuvia tehohäviöitä, jolloin kupari lämpenee.",
+   "text": "[7.1]\nLaudan pyörivät magneetit saavat aikaan paikallisia magneettivuon muutoksia. Ne indusoivat kuparilattiaan pyörrevirtoja, joiden suunnat ovat Lenzin lain mukaan sellaiset, että niiden synnyttämät magneettikentät vastustavat magneettivuon muutoksia. Näin syntyvät lautaan vaikuttavat magneettiset voimat voidaan saada yhtä voimakkaiksi kuin lautaan ja lautailijaan vaikuttavat gravitaatiovoimat, jolloin leijuminen onnistuu.\n\n[7.2]\nAsfaltissa ei muodostu pyörrevirtoja, koska siinä ei ole vapaita elektroneja (varauksenkuljettajia).\n\n[7.3]\nLautaan vaikuttavat lautailijan lautaan kohdistama (tuki)voima, laudan paino sekä lattian pyörrevirtojen synnyttämät magneettiset voimat.\n\n[7.4]\nPyörrevirrat lämmittävät lattiaa kuparin resistiivisyyden vuoksi. Toisin sanoen pyörrevirrat synnyttävät resistanssista johtuvia tehohäviöitä, jolloin kupari lämpenee."
+  },
+  "8": {
+   "html": "<p class=\"hvp-sub\"><b>8.1</b></p>\n<p> Fissiot tuottavat lämpötehoa, joka saadaan tunnetusta sähkötehosta hyötysuhteen avulla: <m>\\eta=P_{\\rm e}/ P_{\\rm th}\\Rightarrow P_{\\rm th}= P_{\\rm e}/\\eta</m>. </p> <p> Fissioiden lukumäärä sekunnissa saadaan jakamalla lämpöteho yhdessä fissiossa vapautuvalla energialla: </p> <p> <i>x</i> = <i>P</i><sub>th</sub> / <i>E</i><sub>fissio</sub> = <i>P</i><sub>e</sub> / (η <i>E</i><sub>fissio</sub>) = 1600 MW / (0,375 · 0,20 GeV · 1,6021765 · 10<sup>-19</sup> J/eV) = 1,3315 · 10<sup>20</sup> / s ≈ 1,3 · 10<sup>20</sup> / s. </p>\n<p class=\"hvp-sub\"><b>8.2</b></p>\n<p> Energian ja massakadon yhteys on: <i>E</i> = <i>mc</i><sup>2</sup>, josta <i>m</i> = <i>E</i>/<i>c</i><sup>2</sup>. </p> <p> Vuoden aikana fissioiden tuottama lämpöenergia saadaan kertomalla teho käyttöajalla: </p> <p> <i>E</i> = <i>P</i><sub>th</sub> <i>T</i> = <i>P</i><sub>e</sub> <i>T</i> / η. </p> <p> Näin ollen massan muutos vuoden aikana on </p> <p> <i>m</i> = <i>P</i><sub>e</sub> <i>T</i> / (η <i>c</i><sup>2</sup>) = 1600 MW · 330 d · 24 h/d · 3600 s/h / (0,375 · (3 · 108 m/s)<sup>2</sup>) = 1,3517 kg ≈ 1,4 kg. </p> <p> Samaan tulokseen voi päätyä vaiheittain lähtien osatehtävän 8.1 vastauksesta x. Kertomalla x käyttöajalla T = 330 d saadaan fissioiden lukumäärä käyttöjakson aikana ja siitä massan muutos kertomalla tulos E<sub>fissio</sub>/<i>c</i><sup>2</sup>:lla. </p>\n<p class=\"hvp-sub\"><b>8.3</b></p>\n<p> Kivihiilen polttamisen yhteydessä energiaa vapautuu hiiliatomin yhtyessä happeen, kun taas uraanin fissiossa energiaa vapautuu atomiytimen haljetessa. Palamisreaktiossa vapautuva energia liittyy molekyylien sidosten katkeamisiin ja muodostumisiin ja se on reaktiota kohti eV-luokkaa. Fissioreaktiossa energiaa vapautuu nukleonien uudelleenjärjestymisestä (vahva vuorovaikutus) ja se on reaktiota kohti MeV-luokkaa. Uraanipolttoaineen ytimistä tyypillisesti vain muutama prosentti fissioituu käytön aikana, mutta siitä huolimatta palamisreaktioita ja hiilipolttoainetta tarvitaan 5–6 suuruusluokkaa enemmän kuin ydinreaktioita ja ydinpolttoainetta. </p> <p> (Vastaukseksi ei riitä, että toteaa uraanin energiatiheyden olevan suurempi, vaan tarvitaan perustelu tälle.) </p>\n<p class=\"hvp-sub\"><b>8.4</b></p>\n<p> Merkittävimmät erot hiilivoiman ja ydinvoiman haittojen ja riskien välillä laitosten käytön aikana: </p> <ol> <li> Hiilidioksidi: Hiilivoimalaitos tuottaa käytön aikana hiilidioksidia, ydinvoimalaitos ei. TAI Ydinvoimalaitos luokitellaan CO<sub>2</sub>:n suhteen vähäpäästöiseksi energiantuotantomuodoksi, hiilivoimalaitos suuripäästöiseksi. </li> <li> Pienhiukkaset: Hiilivoimalaitos tuottaa käytön aikana pienhiukkasia, ydinvoimalaitos ei. </li> <li> Onnettomuusriski: Ydinvoimalaitoksessa on käytön aikana suuria määriä radioaktiivisia aineita, jotka aiheuttavat säteilyonnettomuuden riskin. Hiilivoimalaitoksessa ei käytetä radioaktiivisia aineita. </li> </ol>",
+   "text": "[8.1]\nFissiot tuottavat lämpötehoa, joka saadaan tunnetusta sähkötehosta hyötysuhteen avulla: $\\eta=P_{\\rm e}/ P_{\\rm th}\\Rightarrow P_{\\rm th}= P_{\\rm e}/\\eta$ .\nFissioiden lukumäärä sekunnissa saadaan jakamalla lämpöteho yhdessä fissiossa vapautuvalla energialla:\nx = Pth / Efissio = Pe / (η Efissio) = 1600 MW / (0,375 · 0,20 GeV · 1,6021765 · 10-19 J/eV) = 1,3315 · 1020 / s ≈ 1,3 · 1020 / s.\n\n[8.2]\nEnergian ja massakadon yhteys on: E = mc2, josta m = E/c2.\nVuoden aikana fissioiden tuottama lämpöenergia saadaan kertomalla teho käyttöajalla:\nE = Pth T = Pe T / η.\nNäin ollen massan muutos vuoden aikana on\nm = Pe T / (η c2) = 1600 MW · 330 d · 24 h/d · 3600 s/h / (0,375 · (3 · 108 m/s)2) = 1,3517 kg ≈ 1,4 kg.\nSamaan tulokseen voi päätyä vaiheittain lähtien osatehtävän 8.1 vastauksesta x. Kertomalla x käyttöajalla T = 330 d saadaan fissioiden lukumäärä käyttöjakson aikana ja siitä massan muutos kertomalla tulos Efissio/c2:lla.\n\n[8.3]\nKivihiilen polttamisen yhteydessä energiaa vapautuu hiiliatomin yhtyessä happeen, kun taas uraanin fissiossa energiaa vapautuu atomiytimen haljetessa. Palamisreaktiossa vapautuva energia liittyy molekyylien sidosten katkeamisiin ja muodostumisiin ja se on reaktiota kohti eV-luokkaa. Fissioreaktiossa energiaa vapautuu nukleonien uudelleenjärjestymisestä (vahva vuorovaikutus) ja se on reaktiota kohti MeV-luokkaa. Uraanipolttoaineen ytimistä tyypillisesti vain muutama prosentti fissioituu käytön aikana, mutta siitä huolimatta palamisreaktioita ja hiilipolttoainetta tarvitaan 5–6 suuruusluokkaa enemmän kuin ydinreaktioita ja ydinpolttoainetta.\n(Vastaukseksi ei riitä, että toteaa uraanin energiatiheyden olevan suurempi, vaan tarvitaan perustelu tälle.)\n\n[8.4]\nMerkittävimmät erot hiilivoiman ja ydinvoiman haittojen ja riskien välillä laitosten käytön aikana:\n\n- Hiilidioksidi: Hiilivoimalaitos tuottaa käytön aikana hiilidioksidia, ydinvoimalaitos ei. TAI Ydinvoimalaitos luokitellaan CO2:n suhteen vähäpäästöiseksi energiantuotantomuodoksi, hiilivoimalaitos suuripäästöiseksi.\n- Pienhiukkaset: Hiilivoimalaitos tuottaa käytön aikana pienhiukkasia, ydinvoimalaitos ei.\n- Onnettomuusriski: Ydinvoimalaitoksessa on käytön aikana suuria määriä radioaktiivisia aineita, jotka aiheuttavat säteilyonnettomuuden riskin. Hiilivoimalaitoksessa ei käytetä radioaktiivisia aineita."
+  },
+  "9": {
+   "html": "<p class=\"hvp-sub\"><b>9.1</b></p>\nEnergiantuotannon muutoksiin vaikuttavat ainakin seuraavat asiat: <ul> <li> Pilvet varjostavat paneeleita, ja auringon valo absorboituu pilviin tai siroaa niistä muualle. Tämä näkyy tuotannon nopeina muutoksina. </li> <li> Auringon ja paneeleiden välinen kulma muuttuu vuorokaudenajan mukaan. Maksimin paikka ei ole kello 13, joten paneelit on suunnattu länteen. Tällöin auringon säteily osuu paneeleihin paremmin vasta iltapäivällä. </li> <li> Puut ja rakennukset varjostavat paneeleita, joten ne ovat varjossa tiettyihin aikoihin päivässä. Esimerkiksi kello 14.30–15.00 kaikissa käyrissä on hetkellinen minimi, joka saattaa syntyä tällaisesta varjosta. </li> </ul>\n<p class=\"hvp-sub\"><b>9.2</b></p>\n<p> Valitaan mittausaineistosta kunkin ajankohdan suurin mitattu teho ja muodostetaan näistä oma sarake tiedostoon. Piirretään näin saatu aika-tehokuvaaja. Se vastaa pilvettömän päivän energiantuottoa. </p> [kuva] <p> (5 p.) </p> <p> Vuorokaudessa tuotettua energiaa kuvaa käyrän alle jäävä pinta-ala, joka on 1 550 000 W · min tai 25,9 kWh tai 93,2 MJ. </p> <p> (4 p.) </p>\n<p class=\"hvp-sub\"><b>9.3</b></p>\n<p> Käytetään osion 9.2 graafista esitystä tai piirretään mittausaineisto kultakin päivältä samaan kuvaan. Niistä voidaan päätellä, että suurin teho saavutetaan noin 90 minuutin ajan iltapäivällä 940 minuuttia keskiyöstä eli noin kello 15.00–16.30. Käyrän maksimin alue on mahdollisesti tätäkin laajempi. </p> [kuva]\n<p class=\"hvp-sub\"><b>9.4</b></p>\nHyötysuhteeseen vaikuttavat seuraavat asiat (2 p. / oikea ja merkityksellinen asia): <ul> <li> Osa tulevasta säteilystä heijastuu paneelin pinnasta. </li> <li> Jotta paneeli pystyisi tuottamaan säteilystä sähköä, säteilykvantin energian tulee ylittää paneelin puolijohdemateriaalin kynnysenergia. Kynnysenergiaa vastaavaa aallonpituutta pitkäaaltoisempi säteily ei absorboidu paneeleihin eikä siten tuota sähköä. Auringosta tulevasta säteilystä merkittävä osa (noin neljäsosa) on infrapunasäteilyn alueella, eikä näiden kvanttien energia riitä sähkön tuottamiseen. </li> <li> Energian luovuttaminen on kahden hiukkasen välinen prosessi. Kennoon absorboituva fotoni luovuttaa energiansa yhdelle elektronille. Kun fotonin energia on suurempi kuin kynnysenergia, kenno ei pysty käyttämään hyväkseen fotonin koko energiaa vaan ainoastaan tarvitsemansa kynnysenergian. Näin lyhytaaltoisemman säteilyn kaikkea energiaa ei pystytä käyttämään hyväksi. Auringosta tulevasta säteilystä merkittävä osa (noin neljäsosa) on ultraviolettialueella, ja näiden kvanttien energiasta merkittävä osa jää ylimääräiseksi. </li> </ul>",
+   "text": "[9.1]\nEnergiantuotannon muutoksiin vaikuttavat ainakin seuraavat asiat:\n- Pilvet varjostavat paneeleita, ja auringon valo absorboituu pilviin tai siroaa niistä muualle. Tämä näkyy tuotannon nopeina muutoksina.\n- Auringon ja paneeleiden välinen kulma muuttuu vuorokaudenajan mukaan. Maksimin paikka ei ole kello 13, joten paneelit on suunnattu länteen. Tällöin auringon säteily osuu paneeleihin paremmin vasta iltapäivällä.\n- Puut ja rakennukset varjostavat paneeleita, joten ne ovat varjossa tiettyihin aikoihin päivässä. Esimerkiksi kello 14.30–15.00 kaikissa käyrissä on hetkellinen minimi, joka saattaa syntyä tällaisesta varjosta.\n\n[9.2]\nValitaan mittausaineistosta kunkin ajankohdan suurin mitattu teho ja muodostetaan näistä oma sarake tiedostoon. Piirretään näin saatu aika-tehokuvaaja. Se vastaa pilvettömän päivän energiantuottoa.\n[kuva] (5 p.)\nVuorokaudessa tuotettua energiaa kuvaa käyrän alle jäävä pinta-ala, joka on 1 550 000 W · min tai 25,9 kWh tai 93,2 MJ.\n(4 p.)\n\n[9.3]\nKäytetään osion 9.2 graafista esitystä tai piirretään mittausaineisto kultakin päivältä samaan kuvaan. Niistä voidaan päätellä, että suurin teho saavutetaan noin 90 minuutin ajan iltapäivällä 940 minuuttia keskiyöstä eli noin kello 15.00–16.30. Käyrän maksimin alue on mahdollisesti tätäkin laajempi.\n[kuva]\n\n[9.4]\nHyötysuhteeseen vaikuttavat seuraavat asiat (2 p. / oikea ja merkityksellinen asia):\n- Osa tulevasta säteilystä heijastuu paneelin pinnasta.\n- Jotta paneeli pystyisi tuottamaan säteilystä sähköä, säteilykvantin energian tulee ylittää paneelin puolijohdemateriaalin kynnysenergia. Kynnysenergiaa vastaavaa aallonpituutta pitkäaaltoisempi säteily ei absorboidu paneeleihin eikä siten tuota sähköä. Auringosta tulevasta säteilystä merkittävä osa (noin neljäsosa) on infrapunasäteilyn alueella, eikä näiden kvanttien energia riitä sähkön tuottamiseen.\n- Energian luovuttaminen on kahden hiukkasen välinen prosessi. Kennoon absorboituva fotoni luovuttaa energiansa yhdelle elektronille. Kun fotonin energia on suurempi kuin kynnysenergia, kenno ei pysty käyttämään hyväkseen fotonin koko energiaa vaan ainoastaan tarvitsemansa kynnysenergian. Näin lyhytaaltoisemman säteilyn kaikkea energiaa ei pystytä käyttämään hyväksi. Auringosta tulevasta säteilystä merkittävä osa (noin neljäsosa) on ultraviolettialueella, ja näiden kvanttien energiasta merkittävä osa jää ylimääräiseksi."
+  },
+  "10": {
+   "html": "<p class=\"hvp-sub\"><b>10.1</b></p>\n[kuva] <p> Newton II lain mukaan <m>\\Sigma \\vec{F} = m\\vec{a}</m>, jolloin y-suuntaiset voimat <m>\\vec{G}+\\vec{N} = m\\vec{a}_n</m>, jossa <m>\\vec{a}_n</m> on auton normaalikiihtyvyys suurimman silmukan keskipistettä kohti. Nopeus on pienimmillään rajatapauksessa, jossa <m>N = 0</m> jolloin <m>G = m a_n</m>. </p> <p> (4 p.) </p> <p> Normaalikiihtyvyys on <m>a_n = v^2/r</m> ja auton paino on <m>G = mg</m>, joten <m>mg = m v^2/r</m>, josta saadaan pienin mahdollinen nopeus <m>v=\\sqrt{gr}=\\sqrt{9,81\\,\\frac{\\rm m}{{\\rm s}^2}\\cdot \\frac{0,51}{2}\\,{\\rm m}}=1,581629\\,{\\rm m/s} \\approx 1,6\\,{\\rm m/s}.</m> </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>10.2</b></p>\n<p> Mekaniikan energiaperiaatteen mukaan <m>E_{p1}+ E_{k1}+W= E_{p2}+ E_{k2}</m>, jossa <m>W</m> on vastusvoimien tekemä työ. Auton mekaaninen energia on alussa <m>E_{p1}=0</m> ja <m>E_{k1}=\\tfrac{1}{2}mv_0^2</m> ja lopussa <m>E_{p2}=mgh</m> ja <m>E_{k2}=\\tfrac{1}{2}mv^2</m>, joten energiaperiaatteesta saadaan yhtälö <m>\\tfrac{1}{2}mv_0^2-W = mgh+\\tfrac{1}{2}mv^2</m>, jolloin <m>W=m(\\tfrac{1}{2}v_0^2-gh-\\tfrac{1}{2}v^2)</m>. </p> <p> (3 p.) </p> <p> Auton nopeus hypyn aikana voidaan laskea auton putoamisliikkeen avulla. Auto putoaa pystysuoran matkan <m>h</m> samalla kun se etenee vaakasuoran matkan <m>x</m>. Lakipisteessä y-suuntainen nopeus on nolla, jolloin <m>h=\\tfrac{1}{2}gt^2</m>, josta saadaan auton putoamiseen kuluva aika <m>t=\\sqrt{2h/g}</m>. Lakipisteestä auto etenee vaakasuuntaan <m>x=vt</m>, jolloin auton nopeus <m>v = x/\\sqrt{2h/g} = 0,15\\,{\\rm m}/\\sqrt{2\\cdot 0,32\\,{\\rm m}/(9,81\\,{\\rm m/s}^2)} = 0,587267\\,{\\rm m/s}</m>. Vastusvoimien tekemä työ on tällöin <m>W=m(\\tfrac{1}{2}v_0^2-gh-\\tfrac{1}{2}v^2) = 0,037\\,{\\rm kg}\\cdot \\Bigl( \\tfrac{1}{2}\\cdot\\bigl( 3,1\\,\\tfrac{\\rm m}{\\rm s}\\bigr)^2 -9,81\\,\\tfrac{\\rm m}{{\\rm s}^2}\\cdot 0,32\\,{\\rm m} -\\tfrac{1}{2}\\cdot \\bigl( 0,587267\\,\\tfrac{\\rm m}{\\rm s}\\bigr)^2\\Bigr) = 0,0552543\\,{\\rm J} \\approx 0,055\\,{\\rm J}.</m> </p> <p> (4 p.) </p>\n<p class=\"hvp-sub\"><b>10.3</b></p>\n<p> Radan ja auton välinen tukivoima on nolla, jos auto liikkuu pienimmillä mahdollisella nopeudella, jolloin y-suuntaiset voimat kahden ensimmäisten silmukan korkeimmissa kohdissa noudattavat samaa ehtoa kuin osatehtävässä 10.1, eli <m>G=ma_n</m>. Tästä saadaan <m>v_n=\\sqrt{gr_n}</m>. </p> <p> Mekaaninen kokonaisenergia eri silmukoiden lakipisteissä on tällöin </p> <ul> <li> ensimmäisen silmukan kohdalla <m>mgd_1+\\tfrac{1}{2}mv_1^2=mgd_1+\\tfrac{1}{2}mgr_1=E_1</m>, </li> <li> toisen silmukan kohdalla <m>mgd_2+\\tfrac{1}{2}mv_2^2=mgd_2+\\tfrac{1}{2}mgr_2=E_2</m>. </li> </ul> <p> Auton mekaaninen kokonaisenergia ensimmäisen silmukan lakipisteessä on <m>E_1=mgd_1+\\tfrac{1}{2}mgr_1=0,037\\,{\\rm kg}\\cdot 9,81\\,\\tfrac{\\rm m}{{\\rm s}^2}\\cdot (0,51\\,{\\rm m}+\\tfrac{1}{2}\\cdot \\tfrac{0,51\\,{\\rm m}}{2}) = 0,23139338\\,{\\rm J}</m>. </p> <p> Toisen silmukan lakipisteessä kokonaisenergia on vähentynyt vastusvoimien tekemän työn verran, <m>W=-F\\Delta x_1</m>, jolloin <m>E_2=mgd_2+\\tfrac{1}{2}mgr_2=E_1-F\\Delta x_1</m>, jossa radan pituus ensimmäisen ja toisen silmukan lakipisteiden välillä on <m>\\Delta x_1 = \\tfrac{1}{2}2\\pi r_1+\\tfrac{1}{2}2\\pi r_2=\\tfrac{1}{2}\\pi(d_1+d_2) = \\tfrac{1}{2}\\pi(0,51\\,{\\rm m}+0,38\\,{\\rm m})=1,3980087\\,{\\rm m}</m>. </p> <p> Keskimääräiseksi vastusvoimaksi saadaan <m>F=\\frac{1}{\\Delta x_1}(E_1-mgd_2-\\tfrac{1}{2}mgr_2)=0,042190455\\,{\\rm N}</m>. </p> <p> (3 p.) </p> <p> Kolmannen silmukan kohdalla energia on edelleen vähentynyt vastusvoimien matkalla <m>\\Delta x_2</m> tekemällä työllä, eli kokonaisenergia kolmannen silmukan lakipisteessä on <m>E_3=E_1-F\\Delta x_1-F\\Delta x_2=E_1-F(\\Delta x_1+\\Delta x_2)</m>, jossa etäisyys toisen ja kolmannen silmukan lakipisteiden välillä on <m>\\Delta x_2=\\tfrac{1}{2}2\\pi r_2+\\tfrac{1}{2}2\\pi r_3=\\tfrac{1}{2}\\pi(d_2+d_3) = \\tfrac{1}{2}\\pi(0,38\\,{\\rm m}+0,25\\,{\\rm m})=0,98960169\\,{\\rm m}.</m> </p> <p> Mekaaninen kokonaisenergia on tällöin <m>E_3=E_1-F(\\Delta x_1+\\Delta x_2)=0,13065900\\,{\\rm J}</m>. </p> <p> Leikkiauto pääsee kolmannenkin silmukan läpi, jos sen nopeus lakipisteessä ylittää pienimmän mahdollisen nopeuden, eli <m>v_n=\\sqrt{gr_n}</m>. Siten mekaanisen kokonaisenergian pitää olla vähintään <m>E_{\\rm min}=mgd_3+\\tfrac{1}{2}mgr_3=0,037\\,{\\rm kg}\\cdot 9,81\\,\\tfrac{\\rm m}{{\\rm s}^2}\\cdot \\bigl(0,25\\,{\\rm m}+\\tfrac{1}{2}\\cdot \\tfrac{0,25\\,{\\rm m}}{2}\\bigr)=0,11342813\\,{\\rm J}</m>. </p> <p> Tässä tapauksessa energia ylittää vähimmäisenergian, eli <m>E_3 &gt; E_{\\rm min}</m>, joten leikkiauto pääsee läpi kolmannestakin silmukasta. </p> <p> (4 p.) </p>",
+   "text": "[10.1]\n[kuva] Newton II lain mukaan $\\Sigma \\vec{F} = m\\vec{a}$ , jolloin y-suuntaiset voimat $\\vec{G}+\\vec{N} = m\\vec{a}_n$ , jossa $\\vec{a}_n$ on auton normaalikiihtyvyys suurimman silmukan keskipistettä kohti. Nopeus on pienimmillään rajatapauksessa, jossa $N = 0$ jolloin $G = m a_n$ .\n(4 p.)\nNormaalikiihtyvyys on $a_n = v^2/r$ ja auton paino on $G = mg$ , joten $mg = m v^2/r$ , josta saadaan pienin mahdollinen nopeus $v=\\sqrt{gr}=\\sqrt{9,81\\,\\frac{\\rm m}{{\\rm s}^2}\\cdot \\frac{0,51}{2}\\,{\\rm m}}=1,581629\\,{\\rm m/s} \\approx 1,6\\,{\\rm m/s}.$\n(2 p.)\n\n[10.2]\nMekaniikan energiaperiaatteen mukaan $E_{p1}+ E_{k1}+W= E_{p2}+ E_{k2}$ , jossa $W$ on vastusvoimien tekemä työ. Auton mekaaninen energia on alussa $E_{p1}=0$ ja $E_{k1}=\\tfrac{1}{2}mv_0^2$ ja lopussa $E_{p2}=mgh$ ja $E_{k2}=\\tfrac{1}{2}mv^2$ , joten energiaperiaatteesta saadaan yhtälö $\\tfrac{1}{2}mv_0^2-W = mgh+\\tfrac{1}{2}mv^2$ , jolloin $W=m(\\tfrac{1}{2}v_0^2-gh-\\tfrac{1}{2}v^2)$ .\n(3 p.)\nAuton nopeus hypyn aikana voidaan laskea auton putoamisliikkeen avulla. Auto putoaa pystysuoran matkan $h$ samalla kun se etenee vaakasuoran matkan $x$ . Lakipisteessä y-suuntainen nopeus on nolla, jolloin $h=\\tfrac{1}{2}gt^2$ , josta saadaan auton putoamiseen kuluva aika $t=\\sqrt{2h/g}$ . Lakipisteestä auto etenee vaakasuuntaan $x=vt$ , jolloin auton nopeus $v = x/\\sqrt{2h/g} = 0,15\\,{\\rm m}/\\sqrt{2\\cdot 0,32\\,{\\rm m}/(9,81\\,{\\rm m/s}^2)} = 0,587267\\,{\\rm m/s}$ . Vastusvoimien tekemä työ on tällöin $W=m(\\tfrac{1}{2}v_0^2-gh-\\tfrac{1}{2}v^2) = 0,037\\,{\\rm kg}\\cdot \\Bigl( \\tfrac{1}{2}\\cdot\\bigl( 3,1\\,\\tfrac{\\rm m}{\\rm s}\\bigr)^2 -9,81\\,\\tfrac{\\rm m}{{\\rm s}^2}\\cdot 0,32\\,{\\rm m} -\\tfrac{1}{2}\\cdot \\bigl( 0,587267\\,\\tfrac{\\rm m}{\\rm s}\\bigr)^2\\Bigr) = 0,0552543\\,{\\rm J} \\approx 0,055\\,{\\rm J}.$\n(4 p.)\n\n[10.3]\nRadan ja auton välinen tukivoima on nolla, jos auto liikkuu pienimmillä mahdollisella nopeudella, jolloin y-suuntaiset voimat kahden ensimmäisten silmukan korkeimmissa kohdissa noudattavat samaa ehtoa kuin osatehtävässä 10.1, eli $G=ma_n$ . Tästä saadaan $v_n=\\sqrt{gr_n}$ .\nMekaaninen kokonaisenergia eri silmukoiden lakipisteissä on tällöin\n\n- ensimmäisen silmukan kohdalla $mgd_1+\\tfrac{1}{2}mv_1^2=mgd_1+\\tfrac{1}{2}mgr_1=E_1$ ,\n- toisen silmukan kohdalla $mgd_2+\\tfrac{1}{2}mv_2^2=mgd_2+\\tfrac{1}{2}mgr_2=E_2$ .\nAuton mekaaninen kokonaisenergia ensimmäisen silmukan lakipisteessä on $E_1=mgd_1+\\tfrac{1}{2}mgr_1=0,037\\,{\\rm kg}\\cdot 9,81\\,\\tfrac{\\rm m}{{\\rm s}^2}\\cdot (0,51\\,{\\rm m}+\\tfrac{1}{2}\\cdot \\tfrac{0,51\\,{\\rm m}}{2}) = 0,23139338\\,{\\rm J}$ .\nToisen silmukan lakipisteessä kokonaisenergia on vähentynyt vastusvoimien tekemän työn verran, $W=-F\\Delta x_1$ , jolloin $E_2=mgd_2+\\tfrac{1}{2}mgr_2=E_1-F\\Delta x_1$ , jossa radan pituus ensimmäisen ja toisen silmukan lakipisteiden välillä on $\\Delta x_1 = \\tfrac{1}{2}2\\pi r_1+\\tfrac{1}{2}2\\pi r_2=\\tfrac{1}{2}\\pi(d_1+d_2) = \\tfrac{1}{2}\\pi(0,51\\,{\\rm m}+0,38\\,{\\rm m})=1,3980087\\,{\\rm m}$ .\nKeskimääräiseksi vastusvoimaksi saadaan $F=\\frac{1}{\\Delta x_1}(E_1-mgd_2-\\tfrac{1}{2}mgr_2)=0,042190455\\,{\\rm N}$ .\n(3 p.)\nKolmannen silmukan kohdalla energia on edelleen vähentynyt vastusvoimien matkalla $\\Delta x_2$ tekemällä työllä, eli kokonaisenergia kolmannen silmukan lakipisteessä on $E_3=E_1-F\\Delta x_1-F\\Delta x_2=E_1-F(\\Delta x_1+\\Delta x_2)$ , jossa etäisyys toisen ja kolmannen silmukan lakipisteiden välillä on $\\Delta x_2=\\tfrac{1}{2}2\\pi r_2+\\tfrac{1}{2}2\\pi r_3=\\tfrac{1}{2}\\pi(d_2+d_3) = \\tfrac{1}{2}\\pi(0,38\\,{\\rm m}+0,25\\,{\\rm m})=0,98960169\\,{\\rm m}.$\nMekaaninen kokonaisenergia on tällöin $E_3=E_1-F(\\Delta x_1+\\Delta x_2)=0,13065900\\,{\\rm J}$ .\nLeikkiauto pääsee kolmannenkin silmukan läpi, jos sen nopeus lakipisteessä ylittää pienimmän mahdollisen nopeuden, eli $v_n=\\sqrt{gr_n}$ . Siten mekaanisen kokonaisenergian pitää olla vähintään $E_{\\rm min}=mgd_3+\\tfrac{1}{2}mgr_3=0,037\\,{\\rm kg}\\cdot 9,81\\,\\tfrac{\\rm m}{{\\rm s}^2}\\cdot \\bigl(0,25\\,{\\rm m}+\\tfrac{1}{2}\\cdot \\tfrac{0,25\\,{\\rm m}}{2}\\bigr)=0,11342813\\,{\\rm J}$ .\nTässä tapauksessa energia ylittää vähimmäisenergian, eli $E_3 > E_{\\rm min}$ , joten leikkiauto pääsee läpi kolmannestakin silmukasta.\n(4 p.)"
+  },
+  "11": {
+   "html": "<p class=\"hvp-sub\"><b>11.1</b></p>\n[kuva] <p> Tutkitaan kahdesta allekkaisesta tasosta sironneita säteitä. Alemmasta tasosta sironnut säde on kulkenut pidemmän matkan kuin ylemmästä tasosta sironnut säde. Matkaero havaitaan kuvasta, kun siihen lisätään aaltorintamat sopiviin kohtiin, jolloin kahdesta suorakulmaisesta kolmiosta voidaan lukea matkaeroksi 2<i>d</i> sin <i>θ</i>. Jotta säteet (oikeastaan aaltorintamat) olisivat samassa vaiheessa, kun ne osuvat detektoriin, matkaeron tulee olla aallonpituuden monikerta, eli vaaditaan, että 2<i>d</i> sin <i>θ</i> = <i>nλ</i>, joka on Braggin laki. </p>\n<p class=\"hvp-sub\"><b>11.2</b></p>\n<p> Braggin laista nähdään, että mitä suurempi on diffraktiokulma, sitä pienempi on <i>d</i>:n arvo. Pienintä atomitasojen välistä etäisyyttä vastaa intensiteettimaksimi c. Luetaan kuvan 11.B spektristä kulma <i>θ</i> piikille <i>c</i>: <i>θ</i> = 41,0º. Kirjoitetaan Braggin laki muotoon <i>d</i> = <i>λ</i> / (2 sin <i>θ</i>), kun <i>n</i> = 1. Sijoitetaan kulma ja aallonpituuden arvo <i>λ</i> = 0,15406 nm, joista saadaan tasojen väliseksi etäisyydeksi <i>d</i> = 0,117 nm. </p>\n<p class=\"hvp-sub\"><b>11.3</b></p>\n<p> Muodostetaan lauseke <i>K</i>α-säteilyn aallonpituudelle. Kyseessä on fotoni, joten <i>E</i> = <i>hf</i> = <i>hc</i>/<i>λ</i>. Tästä saadaan <i>λ</i> = <i>hc</i>/<i>E</i>. </p> <p> De Broglien aallonpituudelle pätee <i>λ</i> = <i>h</i>/<i>p</i>, jossa <i>p</i> = <i>mv</i> on elektronin liikemäärä. Vaaditaan, että aallonpituudet ovat samat, joten <i>hc</i>/<i>E</i> = <i>h</i>/(<i>mv</i>). Ratkaistaan nopeudeksi <i>v</i> = <i>E</i>/(<i>mc</i>). </p> <p> Vastaus pyydettiin <i>c</i>:n murto-osana <i>v</i>/<i>c</i> = <i>E</i>/(<i>mc</i>²). Jos käytetään elektronin lepoenergiaa eli 511 keV, saadaan <i>v</i>/<i>c</i> = 17,48 keV / 511 keV = 0,03421 eli 3,4 % valon nopeudesta. </p> <p> Tai: <i>v</i>/<i>c</i> = (17,48 · 10<sup>3</sup> · 1,6022 · 10<sup>-19</sup> J) / (9,109 · 10<sup>-31</sup> kg (2,998 · 10<sup>8</sup> m/s)<sup>2</sup>) = 0,03421, joten nopeus on 3,4 % valon nopeudesta. </p>\n<p class=\"hvp-sub\"><b>11.4</b></p>\n<p> Elektronien nopeus on noin 3 % valonnopeudesta, joten suhteellisuusteorian mukaista tarkastelua ei tarvita. Kineettinen energia <i>E</i><sub>k</sub> = <i>mv</i>²/2. Elektronit kiihdytetään jännitteen <i>U</i> yli, jolloin ne saavat energian <i>E</i><sub>k</sub> = <i>eU</i>, jossa <i>e</i> on alkeisvaraus. Näistä saadaan <i>eU</i> = <i>mv</i>²/2, josta </p> <p> <m>U=\\tfrac{mv^2}{2e}=\\tfrac{E_k^2}{2emc^2}\\approx 298,9\\,{\\rm V}.</m> </p>",
+   "text": "[11.1]\n[kuva] Tutkitaan kahdesta allekkaisesta tasosta sironneita säteitä. Alemmasta tasosta sironnut säde on kulkenut pidemmän matkan kuin ylemmästä tasosta sironnut säde. Matkaero havaitaan kuvasta, kun siihen lisätään aaltorintamat sopiviin kohtiin, jolloin kahdesta suorakulmaisesta kolmiosta voidaan lukea matkaeroksi 2d sin θ. Jotta säteet (oikeastaan aaltorintamat) olisivat samassa vaiheessa, kun ne osuvat detektoriin, matkaeron tulee olla aallonpituuden monikerta, eli vaaditaan, että 2d sin θ = nλ, joka on Braggin laki.\n\n[11.2]\nBraggin laista nähdään, että mitä suurempi on diffraktiokulma, sitä pienempi on d:n arvo. Pienintä atomitasojen välistä etäisyyttä vastaa intensiteettimaksimi c. Luetaan kuvan 11.B spektristä kulma θ piikille c: θ = 41,0º. Kirjoitetaan Braggin laki muotoon d = λ / (2 sin θ), kun n = 1. Sijoitetaan kulma ja aallonpituuden arvo λ = 0,15406 nm, joista saadaan tasojen väliseksi etäisyydeksi d = 0,117 nm.\n\n[11.3]\nMuodostetaan lauseke Kα-säteilyn aallonpituudelle. Kyseessä on fotoni, joten E = hf = hc/λ. Tästä saadaan λ = hc/E.\nDe Broglien aallonpituudelle pätee λ = h/p, jossa p = mv on elektronin liikemäärä. Vaaditaan, että aallonpituudet ovat samat, joten hc/E = h/(mv). Ratkaistaan nopeudeksi v = E/(mc).\nVastaus pyydettiin c:n murto-osana v/c = E/(mc²). Jos käytetään elektronin lepoenergiaa eli 511 keV, saadaan v/c = 17,48 keV / 511 keV = 0,03421 eli 3,4 % valon nopeudesta.\nTai: v/c = (17,48 · 103 · 1,6022 · 10-19 J) / (9,109 · 10-31 kg (2,998 · 108 m/s)2) = 0,03421, joten nopeus on 3,4 % valon nopeudesta.\n\n[11.4]\nElektronien nopeus on noin 3 % valonnopeudesta, joten suhteellisuusteorian mukaista tarkastelua ei tarvita. Kineettinen energia Ek = mv²/2. Elektronit kiihdytetään jännitteen U yli, jolloin ne saavat energian Ek = eU, jossa e on alkeisvaraus. Näistä saadaan eU = mv²/2, josta\n$U=\\tfrac{mv^2}{2e}=\\tfrac{E_k^2}{2emc^2}\\approx 298,9\\,{\\rm V}.$"
+  }
+ }
+}

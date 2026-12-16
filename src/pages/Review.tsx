@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useIndex } from '../data'
+import { useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
-import { actions, useDb } from '../store'
+import { actions } from '../store'
 import { getLevel, reviewUrl, saveLevel, setQueue, wrongItems, WRONG_LEVELS, type WrongItem, type WrongLevel } from '../lib/review'
 import { ErrorBox, Loading, Segmented, TopicChips, examTitle } from '../components/ui'
 import { topicName, TOPICS } from '../topics'
@@ -10,10 +10,15 @@ import { fmtDate } from '../lib/format'
 
 /** The wrong-answer book: every question whose latest graded answer lost points, worst first. */
 export default function Review() {
+  // a fresh page for each subject: the topic filter belongs to one of them
+  return <WrongBook key={useSubject()} />
+}
+
+function WrongBook() {
   const { t, lang } = useT()
-  const db = useDb()
+  const db = useSubjectDb()
   const navigate = useNavigate()
-  const { data: index, error } = useIndex()
+  const { data: index, error } = useSubjectIndex()
   const [level, setLevelState] = useState<WrongLevel>(getLevel)
   const [topic, setTopic] = useState('')
   const setLevel = (l: WrongLevel) => {

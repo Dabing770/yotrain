@@ -5,6 +5,8 @@ import type { Lang } from './i18n'
 // ---------------------------------------------------------------- settings
 export type Settings = {
   lang: Lang
+  /** the subject shown on the overview, library, review and history pages */
+  subject: 'ma' | 'fy'
   theme: 'system' | 'light' | 'dark'
   apiKey: string
   model: string
@@ -26,6 +28,7 @@ const defaultLang = (): Lang => {
 }
 const DEFAULT_SETTINGS: Settings = {
   lang: defaultLang(),
+  subject: 'ma',
   theme: 'system',
   apiKey: '',
   model: 'deepseek-chat',
@@ -82,7 +85,12 @@ export type Grade = {
   alternatives?: { title: string; solution: string }[]
   /** pictures (question figures + answer screenshots) the grader saw, of how many */
   images?: { sent: number; total: number }
+  /** points that come from the official answer key, not from the AI: the whole question, or its choice items */
+  key?: 'full' | 'part'
 }
+
+/** Chosen option of every choice group in the question text, null = not answered */
+export type Choices = (number | null)[]
 
 export type Attempt = {
   id: string
@@ -100,11 +108,14 @@ export type Attempt = {
   manualScore?: number
   /** number of AI hints used before submitting */
   hintsUsed?: number
+  choices?: Choices
+  /** choice items scored with the official key; the rest of the question still needs grading */
+  keyed?: PartScore[]
   updatedAt?: number
 }
 
-/** `html` is the editor's part, `blanks` the fields in the question, `text` both together */
-export type MockAnswer = { html: string; text: string; blanks?: string[] }
+/** `html` is the editor's part, `blanks` and `choices` the fields in the question, `text` all together */
+export type MockAnswer = { html: string; text: string; blanks?: string[]; choices?: Choices }
 export type Mock = {
   id: string
   examId: string
@@ -124,7 +135,7 @@ export type Mock = {
   updatedAt?: number
 }
 
-export type Draft = { html: string; text: string; updatedAt: number; elapsedSec: number; blanks?: string[] }
+export type Draft = { html: string; text: string; updatedAt: number; elapsedSec: number; blanks?: string[]; choices?: Choices }
 
 export type Hint = { text: string; at: number }
 

@@ -13,7 +13,229 @@
   },
   "2": {
    "html": "<p class=\"hvp-sub\"><b>2.1</b></p>\n<p>Oikea vaihtoehto: <b><m>-6</m></b> <span class=\"pts\">(3 p.)</span></p>\n<p class=\"hvp-sub\"><b>2.2</b></p>\n<p>Oikea vaihtoehto: <b><m>(x+1)e^x</m></b> <span class=\"pts\">(3 p.)</span></p>\n<p class=\"hvp-sub\"><b>2.3</b></p>\n<p>Oikea vaihtoehto: <b><m>2</m></b> <span class=\"pts\">(3 p.)</span></p>\n<p class=\"hvp-sub\"><b>2.4</b></p>\n<p>Oikea vaihtoehto: <b><m>\\cos(x) - 3\\sin(3x)</m></b> <span class=\"pts\">(3 p.)</span></p>",
-   "text": "[2.1]\nOikea vaihtoehto: $-6$ (3 p.)\n\n[2.2]\nOikea vaihtoehto: $(x+1)e^x$ (3 p.)\n\n[2.3]\nOikea vaihtoehto: $2$ (3 p.)\n\n[2.4]\nOikea vaihtoehto: $\\cos(x) - 3\\sin(3x)$ (3 p.)"
+   "text": "[2.1]\nOikea vaihtoehto: $-6$ (3 p.)\n\n[2.2]\nOikea vaihtoehto: $(x+1)e^x$ (3 p.)\n\n[2.3]\nOikea vaihtoehto: $2$ (3 p.)\n\n[2.4]\nOikea vaihtoehto: $\\cos(x) - 3\\sin(3x)$ (3 p.)",
+   "choices": [
+    {
+     "n": "2.1",
+     "options": [
+      {
+       "text": "$-12$",
+       "score": 0
+      },
+      {
+       "text": "$-11$",
+       "score": 0
+      },
+      {
+       "text": "$-10$",
+       "score": 0
+      },
+      {
+       "text": "$-9$",
+       "score": 0
+      },
+      {
+       "text": "$-8$",
+       "score": 0
+      },
+      {
+       "text": "$-7$",
+       "score": 0
+      },
+      {
+       "text": "$-6$",
+       "score": 3
+      },
+      {
+       "text": "$-5$",
+       "score": 0
+      },
+      {
+       "text": "$-4$",
+       "score": 0
+      },
+      {
+       "text": "$-3$",
+       "score": 0
+      },
+      {
+       "text": "$-2$",
+       "score": 0
+      },
+      {
+       "text": "$-1$",
+       "score": 0
+      },
+      {
+       "text": "$0$",
+       "score": 0
+      },
+      {
+       "text": "$1$",
+       "score": 0
+      },
+      {
+       "text": "$2$",
+       "score": 0
+      },
+      {
+       "text": "$3$",
+       "score": 0
+      },
+      {
+       "text": "$4$",
+       "score": 0
+      },
+      {
+       "text": "$5$",
+       "score": 0
+      },
+      {
+       "text": "$6$",
+       "score": 0
+      },
+      {
+       "text": "$7$",
+       "score": 0
+      },
+      {
+       "text": "$8$",
+       "score": 0
+      },
+      {
+       "text": "$9$",
+       "score": 0
+      },
+      {
+       "text": "$10$",
+       "score": 0
+      },
+      {
+       "text": "$11$",
+       "score": 0
+      },
+      {
+       "text": "$12$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.2",
+     "options": [
+      {
+       "text": "$e^x$",
+       "score": 0
+      },
+      {
+       "text": "$xe^x$",
+       "score": 0
+      },
+      {
+       "text": "$x^2e^x$",
+       "score": 0
+      },
+      {
+       "text": "$x^2e^{x-1}$",
+       "score": 0
+      },
+      {
+       "text": "$(x+1)e^x$",
+       "score": 3
+      },
+      {
+       "text": "$1+e^x$",
+       "score": 0
+      },
+      {
+       "text": "$x+e^x$",
+       "score": 0
+      },
+      {
+       "text": "ei mikään ylläolevista",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.3",
+     "options": [
+      {
+       "text": "$1$",
+       "score": 0
+      },
+      {
+       "text": "$2$",
+       "score": 3
+      },
+      {
+       "text": "$5$",
+       "score": 0
+      },
+      {
+       "text": "$\\ln 1$",
+       "score": 0
+      },
+      {
+       "text": "$\\ln 5$",
+       "score": 0
+      },
+      {
+       "text": "$2\\ln 1$",
+       "score": 0
+      },
+      {
+       "text": "$2\\ln 5$",
+       "score": 0
+      },
+      {
+       "text": "ei mikään ylläolevista",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.4",
+     "options": [
+      {
+       "text": "$\\cos(x) - \\sin(3x)$",
+       "score": 0
+      },
+      {
+       "text": "$-\\cos(x) + \\sin(3x)$",
+       "score": 0
+      },
+      {
+       "text": "$\\cos(x) - 3\\sin(3x)$",
+       "score": 3
+      },
+      {
+       "text": "$-\\cos(x) + 3\\sin(3x)$",
+       "score": 0
+      },
+      {
+       "text": "$\\cos(x) - \\frac13\\sin(3x)$",
+       "score": 0
+      },
+      {
+       "text": "$-\\cos(x) + \\frac13\\sin(3x)$",
+       "score": 0
+      },
+      {
+       "text": "$\\cos(x) - 3\\sin(x)$",
+       "score": 0
+      },
+      {
+       "text": "$-\\cos(x) + 3\\sin(x)$",
+       "score": 0
+      },
+      {
+       "text": "ei mikään ylläolevista",
+       "score": 0
+      }
+     ]
+    }
+   ]
   },
   "3": {
    "html": "<table><tbody><tr><td>Yhtälö <m>4\\cdot 8^x=\\sqrt{2}</m> voidaan kirjoittaa muodossa <m>2^2 \\cdot 2^{3x}= 2^{1/2},</m> </td><td class=\"pts-cell\">(1 p.)</td></tr><tr><td>joka muuttuu muotoon <m>2^{2+3x}=2^{1/2}.</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Riittää vertailla eksponentteja: <m>3x+2=\\frac{1}{2}.</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Koska <m>3x=-\\frac{3}{2},</m> saadaan <m>x=-\\frac{1}{2}.</m> </td><td class=\"pts-cell\">1 p.</td></tr></tbody></table> <table><tbody><tr><td>Koska <m>\\sin x=\\frac{1}{2},</m> kun <m>x=\\frac{\\pi}{6}+2\\pi k</m> tai <m>x=\\frac{5\\pi}{6}+2\\pi k</m> jollain kokonaisluvulla <m>k,</m> </td><td class=\"pts-cell\">1 + 1 p.</td></tr><tr><td>riittää ratkaista yhtälöt <m>6y-\\frac{\\pi}{2}=\\frac{\\pi}{6}+2\\pi k</m> ja <m>6y-\\frac{\\pi}{2}=\\frac{5\\pi}{6}+2\\pi k.</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Ensimmäisestä saadaan <m>y=\\frac{\\pi}{9}+\\frac{\\pi k}{3}</m> ja toisesta <m>y=\\frac{2\\pi}{9}+\\frac{\\pi k}{3}.</m> </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>Ratkaisut ovat annetulla välillä, kun <m>k\\in \\{0,1\\}</m> ensimmäisessä vaihtoehdossa ja <m>k=0</m> toisessa. Ensimmäisessä on nimittäin arvoilla <m>k&lt;0</m> voimassa <m>y&lt;0</m> ja arvoilla <m>k\\geq 2</m> puolestaan <m>y&gt;\\frac{\\pi}{2};</m> toisessa jo arvolla <m>k=1</m> on <m>y&gt;\\frac{\\pi}{2}.</m> </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>Ratkaisut ovat siis <m>y=\\frac{\\pi}{9},</m> <m>y=\\frac{2\\pi}{9}</m> ja <m>y=\\frac{\\pi}{9}+\\frac{\\pi }{3}=\\frac{4\\pi}{9}.</m> </td><td class=\"pts-cell\">1 p.</td></tr></tbody></table>",

@@ -1,0 +1,492 @@
+{
+ "examId": "fy-2026-syksy",
+ "kind": "xml",
+ "from": "https://yle.fi/plus/abitreenit/2026/syksy/fysiikka/main-bundle.js",
+ "general": {
+  "html": "<p>Alustavat hyvän vastauksen piirteet 22.9.2026</p> <p>Alustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.</p> <p> Fysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti. </p> <p> Hyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi. </p> <p> Matemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö. </p>",
+  "text": "Alustavat hyvän vastauksen piirteet 22.9.2026\nAlustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.\nFysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti.\nHyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi.\nMatemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö."
+ },
+ "questions": {
+  "1": {
+   "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b>3 kJ.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b>pallon kiihtyvyys on noin <m>-9,8\\,\\rm{m/s}^2.</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b>Kappaleiden liikemäärien summa</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b>Pallosta kohti pistettä L.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5</b></p>\n<p>Oikea vaihtoehto: <b>ilman lämpötilasta.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6</b></p>\n<p>Oikea vaihtoehto: <b>kielessä etenevän aaltoliikkeen aallonpituus muuttuu.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7</b></p>\n<p>Oikea vaihtoehto: <b>sulake katkaisee virtapiirin, kun sähkövirta kasvaa suuremmaksi kuin 16 A.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.8</b></p>\n<p>Oikea vaihtoehto: <b>taittuu.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.9</b></p>\n<p>Oikea vaihtoehto: <b>valosähköistä ilmiötä.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.10</b></p>\n<p>Oikea vaihtoehto: <b>Aineen rakenneosien lämpövärähtely</b> <span class=\"pts\">(2 p.)</span></p>",
+   "text": "[1.1]\nOikea vaihtoehto: 3 kJ. (2 p.)\n\n[1.2]\nOikea vaihtoehto: pallon kiihtyvyys on noin $-9,8\\,\\rm{m/s}^2.$ (2 p.)\n\n[1.3]\nOikea vaihtoehto: Kappaleiden liikemäärien summa (2 p.)\n\n[1.4]\nOikea vaihtoehto: Pallosta kohti pistettä L. (2 p.)\n\n[1.5]\nOikea vaihtoehto: ilman lämpötilasta. (2 p.)\n\n[1.6]\nOikea vaihtoehto: kielessä etenevän aaltoliikkeen aallonpituus muuttuu. (2 p.)\n\n[1.7]\nOikea vaihtoehto: sulake katkaisee virtapiirin, kun sähkövirta kasvaa suuremmaksi kuin 16 A. (2 p.)\n\n[1.8]\nOikea vaihtoehto: taittuu. (2 p.)\n\n[1.9]\nOikea vaihtoehto: valosähköistä ilmiötä. (2 p.)\n\n[1.10]\nOikea vaihtoehto: Aineen rakenneosien lämpövärähtely (2 p.)",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "30 J.",
+       "score": 0
+      },
+      {
+       "text": "30 MJ.",
+       "score": 0
+      },
+      {
+       "text": "300 kJ.",
+       "score": 0
+      },
+      {
+       "text": "3 kJ.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "pallon kiihtyvyys on noin $-9,8\\,\\rm{m/s}^2.$",
+       "score": 2
+      },
+      {
+       "text": "pallon kiihtyvyys on noin $+9,8\\,\\rm{m/s}^2.$",
+       "score": 0
+      },
+      {
+       "text": "pallon kiihtyvyys on nolla.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "Kappaleiden liikemäärien summa",
+       "score": 2
+      },
+      {
+       "text": "Kappaleiden liike-energioiden summa",
+       "score": 0
+      },
+      {
+       "text": "Kappaleiden nopeuksien summa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "Pallolla ei ole kiihtyvyyttä.",
+       "score": 0
+      },
+      {
+       "text": "Pallosta kohti pistettä M.",
+       "score": 0
+      },
+      {
+       "text": "Pallosta kohti pistettä K.",
+       "score": 0
+      },
+      {
+       "text": "Pallosta kohti pistettä L.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "1.5",
+     "options": [
+      {
+       "text": "ilman lämpötilasta.",
+       "score": 2
+      },
+      {
+       "text": "äänen taajuudesta.",
+       "score": 0
+      },
+      {
+       "text": "äänen etenemissuunnasta.",
+       "score": 0
+      },
+      {
+       "text": "äänen voimakkuudesta.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.6",
+     "options": [
+      {
+       "text": "kielessä etenevän aaltoliikkeen aallonpituus muuttuu.",
+       "score": 2
+      },
+      {
+       "text": "kielessä etenevän aaltoliikkeen nopeus muuttuu.",
+       "score": 0
+      },
+      {
+       "text": "kielen jännitysvoima muuttuu.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.7",
+     "options": [
+      {
+       "text": "sulake katkaisee virtapiirin, kun sulakkeen napajännite kasvaa suuremmaksi kuin 500 V.",
+       "score": 0
+      },
+      {
+       "text": "sulake katkaisee virtapiirin, kun sähkövirta kasvaa suuremmaksi kuin 16 A.",
+       "score": 2
+      },
+      {
+       "text": "sulakkeen resistanssi on noin 31 ohmia.",
+       "score": 0
+      },
+      {
+       "text": "sulake katkaisee virtapiirin, kun sulakkeessa tapahtuva tehohäviö ylittää 8 kW.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.8",
+     "options": [
+      {
+       "text": "taipuu.",
+       "score": 0
+      },
+      {
+       "text": "siroaa.",
+       "score": 0
+      },
+      {
+       "text": "taittuu.",
+       "score": 2
+      },
+      {
+       "text": "heijastuu.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.9",
+     "options": [
+      {
+       "text": "valosähköistä ilmiötä.",
+       "score": 2
+      },
+      {
+       "text": "valon taipumista.",
+       "score": 0
+      },
+      {
+       "text": "valon taittumista.",
+       "score": 0
+      },
+      {
+       "text": "valon heijastumista.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.10",
+     "options": [
+      {
+       "text": "Radiolähettimen antennin vaihtovirta",
+       "score": 0
+      },
+      {
+       "text": "Aineen rakenneosien lämpövärähtely",
+       "score": 2
+      },
+      {
+       "text": "Elektronin ja positronin annihilaatio",
+       "score": 0
+      },
+      {
+       "text": "Atomin ytimen viritystilan purkautuminen",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "html": "<p class=\"hvp-sub\"><b>2.1</b></p>\n<p> Pallojen ponnahduskorkeuden keskiarvojen laskeminen esitetty. (2 p.) </p> <p> Kuvaaja (5 p.) </p> [kuva]\n<p class=\"hvp-sub\"><b>2.2</b></p>\nTutkitut pallot ovat pelikelpoisia vielä silloin, kun niiden ponnahduskorkeuden keskiarvo on 1,35 m. Kun tehdään lineaarinen sovite viimeisiin 6 mittauspisteeseen, voidaan todeta (silmämääräisesti, ohjelmiston avulla tai algebrallisesti), että pallojen ponnahduskorkeuden keskiarvo alittaa arvon 135 cm noin hetkellä 83 d. [kuva]\n<p class=\"hvp-sub\"><b>2.3</b></p>\n<p> Hyväksyttäviä vakioitavia tekijöitä ovat </p> <ul> <li> alusta, jolle pallo pudotetaan </li> <li> lämpötila </li> <li> ilmankosteus </li> <li> ilmanpaine. </li> </ul> <p> Vakioitaviksi tekijöiksi ei hyväksytä sitä, että mittalaitteen tai -menetelmän tulisi olla sama, hyvin tarkka tai juuri tietynlainen. Mikään systeemiin tuotu ulkopuolinen häiriö, jonka poistaminen ratkaisee ongelman (esimerkiksi edellytys tuulettomuudesta tai alustan vaakasuoruudesta), ei myöskään ole hyväksyttävä vastaus. (4 p.) </p>",
+   "text": "[2.1]\nPallojen ponnahduskorkeuden keskiarvojen laskeminen esitetty. (2 p.)\nKuvaaja (5 p.)\n[kuva]\n\n[2.2]\nTutkitut pallot ovat pelikelpoisia vielä silloin, kun niiden ponnahduskorkeuden keskiarvo on 1,35 m. Kun tehdään lineaarinen sovite viimeisiin 6 mittauspisteeseen, voidaan todeta (silmämääräisesti, ohjelmiston avulla tai algebrallisesti), että pallojen ponnahduskorkeuden keskiarvo alittaa arvon 135 cm noin hetkellä 83 d. [kuva]\n\n[2.3]\nHyväksyttäviä vakioitavia tekijöitä ovat\n\n- alusta, jolle pallo pudotetaan\n- lämpötila\n- ilmankosteus\n- ilmanpaine.\nVakioitaviksi tekijöiksi ei hyväksytä sitä, että mittalaitteen tai -menetelmän tulisi olla sama, hyvin tarkka tai juuri tietynlainen. Mikään systeemiin tuotu ulkopuolinen häiriö, jonka poistaminen ratkaisee ongelman (esimerkiksi edellytys tuulettomuudesta tai alustan vaakasuoruudesta), ei myöskään ole hyväksyttävä vastaus. (4 p.)"
+  },
+  "3": {
+   "html": "<p class=\"hvp-sub\"><b>3.1.1</b></p>\n<p>Oikea vaihtoehto: <b>ei</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.1.2</b></p>\n<p>Oikea vaihtoehto: <b>kyllä</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.1.3</b></p>\n<p>Oikea vaihtoehto: <b>kyllä</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.1.4</b></p>\n<p>Oikea vaihtoehto: <b>kyllä</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.1.5</b></p>\n<p>Oikea vaihtoehto: <b>ei</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.2.1</b></p>\n<p>Oikea vaihtoehto: <b>pysyy vakiona</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.2.2</b></p>\n<p>Oikea vaihtoehto: <b>kasvaa</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.2.3</b></p>\n<p>Oikea vaihtoehto: <b>nousee</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.2.4</b></p>\n<p>Oikea vaihtoehto: <b>nolla</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.2.5</b></p>\n<p>Oikea vaihtoehto: <b>positiivinen</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.2.6</b></p>\n<p>Oikea vaihtoehto: <b>kasvaa</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.3.1</b></p>\n<p>Oikea vaihtoehto: <b>pysyy vakiona</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.3.2</b></p>\n<p>Oikea vaihtoehto: <b>positiivinen</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.3.3</b></p>\n<p>Oikea vaihtoehto: <b>positiivinen</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.3.4</b></p>\n<p>Oikea vaihtoehto: <b>pysyy vakiona</b> <span class=\"pts\">(1 p.)</span></p>",
+   "text": "[3.1.1]\nOikea vaihtoehto: ei (1 p.)\n\n[3.1.2]\nOikea vaihtoehto: kyllä (1 p.)\n\n[3.1.3]\nOikea vaihtoehto: kyllä (1 p.)\n\n[3.1.4]\nOikea vaihtoehto: kyllä (1 p.)\n\n[3.1.5]\nOikea vaihtoehto: ei (1 p.)\n\n[3.2.1]\nOikea vaihtoehto: pysyy vakiona (1 p.)\n\n[3.2.2]\nOikea vaihtoehto: kasvaa (1 p.)\n\n[3.2.3]\nOikea vaihtoehto: nousee (1 p.)\n\n[3.2.4]\nOikea vaihtoehto: nolla (1 p.)\n\n[3.2.5]\nOikea vaihtoehto: positiivinen (1 p.)\n\n[3.2.6]\nOikea vaihtoehto: kasvaa (1 p.)\n\n[3.3.1]\nOikea vaihtoehto: pysyy vakiona (1 p.)\n\n[3.3.2]\nOikea vaihtoehto: positiivinen (1 p.)\n\n[3.3.3]\nOikea vaihtoehto: positiivinen (1 p.)\n\n[3.3.4]\nOikea vaihtoehto: pysyy vakiona (1 p.)",
+   "choices": [
+    {
+     "n": "3.1.1",
+     "options": [
+      {
+       "text": "kyllä",
+       "score": 0
+      },
+      {
+       "text": "ei",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "3.1.2",
+     "options": [
+      {
+       "text": "kyllä",
+       "score": 1
+      },
+      {
+       "text": "ei",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.1.3",
+     "options": [
+      {
+       "text": "kyllä",
+       "score": 1
+      },
+      {
+       "text": "ei",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.1.4",
+     "options": [
+      {
+       "text": "kyllä",
+       "score": 1
+      },
+      {
+       "text": "ei",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.1.5",
+     "options": [
+      {
+       "text": "kyllä",
+       "score": 0
+      },
+      {
+       "text": "ei",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "3.2.1",
+     "options": [
+      {
+       "text": "pienenee",
+       "score": 0
+      },
+      {
+       "text": "kasvaa",
+       "score": 0
+      },
+      {
+       "text": "pysyy vakiona",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "3.2.2",
+     "options": [
+      {
+       "text": "pienenee",
+       "score": 0
+      },
+      {
+       "text": "pysyy vakiona",
+       "score": 0
+      },
+      {
+       "text": "kasvaa",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "3.2.3",
+     "options": [
+      {
+       "text": "pysyy vakiona",
+       "score": 0
+      },
+      {
+       "text": "nousee",
+       "score": 1
+      },
+      {
+       "text": "laskee",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.2.4",
+     "options": [
+      {
+       "text": "nolla",
+       "score": 1
+      },
+      {
+       "text": "negatiivinen",
+       "score": 0
+      },
+      {
+       "text": "positiivinen",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.2.5",
+     "options": [
+      {
+       "text": "positiivinen",
+       "score": 1
+      },
+      {
+       "text": "negatiivinen",
+       "score": 0
+      },
+      {
+       "text": "nolla",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.2.6",
+     "options": [
+      {
+       "text": "kasvaa",
+       "score": 1
+      },
+      {
+       "text": "laskee",
+       "score": 0
+      },
+      {
+       "text": "pysyy vakiona",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.3.1",
+     "options": [
+      {
+       "text": "laskee",
+       "score": 0
+      },
+      {
+       "text": "pysyy vakiona",
+       "score": 1
+      },
+      {
+       "text": "nousee",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.3.2",
+     "options": [
+      {
+       "text": "positiivinen",
+       "score": 1
+      },
+      {
+       "text": "negatiivinen",
+       "score": 0
+      },
+      {
+       "text": "nolla",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.3.3",
+     "options": [
+      {
+       "text": "positiivinen",
+       "score": 1
+      },
+      {
+       "text": "negatiivinen",
+       "score": 0
+      },
+      {
+       "text": "nolla",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "3.3.4",
+     "options": [
+      {
+       "text": "pysyy vakiona",
+       "score": 1
+      },
+      {
+       "text": "kasvaa",
+       "score": 0
+      },
+      {
+       "text": "pienenee",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "4": {
+   "html": "<p class=\"hvp-sub\"><b>4.1</b></p>\n<p> Lankkuun vaikuttavat voimat ovat lankun paino <m>\\vec{G}_\\rm{A}</m>, langan jännitysvoimat <m>\\vec{T}_\\rm{1}</m> ja <m>\\vec{T}_\\rm{2}</m> sekä punnuksen tukivoima <m>\\vec{N}_\\rm{A}</m>. </p> [kuva]\n<p class=\"hvp-sub\"><b>4.2</b></p>\n<p> Punnukseen vaikuttavat voimat ovat punnuksen paino <m>\\vec{G}_\\rm{B}</m>, kummankin langan jännitysvoimat <m>\\vec{T}_\\rm{3}</m> ja <m>\\vec{T}_\\rm{4}</m> sekä lankun tukivoima <m>\\vec{N}_\\rm{B}</m>. </p> [kuva]\n<p class=\"hvp-sub\"><b>4.3</b></p>\n<p> Symmetrian vuoksi osatehtävien ja voimakuvioissa lankkuun kohdistuvat jännitysvoimat ovat itseisarvoltaan yhtä suuria, ja langan voimaa välittävän vaikutuksen takia sen kummassakin päässä olevat jännitysvoimat ovat itseisarvoltaan yhtä suuria. Näin saadaan osatehtävien ja voimakuvioissa piirretyille voimille <m>||\\vec{T}_1||=||\\vec{T}_2||=||\\vec{T}_3||=||\\vec{T}_4||=T.</m> </p> <p> Voiman ja vastavoiman lain perusteella lankun kohdistama tukivoima punnukseen ja punnuksen kohdistama tukivoima lankkuun ovat itseisarvoltaan yhtä suuria eli <m>||\\vec{N}_A||=||\\vec{N}_B||=N.</m> </p> <p> Punnuksen ollessa tasapainossa siihen kohdistuville voimille pätee <m>G_B-N-2T=0</m> ja punnuksen painolle <m>G_B=mg.</m> Lankun ollessa tasapainossa siihen kohdistuville voimille pätee <m>G_A+N-2T=0</m> ja lankun painolle <m>G_A=Mg.</m> (3 p.) </p> <p> Jälkimmäisestä tasapainoyhtälöstä saadaan ratkaistua jännitysvoima, kun tukivoima on rajalla <m>N=0.</m> Jännitysvoimaksi saadaan <m>T=Mg/2.</m> </p> <p> Ensimmäisestä tasapainoyhtälöstä ratkaistaan punnuksen massa rajalla, jossa tukivoima katoaa. Massa on <m>m = \\frac{2 T}{g} \\sin \\theta = M \\sin \\theta \\approx 2,8 \\rm kg</m>. (4 p.) </p>",
+   "text": "[4.1]\nLankkuun vaikuttavat voimat ovat lankun paino $\\vec{G}_\\rm{A}$ , langan jännitysvoimat $\\vec{T}_\\rm{1}$ ja $\\vec{T}_\\rm{2}$ sekä punnuksen tukivoima $\\vec{N}_\\rm{A}$ .\n[kuva]\n\n[4.2]\nPunnukseen vaikuttavat voimat ovat punnuksen paino $\\vec{G}_\\rm{B}$ , kummankin langan jännitysvoimat $\\vec{T}_\\rm{3}$ ja $\\vec{T}_\\rm{4}$ sekä lankun tukivoima $\\vec{N}_\\rm{B}$ .\n[kuva]\n\n[4.3]\nSymmetrian vuoksi osatehtävien ja voimakuvioissa lankkuun kohdistuvat jännitysvoimat ovat itseisarvoltaan yhtä suuria, ja langan voimaa välittävän vaikutuksen takia sen kummassakin päässä olevat jännitysvoimat ovat itseisarvoltaan yhtä suuria. Näin saadaan osatehtävien ja voimakuvioissa piirretyille voimille $||\\vec{T}_1||=||\\vec{T}_2||=||\\vec{T}_3||=||\\vec{T}_4||=T.$\nVoiman ja vastavoiman lain perusteella lankun kohdistama tukivoima punnukseen ja punnuksen kohdistama tukivoima lankkuun ovat itseisarvoltaan yhtä suuria eli $||\\vec{N}_A||=||\\vec{N}_B||=N.$\nPunnuksen ollessa tasapainossa siihen kohdistuville voimille pätee $G_B-N-2T=0$ ja punnuksen painolle $G_B=mg.$ Lankun ollessa tasapainossa siihen kohdistuville voimille pätee $G_A+N-2T=0$ ja lankun painolle $G_A=Mg.$ (3 p.)\nJälkimmäisestä tasapainoyhtälöstä saadaan ratkaistua jännitysvoima, kun tukivoima on rajalla $N=0.$ Jännitysvoimaksi saadaan $T=Mg/2.$\nEnsimmäisestä tasapainoyhtälöstä ratkaistaan punnuksen massa rajalla, jossa tukivoima katoaa. Massa on $m = \\frac{2 T}{g} \\sin \\theta = M \\sin \\theta \\approx 2,8 \\rm kg$ . (4 p.)"
+  },
+  "5": {
+   "html": "<p class=\"hvp-sub\"><b>5.1</b></p>\n<p> Mekaanisten aaltojen interferenssillä tarkoitetaan kahden tai useamman aallon yhteisvaikutusta. Aaltojen yhteisvaikutus on aaltojen summa. </p>\n<p class=\"hvp-sub\"><b>5.2</b></p>\n<p> Mekaanisten aaltojen diffraktiolla tarkoitetaan esteen aiheuttamaa aaltoliikkeen suunnan muuttumista. </p>\n<p class=\"hvp-sub\"><b>5.3</b></p>\n<p> Kun aallot saapuvat kapeaan rakoon, toimii rako uusien ympyräaaltojen lähteenä. Nämä aallot kuluttavat rannan puoliympyrän muotoiseksi. (3 p.) Tilannetta voi tarkastella myös diffraktiona, jossa kapea rako muuttaa aaltojen suuntaa. </p>\n<p class=\"hvp-sub\"><b>5.4</b></p>\n<p> Aaltojen muodostama kuvio aallonmurtajan ja laiturin välissä syntyy seuraavasti: </p> <ul> <li> Mereltä tulevat aaltorintamat diffraktoituvat aallonmurtajan päästä kohti laituria. (2 p.) </li> <li> Diffraktoituneet aallot heijastuvat laiturista. (2 p.) </li> <li> Heijastuneet aallot interferoivat diffraktoituneiden aaltojen kanssa. (2 p.) </li> </ul>",
+   "text": "[5.1]\nMekaanisten aaltojen interferenssillä tarkoitetaan kahden tai useamman aallon yhteisvaikutusta. Aaltojen yhteisvaikutus on aaltojen summa.\n\n[5.2]\nMekaanisten aaltojen diffraktiolla tarkoitetaan esteen aiheuttamaa aaltoliikkeen suunnan muuttumista.\n\n[5.3]\nKun aallot saapuvat kapeaan rakoon, toimii rako uusien ympyräaaltojen lähteenä. Nämä aallot kuluttavat rannan puoliympyrän muotoiseksi. (3 p.) Tilannetta voi tarkastella myös diffraktiona, jossa kapea rako muuttaa aaltojen suuntaa.\n\n[5.4]\nAaltojen muodostama kuvio aallonmurtajan ja laiturin välissä syntyy seuraavasti:\n\n- Mereltä tulevat aaltorintamat diffraktoituvat aallonmurtajan päästä kohti laituria. (2 p.)\n- Diffraktoituneet aallot heijastuvat laiturista. (2 p.)\n- Heijastuneet aallot interferoivat diffraktoituneiden aaltojen kanssa. (2 p.)"
+  },
+  "6": {
+   "html": "<p class=\"hvp-sub\"><b>6.1</b></p>\n<p> Sähkökenttä kiihdyttää ksenon-ioneja siten, että sähköinen potentiaalienergia muuttuu ionien liike-energiaksi (2 p.) <m>qU=\\tfrac{1}{2}m_\\text{Xe}v^2</m> (1 p.) </p> <p> Ionien nopeus on siis </p> <m>v=\\sqrt{\\frac{2qU}{m_{\\rm{Xe}}}}=\\sqrt{\\frac{2\\cdot 1,602176620\\cdot 10^{-19}\\,\\rm{C}\\cdot 1300\\,\\rm{V}}{131,293\\,\\rm{u}}}=43711,56806\\,\\rm{m/s}\\approx 44000\\,\\rm{m/s}.</m> (2 p.)\n<p class=\"hvp-sub\"><b>6.2</b></p>\n<p> Newtonin II lain mukaan työntövoima on yhtä suuri kuin ksenon-ionien liikemäärän muutosnopeus <m>F=\\frac{\\Delta p}{\\Delta t}.</m> </p> <p> Koska kaikki ionit kiihdytetään levosta samaan nopeuteen, riippuu liikemäärän muutos kiihdytettyjen ionien massasta <m>\\Delta p=m\\Delta v,</m> joten kun <m>\\Delta t=1\\,\\rm{s},</m> niin <m>m=\\frac{F\\Delta t}{\\Delta v}=\\frac{92\\,\\rm{mN}\\cdot 1\\,\\rm{s}}{43711,56806\\,\\rm{m/s}}=0,\\!002104706010\\,\\rm{g}\\approx 2,\\!1\\,\\rm{mg}.</m> </p> <p> (5 p.) </p> <p> Ioneja poistuu sekunnissa <m>N=\\frac{m}{m_{\\rm{Xe}}}=\\frac{0,002104706010\\,\\rm{g}}{131,293\\,\\rm{u}}=9,\\!653848423\\cdot 10^{18}</m> kappaletta. Poistuvat ionit saavat aikaan sähkövirran <m>I=qN/\\Delta t</m>, jolloin moottorin sähköteho on <m>P=UI=Uq\\frac{N}{\\Delta t}=1300\\,\\rm{V}\\cdot 1,602176620\\cdot 10^{-19}\\,\\rm{C}\\cdot\\frac{9,653848423\\cdot 10^{18}}{1\\,\\rm{s}}=2010,\\!732130\\,\\rm{W}\\approx 2,\\!0\\,\\rm{kW}.</m> </p> <p> (5 p.) </p> <p> Ratkaisussa on syytä huomata, että yksi sekunti ei tässä ole mittaustulos vaan osa käytettäviä yksiköitä. Tällöin ilmaisussa ”sekunti” ykkönen on kokonaisluku ja siten äärettömän tarkka. </p>",
+   "text": "[6.1]\nSähkökenttä kiihdyttää ksenon-ioneja siten, että sähköinen potentiaalienergia muuttuu ionien liike-energiaksi (2 p.) $qU=\\tfrac{1}{2}m_\\text{Xe}v^2$ (1 p.)\nIonien nopeus on siis\n$v=\\sqrt{\\frac{2qU}{m_{\\rm{Xe}}}}=\\sqrt{\\frac{2\\cdot 1,602176620\\cdot 10^{-19}\\,\\rm{C}\\cdot 1300\\,\\rm{V}}{131,293\\,\\rm{u}}}=43711,56806\\,\\rm{m/s}\\approx 44000\\,\\rm{m/s}.$ (2 p.)\n\n[6.2]\nNewtonin II lain mukaan työntövoima on yhtä suuri kuin ksenon-ionien liikemäärän muutosnopeus $F=\\frac{\\Delta p}{\\Delta t}.$\nKoska kaikki ionit kiihdytetään levosta samaan nopeuteen, riippuu liikemäärän muutos kiihdytettyjen ionien massasta $\\Delta p=m\\Delta v,$ joten kun $\\Delta t=1\\,\\rm{s},$ niin $m=\\frac{F\\Delta t}{\\Delta v}=\\frac{92\\,\\rm{mN}\\cdot 1\\,\\rm{s}}{43711,56806\\,\\rm{m/s}}=0,\\!002104706010\\,\\rm{g}\\approx 2,\\!1\\,\\rm{mg}.$\n(5 p.)\nIoneja poistuu sekunnissa $N=\\frac{m}{m_{\\rm{Xe}}}=\\frac{0,002104706010\\,\\rm{g}}{131,293\\,\\rm{u}}=9,\\!653848423\\cdot 10^{18}$ kappaletta. Poistuvat ionit saavat aikaan sähkövirran $I=qN/\\Delta t$ , jolloin moottorin sähköteho on $P=UI=Uq\\frac{N}{\\Delta t}=1300\\,\\rm{V}\\cdot 1,602176620\\cdot 10^{-19}\\,\\rm{C}\\cdot\\frac{9,653848423\\cdot 10^{18}}{1\\,\\rm{s}}=2010,\\!732130\\,\\rm{W}\\approx 2,\\!0\\,\\rm{kW}.$\n(5 p.)\nRatkaisussa on syytä huomata, että yksi sekunti ei tässä ole mittaustulos vaan osa käytettäviä yksiköitä. Tällöin ilmaisussa ”sekunti” ykkönen on kokonaisluku ja siten äärettömän tarkka."
+  },
+  "7": {
+   "html": "<p class=\"hvp-sub\"><b>7.1</b></p>\n<p> Sähköenergian siirron teho on <m>P=UI</m> , josta voimajohdon sähkövirraksi saadaan <m>I=\\frac{P}{U}=\\frac{400\\,\\rm{MW}}{400\\,\\rm{kV}}=1000\\,\\rm{A}.</m> </p> <p> (4 p.) </p> <p> Suoran johtimen synnyttämä magneettivuon tiheys on <m>B=\\frac{\\mu_0}{2\\pi}\\frac{I}{r},</m> missä <m>r</m> on etäisyys johtimesta. Kun magneettivuon tiheys vastaa raja-arvoa <m>0,4\\,\\mu\\rm{T},</m> saadaan etäisyydeksi <m>r=\\frac{\\mu_0}{2\\pi}\\frac{I}{B}=\\frac{4\\pi\\cdot 10^{-7}\\,\\frac{\\rm Vs}{\\rm Am}}{2\\pi}\\frac{1000\\,\\rm{A}}{0,4\\,\\mu\\rm{T}}=500\\,\\rm{m}.</m> </p> <p> (5 p.) </p>\n<p class=\"hvp-sub\"><b>7.2</b></p>\n<p> Koska johdinparin johtimissa sähkövirrat ovat vastakkaissuuntaiset, ne synnyttävät vastakkaissuuntaiset magneettikentät. Kun johtimien välinen etäisyys on <m>d,</m> on johdinparin synnyttämä magneettivuon tiheys johtimien tasossa <m>B=B_r-B_{r+d}=\\frac{\\mu_0}{2\\pi}\\frac{I}{r}-\\frac{\\mu_0}{2\\pi}\\frac{I}{r+d}=\\frac{\\mu_0I}{2\\pi}\\Bigl(\\frac{1}{r}-\\frac{1}{r+d}\\Bigr).</m> </p> <p> (4 p.) </p> <p> Ratkaisemalla etäisyys saadaan <m>r=\\frac{d}{2}\\Bigl(-1+\\sqrt{1+\\frac{4}{d}\\frac{\\mu_0I}{2\\pi B}}\\Bigr)=\\frac{2\\,\\rm {m}}{2}\\Bigl(-1+\\sqrt{1+\\frac{4}{2\\,\\rm{m}}\\frac{4\\pi\\cdot 10^{-7}\\,\\frac{\\rm Vs}{\\rm Am}\\cdot 1000\\,\\rm{A}}{2\\pi\\cdot 0,4\\,\\mu\\rm{T}}}\\Bigr)=30,638584\\,\\rm{m}\\approx 30\\,\\rm{m}.</m> </p> <p> (2 p.) </p> <p> Valitsemalla neliöjuurelle negatiivinen etumerkki saadaan <m>r=-32,638584\\,\\rm{m},</m> joka vastaa symmetristä pistettä johtimien toisella puolen. </p> <p> Tehtävän voi ratkaista myös suoraan numeerisesti asettamalla magneettivuon tiheyden lausekkeen yhtä suureksi raja-arvon kanssa. </p>",
+   "text": "[7.1]\nSähköenergian siirron teho on $P=UI$ , josta voimajohdon sähkövirraksi saadaan $I=\\frac{P}{U}=\\frac{400\\,\\rm{MW}}{400\\,\\rm{kV}}=1000\\,\\rm{A}.$\n(4 p.)\nSuoran johtimen synnyttämä magneettivuon tiheys on $B=\\frac{\\mu_0}{2\\pi}\\frac{I}{r},$ missä $r$ on etäisyys johtimesta. Kun magneettivuon tiheys vastaa raja-arvoa $0,4\\,\\mu\\rm{T},$ saadaan etäisyydeksi $r=\\frac{\\mu_0}{2\\pi}\\frac{I}{B}=\\frac{4\\pi\\cdot 10^{-7}\\,\\frac{\\rm Vs}{\\rm Am}}{2\\pi}\\frac{1000\\,\\rm{A}}{0,4\\,\\mu\\rm{T}}=500\\,\\rm{m}.$\n(5 p.)\n\n[7.2]\nKoska johdinparin johtimissa sähkövirrat ovat vastakkaissuuntaiset, ne synnyttävät vastakkaissuuntaiset magneettikentät. Kun johtimien välinen etäisyys on $d,$ on johdinparin synnyttämä magneettivuon tiheys johtimien tasossa $B=B_r-B_{r+d}=\\frac{\\mu_0}{2\\pi}\\frac{I}{r}-\\frac{\\mu_0}{2\\pi}\\frac{I}{r+d}=\\frac{\\mu_0I}{2\\pi}\\Bigl(\\frac{1}{r}-\\frac{1}{r+d}\\Bigr).$\n(4 p.)\nRatkaisemalla etäisyys saadaan $r=\\frac{d}{2}\\Bigl(-1+\\sqrt{1+\\frac{4}{d}\\frac{\\mu_0I}{2\\pi B}}\\Bigr)=\\frac{2\\,\\rm {m}}{2}\\Bigl(-1+\\sqrt{1+\\frac{4}{2\\,\\rm{m}}\\frac{4\\pi\\cdot 10^{-7}\\,\\frac{\\rm Vs}{\\rm Am}\\cdot 1000\\,\\rm{A}}{2\\pi\\cdot 0,4\\,\\mu\\rm{T}}}\\Bigr)=30,638584\\,\\rm{m}\\approx 30\\,\\rm{m}.$\n(2 p.)\nValitsemalla neliöjuurelle negatiivinen etumerkki saadaan $r=-32,638584\\,\\rm{m},$ joka vastaa symmetristä pistettä johtimien toisella puolen.\nTehtävän voi ratkaista myös suoraan numeerisesti asettamalla magneettivuon tiheyden lausekkeen yhtä suureksi raja-arvon kanssa."
+  },
+  "8": {
+   "html": "<p class=\"hvp-sub\"><b>8.1</b></p>\n<p> Aineiston 8.A. mukaan ainoa luonnossa esiintyvä kullan isotooppi on <m>^{197}{\\rm Au}</m>, joten reaktioyhtälö on <m>^{197}{\\rm Au} + {\\rm n}\\rightarrow\\,^{198}{\\rm Au}</m>. Kysytty isotooppi <m>\\rm{X}</m> on <m>^{198}{\\rm Au}</m>. </p>\n<p class=\"hvp-sub\"><b>8.2</b></p>\n<p> Näytteen sisältämien radioaktiivisten kultaytimien lukumäärä noudattaa lauseketta <m>N(t) = N_0 e^{-\\lambda t}</m> , missä <m>N_0</m> on aktiivisten ydinten lukumäärä neutronisäteilytyksen loputtua ja <m>\\lambda</m> on hajoamisvakio. Aikavälillä, joka alkaa ajanhetkenä <m>t</m> ja loppuu <m>t+ \\tau</m> , näytteessä tapahtuvien hajoamisten lukumäärä on <m>N(t) – N(t+\\tau)</m> . Ilmaisimen havaitsemien fotonien lukumäärä on <m>\\Delta N = p\\cdot(N(t) - N(t+\\tau))= p N_0 (1-e^{-\\lambda \\tau}) e^{-\\lambda t}</m> </p> <p> (3 p.) </p> [kuva] <p> Havaittujen fotonien lukumäärä pienenee aloitusajan <m>t</m> funktiona eksponentiaalisesti. Sovittamalla mittaustuloksiin eksponenttifunktio hajoamisvakion arvoksi saadaan <m>\\lambda = 0{,}010266~1/{\\rm h}</m> ja puoliintumisajaksi <m>T_{1/2} = \\frac{\\ln 2}{\\lambda} = 67{,}5190~{\\rm h}\\approx 67{,}5~{\\rm h} = 2{,}81~{\\rm d}</m> </p> <p> (3 p.) </p>\n<p class=\"hvp-sub\"><b>8.3</b></p>\n<p> Sovitteessa eksponenttifunktion kerroin saa arvon <m>pN_0(1-e^{-\\lambda\\tau}) = 6597{,}777</m> , joten radioaktiivisten kultaytimien lukumäärä kivinäytteessä säteilytyksen loputtua oli <m>N_0 = \\frac{6597,777}{p(1-e^{-\\lambda\\tau})} = 1,8426\\cdot 10^8\\approx 1,8\\cdot 10^8</m> </p>\n<p class=\"hvp-sub\"><b>8.4</b></p>\n<p> Oikeita vastauksia ovat: (yhdestä 3 p.) </p> <ul> <li> Näytteessä syntyneet gammafotonit etenevät satunnaisiin suuntiin, ja vain osa fotoneista lähtee ilmaisimen suuntaan. </li> <li> Gammasäteily vuorovaikuttaa aineen kanssa heikosti, ja vain osa ilmaisimeen osuneista fotoneista vuorovaikuttaa ilmaisimen kanssa siten, että ne voidaan rekisteröidä. </li> </ul>",
+   "text": "[8.1]\nAineiston 8.A. mukaan ainoa luonnossa esiintyvä kullan isotooppi on $^{197}{\\rm Au}$ , joten reaktioyhtälö on $^{197}{\\rm Au} + {\\rm n}\\rightarrow\\,^{198}{\\rm Au}$ . Kysytty isotooppi $\\rm{X}$ on $^{198}{\\rm Au}$ .\n\n[8.2]\nNäytteen sisältämien radioaktiivisten kultaytimien lukumäärä noudattaa lauseketta $N(t) = N_0 e^{-\\lambda t}$ , missä $N_0$ on aktiivisten ydinten lukumäärä neutronisäteilytyksen loputtua ja $\\lambda$ on hajoamisvakio. Aikavälillä, joka alkaa ajanhetkenä $t$ ja loppuu $t+ \\tau$ , näytteessä tapahtuvien hajoamisten lukumäärä on $N(t) – N(t+\\tau)$ . Ilmaisimen havaitsemien fotonien lukumäärä on $\\Delta N = p\\cdot(N(t) - N(t+\\tau))= p N_0 (1-e^{-\\lambda \\tau}) e^{-\\lambda t}$\n(3 p.)\n[kuva] Havaittujen fotonien lukumäärä pienenee aloitusajan $t$ funktiona eksponentiaalisesti. Sovittamalla mittaustuloksiin eksponenttifunktio hajoamisvakion arvoksi saadaan $\\lambda = 0{,}010266~1/{\\rm h}$ ja puoliintumisajaksi $T_{1/2} = \\frac{\\ln 2}{\\lambda} = 67{,}5190~{\\rm h}\\approx 67{,}5~{\\rm h} = 2{,}81~{\\rm d}$\n(3 p.)\n\n[8.3]\nSovitteessa eksponenttifunktion kerroin saa arvon $pN_0(1-e^{-\\lambda\\tau}) = 6597{,}777$ , joten radioaktiivisten kultaytimien lukumäärä kivinäytteessä säteilytyksen loputtua oli $N_0 = \\frac{6597,777}{p(1-e^{-\\lambda\\tau})} = 1,8426\\cdot 10^8\\approx 1,8\\cdot 10^8$\n\n[8.4]\nOikeita vastauksia ovat: (yhdestä 3 p.)\n\n- Näytteessä syntyneet gammafotonit etenevät satunnaisiin suuntiin, ja vain osa fotoneista lähtee ilmaisimen suuntaan.\n- Gammasäteily vuorovaikuttaa aineen kanssa heikosti, ja vain osa ilmaisimeen osuneista fotoneista vuorovaikuttaa ilmaisimen kanssa siten, että ne voidaan rekisteröidä."
+  },
+  "9": {
+   "html": "<p class=\"hvp-sub\"><b>9.1</b></p>\n<p> Kastepiste tarkoittaa lämpötilaa, jossa ilman suhteellinen kosteus on <m>100\\,\\%.</m> Aineiston 9.B perusteella kylläisen vesihöyryn paine on <m>p_k = 3{,}17~{\\rm kPa}</m> , kun lämpötila on <m>25\\,^\\circ{\\rm C}</m> . Kun suhteellinen kosteus on <m>\\phi = 75~\\%</m> , vesihöyryn paine on <m>p_v = \\frac{\\phi}{100}\\cdot p_k = 2{,}38~{\\rm kPa}</m> . Graafista havaitaan, että lämpötilan laskiessa kylläisen vesihöyryn paine on tämän suuruinen, kun ilman lämpötila on <m>20{,}3\\,^\\circ{\\rm C}</m> . (4 p.) </p> [kuva]\n<p class=\"hvp-sub\"><b>9.2</b></p>\n<p> Oletetaan kaasumolekyylien käyttäytyvän ideaalikaasun tavoin. Ideaalikaasulain mukaan tilavuudessa <m>V</m> ja lämpötilassa <m>T</m> olevan kaasun massa on <m>m = \\frac{pVM}{RT}</m> , jossa <m>M</m> on kaasun moolimassa. Vesihöyryn paine on <m>p_v = \\frac{\\phi}{100}\\cdot p_k</m> , joten kuutiometrissä ulkoilmaa on vesihöyryä <m>m = \\frac{\\phi}{100}\\frac{p_k V M}{RT} = 17{,}263~{\\rm g}\\approx 17{,}3~{\\rm g}</m> </p> <p> Ratkaisussa on syytä huomata, että kuutiometri ei tässä ole mittaustulos vaan osa käytettäviä yksiköitä. Tällöin ilmaisussa ”kuutiometri ilmaa” ykkönen on kokonaisluku ja siten äärettömän tarkka. </p>\n<p class=\"hvp-sub\"><b>9.3</b></p>\n<p> Ulkoilmassa kuivan ilman ja vesihöyryn ainemäärät ovat ideaalikaasulain mukaan <m>n_{kuiva} = \\frac{p_{kuiva}V}{RT}</m> ja <m>n_v = \\frac{p_v V}{RT}</m> , jossa <m>p_v</m> on vesihöyryn paine ja <m>p_{kuiva} = p_0 – p_v</m> on kuivan ilman paine ja <m>p_0</m> on normaali paine. Tilavuudessa <m>V</m> olevan kuivan ilman ainemäärä on vakio jäähdytyksessä, vaikka osa vesihöyrystä tiivistyy. Jäähdytetyssä ilmassa olevan vesihöyryn ainemäärä voidaan lausua kuivan ilman ainemäärän avulla <m>n_v = n_{kuiva} \\frac{p_v}{p_{kuiva}} = n_{kuiva}\\frac{p_v}{p_0-p_v}</m>. </p> <p> (4 p.) </p> <p> Ulkoilmassa vesihöyryn paine on <m>p_v = (\\phi/100)p_{k,25}</m> . Kuivan ilman ainemäärä kuutiometrissä ulkoilmaa on <m>n_{kuiva} = \\frac{p_{kuiva} V}{RT} = \\frac{(p_0-(\\phi/100)p_{k,25})V}{RT}</m>. </p> <p> Viilennetyn ilman lämpötila on alle ulkoilman kastepisteen, joten viilennyksen jälkeen ilman suhteellinen kosteus on 100 % ja loppuosa ulkoilman vesihöyrystä on tiivistynyt. Viilennetyn ilman vesihöyryn paine on siten <m>p_v = p_{k,11} = 1{,}32~{\\rm kPa}</m> . Viilennetyssä ilmatilavuudessa on jäljellä alkuperäinen ainemäärä kuivan ilman molekyylejä, joten vesihöyryn ainemäärä kuutiometrissä viilennettyä ilmaa on <m>n_v = n_{kuiva}\\frac{p_{k,11}}{p_0 – p_{k,11}}</m>. Kun lausekkeeseen sijoitetaan kuivan ilman ainemäärä, saadaan viilennetyn ilman sisältämän vesihöyryn massaksi <m>m_v = n_vM_v =M_v \\frac{(p_0-(\\phi/100)p_{k,25})V}{RT}\\frac{p_{k,11}}{p_0-p_{k,11}}= 9{,}483~{\\rm g}</m> </p> <p> Osatehtävän 9.2. perusteella kuutiometrissä ulkoilmaa oli <m>17{,}263~{\\rm g}</m> vesihöyryä. Siten vettä tiivistyy <m>\\Delta m = 17{,}263~{\\rm g} – 9{,}483~{\\rm g} = 7{,}780~{\\rm g} \\approx 7{,}8~{\\rm g}</m>. </p> <p> (4 p.) </p>\n<p class=\"hvp-sub\"><b>9.4</b></p>\n<p> Osatehtävän 9.3 perusteella vettä tiivistyy tilavuutta kohti <m>\\frac{\\Delta m}{\\Delta V} = 7{,}780~{\\rm g}/{\\rm m}^3</m> . Kun tilavuus <m>V</m> ulkoilmaa jäähdytetään, tiivistyvän veden massa on <m>m = (\\frac{\\Delta m}{\\Delta V})V</m> . Energiaa siirtyy teholla <m>P = \\frac{E}{t} = \\frac{h(\\frac{\\Delta m}{\\Delta V})V}{t} = \\frac{2480~{\\rm kJ/kg}\\cdot 7{,}780~{\\rm g}/{\\rm m}^3\\cdot 1~{\\rm m}^3}{60~{\\rm s}} = 289{,}416~{\\rm W} \\approx 290~{\\rm W}.</m> </p>",
+   "text": "[9.1]\nKastepiste tarkoittaa lämpötilaa, jossa ilman suhteellinen kosteus on $100\\,\\%.$ Aineiston 9.B perusteella kylläisen vesihöyryn paine on $p_k = 3{,}17~{\\rm kPa}$ , kun lämpötila on $25\\,^\\circ{\\rm C}$ . Kun suhteellinen kosteus on $\\phi = 75~\\%$ , vesihöyryn paine on $p_v = \\frac{\\phi}{100}\\cdot p_k = 2{,}38~{\\rm kPa}$ . Graafista havaitaan, että lämpötilan laskiessa kylläisen vesihöyryn paine on tämän suuruinen, kun ilman lämpötila on $20{,}3\\,^\\circ{\\rm C}$ . (4 p.)\n[kuva]\n\n[9.2]\nOletetaan kaasumolekyylien käyttäytyvän ideaalikaasun tavoin. Ideaalikaasulain mukaan tilavuudessa $V$ ja lämpötilassa $T$ olevan kaasun massa on $m = \\frac{pVM}{RT}$ , jossa $M$ on kaasun moolimassa. Vesihöyryn paine on $p_v = \\frac{\\phi}{100}\\cdot p_k$ , joten kuutiometrissä ulkoilmaa on vesihöyryä $m = \\frac{\\phi}{100}\\frac{p_k V M}{RT} = 17{,}263~{\\rm g}\\approx 17{,}3~{\\rm g}$\nRatkaisussa on syytä huomata, että kuutiometri ei tässä ole mittaustulos vaan osa käytettäviä yksiköitä. Tällöin ilmaisussa ”kuutiometri ilmaa” ykkönen on kokonaisluku ja siten äärettömän tarkka.\n\n[9.3]\nUlkoilmassa kuivan ilman ja vesihöyryn ainemäärät ovat ideaalikaasulain mukaan $n_{kuiva} = \\frac{p_{kuiva}V}{RT}$ ja $n_v = \\frac{p_v V}{RT}$ , jossa $p_v$ on vesihöyryn paine ja $p_{kuiva} = p_0 – p_v$ on kuivan ilman paine ja $p_0$ on normaali paine. Tilavuudessa $V$ olevan kuivan ilman ainemäärä on vakio jäähdytyksessä, vaikka osa vesihöyrystä tiivistyy. Jäähdytetyssä ilmassa olevan vesihöyryn ainemäärä voidaan lausua kuivan ilman ainemäärän avulla $n_v = n_{kuiva} \\frac{p_v}{p_{kuiva}} = n_{kuiva}\\frac{p_v}{p_0-p_v}$ .\n(4 p.)\nUlkoilmassa vesihöyryn paine on $p_v = (\\phi/100)p_{k,25}$ . Kuivan ilman ainemäärä kuutiometrissä ulkoilmaa on $n_{kuiva} = \\frac{p_{kuiva} V}{RT} = \\frac{(p_0-(\\phi/100)p_{k,25})V}{RT}$ .\nViilennetyn ilman lämpötila on alle ulkoilman kastepisteen, joten viilennyksen jälkeen ilman suhteellinen kosteus on 100 % ja loppuosa ulkoilman vesihöyrystä on tiivistynyt. Viilennetyn ilman vesihöyryn paine on siten $p_v = p_{k,11} = 1{,}32~{\\rm kPa}$ . Viilennetyssä ilmatilavuudessa on jäljellä alkuperäinen ainemäärä kuivan ilman molekyylejä, joten vesihöyryn ainemäärä kuutiometrissä viilennettyä ilmaa on $n_v = n_{kuiva}\\frac{p_{k,11}}{p_0 – p_{k,11}}$ . Kun lausekkeeseen sijoitetaan kuivan ilman ainemäärä, saadaan viilennetyn ilman sisältämän vesihöyryn massaksi $m_v = n_vM_v =M_v \\frac{(p_0-(\\phi/100)p_{k,25})V}{RT}\\frac{p_{k,11}}{p_0-p_{k,11}}= 9{,}483~{\\rm g}$\nOsatehtävän 9.2. perusteella kuutiometrissä ulkoilmaa oli $17{,}263~{\\rm g}$ vesihöyryä. Siten vettä tiivistyy $\\Delta m = 17{,}263~{\\rm g} – 9{,}483~{\\rm g} = 7{,}780~{\\rm g} \\approx 7{,}8~{\\rm g}$ .\n(4 p.)\n\n[9.4]\nOsatehtävän 9.3 perusteella vettä tiivistyy tilavuutta kohti $\\frac{\\Delta m}{\\Delta V} = 7{,}780~{\\rm g}/{\\rm m}^3$ . Kun tilavuus $V$ ulkoilmaa jäähdytetään, tiivistyvän veden massa on $m = (\\frac{\\Delta m}{\\Delta V})V$ . Energiaa siirtyy teholla $P = \\frac{E}{t} = \\frac{h(\\frac{\\Delta m}{\\Delta V})V}{t} = \\frac{2480~{\\rm kJ/kg}\\cdot 7{,}780~{\\rm g}/{\\rm m}^3\\cdot 1~{\\rm m}^3}{60~{\\rm s}} = 289{,}416~{\\rm W} \\approx 290~{\\rm W}.$"
+  },
+  "10": {
+   "html": "<p class=\"hvp-sub\"><b>10.1</b></p>\n<p> Kun vaunu asetetaan kiskoille, etupyörät ja etuakseli muodostavat yhdessä kiskojen ja vastuksen kanssa suljetun virtapiirin. </p> <p> Alussa vaunun nopeus on nolla, joten mikään virtapiirin osa ei liiku magneettikentässä. Piiriin ei siis indusoidu lähdejännitettä. Näin ollen piiriin ei synny sähkövirtaa eikä etuakseliin kohdistu magneettista voimaa. Vaunun alkukiihtyvyyden aiheuttaa kiskojen suuntainen painovoiman komponentti. Vaunu lähtee liikkeelle, ja sen nopeus kasvaa. </p> <p> (2 p.) </p> <p> Vaunun liikkuessa magneettikentässä sen etuakseliin indusoituu lähdejännite, joka aiheuttaa piiriin sähkövirran. Etuakseliin kohdistuu silloin Lenzin lain mukaisesti liikkeelle vastakkainen magneettinen voima. Nopeuden kasvaessa lähdejännite, sähkövirta ja magneettinen voima kasvavat. Tällöin vaunuun kohdistuva kokonaisvoima ja kiihtyvyys pienenevät. </p> <p> (4 p.) </p> <p> Kun vaunun nopeus on kasvanut riittävän suureksi, vaunuun kohdistuvat voimat ovat tasapainossa ja vaunu liikkuu vakionopeudella. </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>10.2</b></p>\n<p> Magneettivuon tiheys on <m>B=0,35\\,\\rm{T},</m> kiskojen kaltevuuskulma <m>\\alpha=10^\\circ,</m> kiskojen välinen etäisyys L = 320 mm, vaunun massa m = 520 g, vaunun nopeus v = 2,5 m/s ja putoamiskiihtyvyys <m>g=9,81\\,\\rm{m/s}^2.</m> </p> <p> Etuakseliin indusoituu jännite <m>E=LvB.</m> </p> <p> (2 p.) </p> <p> Vaunun painovoima on <m>G=mg.</m> Etuakseliin kohdistuu magneettinen voima <m>F_B=ILB,</m> jossa <m>I</m> on piirin sähkövirta. Vaunun kiihtyvyys on nyt nolla, joten Newtonin II laki kiskojen suunnassa on <m>G\\sin\\alpha-F_B=0.</m> </p> <p> (2 p.) </p> <p> Kun sijoitetaan tähän painovoiman ja magneettisen voiman lausekkeet ja ratkaistaan sähkövirta, saadaan <m>I=\\frac{mg\\sin\\alpha}{LB}.</m> </p> <p> Ohmin lain perusteella vastuksen resistanssi on <m>R=E/I.</m> Sijoittamalla tähän lähdejännitteen ja sähkövirran lausekkeet saadaan <m>R=\\frac{L^2B^2v}{mg\\sin\\alpha}=0,\\!0354\\,\\Omega\\approx 35\\,\\rm{m}\\Omega.</m> </p> <p> (4 p.) </p> <p> Osatehtävän voi ratkaista myös laskemalla välitulokset <m>E=0,\\!28\\,\\rm{V}</m> ja <m>I=7,\\!909\\,\\rm{A}.</m> </p>\n<p class=\"hvp-sub\"><b>10.3</b></p>\n<p> Vastuksessa kuluva sähköteho on <m>P=I^2R=2,\\!214\\,\\rm{W},</m> kun käytetään edellisessä osatehtävässä määritettyä sähkövirran arvoa. Vastuksessa kulunut energia on <m>Q=1,\\!0\\,\\rm{J}</m> ja sitä vastaava aikaväli <m>\\Delta t=Q/P=0,4517\\,\\rm{s}\\approx 0,\\!45\\,\\rm{s}.</m> <br> Toinen tapa: Vaunun pystysuora siirtymä on <m>\\Delta h=-\\Delta s\\sin\\alpha,</m> jossa <m>\\Delta s</m> on vaunun siirtymä. Potentiaalienergian muutos on <m>\\Delta E_{\\rm p}=mg\\Delta h=-mg\\Delta s\\sin\\alpha.</m> Energiaperiaatteen perusteella <m>Q=-\\Delta E_{\\rm p},</m> joten <m>\\Delta E_{\\rm p}=-Q.</m> Kun sijoitetaan tämä edelliseen yhtälöön ja ratkaistaan siirtymä, saadaan <m>\\Delta s=\\frac{Q}{mg\\sin\\alpha}=1,\\!129\\,\\rm{m}.</m> Aikavälin pituus on siis <m>\\Delta t=\\frac{\\Delta s}{v}=0,\\!4516\\,\\rm{m}\\approx 0,\\!45\\,\\rm{s}.</m> </p> <p> (4 p.) </p>",
+   "text": "[10.1]\nKun vaunu asetetaan kiskoille, etupyörät ja etuakseli muodostavat yhdessä kiskojen ja vastuksen kanssa suljetun virtapiirin.\nAlussa vaunun nopeus on nolla, joten mikään virtapiirin osa ei liiku magneettikentässä. Piiriin ei siis indusoidu lähdejännitettä. Näin ollen piiriin ei synny sähkövirtaa eikä etuakseliin kohdistu magneettista voimaa. Vaunun alkukiihtyvyyden aiheuttaa kiskojen suuntainen painovoiman komponentti. Vaunu lähtee liikkeelle, ja sen nopeus kasvaa.\n(2 p.)\nVaunun liikkuessa magneettikentässä sen etuakseliin indusoituu lähdejännite, joka aiheuttaa piiriin sähkövirran. Etuakseliin kohdistuu silloin Lenzin lain mukaisesti liikkeelle vastakkainen magneettinen voima. Nopeuden kasvaessa lähdejännite, sähkövirta ja magneettinen voima kasvavat. Tällöin vaunuun kohdistuva kokonaisvoima ja kiihtyvyys pienenevät.\n(4 p.)\nKun vaunun nopeus on kasvanut riittävän suureksi, vaunuun kohdistuvat voimat ovat tasapainossa ja vaunu liikkuu vakionopeudella.\n(2 p.)\n\n[10.2]\nMagneettivuon tiheys on $B=0,35\\,\\rm{T},$ kiskojen kaltevuuskulma $\\alpha=10^\\circ,$ kiskojen välinen etäisyys L = 320 mm, vaunun massa m = 520 g, vaunun nopeus v = 2,5 m/s ja putoamiskiihtyvyys $g=9,81\\,\\rm{m/s}^2.$\nEtuakseliin indusoituu jännite $E=LvB.$\n(2 p.)\nVaunun painovoima on $G=mg.$ Etuakseliin kohdistuu magneettinen voima $F_B=ILB,$ jossa $I$ on piirin sähkövirta. Vaunun kiihtyvyys on nyt nolla, joten Newtonin II laki kiskojen suunnassa on $G\\sin\\alpha-F_B=0.$\n(2 p.)\nKun sijoitetaan tähän painovoiman ja magneettisen voiman lausekkeet ja ratkaistaan sähkövirta, saadaan $I=\\frac{mg\\sin\\alpha}{LB}.$\nOhmin lain perusteella vastuksen resistanssi on $R=E/I.$ Sijoittamalla tähän lähdejännitteen ja sähkövirran lausekkeet saadaan $R=\\frac{L^2B^2v}{mg\\sin\\alpha}=0,\\!0354\\,\\Omega\\approx 35\\,\\rm{m}\\Omega.$\n(4 p.)\nOsatehtävän voi ratkaista myös laskemalla välitulokset $E=0,\\!28\\,\\rm{V}$ ja $I=7,\\!909\\,\\rm{A}.$\n\n[10.3]\nVastuksessa kuluva sähköteho on $P=I^2R=2,\\!214\\,\\rm{W},$ kun käytetään edellisessä osatehtävässä määritettyä sähkövirran arvoa. Vastuksessa kulunut energia on $Q=1,\\!0\\,\\rm{J}$ ja sitä vastaava aikaväli $\\Delta t=Q/P=0,4517\\,\\rm{s}\\approx 0,\\!45\\,\\rm{s}.$\nToinen tapa: Vaunun pystysuora siirtymä on $\\Delta h=-\\Delta s\\sin\\alpha,$ jossa $\\Delta s$ on vaunun siirtymä. Potentiaalienergian muutos on $\\Delta E_{\\rm p}=mg\\Delta h=-mg\\Delta s\\sin\\alpha.$ Energiaperiaatteen perusteella $Q=-\\Delta E_{\\rm p},$ joten $\\Delta E_{\\rm p}=-Q.$ Kun sijoitetaan tämä edelliseen yhtälöön ja ratkaistaan siirtymä, saadaan $\\Delta s=\\frac{Q}{mg\\sin\\alpha}=1,\\!129\\,\\rm{m}.$ Aikavälin pituus on siis $\\Delta t=\\frac{\\Delta s}{v}=0,\\!4516\\,\\rm{m}\\approx 0,\\!45\\,\\rm{s}.$\n(4 p.)"
+  },
+  "11": {
+   "html": "<p class=\"hvp-sub\"><b>11.1</b></p>\n[kuva] <p> Tuolin voimakuvio, jossa <m>\\bar T</m> on jännitysvoima, <m>\\bar G</m> on paino, <m>\\bar N</m> on tukivoima ja <m>\\bar F_\\mu</m> on kitkavoima. </p>\n<p class=\"hvp-sub\"><b>11.2</b></p>\n<p> Tuoli on paikallaan, joten Newtonin II lain mukaan <m>\\Sigma\\bar F=0.</m> Edellisen osatehtävän mukaisilla voimilla: <m>\\bar T+\\bar G+\\bar N+\\bar F_\\mu=0.</m> </p> <p> Tuolin ja terassin välinen lepokitkakerroin on <m>\\mu</m> ja <m>\\theta</m> on langan ja pystysuoran suunnan välinen kulma. Kun tuoli on juuri lähtemässä liikkeelle, kitkavoima on <m>F_\\mu=\\mu N.</m> </p> <p> Tasapainoyhtälö voidaan jakaa komponentteihin: x-suunta: <m>T\\sin\\theta-F_\\mu=0</m> , jossa <m>F_\\mu=\\mu N,</m> y-suunta: <m>G-T\\cos\\theta=N</m> , jossa <m>G=mg.</m> x-suuntaisesta tasapainoyhtälöstä seuraa <m>T\\sin\\theta-\\mu N=0,</m> eli tuoli liukuu, kun <m>T\\sin\\theta\\ge\\mu N.</m> </p> <p> (5 p.) </p> <p> Yhdistämällä yhtälöt saadaan: <m>T\\sin\\theta\\ge\\mu(G-T\\cos\\theta)=0,</m> jolloin <m>T(\\sin\\theta+\\mu\\cos\\theta)\\ge\\mu mg.</m> Tuoli liukuu, kun <m>T\\ge\\frac{\\mu mg}{\\sin\\theta+\\mu\\cos\\theta}=\\frac{0,37\\cdot 4,6\\,\\rm{kg}\\cdot9,81\\,\\rm{m/s}^2}{\\sin 27^\\circ+0,37\\cdot\\cos 27^\\circ}=21,\\!305870\\,\\rm{N}\\approx 21\\,\\rm{N}.</m> </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>11.3</b></p>\n<p> Lanka katkeaa, kun leijan aiheuttama jännitysvoima ylittää enimmäisvoiman, jonka lanka kestää murtumattomana, eli <m>T=\\sigma A=\\sigma\\pi r^2=\\sigma\\pi(d/2)^2,</m> jossa <m>\\sigma</m> on langan murtolujuus, <m>A</m> on langan poikkipinta-ala ja <m>d</m> on langan halkaisija. </p> <p> (2 p.) </p> <p> Jännitysvoima voidaan laskea tuulen ilmavirtauksen suunnanmuutoksen avulla tilanteessa, jossa ilmavirtaus kohtaa leijan ja jatkaa samalla vauhdilla <m>\\alpha = 23^\\circ</m> eri suuntaan. Suunnanmuutoksen jälkeen ilmavirtauksen nopeus, <m>\\bar v_0',</m> voidaan kuvan mukaisesti jakaa alkuperäisen suunnan, <m>\\bar v_0</m> , ja muutoksen, <m>\\bar v_t</m> , suuntaisiin komponentteihin. </p> [kuva] <p> Impulssiperiaatteen mukaan <m>I=\\Delta p\\Rightarrow F_t\\Delta t=\\Delta mv_t,</m> jossa langan suuntainen nopeuden komponentti on kuvan mukaisesti <m>v_t=2v_0\\sin\\frac{\\alpha}{2}</m> ja tarvittava voima on <m>F_t=T=\\sigma\\pi(d/2)^2</m>. Tuulen alkunopeus on <m>v_0</m> ja tuulen suunnan muutoksen kulma on <m>\\alpha=23^\\circ.</m> </p> <p> Tarkastellaan ilma-alkiota, jonka tilavuus on <m>\\Delta V</m> ja massa on <m>\\Delta m=\\rho\\Delta V.</m> Ajassa <m>\\Delta t</m> ilma-alkio kulkee matkan <m>\\Delta x=v_0\\Delta t,</m> jolloin leijan kohdalla virtaussuuntaa vaihtavalla ilma-alkiolla on massa <m>\\Delta m = \\rho \\Delta V = \\rho A \\Delta x = \\rho A v_0 \\Delta t</m> , jossa <m>\\rho</m> on ilman tiheys. </p> <p> (5 p.) </p> <p> Yhdistämällä saadaan <m>F_t\\Delta t=\\sigma\\pi(d/2)^2\\Delta t=\\rho Av_0\\Delta t\\cdot 2v_0\\sin\\tfrac{\\alpha}{2},</m> josta saadaan tuulen nopeudeksi <m>v_0=\\sqrt{\\frac{\\sigma\\pi(d/2)^2}{\\rho A\\cdot 2\\sin\\tfrac{\\alpha}{2}}}=\\sqrt{\\frac{470\\,\\rm{N/mm}^2\\cdot\\pi\\cdot(0,35\\,\\rm{mm}/2)^2}{1,3\\,\\rm{kg/m}^3\\cdot 0,19\\,\\rm{m}^2\\cdot 2\\cdot\\sin\\frac{23^\\circ}{2}}}=21,\\!64584\\,\\rm{m/s}\\approx 22\\,\\rm{m/s}.</m> </p> <p> (2 p.) </p>",
+   "text": "[11.1]\n[kuva] Tuolin voimakuvio, jossa $\\bar T$ on jännitysvoima, $\\bar G$ on paino, $\\bar N$ on tukivoima ja $\\bar F_\\mu$ on kitkavoima.\n\n[11.2]\nTuoli on paikallaan, joten Newtonin II lain mukaan $\\Sigma\\bar F=0.$ Edellisen osatehtävän mukaisilla voimilla: $\\bar T+\\bar G+\\bar N+\\bar F_\\mu=0.$\nTuolin ja terassin välinen lepokitkakerroin on $\\mu$ ja $\\theta$ on langan ja pystysuoran suunnan välinen kulma. Kun tuoli on juuri lähtemässä liikkeelle, kitkavoima on $F_\\mu=\\mu N.$\nTasapainoyhtälö voidaan jakaa komponentteihin: x-suunta: $T\\sin\\theta-F_\\mu=0$ , jossa $F_\\mu=\\mu N,$ y-suunta: $G-T\\cos\\theta=N$ , jossa $G=mg.$ x-suuntaisesta tasapainoyhtälöstä seuraa $T\\sin\\theta-\\mu N=0,$ eli tuoli liukuu, kun $T\\sin\\theta\\ge\\mu N.$\n(5 p.)\nYhdistämällä yhtälöt saadaan: $T\\sin\\theta\\ge\\mu(G-T\\cos\\theta)=0,$ jolloin $T(\\sin\\theta+\\mu\\cos\\theta)\\ge\\mu mg.$ Tuoli liukuu, kun $T\\ge\\frac{\\mu mg}{\\sin\\theta+\\mu\\cos\\theta}=\\frac{0,37\\cdot 4,6\\,\\rm{kg}\\cdot9,81\\,\\rm{m/s}^2}{\\sin 27^\\circ+0,37\\cdot\\cos 27^\\circ}=21,\\!305870\\,\\rm{N}\\approx 21\\,\\rm{N}.$\n(2 p.)\n\n[11.3]\nLanka katkeaa, kun leijan aiheuttama jännitysvoima ylittää enimmäisvoiman, jonka lanka kestää murtumattomana, eli $T=\\sigma A=\\sigma\\pi r^2=\\sigma\\pi(d/2)^2,$ jossa $\\sigma$ on langan murtolujuus, $A$ on langan poikkipinta-ala ja $d$ on langan halkaisija.\n(2 p.)\nJännitysvoima voidaan laskea tuulen ilmavirtauksen suunnanmuutoksen avulla tilanteessa, jossa ilmavirtaus kohtaa leijan ja jatkaa samalla vauhdilla $\\alpha = 23^\\circ$ eri suuntaan. Suunnanmuutoksen jälkeen ilmavirtauksen nopeus, $\\bar v_0',$ voidaan kuvan mukaisesti jakaa alkuperäisen suunnan, $\\bar v_0$ , ja muutoksen, $\\bar v_t$ , suuntaisiin komponentteihin.\n[kuva] Impulssiperiaatteen mukaan $I=\\Delta p\\Rightarrow F_t\\Delta t=\\Delta mv_t,$ jossa langan suuntainen nopeuden komponentti on kuvan mukaisesti $v_t=2v_0\\sin\\frac{\\alpha}{2}$ ja tarvittava voima on $F_t=T=\\sigma\\pi(d/2)^2$ . Tuulen alkunopeus on $v_0$ ja tuulen suunnan muutoksen kulma on $\\alpha=23^\\circ.$\nTarkastellaan ilma-alkiota, jonka tilavuus on $\\Delta V$ ja massa on $\\Delta m=\\rho\\Delta V.$ Ajassa $\\Delta t$ ilma-alkio kulkee matkan $\\Delta x=v_0\\Delta t,$ jolloin leijan kohdalla virtaussuuntaa vaihtavalla ilma-alkiolla on massa $\\Delta m = \\rho \\Delta V = \\rho A \\Delta x = \\rho A v_0 \\Delta t$ , jossa $\\rho$ on ilman tiheys.\n(5 p.)\nYhdistämällä saadaan $F_t\\Delta t=\\sigma\\pi(d/2)^2\\Delta t=\\rho Av_0\\Delta t\\cdot 2v_0\\sin\\tfrac{\\alpha}{2},$ josta saadaan tuulen nopeudeksi $v_0=\\sqrt{\\frac{\\sigma\\pi(d/2)^2}{\\rho A\\cdot 2\\sin\\tfrac{\\alpha}{2}}}=\\sqrt{\\frac{470\\,\\rm{N/mm}^2\\cdot\\pi\\cdot(0,35\\,\\rm{mm}/2)^2}{1,3\\,\\rm{kg/m}^3\\cdot 0,19\\,\\rm{m}^2\\cdot 2\\cdot\\sin\\frac{23^\\circ}{2}}}=21,\\!64584\\,\\rm{m/s}\\approx 22\\,\\rm{m/s}.$\n(2 p.)"
+  }
+ }
+}

@@ -1,10 +1,11 @@
 # Yotrain
 
-Practise Finnish matriculation exam (YO) questions in advanced mathematics (pitkä matematiikka), 2019–2026, in the browser.
+Practise Finnish matriculation exam (YO) questions in advanced mathematics (pitkä matematiikka) and physics (fysiikka), 2019–2026, in the browser.
 
-- 16 exams, 208 questions, formulas rendered with KaTeX (checked at build time: any formula KaTeX cannot render fails the build).
+- 32 exams, 384 questions (maths 16/208, physics 16/176) with their pictures and videos, formulas rendered with KaTeX (checked at build time: any formula KaTeX cannot render fails the build).
 - Answer with YTL's open-source Abitti editor ([rich-text-editor](https://github.com/digabi/rich-text-editor)); equations are rendered locally to SVG with MathJax.
-- Single-question practice, 6-hour mock exams with the A/B1/B2 rules, history and per-topic statistics.
+- Multiple-choice items are picked and answer fields filled in directly in the question. Questions made of choice items only are scored instantly with the official answer key, without AI.
+- Single-question practice, 6-hour mock exams with the rules of each subject, history and per-topic statistics.
 - Optional grading with DeepSeek: the API key is stored only in the browser and sent only to the DeepSeek API.
 - Interface in Chinese, Finnish and English. All records live in the browser (IndexedDB); export/import a JSON backup in Settings.
 
@@ -19,12 +20,14 @@ npm run dev
 npm run build
 ```
 
-`npm run data` reads `C:/notes/Matematiikka/YO-kokeet` by default; pass another folder as an argument: `node scripts/build-data.mjs <dir>`. Topic tags live in `scripts/topics.json`.
+The source folders of both subjects are set in `scripts/subjects.mjs`. Maths ids have no prefix (`2026-kevat-1`), physics ids start with `fy-`. Topic tags live in `scripts/topics.json`. Physics attachments are downloaded to `.cache/` and pictures over 150 kB are shrunk to WebP for the site.
+
+Choice items get a `data-choice` group in the question HTML (`- [ ]` lists, `Vaihtoehdot:` lists and `［a ／ b］`), and `choices` in the exam JSON holds the points of every option. The keys come from the exam XML; for exams that have them only in the PDF they are in `scripts/choice-keys.json`. The build fails if a key does not match the options.
 
 ## Official grading guidelines (hyvän vastauksen piirteet)
 
 `scripts/hvp/<examId>.json` holds YTL's grading guidelines per question. They are used by the AI grader and shown on the practice page.
 
 - `node scripts/fetch-hvp.mjs` reads them from the exam XML embedded in each exam viewer (spring 2022 onwards from Yle, autumn 2021 from YTL's file server). Formulas stay LaTeX. For 2022–2026 this is the preliminary version published on the exam day.
-- `python -I scripts/hvp-from-pdf.py <pdf-dir>` covers 2019 – spring 2021, which exist only as PDFs (links in `scripts/hvp-pdf-links.json`). This is plain PDF text for the AI only; the site links to the PDF.
+- `python -I scripts/hvp-from-pdf.py <pdf-dir> [ma|fy]` covers 2019 – spring 2021, which exist only as PDFs (links in `scripts/hvp-pdf-links.json`). This is plain PDF text for the AI only; the site links to the PDF.
 - `npm run data` renders the formulas with KaTeX and fails on any error.

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { useIndex } from '../data'
+import { useSubjectDb, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { attemptScore, mockDuration, useDb } from '../store'
 import { ErrorBox, Loading, examTitle, useNow } from '../components/ui'
@@ -14,9 +14,10 @@ import { GradeBadge } from '../components/GradeBadge'
 import { gradeFor, mockTotal } from '../lib/grades'
 
 export default function History() {
-  const { data: index, error } = useIndex()
+  const { data: index, error } = useSubjectIndex()
   const { t, lang } = useT()
-  const db = useDb()
+  const db = useSubjectDb()
+  const fullDb = useDb() // study time and calendar: both subjects
   const now = useNow(60000)
   const topics = useMemo(() => (index ? topicStats(index, db) : []), [index, db])
   if (error) return <ErrorBox error={error} />
@@ -34,17 +35,21 @@ export default function History() {
       </header>
 
       <section className="part-section">
-        <h2>{t('studyTitle')}</h2>
+        <h2>
+          {t('studyTitle')} <span className="muted small h-note">{t('bothSubjects')}</span>
+        </h2>
         <div className="card">
-          {totalStudySec(db) > 0 ? <StudyTime db={db} now={now} /> : <p className="muted small">{t('studyEmpty')}</p>}
+          {totalStudySec(fullDb) > 0 ? <StudyTime db={fullDb} now={now} /> : <p className="muted small">{t('studyEmpty')}</p>}
         </div>
       </section>
 
-      {totalStudySec(db) > 0 && (
+      {totalStudySec(fullDb) > 0 && (
         <section className="part-section">
-          <h2>{t('calTitle')}</h2>
+          <h2>
+            {t('calTitle')} <span className="muted small h-note">{t('bothSubjects')}</span>
+          </h2>
           <div className="card">
-            <StudyCalendar db={db} now={now} />
+            <StudyCalendar db={fullDb} now={now} />
           </div>
         </section>
       )}

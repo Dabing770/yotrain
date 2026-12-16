@@ -9,7 +9,307 @@
  "questions": {
   "1": {
    "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b><m>4{,}08</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b><m>x=-2</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b><m>21</m></b> <span class=\"pts\">(2 p.)</span>; <b><m>23</m></b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b><m>\\sqrt{8}</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5</b></p>\n<p>Oikea vaihtoehto: <b><m>5\\log_a 2</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6</b></p>\n<p>Oikea vaihtoehto: <b><m>-46</m></b> <span class=\"pts\">(2 p.)</span></p>",
-   "text": "[1.1]\nOikea vaihtoehto: $4{,}08$ (2 p.)\n\n[1.2]\nOikea vaihtoehto: $x=-2$ (2 p.)\n\n[1.3]\nOikea vaihtoehto: $21$ (2 p.); $23$ (1 p.)\n\n[1.4]\nOikea vaihtoehto: $\\sqrt{8}$ (2 p.)\n\n[1.5]\nOikea vaihtoehto: $5\\log_a 2$ (2 p.)\n\n[1.6]\nOikea vaihtoehto: $-46$ (2 p.)"
+   "text": "[1.1]\nOikea vaihtoehto: $4{,}08$ (2 p.)\n\n[1.2]\nOikea vaihtoehto: $x=-2$ (2 p.)\n\n[1.3]\nOikea vaihtoehto: $21$ (2 p.); $23$ (1 p.)\n\n[1.4]\nOikea vaihtoehto: $\\sqrt{8}$ (2 p.)\n\n[1.5]\nOikea vaihtoehto: $5\\log_a 2$ (2 p.)\n\n[1.6]\nOikea vaihtoehto: $-46$ (2 p.)",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "$0{,}35$",
+       "score": 0
+      },
+      {
+       "text": "$2{,}64$",
+       "score": 0
+      },
+      {
+       "text": "$2{,}83$",
+       "score": 0
+      },
+      {
+       "text": "$4{,}08$",
+       "score": 2
+      },
+      {
+       "text": "$7{,}48$",
+       "score": 0
+      },
+      {
+       "text": "$16{,}08$",
+       "score": 0
+      },
+      {
+       "text": "$30{,}36$",
+       "score": 0
+      },
+      {
+       "text": "$38{,}08$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "Yhtälöllä ei ole ratkaisua.",
+       "score": 0
+      },
+      {
+       "text": "$x=-\\sqrt{8}$",
+       "score": 0
+      },
+      {
+       "text": "$x=\\sqrt{8}$",
+       "score": 0
+      },
+      {
+       "text": "$x=-\\sqrt{8}$ tai $x=\\sqrt{8}$",
+       "score": 0
+      },
+      {
+       "text": "$x=-2$",
+       "score": 2
+      },
+      {
+       "text": "$x=2$",
+       "score": 0
+      },
+      {
+       "text": "$x=-2$ tai $x=2$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "$6$",
+       "score": 0
+      },
+      {
+       "text": "$7$",
+       "score": 0
+      },
+      {
+       "text": "$8$",
+       "score": 0
+      },
+      {
+       "text": "$9$",
+       "score": 0
+      },
+      {
+       "text": "$10$",
+       "score": 0
+      },
+      {
+       "text": "$11$",
+       "score": 0
+      },
+      {
+       "text": "$12$",
+       "score": 0
+      },
+      {
+       "text": "$13$",
+       "score": 0
+      },
+      {
+       "text": "$14$",
+       "score": 0
+      },
+      {
+       "text": "$15$",
+       "score": 0
+      },
+      {
+       "text": "$16$",
+       "score": 0
+      },
+      {
+       "text": "$17$",
+       "score": 0
+      },
+      {
+       "text": "$18$",
+       "score": 0
+      },
+      {
+       "text": "$19$",
+       "score": 0
+      },
+      {
+       "text": "$20$",
+       "score": 0
+      },
+      {
+       "text": "$21$",
+       "score": 2
+      },
+      {
+       "text": "$22$",
+       "score": 0
+      },
+      {
+       "text": "$23$",
+       "score": 1
+      },
+      {
+       "text": "$24$",
+       "score": 0
+      },
+      {
+       "text": "$25$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "$1$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{2}$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{3}$",
+       "score": 0
+      },
+      {
+       "text": "$2$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{5}$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{6}$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{7}$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{8}$",
+       "score": 2
+      },
+      {
+       "text": "$3$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{10}$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{11}$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{12}$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{13}$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{14}$",
+       "score": 0
+      },
+      {
+       "text": "$\\sqrt{15}$",
+       "score": 0
+      },
+      {
+       "text": "$4$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.5",
+     "options": [
+      {
+       "text": "$0$",
+       "score": 0
+      },
+      {
+       "text": "$\\log_a 13$",
+       "score": 0
+      },
+      {
+       "text": "$5\\log_a 2$",
+       "score": 2
+      },
+      {
+       "text": "$3\\log_a 4$",
+       "score": 0
+      },
+      {
+       "text": "$3\\log_a 7$",
+       "score": 0
+      },
+      {
+       "text": "$\\log_a 11$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.6",
+     "options": [
+      {
+       "text": "$-55$",
+       "score": 0
+      },
+      {
+       "text": "$-46$",
+       "score": 2
+      },
+      {
+       "text": "$-45$",
+       "score": 0
+      },
+      {
+       "text": "$-31$",
+       "score": 0
+      },
+      {
+       "text": "$-14$",
+       "score": 0
+      },
+      {
+       "text": "$-10$",
+       "score": 0
+      },
+      {
+       "text": "$14$",
+       "score": 0
+      },
+      {
+       "text": "$50$",
+       "score": 0
+      },
+      {
+       "text": "$51$",
+       "score": 0
+      },
+      {
+       "text": "$73$",
+       "score": 0
+      }
+     ]
+    }
+   ]
   },
   "2": {
    "html": "<p> 1. </p> <p> Suoran kulmakerroin on <m>\\frac{0-(-3)}{5-0}=\\frac{3}{5}.</m> (2 p.) </p> <p> Koska suora kulkee pisteen <m>(0,-3)</m> kautta, on sen yhtälö <m>y=\\frac{3}{5}x-3.</m> (2 p.) </p> <p> TAI </p> <p> Suoran yhtälö on muotoa <m>y=kx-3,</m> sillä se kulkee pisteen <m>(0,-3)</m> kautta. (2 p.) </p> <p> Sijoitetaan yhtälöön piste <m>(5,0),</m> jolloin saadaan <m>0=5k-3,</m> eli <m>k=\\frac{3}{5}.</m> Suoran yhtälö on siis <m>y=\\frac{3}{5}x-3.</m> (2 p.) </p> <p> 2. </p> <p> <m>f'(x)=6x+4e^{4x}</m> (Ensimmäinen termi 2 p. Jälkimmäisessä sisäfunktiosta ja ulkofunktiosta saa kummastakin yhden pisteen. Ylimääräisistä termeistä vähennetään 1 piste.) (4 p.) </p> <p> 3. </p> <p> <m>\\int \\cos(5x)\\, dx=\\frac{1}{5}\\sin(5x)+C</m> (Kerroin <m>\\frac{1}{5}</m> + <m>\\sin(5x)</m> + <m>C</m> + lauseke täsmälleen oikein.) (4 p.) </p>",

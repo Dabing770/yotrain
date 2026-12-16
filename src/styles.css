@@ -990,17 +990,14 @@ a:focus-visible {
 }
 .dropdown {
   display: inline-flex;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  overflow: hidden;
+  flex-wrap: wrap;
+  gap: 4px;
   vertical-align: middle;
-  font-size: 0.9em;
+  margin: 2px 3px;
+  max-width: 100%;
 }
-.dropdown span {
-  padding: 0 8px;
-}
-.dropdown span + span {
-  border-left: 1px solid var(--line-strong);
+.dropdown > span {
+  display: inline-flex;
 }
 .opts-label {
   display: block;
@@ -1014,16 +1011,211 @@ a:focus-visible {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 0.4em 0 0.8em;
+  gap: 8px;
+  margin: 0.5em 0 1em;
 }
 .exam-html ul.options li {
+  position: relative;
   margin: 0;
-  padding: 3px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  max-width: 100%;
+}
+.exam-html ul.options.stack {
+  flex-direction: column;
+  gap: 6px;
+}
+.exam-html ul.options.pics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+}
+
+/* An option of a choice item: a radio button whose whole surface is the target. */
+.opt,
+.exam-html ul.options li:not(:has(.opt)),
+.dropdown > span:not(:has(.opt)) {
+  border-radius: 10px;
   background: var(--surface);
-  font-size: 0.95rem;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.exam-html ul.options li:not(:has(.opt)) {
+  padding: 5px 12px;
+}
+.dropdown > span:not(:has(.opt)) {
+  padding: 1px 9px;
+}
+.opt {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px 8px 11px;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.18s ease-out, box-shadow 0.18s ease-out, transform 0.12s ease-out;
+}
+.opt > input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+.opt-mark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--text-2);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.18s ease-out, box-shadow 0.18s ease-out;
+}
+.opt-mark::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  transform: scale(0);
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.opt-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.opt:has(input:checked) {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.opt input:checked + .opt-mark {
+  background: var(--accent);
+  box-shadow: none;
+}
+.opt input:checked + .opt-mark::after {
+  transform: scale(1);
+}
+/* feedback on touch-down, before the choice is committed on release */
+.opt:active:not(:has(input:disabled)) {
+  background: var(--accent-soft);
+  transform: scale(0.985);
+  transition-duration: 0s, 0s, 0.1s;
+}
+.opt:has(input:focus-visible) {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .opt:hover:not(:has(input:checked)):not(:has(input:disabled)) {
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--text-2);
+  }
+}
+.opt:has(input:disabled) {
+  cursor: default;
+}
+.opt:has(input:disabled):not(:has(input:checked)) {
+  opacity: 0.6;
+}
+
+/* inside a sentence: compact pills without the radio mark */
+.dropdown .opt {
+  width: auto;
+  min-height: 30px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  align-items: center;
+  font-size: 0.94em;
+}
+.dropdown .opt-mark {
+  display: none;
+}
+.dropdown .opt:has(input:checked) {
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--accent-ink);
+}
+@media (pointer: coarse) {
+  .opt {
+    min-height: 44px;
+  }
+  .dropdown {
+    gap: 6px;
+  }
+  .dropdown .opt {
+    min-height: 40px;
+  }
+}
+
+/* picture options: the picture is the button, enlarging sits beside it, under the radio mark */
+.options.pics .opt {
+  height: 100%;
+  padding: 10px;
+}
+.options.pics .opt:has(img) {
+  min-height: 84px;
+}
+.options.pics .opt-body:has(img) {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+.exam-html .options.pics img {
+  cursor: pointer;
+  max-height: 240px;
+  width: auto;
+}
+.opt-zoom {
+  position: absolute;
+  left: 4px;
+  bottom: 5px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-2);
+  cursor: zoom-in;
+  transition: transform 0.1s ease-out, color 0.15s;
+}
+.opt-zoom::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.opt-zoom svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.opt-zoom:active {
+  transform: scale(0.92);
+}
+@media (hover: hover) {
+  .opt-zoom:hover {
+    color: var(--text);
+  }
+}
+.exam-html video {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  border-radius: 10px;
+  background: #000;
+  margin: 0.6em 0;
 }
 .lightbox {
   position: fixed;
@@ -2555,5 +2747,74 @@ input.blank:read-only {
   }
 }
 .blank-note {
+  margin: 0 0 12px;
+}
+.blank-note p {
   margin: 0 0 8px;
 }
+.field-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.field-progress span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.parts-table .pc img {
+  max-height: 90px;
+  max-width: 160px;
+  vertical-align: middle;
+  background: #fff;
+  border-radius: 6px;
+}
+.keyed-card .parts-table {
+  margin: 8px 0;
+}
+.h-note {
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-left: 4px;
+}
+
+/* ------------------------------------------------------------------ subject switch */
+.nav {
+  min-width: 0;
+}
+.subject-switch {
+  margin-left: auto;
+  flex: none;
+}
+.subject-switch .segmented button {
+  padding: 4px 13px;
+}
+@media (max-width: 700px) {
+  .brand {
+    display: none;
+  }
+  .topbar-inner {
+    gap: 8px;
+  }
+  .nav {
+    margin-left: -8px;
+  }
+  .nav a {
+    padding: 6px 7px;
+  }
+  .subject-switch .segmented button {
+    padding: 5px 8px;
+    font-size: 0.84rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opt:active:not(:has(input:disabled)),
+  .opt-zoom:active {
+    transform: none;
+  }
+}
+

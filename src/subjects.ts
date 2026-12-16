@@ -1,0 +1,62 @@
+import { useMemo } from 'react'
+import { useIndex, type Index } from './data'
+import type { Lang } from './i18n'
+import { useDb, useSettings, type Db } from './store'
+
+export type Subject = 'ma' | 'fy'
+export const SUBJECTS: Subject[] = ['ma', 'fy']
+
+/** Official name of the exam, and the short one for the switch and for lists with both subjects. */
+export const SUBJECT_EXAM: Record<Subject, string> = { ma: 'Matematiikka, pitkä oppimäärä', fy: 'Fysiikka' }
+export const SUBJECT_NAME: Record<Subject, Record<Lang, string>> = {
+  ma: { zh: '数学', fi: 'Matematiikka', en: 'Math' },
+  fy: { zh: '物理', fi: 'Fysiikka', en: 'Physics' },
+}
+
+/** Exam and question ids tell the subject: "fy-2026-kevat-1" is physics, "2026-kevat-1" maths. */
+export const subjectOf = (id: string): Subject => (id.startsWith('fy-') ? 'fy' : 'ma')
+
+/** Parts of an exam and what one question is worth there. */
+export const PARTS: Record<Subject, string[]> = { ma: ['A', 'B1', 'B2'], fy: ['1', '2', '3'] }
+
+export function subjectDb(db: Db, s: Subject): Db {
+  const own = (id: string) => subjectOf(id) === s
+  const pick = <T,>(r: Record<string, T> | undefined) => Object.fromEntries(Object.entries(r ?? {}).filter(([id]) => own(id)))
+  return {
+    ...db,
+    attempts: db.attempts.filter((a) => own(a.questionId)),
+    mocks: db.mocks.filter((m) => own(m.examId)),
+    favorites: db.favorites.filter(own),
+    drafts: pick(db.drafts),
+    hints: pick(db.hints),
+    dismissed: pick(db.dismissed),
+  }
+}
+
+export function useSubject(): Subject {
+  return useSettings()[0].subject
+}
+
+/** The records of the chosen subject only. */
+export function useSubjectDb(): Db {
+  const db = useDb()
+  const s = useSubject()
+  return useMemo(() => subjectDb(db, s), [db, s])
+}
+
+/** The question index of the chosen subject only. */
+export function useSubjectIndex(): { data?: Index; error?: unknown } {
+  const { data, error } = useIndex()
+  const s = useSubject()
+  return useMemo(
+    () => ({
+      error,
+      data: data && {
+        ...data,
+        exams: data.exams.filter((e) => e.subject === s),
+        questions: data.questions.filter((q) => subjectOf(q.id) === s),
+      },
+    }),
+    [data, error, s],
+  )
+}

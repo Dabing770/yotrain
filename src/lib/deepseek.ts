@@ -1,13 +1,26 @@
-import type { Grade, Settings } from '../store'
+import type { Grade, PartScore, Settings } from '../store'
+import type { Subject } from '../subjects'
 import type { Lang } from '../i18n'
 
 const LANG_INSTRUCTION: Record<Lang, string> = {
-  zh: 'Write all feedback text in Simplified Chinese. When you name a mathematical concept, add the Finnish term in parentheses the first time, e.g. 导数 (derivaatta).',
+  zh: 'Write all feedback text in Simplified Chinese. When you name a mathematical or physical concept, add the Finnish term in parentheses the first time, e.g. 导数 (derivaatta).',
   fi: 'Write all feedback text in Finnish.',
   en: 'Write all feedback text in English.',
 }
 
-const SYSTEM = `You are an experienced censor (sensori) for the Finnish matriculation examination (ylioppilastutkinto), advanced mathematics (pitkä matematiikka). You grade one exam question at a time, the way the YTL censors do.
+const SUBJECT_EN: Record<Subject, string> = {
+  ma: 'advanced mathematics (pitkä matematiikka)',
+  fy: 'physics (fysiikka)',
+}
+
+const PHYSICS_RULES = `
+Physics answers (these rules give way to the official grading instructions):
+- A calculation needs the principle or law with its symbols explained, the equation solved for the wanted quantity, the values put in with their units, and a result with the right unit and a sensible number of significant figures (normally as many as the least accurate given value). A missing or wrong unit, or clearly wrong accuracy, usually costs about 1 point; carrying an earlier error onwards correctly does not cost points twice.
+- Explanations must name the physical phenomenon or law and connect it to the situation; a bare claim earns little.
+- Diagrams (force diagrams, field lines, ray diagrams) must show the right forces or directions, their points of application and sensible relative lengths. Graphs need axes with quantities and units, the data points and a fitted line; a slope is read from the line, not from single data points.
+- Constants may be taken from tables; accept small differences caused by rounding or by g = 9.8 or 9.81 m/s².`
+
+const SYSTEM = `You are an experienced censor (sensori) for the Finnish matriculation examination (ylioppilastutkinto), {SUBJECT}. You grade one exam question at a time, the way the YTL censors do.
 
 Grading rules:
 - If OFFICIAL GRADING INSTRUCTIONS (YTL "hyvän vastauksen piirteet") are given, they are authoritative: follow them line by line and give exactly the points they list. They override the generic rules below. How to read them:
@@ -29,7 +42,10 @@ Grading rules:
   - A screenshot is a legitimate part of a YO answer: read it carefully and grade its content as the student's work, exactly as if it were typed (judge whether it shows the needed steps and results, and whether it is explained in the text).
   - The student does not see the marker names: in your feedback refer to pictures in words ("the figure", "your CAS screenshot"), never as [kuva …].
   - If a marker has no picture attached, you cannot see it. For a question figure, say what you assumed. For a student's screenshot, do NOT treat it as missing work and do not invent its content: grade the rest, and say in "summary" that the screenshot could not be checked.
-- The student's mathematics is written in LaTeX between $ signs. Answer fields in the question are shown as ＿＿＿ and dropdowns as ［a ／ b］.
+- Choice items are shown in the question as a list of "- [ ]" lines, as a list after "Vaihtoehdot:" or as ［a ／ b］. What the student picked stands in the answer after the item's number, in the order of the question; "–" means no choice, and "kuva 2" means the second picture among the options.
+- If CHOICE ITEMS SCORED WITH THE OFFICIAL KEY are given, their points are final: list them in "parts" under the same labels with the same points, count them in the total, and use each "comment" to explain in one sentence why the right option is right and, if the student was wrong, what the misconception was.
+- [video, jota et näe] marks a video in the question that you cannot see; rely on the text and the grading instructions.
+- The student's formulas are written in LaTeX between $ signs. Answer fields in the question are shown as ＿＿＿.
 
 Respond with a single JSON object and nothing else:
 {
@@ -46,6 +62,8 @@ Use "parts" only when the question has sub-questions; otherwise an empty array.
 "alternatives": give 1–3 genuinely different correct methods besides "solution" whenever they exist — e.g. by hand vs. with CAS, algebraic vs. geometric, vectors vs. coordinates, a different theorem or substitution, a quicker estimate-and-verify route; if the official instructions show alternative solutions ("TAI"), include them. Each one must be complete and correct. If the problem really has only one sensible method (e.g. a pure answer-only item), use an empty array. Name the main method in "solution" with a bold first line.
 In all strings, write mathematics in LaTeX between $ signs.`
 
+const gradeSystem = (s: Subject) => SYSTEM.replace('{SUBJECT}', SUBJECT_EN[s]) + (s === 'fy' ? `\n${PHYSICS_RULES}` : '')
+
 /** Pictures for the AI, already re-encoded (null = could not be loaded). */
 export type Pictures = {
   question: (string | null)[]
@@ -55,6 +73,9 @@ export type Pictures = {
 }
 
 export type GradeInput = {
+  subject: Subject
+  /** choice items already scored with the official answer key */
+  keyed?: PartScore[]
   questionTitle: string
   questionMd: string
   maxPoints: number
@@ -80,6 +101,16 @@ ${h.text.trim()}
 GENERAL GRADING RULES OF THIS EXAM (apply where the question-specific instructions say nothing):
 
 ${h.general.trim().slice(0, 8000)}
+`
+}
+
+function keyBlock(parts: PartScore[]) {
+  // the first line is what the student chose (✗ wrong, ✓ right), the second the right option
+  const text = (p: PartScore) => (p.comment ?? '').replace(/!\[(\d+)\]\([^)]*\)/g, 'kuva $1').replace(/\s*\n/g, ' ')
+  return `---
+CHOICE ITEMS SCORED WITH THE OFFICIAL KEY (final points):
+
+${parts.map((p) => `${p.label}: ${p.score}/${p.max} ${text(p)}`).join('\n')}
 `
 }
 
@@ -184,11 +215,12 @@ export async function gradeAnswer(settings: Settings, input: GradeInput, signal?
 ${numberQuestionFigures(input.questionMd)}
 
 ${input.hvp ? hvpBlock(input.hvp) : ''}
+${input.keyed?.length ? keyBlock(input.keyed) : ''}
 ---
 STUDENT'S ANSWER:
 
 ${input.answerText.trim() || '(empty)'}`
-  const { content, model, images } = await ask(settings, SYSTEM + '\n\n' + LANG_INSTRUCTION[lang], user, input.pictures, signal)
+  const { content, model, images } = await ask(settings, gradeSystem(input.subject) + '\n\n' + LANG_INSTRUCTION[lang], user, input.pictures, signal)
   const j = extractJson(content)
   const max = input.maxPoints
   const clamp = (n: unknown, m: number) => Math.max(0, Math.min(m, Math.round(Number(n) || 0)))
@@ -220,7 +252,7 @@ ${input.answerText.trim() || '(empty)'}`
   }
 }
 
-const HINT_SYSTEM = `You are a patient tutor helping a Finnish upper-secondary student practise a matriculation exam question in advanced mathematics (pitkä matematiikka). The student asks for a hint.
+const HINT_SYSTEM = `You are a patient tutor helping a Finnish upper-secondary student practise a matriculation exam question in {SUBJECT}. The student asks for a hint.
 
 Rules:
 - Give ONLY the next small step: a guiding question, the idea or theorem to use, or what to compute next. 1–3 short sentences.
@@ -233,6 +265,7 @@ Rules:
 Respond with a JSON object: {"hint": "<the hint in Markdown>"}`
 
 export type HintInput = {
+  subject: Subject
   questionTitle: string
   questionMd: string
   officialText?: string
@@ -255,7 +288,7 @@ ${input.answerText.trim() || '(nothing yet)'}
 ---
 HINTS ALREADY GIVEN (${input.previous.length}):
 ${input.previous.map((h, i) => `${i + 1}. ${h}`).join('\n') || '(none)'}`
-  const { content } = await ask(settings, HINT_SYSTEM + '\n\n' + LANG_INSTRUCTION[lang], user, input.pictures, signal)
+  const { content } = await ask(settings, HINT_SYSTEM.replace('{SUBJECT}', SUBJECT_EN[input.subject]) + '\n\n' + LANG_INSTRUCTION[lang], user, input.pictures, signal)
   try {
     return String(extractJson(content).hint ?? '').trim() || content.trim()
   } catch {

@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { blankLabels, withInputs } from '../lib/blanks'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { blankLabels, withInputs, type FieldValues } from '../lib/fields'
 import { Spring } from '../lib/spring'
 import { useT } from '../i18n'
 import { topicName } from '../topics'
@@ -7,36 +8,51 @@ import { TOPIC_BY_ID, type TopicId } from '../topics'
 import type { QStatus } from '../store'
 import { statusTone } from '../store'
 
-/** Answer fields in the question text: values in document order. */
-export type Blanks = { values: string[]; onChange: (values: string[]) => void; readOnly?: boolean }
+/** Answer fields and choices in the question text: values in document order. */
+export type Fields = { values: FieldValues; onChange: (values: FieldValues) => void; readOnly?: boolean; numbers?: string[] }
 
 const fitBlank = (el: HTMLInputElement) => {
   el.style.width = `${Math.max(5, el.value.length + 2)}ch`
 }
 
 /** Pre-rendered exam HTML (trusted, built from the exam files). Click an image to zoom. */
-export function ExamHtml({ html, className = '', blanks }: { html: string; className?: string; blanks?: Blanks }) {
+export function ExamHtml({ html, className = '', fields }: { html: string; className?: string; fields?: Fields }) {
+  const { t } = useT()
+  const ns = useId()
   const [zoom, setZoom] = useState<HTMLImageElement | null>(null)
   const box = useRef<HTMLDivElement>(null)
-  const active = !!blanks
-  const readOnly = !!blanks?.readOnly
-  const shown = useMemo(() => (active ? withInputs(html, readOnly) : html), [html, active, readOnly])
-  const values = blanks?.values
+  const active = !!fields
+  const readOnly = !!fields?.readOnly
+  const zoomLabel = t('enlarge')
+  const shown = useMemo(() => (active ? withInputs(html, readOnly, ns, zoomLabel) : html), [html, active, readOnly, ns, zoomLabel])
+  const values = fields?.values
+  // two quick answers may come before the next render: build each one on the latest values
+  const latest = useRef(values)
+  latest.current = values
+  const change = (patch: Partial<FieldValues>) => {
+    if (!fields) return
+    latest.current = { ...latest.current!, ...patch }
+    fields.onChange(latest.current)
+  }
+  const radios = () => [...(box.current?.querySelectorAll<HTMLInputElement>('input[data-group]') ?? [])]
   const inputs = () => [...(box.current?.querySelectorAll<HTMLInputElement>('input.blank') ?? [])]
 
   // The fields live in the question's HTML, so fill them by hand when the stored values change.
   useLayoutEffect(() => {
     if (!values) return
     inputs().forEach((el, i) => {
-      const v = values[i] ?? ''
+      const v = values.blanks[i] ?? ''
       if (el.value !== v) el.value = v
       fitBlank(el)
     })
+    for (const el of radios()) el.checked = values.choices[Number(el.dataset.group)] === Number(el.value)
   }, [values, shown])
   useLayoutEffect(() => {
     if (!active) return
     const labels = blankLabels(html)
     inputs().forEach((el, i) => el.setAttribute('aria-label', `${labels[i]?.number ?? i + 1} ${labels[i]?.latex ?? ''}`.trim()))
+    box.current?.querySelectorAll('[data-choice]').forEach((el, i) => el.setAttribute('aria-label', fields?.numbers?.[i] || String(i + 1)))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [html, shown, active])
 
   return (
@@ -47,13 +63,20 @@ export function ExamHtml({ html, className = '', blanks }: { html: string; class
         dangerouslySetInnerHTML={{ __html: shown }}
         onInput={(e) => {
           const el = e.target as HTMLInputElement
-          if (!blanks || !el.matches('input.blank')) return
+          if (!fields || !el.matches('input.blank')) return
           fitBlank(el)
-          blanks.onChange(inputs().map((x) => x.value))
+          change({ blanks: inputs().map((x) => x.value) })
         }}
         onKeyDown={(e) => {
           const el = e.target as HTMLInputElement
-          if (!blanks || e.key !== 'Enter' || e.nativeEvent.isComposing || !el.matches('input.blank')) return
+          if (fields && !readOnly && el.matches('input[data-group]:checked') && [' ', 'Backspace', 'Delete'].includes(e.key)) {
+            // browsers send no click for Space on a chosen radio: clear it like a second tap does
+            e.preventDefault()
+            el.checked = false
+            change({ choices: latest.current!.choices.map((c, i) => (i === Number(el.dataset.group) ? null : c)) })
+            return
+          }
+          if (!fields || e.key !== 'Enter' || e.nativeEvent.isComposing || !el.matches('input.blank')) return
           // Enter moves on to the next field
           e.preventDefault()
           const all = inputs()
@@ -65,7 +88,20 @@ export function ExamHtml({ html, className = '', blanks }: { html: string; class
         }}
         onClick={(e) => {
           const el = e.target as HTMLElement
-          if (el.tagName === 'IMG') setZoom(el as HTMLImageElement)
+          const zoomBtn = el.closest('.opt-zoom')
+          if (zoomBtn) setZoom(zoomBtn.parentElement!.querySelector('img'))
+          else if (el.tagName === 'IMG' && !el.closest('.opt')) setZoom(el as HTMLImageElement)
+          if (!fields || !el.matches('input[data-group]')) return
+          // Taps on the option, Space and the arrow keys all arrive here as a click on the radio.
+          const radio = el as HTMLInputElement
+          const g = Number(radio.dataset.group)
+          const o = Number(radio.value)
+          const had = latest.current!.choices
+          const n = box.current!.querySelectorAll('[data-choice]').length
+          // the chosen option again: take the choice back
+          const choices = Array.from({ length: n }, (_, i) => (i !== g ? (had[i] ?? null) : had[g] === o ? null : o))
+          if (choices[g] === null) radio.checked = false
+          change({ choices })
         }}
       />
       {zoom && <Lightbox source={zoom} onClosed={() => setZoom(null)} />}
@@ -130,11 +166,13 @@ function Lightbox({ source, onClosed }: { source: HTMLImageElement; onClosed: ()
     })
   }
 
-  return (
+  // in <body>: the sticky question card is a stacking context of its own, below the top bar
+  return createPortal(
     <div className="lightbox" onClick={close} role="dialog" aria-modal="true">
       <div className="lightbox-scrim" ref={scrim} />
       <img ref={img} src={source.src} alt={source.alt} />
-    </div>
+    </div>,
+    document.body,
   )
 }
 
@@ -375,5 +413,5 @@ export function examTitle(e: { year: number; season: string }, t: ReturnType<typ
 }
 
 export function partLabel(part: string, t: ReturnType<typeof useT>['t']) {
-  return part === 'A' ? t('partA') : part === 'B1' ? t('partB1') : part === 'B2' ? t('partB2') : part
+  return part === 'A' ? t('partA') : part === 'B1' ? t('partB1') : part === 'B2' ? t('partB2') : t('partN', { n: part })
 }

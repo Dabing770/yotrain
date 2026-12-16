@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { Grade } from '../store'
+import type { Grade, PartScore } from '../store'
 import { useT } from '../i18n'
 import { renderMd } from '../lib/markdown'
 import { ScoreRing, Segmented } from './ui'
@@ -12,6 +12,24 @@ function Md({ src, inline }: { src: string; inline?: boolean }) {
   return inline ? <span className="md" dangerouslySetInnerHTML={{ __html: html }} /> : <div className="md" dangerouslySetInnerHTML={{ __html: html }} />
 }
 
+export function PartsTable({ parts }: { parts: PartScore[] }) {
+  return (
+    <table className="parts-table">
+      <tbody>
+        {parts.map((p, i) => (
+          <tr key={i}>
+            <td className="pl">{p.label}</td>
+            <td className={`ps ${p.score >= p.max ? 'ok' : p.score <= 0 ? 'warn' : ''}`}>
+              {p.score}/{p.max}
+            </td>
+            <td className="pc">{p.comment && <Md src={p.comment} inline />}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
 export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrade?: () => void }) {
   const { t } = useT()
   const [showSol, setShowSol] = useState(false)
@@ -22,8 +40,9 @@ export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrad
       <div className="grade-head">
         <ScoreRing score={grade.score} max={grade.max} />
         <div className="grade-head-text">
-          <div className="eyebrow">{t('aiScore')}</div>
-          {grade.hvp && (
+          <div className="eyebrow">{t(grade.key === 'full' ? 'keyScore' : 'aiScore')}</div>
+          {grade.key === 'part' && <div className="grade-source small ok">✓ {t('keyInside')}</div>}
+          {grade.hvp && grade.key !== 'full' && (
             <div className={`grade-source small ${grade.hvp === 'xml' ? 'ok' : 'muted'}`}>
               {grade.hvp === 'xml' ? `✓ ${t('hvpUsed')}` : grade.hvp === 'pdf' ? t('hvpUsedPdf') : t('hvpNone')}
             </div>
@@ -38,7 +57,11 @@ export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrad
             </div>
           )}
           <div className="grade-summary">
-            <Md src={grade.summary} />
+            {grade.summary || grade.key !== 'full' ? (
+              <Md src={grade.summary} />
+            ) : (
+              <p>{t('keySummary', { n: grade.parts.filter((p) => p.score >= p.max).length, m: grade.parts.length })}</p>
+            )}
           </div>
         </div>
       </div>
@@ -46,19 +69,7 @@ export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrad
       {grade.parts.length > 0 && (
         <div className="grade-block">
           <h4>{t('partScores')}</h4>
-          <table className="parts-table">
-            <tbody>
-              {grade.parts.map((p, i) => (
-                <tr key={i}>
-                  <td className="pl">{p.label}</td>
-                  <td className="ps">
-                    {p.score}/{p.max}
-                  </td>
-                  <td className="pc">{p.comment && <Md src={p.comment} inline />}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <PartsTable parts={grade.parts} />
         </div>
       )}
 
@@ -123,11 +134,12 @@ export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrad
 
       <div className="grade-foot">
         <span className="muted small">
-          {t('aiDisclaimer')} · {grade.model}
+          {grade.key === 'full' ? t('keyNote') : t('aiDisclaimer')}
+          {grade.model && ` · ${grade.model}`}
         </span>
         {onRegrade && (
           <button className="btn ghost small" onClick={onRegrade}>
-            {t('regrade')}
+            {t(grade.key === 'full' && !grade.model ? 'keyExplain' : 'regrade')}
           </button>
         )}
       </div>

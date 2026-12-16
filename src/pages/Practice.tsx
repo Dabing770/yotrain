@@ -4,14 +4,15 @@ import { allQuestions, findQuestion, loadExam, useExam, type Exam, type Question
 import { useT } from '../i18n'
 import { actions, attemptScore, getDb, getSettings, uid, useDb, useSettings, type Attempt } from '../store'
 import AnswerEditor, { type AnswerEditorHandle } from '../components/AnswerEditor'
-import GradeCard from '../components/GradeCard'
+import GradeCard, { PartsTable } from '../components/GradeCard'
 import HvpPanel from '../components/HvpPanel'
 import HintPanel from '../components/HintPanel'
 import { getQueue, reviewUrl, wrongItem } from '../lib/review'
 import { ErrorBox, ExamHtml, Loading, TopicChips, examTitle, partLabel } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
 import { RestButton, RestOverlay } from '../components/Rest'
-import { composeAnswer, countBlanks } from '../lib/blanks'
+import { applyKey, composeAnswer, isKeyed, keyResult, scoreChoices } from '../lib/compose'
+import { countBlanks, countChoices, countFilled, NO_FIELDS, type FieldValues } from '../lib/fields'
 import { gatherPictures } from '../lib/images'
 import { gradeAnswer } from '../lib/deepseek'
 import { fmtClock, fmtDate } from '../lib/format'
@@ -31,7 +32,9 @@ export async function runGrading(attempt: Attempt, q: Question) {
   const exam = await loadExam(attempt.examId)
   const settings = getSettings()
   const pictures = await gatherPictures(q.html, attempt.answerHtml, !!settings.visionModel.trim())
-  const grade = await gradeAnswer(settings, {
+  const aiGrade = await gradeAnswer(settings, {
+    subject: exam.subject,
+    keyed: scoreChoices(q, attempt.choices)?.parts,
     questionTitle: `${q.number}. ${q.title}`,
     questionMd: q.md,
     maxPoints: q.points,
@@ -43,6 +46,7 @@ export async function runGrading(attempt: Attempt, q: Question) {
         ? { text: q.hvp.text, general: exam.hvp.generalText, source: exam.hvp.kind, preliminary: exam.hvp.status === 'preliminary' }
         : null,
   })
+  const grade = applyKey(aiGrade, q, attempt.choices)
   actions.updateAttempt(attempt.id, { grade })
   return grade
 }
@@ -94,24 +98,36 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
 
   // Answer fields in the question text. The refs keep editor and fields from saving stale halves.
   const nBlanks = useMemo(() => countBlanks(q.html), [q.html])
-  const [blanks, setBlanks] = useState<string[]>(draft?.blanks ?? [])
-  const work = useRef({ html: initialHtml, blanks })
-  const filled = blanks.filter((b) => b.trim()).length
+  const nChoices = useMemo(() => countChoices(q.html), [q.html])
+  const nFields = nBlanks + nChoices
+  const [fields, setFields] = useState<FieldValues>({ blanks: draft?.blanks ?? [], choices: draft?.choices ?? [] })
+  const work = useRef({ html: initialHtml, fields })
+  const filled = countFilled(fields)
+  // Nothing but choices with an official key: no text to write (unless an old draft has some).
+  const keyed = useMemo(() => isKeyed(q), [q])
+  const showEditor = !keyed || !!initialHtml
   const save = (patch: Partial<typeof work.current>) => {
     work.current = { ...work.current, ...patch }
-    const { html: h, blanks: b } = work.current
+    const { html: h, fields: f } = work.current
     setHtml(h)
-    setBlanks(b)
-    const text = answerHtmlToText(composeAnswer(q.html, b, h))
+    setFields(f)
+    const text = answerHtmlToText(composeAnswer(q, f, h))
     if (!text && !getDb().drafts[q.id]) return
-    actions.saveDraft(q.id, { html: h, text, updatedAt: Date.now(), elapsedSec: elapsedRef.current, ...(nBlanks ? { blanks: b } : {}) })
+    actions.saveDraft(q.id, {
+      html: h,
+      text,
+      updatedAt: Date.now(),
+      elapsedSec: elapsedRef.current,
+      ...(nBlanks ? { blanks: f.blanks } : {}),
+      ...(nChoices ? { choices: f.choices } : {}),
+    })
   }
   const onChange = (h: string) => save({ html: h })
   const reset = () => {
     editor.current?.setValue('')
-    work.current = { html: '', blanks: [] }
+    work.current = { html: '', fields: NO_FIELDS }
     setHtml('')
-    setBlanks([])
+    setFields(NO_FIELDS)
     actions.clearDraft(q.id)
   }
 
@@ -146,7 +162,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   }
 
   const submit = () => {
-    const full = composeAnswer(q.html, blanks, html)
+    const full = composeAnswer(q, fields, html)
     const text = answerHtmlToText(full)
     if (!text) {
       setEmptyWarn(true)
@@ -165,6 +181,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
       answerText: text,
       maxPoints: q.points,
       hintsUsed: getDb().hints[q.id]?.list.length || undefined,
+      ...keyResult(q, fields.choices, exam.hvp?.kind),
     }
     actions.addAttempt(a)
     actions.clearHints(q.id)
@@ -173,7 +190,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
     setElapsed(0)
     startedAt.current = Date.now()
     setOpenId(a.id)
-    if (hasKey) doGrade(a)
+    if (hasKey && !a.grade) doGrade(a)
   }
 
   // prev / next within the exam, or within the review queue
@@ -233,7 +250,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
           <h1 className="q-title">
             <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
           </h1>
-          <ExamHtml html={q.html} blanks={nBlanks ? { values: blanks, onChange: (b) => save({ blanks: b }) } : undefined} />
+          <ExamHtml html={q.html} fields={nFields ? { values: fields, onChange: (f) => save({ fields: f }), numbers: q.choices?.map((c) => c.n) } : undefined} />
         </article>
 
         <div className="answer-col">
@@ -251,16 +268,20 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
                 </button>
               )}
             </div>
-            {nBlanks > 0 && <p className="muted small blank-note">{t('blankNote', { n: filled, m: nBlanks })}</p>}
-            <AnswerEditor ref={editor} initialHtml={initialHtml} onChange={onChange} label="answer-label" />
-            <p className="muted small hint">{t('editorHint')}</p>
+            {nFields > 0 && <FieldNote filled={filled} blanks={nBlanks} choices={nChoices} only={!showEditor} />}
+            {showEditor && (
+              <>
+                <AnswerEditor ref={editor} initialHtml={initialHtml} onChange={onChange} label="answer-label" />
+                <p className="muted small hint">{t('editorHint')}</p>
+              </>
+            )}
             {emptyWarn && <p className="warn small">{t('emptyAnswer')}</p>}
-            <HintPanel key={`${q.id}:${attempts.length}`} q={q} hasKey={hasKey} answerHtml={() => composeAnswer(q.html, blanks, html)} />
+            <HintPanel key={`${q.id}:${attempts.length}`} q={q} hasKey={hasKey} answerHtml={() => composeAnswer(q, fields, html)} />
             <div className="answer-actions">
               <button className="btn primary" onClick={submit} disabled={!!grading}>
-                {hasKey ? t('submitGrade') : t('submitNoKey')}
+                {keyed ? t('submitKeyed') : hasKey ? t('submitGrade') : t('submitNoKey')}
               </button>
-              {!hasKey && (
+              {!hasKey && !keyed && (
                 <span className="muted small">
                   {t('needKey')} <Link to="/settings">{t('goSettings')}</Link>
                 </span>
@@ -289,6 +310,20 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             </section>
           )}
         </div>
+      </div>
+    </div>
+  )
+}
+
+/** How many of the fields in the question are answered; a thin bar shows it at a glance. */
+export function FieldNote({ filled, blanks, choices, only }: { filled: number; blanks: number; choices: number; only: boolean }) {
+  const { t } = useT()
+  const m = blanks + choices
+  return (
+    <div className="blank-note">
+      <p className="muted small">{t(only ? 'choiceOnlyNote' : choices ? 'fieldNote' : 'blankNote', { n: filled, m })}</p>
+      <div className="field-progress" role="progressbar" aria-valuemin={0} aria-valuemax={m} aria-valuenow={filled}>
+        <span style={{ transform: `scaleX(${m ? filled / m : 0})` }} />
       </div>
     </div>
   )
@@ -344,6 +379,15 @@ export function AttemptItem({
                 </button>
               )}
             </p>
+          )}
+          {!a.grade && a.keyed && (
+            <section className="card grade-card keyed-card">
+              <div className="eyebrow">
+                {t('keyPart', { s: `${a.keyed.reduce((s, p) => s + p.score, 0)}/${a.keyed.reduce((s, p) => s + p.max, 0)}` })}
+              </div>
+              <PartsTable parts={a.keyed} />
+              <p className="muted small">{t('keyPartNote')}</p>
+            </section>
           )}
           {a.grade && <GradeCard grade={a.grade} onRegrade={onGrade && !grading ? onGrade : undefined} />}
           {!a.grade && !grading && !error && onGrade && (

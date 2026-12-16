@@ -757,5 +757,578 @@
 "2019-kevat-13": [
 "alg",
 "num"
+],
+"fy-2026-syksy-1": [
+"fymix"
+],
+"fy-2026-syksy-2": [
+"fy4",
+"fy3"
+],
+"fy-2026-syksy-3": [
+"fy3"
+],
+"fy-2026-syksy-4": [
+"fy4"
+],
+"fy-2026-syksy-5": [
+"fy5"
+],
+"fy-2026-syksy-6": [
+"fy6",
+"fy4"
+],
+"fy-2026-syksy-7": [
+"fy7"
+],
+"fy-2026-syksy-8": [
+"fy8"
+],
+"fy-2026-syksy-9": [
+"fy3"
+],
+"fy-2026-syksy-10": [
+"fy7",
+"fy4"
+],
+"fy-2026-syksy-11": [
+"fy4"
+],
+"fy-2026-kevat-1": [
+"fymix"
+],
+"fy-2026-kevat-2": [
+"fy3"
+],
+"fy-2026-kevat-3": [
+"fy3"
+],
+"fy-2026-kevat-4": [
+"fy4"
+],
+"fy-2026-kevat-5": [
+"fy5"
+],
+"fy-2026-kevat-6": [
+"fy6"
+],
+"fy-2026-kevat-7": [
+"fy7"
+],
+"fy-2026-kevat-8": [
+"fy8"
+],
+"fy-2026-kevat-9": [
+"fy3",
+"fy8"
+],
+"fy-2026-kevat-10": [
+"fy8"
+],
+"fy-2026-kevat-11": [
+"fy3"
+],
+"fy-2025-syksy-1": [
+"fymix"
+],
+"fy-2025-syksy-2": [
+"fy4"
+],
+"fy-2025-syksy-3": [
+"fy3"
+],
+"fy-2025-syksy-4": [
+"fy4"
+],
+"fy-2025-syksy-5": [
+"fy5"
+],
+"fy-2025-syksy-6": [
+"fy6"
+],
+"fy-2025-syksy-7": [
+"fy7"
+],
+"fy-2025-syksy-8": [
+"fy8",
+"fy7"
+],
+"fy-2025-syksy-9": [
+"fy3",
+"fy4",
+"fy5"
+],
+"fy-2025-syksy-10": [
+"fy6",
+"fy7"
+],
+"fy-2025-syksy-11": [
+"fy7",
+"fy8"
+],
+"fy-2025-kevat-1": [
+"fymix"
+],
+"fy-2025-kevat-2": [
+"fy6"
+],
+"fy-2025-kevat-3": [
+"fy3",
+"fy6"
+],
+"fy-2025-kevat-4": [
+"fy4"
+],
+"fy-2025-kevat-5": [
+"fy4"
+],
+"fy-2025-kevat-6": [
+"fy6"
+],
+"fy-2025-kevat-7": [
+"fy7"
+],
+"fy-2025-kevat-8": [
+"fy8"
+],
+"fy-2025-kevat-9": [
+"fy3"
+],
+"fy-2025-kevat-10": [
+"fy5"
+],
+"fy-2025-kevat-11": [
+"fy4"
+],
+"fy-2024-syksy-1": [
+"fymix"
+],
+"fy-2024-syksy-2": [
+"fy4"
+],
+"fy-2024-syksy-3": [
+"fy3"
+],
+"fy-2024-syksy-4": [
+"fy4"
+],
+"fy-2024-syksy-5": [
+"fy4"
+],
+"fy-2024-syksy-6": [
+"fy6",
+"fy4"
+],
+"fy-2024-syksy-7": [
+"fy7"
+],
+"fy-2024-syksy-8": [
+"fy8"
+],
+"fy-2024-syksy-9": [
+"fy5",
+"fy4"
+],
+"fy-2024-syksy-10": [
+"fy3"
+],
+"fy-2024-syksy-11": [
+"fy4",
+"fy5"
+],
+"fy-2024-kevat-1": [
+"fymix"
+],
+"fy-2024-kevat-2": [
+"fy4"
+],
+"fy-2024-kevat-3": [
+"fy3"
+],
+"fy-2024-kevat-4": [
+"fy4"
+],
+"fy-2024-kevat-5": [
+"fy4",
+"fy8"
+],
+"fy-2024-kevat-6": [
+"fy6",
+"fy4"
+],
+"fy-2024-kevat-7": [
+"fy7"
+],
+"fy-2024-kevat-8": [
+"fy8"
+],
+"fy-2024-kevat-9": [
+"fy3",
+"fy6"
+],
+"fy-2024-kevat-10": [
+"fy4"
+],
+"fy-2024-kevat-11": [
+"fy8",
+"fy7"
+],
+"fy-2023-syksy-1": [
+"fymix"
+],
+"fy-2023-syksy-2": [
+"fy3",
+"fy4"
+],
+"fy-2023-syksy-3": [
+"fy3"
+],
+"fy-2023-syksy-4": [
+"fy6"
+],
+"fy-2023-syksy-5": [
+"fy3",
+"fy4"
+],
+"fy-2023-syksy-6": [
+"fy5"
+],
+"fy-2023-syksy-7": [
+"fy7",
+"fy8"
+],
+"fy-2023-syksy-8": [
+"fy8"
+],
+"fy-2023-syksy-9": [
+"fy4"
+],
+"fy-2023-syksy-10": [
+"fy3",
+"fy8"
+],
+"fy-2023-syksy-11": [
+"fy6",
+"fy3"
+],
+"fy-2023-kevat-1": [
+"fymix"
+],
+"fy-2023-kevat-2": [
+"fy4"
+],
+"fy-2023-kevat-3": [
+"fy3"
+],
+"fy-2023-kevat-4": [
+"fy6"
+],
+"fy-2023-kevat-5": [
+"fy3",
+"fy4"
+],
+"fy-2023-kevat-6": [
+"fy5"
+],
+"fy-2023-kevat-7": [
+"fy7"
+],
+"fy-2023-kevat-8": [
+"fy8"
+],
+"fy-2023-kevat-9": [
+"fy8"
+],
+"fy-2023-kevat-10": [
+"fy3"
+],
+"fy-2023-kevat-11": [
+"fy4",
+"fy8"
+],
+"fy-2022-syksy-1": [
+"fymix"
+],
+"fy-2022-syksy-2": [
+"fy4"
+],
+"fy-2022-syksy-3": [
+"fy4"
+],
+"fy-2022-syksy-4": [
+"fy3",
+"fy6"
+],
+"fy-2022-syksy-5": [
+"fy6"
+],
+"fy-2022-syksy-6": [
+"fy7"
+],
+"fy-2022-syksy-7": [
+"fy5"
+],
+"fy-2022-syksy-8": [
+"fy8"
+],
+"fy-2022-syksy-9": [
+"fy6"
+],
+"fy-2022-syksy-10": [
+"fy7",
+"fy3"
+],
+"fy-2022-syksy-11": [
+"fy3"
+],
+"fy-2022-kevat-1": [
+"fymix"
+],
+"fy-2022-kevat-2": [
+"fy3"
+],
+"fy-2022-kevat-3": [
+"fy3"
+],
+"fy-2022-kevat-4": [
+"fy6"
+],
+"fy-2022-kevat-5": [
+"fy4",
+"fy5"
+],
+"fy-2022-kevat-6": [
+"fy5"
+],
+"fy-2022-kevat-7": [
+"fy7",
+"fy8"
+],
+"fy-2022-kevat-8": [
+"fy8"
+],
+"fy-2022-kevat-9": [
+"fy3"
+],
+"fy-2022-kevat-10": [
+"fy4"
+],
+"fy-2022-kevat-11": [
+"fy8",
+"fy3"
+],
+"fy-2021-syksy-1": [
+"fymix"
+],
+"fy-2021-syksy-2": [
+"fy4"
+],
+"fy-2021-syksy-3": [
+"fy3",
+"fy6"
+],
+"fy-2021-syksy-4": [
+"fy6",
+"fy4"
+],
+"fy-2021-syksy-5": [
+"fy4"
+],
+"fy-2021-syksy-6": [
+"fy5"
+],
+"fy-2021-syksy-7": [
+"fy7",
+"fy4"
+],
+"fy-2021-syksy-8": [
+"fy8"
+],
+"fy-2021-syksy-9": [
+"fy3"
+],
+"fy-2021-syksy-10": [
+"fy8"
+],
+"fy-2021-syksy-11": [
+"fy4"
+],
+"fy-2021-kevat-1": [
+"fymix"
+],
+"fy-2021-kevat-2": [
+"fy4"
+],
+"fy-2021-kevat-3": [
+"fy3"
+],
+"fy-2021-kevat-4": [
+"fy6"
+],
+"fy-2021-kevat-5": [
+"fy4"
+],
+"fy-2021-kevat-6": [
+"fy5"
+],
+"fy-2021-kevat-7": [
+"fy7"
+],
+"fy-2021-kevat-8": [
+"fy8"
+],
+"fy-2021-kevat-9": [
+"fy4"
+],
+"fy-2021-kevat-10": [
+"fy3"
+],
+"fy-2021-kevat-11": [
+"fy8",
+"fy6"
+],
+"fy-2020-syksy-1": [
+"fymix"
+],
+"fy-2020-syksy-2": [
+"fy3"
+],
+"fy-2020-syksy-3": [
+"fy6",
+"fy4"
+],
+"fy-2020-syksy-4": [
+"fy4"
+],
+"fy-2020-syksy-5": [
+"fy5"
+],
+"fy-2020-syksy-6": [
+"fy7"
+],
+"fy-2020-syksy-7": [
+"fy8"
+],
+"fy-2020-syksy-8": [
+"fy4"
+],
+"fy-2020-syksy-9": [
+"fy5"
+],
+"fy-2020-syksy-10": [
+"fy7"
+],
+"fy-2020-syksy-11": [
+"fy8",
+"fy5"
+],
+"fy-2020-kevat-1": [
+"fymix"
+],
+"fy-2020-kevat-2": [
+"fy4"
+],
+"fy-2020-kevat-3": [
+"fy3"
+],
+"fy-2020-kevat-4": [
+"fy7"
+],
+"fy-2020-kevat-5": [
+"fy6"
+],
+"fy-2020-kevat-6": [
+"fy4"
+],
+"fy-2020-kevat-7": [
+"fy7"
+],
+"fy-2020-kevat-8": [
+"fy8"
+],
+"fy-2020-kevat-9": [
+"fy7",
+"fy8"
+],
+"fy-2020-kevat-10": [
+"fy8",
+"fy4"
+],
+"fy-2020-kevat-11": [
+"fy3",
+"fy6"
+],
+"fy-2019-syksy-1": [
+"fymix"
+],
+"fy-2019-syksy-2": [
+"fy3"
+],
+"fy-2019-syksy-3": [
+"fy6"
+],
+"fy-2019-syksy-4": [
+"fy4"
+],
+"fy-2019-syksy-5": [
+"fy5"
+],
+"fy-2019-syksy-6": [
+"fy7"
+],
+"fy-2019-syksy-7": [
+"fy8"
+],
+"fy-2019-syksy-8": [
+"fy8"
+],
+"fy-2019-syksy-9": [
+"fy3",
+"fy4"
+],
+"fy-2019-syksy-10": [
+"fy4",
+"fy8"
+],
+"fy-2019-syksy-11": [
+"fy5",
+"fy4"
+],
+"fy-2019-kevat-1": [
+"fymix"
+],
+"fy-2019-kevat-2": [
+"fy3"
+],
+"fy-2019-kevat-3": [
+"fy6"
+],
+"fy-2019-kevat-4": [
+"fy4"
+],
+"fy-2019-kevat-5": [
+"fy4",
+"fy5"
+],
+"fy-2019-kevat-6": [
+"fy7",
+"fy6"
+],
+"fy-2019-kevat-7": [
+"fy8"
+],
+"fy-2019-kevat-8": [
+"fy7"
+],
+"fy-2019-kevat-9": [
+"fy6"
+],
+"fy-2019-kevat-10": [
+"fy8",
+"fy7"
+],
+"fy-2019-kevat-11": [
+"fy7",
+"fy6"
 ]
 }

@@ -9,11 +9,845 @@
  "questions": {
   "1": {
    "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b><m>10^{6}</m></b> <span class=\"pts\">(2  p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b>särmiö</b> <span class=\"pts\">(2  p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b>Pythagoraan lause</b> <span class=\"pts\">(2  p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b>yhtälöstä muodostetun funktion <m>f(x)=ax+b</m> derivaatan arvo</b> <span class=\"pts\">(2  p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5</b></p>\n<p>Oikea vaihtoehto: <b>kokonaisluku</b> <span class=\"pts\">(1  p.)</span>; <b>reaaliluku</b> <span class=\"pts\">(2  p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6</b></p>\n<p>Oikea vaihtoehto: <b>korkeintaan neljä leikkauspistettä</b> <span class=\"pts\">(2 p.)</span></p>",
-   "text": "[1.1]\nOikea vaihtoehto: $10^{6}$ (2 p.)\n\n[1.2]\nOikea vaihtoehto: särmiö (2 p.)\n\n[1.3]\nOikea vaihtoehto: Pythagoraan lause (2 p.)\n\n[1.4]\nOikea vaihtoehto: yhtälöstä muodostetun funktion $f(x)=ax+b$ derivaatan arvo (2 p.)\n\n[1.5]\nOikea vaihtoehto: kokonaisluku (1 p.); reaaliluku (2 p.)\n\n[1.6]\nOikea vaihtoehto: korkeintaan neljä leikkauspistettä (2 p.)"
+   "text": "[1.1]\nOikea vaihtoehto: $10^{6}$ (2 p.)\n\n[1.2]\nOikea vaihtoehto: särmiö (2 p.)\n\n[1.3]\nOikea vaihtoehto: Pythagoraan lause (2 p.)\n\n[1.4]\nOikea vaihtoehto: yhtälöstä muodostetun funktion $f(x)=ax+b$ derivaatan arvo (2 p.)\n\n[1.5]\nOikea vaihtoehto: kokonaisluku (1 p.); reaaliluku (2 p.)\n\n[1.6]\nOikea vaihtoehto: korkeintaan neljä leikkauspistettä (2 p.)",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "$10^{-6}$",
+       "score": 0
+      },
+      {
+       "text": "$10^{-3}$",
+       "score": 0
+      },
+      {
+       "text": "$10^{0}$",
+       "score": 0
+      },
+      {
+       "text": "$10^{2}$",
+       "score": 0
+      },
+      {
+       "text": "$10^{3}$",
+       "score": 0
+      },
+      {
+       "text": "$10^{4}$",
+       "score": 0
+      },
+      {
+       "text": "$10^{6}$",
+       "score": 2
+      },
+      {
+       "text": "$10^{9}$",
+       "score": 0
+      },
+      {
+       "text": "$10^{12}$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "kartio",
+       "score": 0
+      },
+      {
+       "text": "särmiö",
+       "score": 2
+      },
+      {
+       "text": "tetraedri",
+       "score": 0
+      },
+      {
+       "text": "pyramidi",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "Pythagoraan lause",
+       "score": 2
+      },
+      {
+       "text": "sinilause",
+       "score": 0
+      },
+      {
+       "text": "kehäkulmalause",
+       "score": 0
+      },
+      {
+       "text": "Fermat'n suuri lause",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "normaalin kulmakertoimen käänteisluku",
+       "score": 0
+      },
+      {
+       "text": "etäisyys origon kautta kulkevasta samansuuntaisesta suorasta",
+       "score": 0
+      },
+      {
+       "text": "yhtälöstä muodostetun funktion $f(x)=ax+b$ derivaatan arvo",
+       "score": 2
+      },
+      {
+       "text": "suuntakulma",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.5",
+     "options": [
+      {
+       "text": "kokonaisluku",
+       "score": 1
+      },
+      {
+       "text": "reaaliluku",
+       "score": 2
+      },
+      {
+       "text": "vektori",
+       "score": 0
+      },
+      {
+       "text": "suora",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.6",
+     "options": [
+      {
+       "text": "tasan kaksi leikkauspistettä",
+       "score": 0
+      },
+      {
+       "text": "korkeintaan kaksi leikkauspistettä",
+       "score": 0
+      },
+      {
+       "text": "tasan neljä leikkauspistettä",
+       "score": 0
+      },
+      {
+       "text": "korkeintaan neljä leikkauspistettä",
+       "score": 2
+      }
+     ]
+    }
+   ]
   },
   "2": {
    "html": "<p>Oikea vaihtoehto: <b>Kuvaaja 9</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>Kuvaaja 2</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>Ei kuvaajaa</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>Kuvaaja 12</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>Kuvaaja 4</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>Kuvaaja 5</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>Kuvaaja 7</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>Kuvaaja 1</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>Kuvaaja 10</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>Ei kuvaajaa</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>Kuvaaja 3</b> <span class=\"pts\">(1 p.)</span></p>\n<p>Oikea vaihtoehto: <b>Ei kuvaajaa</b> <span class=\"pts\">(1 p.)</span></p>",
-   "text": "Oikea vaihtoehto: Kuvaaja 9 (1 p.)\nOikea vaihtoehto: Kuvaaja 2 (1 p.)\nOikea vaihtoehto: Ei kuvaajaa (1 p.)\nOikea vaihtoehto: Kuvaaja 12 (1 p.)\nOikea vaihtoehto: Kuvaaja 4 (1 p.)\nOikea vaihtoehto: Kuvaaja 5 (1 p.)\nOikea vaihtoehto: Kuvaaja 7 (1 p.)\nOikea vaihtoehto: Kuvaaja 1 (1 p.)\nOikea vaihtoehto: Kuvaaja 10 (1 p.)\nOikea vaihtoehto: Ei kuvaajaa (1 p.)\nOikea vaihtoehto: Kuvaaja 3 (1 p.)\nOikea vaihtoehto: Ei kuvaajaa (1 p.)"
+   "text": "Oikea vaihtoehto: Kuvaaja 9 (1 p.)\nOikea vaihtoehto: Kuvaaja 2 (1 p.)\nOikea vaihtoehto: Ei kuvaajaa (1 p.)\nOikea vaihtoehto: Kuvaaja 12 (1 p.)\nOikea vaihtoehto: Kuvaaja 4 (1 p.)\nOikea vaihtoehto: Kuvaaja 5 (1 p.)\nOikea vaihtoehto: Kuvaaja 7 (1 p.)\nOikea vaihtoehto: Kuvaaja 1 (1 p.)\nOikea vaihtoehto: Kuvaaja 10 (1 p.)\nOikea vaihtoehto: Ei kuvaajaa (1 p.)\nOikea vaihtoehto: Kuvaaja 3 (1 p.)\nOikea vaihtoehto: Ei kuvaajaa (1 p.)",
+   "choices": [
+    {
+     "n": "2.1",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 1
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 0
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.2",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 1
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 0
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.3",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 0
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "2.4",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 1
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.5",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 1
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 0
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.6",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 1
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 0
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.7",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 1
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 0
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.8",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 1
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 0
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.9",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 1
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 0
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.10",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 0
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "2.11",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 1
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 0
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.12",
+     "options": [
+      {
+       "text": "Kuvaaja 1",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 2",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 3",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 4",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 5",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 6",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 7",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 8",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 9",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 10",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 11",
+       "score": 0
+      },
+      {
+       "text": "Kuvaaja 12",
+       "score": 0
+      },
+      {
+       "text": "Ei kuvaajaa",
+       "score": 1
+      }
+     ]
+    }
+   ]
   },
   "3": {
    "html": "<table><tbody><tr><td>Funktion <m>f</m> nollakohdat ovat <m>0,</m> <m>5</m> ja <m>10.</m> </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Funktio on positiivinen kahden ensimmäisen nollakohdan välissä ja negatiivinen kahden jälkimmäisen nollakohdan välissä. </td><td class=\"pts-cell\">1 p.</td></tr><tr><td>Lasketaan funktion derivaatta <m>f'(x)=\\frac{1}{1000}(3x^2-30x+50).</m> </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>Derivaatan nollakohdat ovat <m>x=\\frac{30\\pm 10\\sqrt{3}}{2\\cdot 3}=5\\pm \\frac{5}{\\sqrt{3}}.</m> </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>Suurimmat poikkeamat ovat siis pisteissä <m>5- \\frac{5}{\\sqrt{3}}\\approx 2\\mathrm{,}1</m> ja <m>5+ \\frac{5}{\\sqrt{3}}\\approx 7\\mathrm{,}9.</m> </td><td class=\"pts-cell\">2 p.</td></tr><tr><td>Poikkeamien suurimmat arvot ovat <m>f\\left(5-\\frac{5}{\\sqrt{3}}\\right)=\\frac{250}{1000\\cdot3\\sqrt{3}}\\approx 0\\mathrm{,}048</m> metriä ja <m>f\\left(5+ \\frac{5}{\\sqrt{3}}\\right)=-\\frac{250}{1000\\cdot 3\\sqrt{3}}\\approx -0\\mathrm{,}048</m> metriä TAI <m>\\left|f\\left(5\\pm\\frac{5}{\\sqrt{3}}\\right)\\right|=\\frac{250}{1000\\cdot 3\\sqrt{3}}\\approx 0\\mathrm{,}048.</m> </td><td class=\"pts-cell\">4 p.</td></tr></tbody></table>",

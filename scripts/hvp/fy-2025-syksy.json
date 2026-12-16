@@ -1,0 +1,320 @@
+{
+ "examId": "fy-2025-syksy",
+ "kind": "xml",
+ "from": "https://yle.fi/plus/abitreenit/2025/syksy/fysiikka/main-bundle.js",
+ "general": {
+  "html": "<p>Alustavat hyvän vastauksen piirteet 17.9.2025</p> <p>Alustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.</p> <p> Fysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti. </p> <p> Hyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi. </p> <p> Matemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö. </p>",
+  "text": "Alustavat hyvän vastauksen piirteet 17.9.2025\nAlustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.\nFysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti.\nHyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi.\nMatemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö."
+ },
+ "questions": {
+  "1": {
+   "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b>1 000 W</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b>1 A</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b>1 s</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b><m>100\\,\\mu\\rm{m}</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5.1</b></p>\n<p>Hyväksytyt vastaukset: metri <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5.2</b></p>\n<p>Hyväksytyt vastaukset: matka <span class=\"pts\">(2 p.)</span>; pituus <span class=\"pts\">(2 p.)</span>; välimatka <span class=\"pts\">(2 p.)</span>; etäisyys <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6.1</b></p>\n<p>Hyväksytyt vastaukset: metriä sekunnissa <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6.2</b></p>\n<p>Hyväksytyt vastaukset: nopeus <span class=\"pts\">(2 p.)</span>; vauhti <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7.1</b></p>\n<p>Hyväksytyt vastaukset: sekunti <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7.2</b></p>\n<p>Hyväksytyt vastaukset: aika <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7</b></p>\n<p> Myös muut oikeat ilmaisut hyväksytään. </p> <p> Osatehtävät – arvostellaan lautakunnassa keskitetysti, joten opettaja ei tee alustavaa arvostelua. Keskitetysti arvosteltavan vastauksen pisteet päivittyvät arvostelupalveluun lopullisen arvostelun edetessä. Vastauksen kohdalla näkyy arvostelupalvelussa viiva (-), kunnes kyseinen vastaus on arvosteltu. </p>",
+   "text": "[1.1]\nOikea vaihtoehto: 1 000 W (2 p.)\n\n[1.2]\nOikea vaihtoehto: 1 A (2 p.)\n\n[1.3]\nOikea vaihtoehto: 1 s (2 p.)\n\n[1.4]\nOikea vaihtoehto: $100\\,\\mu\\rm{m}$ (2 p.)\n\n[1.5.1]\nHyväksytyt vastaukset: metri (2 p.)\n\n[1.5.2]\nHyväksytyt vastaukset: matka (2 p.); pituus (2 p.); välimatka (2 p.); etäisyys (2 p.)\n\n[1.6.1]\nHyväksytyt vastaukset: metriä sekunnissa (2 p.)\n\n[1.6.2]\nHyväksytyt vastaukset: nopeus (2 p.); vauhti (2 p.)\n\n[1.7.1]\nHyväksytyt vastaukset: sekunti (2 p.)\n\n[1.7.2]\nHyväksytyt vastaukset: aika (2 p.)\n\n[1.7]\nMyös muut oikeat ilmaisut hyväksytään.\nOsatehtävät – arvostellaan lautakunnassa keskitetysti, joten opettaja ei tee alustavaa arvostelua. Keskitetysti arvosteltavan vastauksen pisteet päivittyvät arvostelupalveluun lopullisen arvostelun edetessä. Vastauksen kohdalla näkyy arvostelupalvelussa viiva (-), kunnes kyseinen vastaus on arvosteltu.",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "1 W",
+       "score": 0
+      },
+      {
+       "text": "10 000 W",
+       "score": 0
+      },
+      {
+       "text": "1 000 W",
+       "score": 2
+      },
+      {
+       "text": "10 W",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "1 kA",
+       "score": 0
+      },
+      {
+       "text": "1 mA",
+       "score": 0
+      },
+      {
+       "text": "1 A",
+       "score": 2
+      },
+      {
+       "text": "$1\\,\\mu\\rm{A}$",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "1 s",
+       "score": 2
+      },
+      {
+       "text": "1 ms",
+       "score": 0
+      },
+      {
+       "text": "1 min",
+       "score": 0
+      },
+      {
+       "text": "1 h",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "1 mm",
+       "score": 0
+      },
+      {
+       "text": "$100\\,\\mu\\rm{m}$",
+       "score": 2
+      },
+      {
+       "text": "100 nm",
+       "score": 0
+      },
+      {
+       "text": "$1\\,\\mu\\rm{m}$",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "html": "<p class=\"hvp-sub\"><b>2.1</b></p>\n[kuva]\n<p class=\"hvp-sub\"><b>2.2</b></p>\n<p> Kuula osuu veden pintaan aikavälillä b. (2 p.) </p> <p> Perustelu: Kuvaajan <i>s</i>(<i>t</i>) mittauspisteet aikavälillä 0,4–1,4 s osuvat hyvin tarkasti pisteisiin sovitetulle paraabelille. Tämä kertoo, että liike on tällä aikavälillä mittaustarkkuuden rajoissa tasaisesti kiihtyvää. 1,5 sekunnin kohdalla oleva mittauspiste ei osu käyrälle, joten välillä 1,4–1,5 s kiihtyvyys on muuttunut. Tämä johtuu kuulan osumisesta veteen. </p> <p> (Newtonin II lain mukaan Σ<i>F</i> = <i>ma</i>, joten kiihtyvyyden muutoksen täytyy aiheutua kokonaisvoiman muuttumisesta. Se taas johtuu kuulan osumisesta veteen, sillä vedessä kuulaan alkaa vaikuttaa gravitaation, tukivoiman ja kitkan lisäksi myös huomattava väliaineen vastus.) </p> [kuva] <p> (4p.) </p>\n<p class=\"hvp-sub\"><b>2.3</b></p>\n<p> Kun kuula liikkuu vedessä, kuulaan kohdistuva väliaineen vastus riippuu nopeudesta. Kuulan nopeus asettuu sellaiseksi, että kuulaan vaikuttavat voimat tasapainottavat toisensa. Tällöin kuulan kiihtyvyys on nolla ja nopeus vakio. Tätä tilannetta esittää kuvaajan osuus, jossa datapisteet ovat suoralla. </p> [kuva] <p> Kuulan nopeus on suoran kulmakerroin. (3 p.) </p> <p> Suoran sovituksella saadaan <i>v</i> = 0,205 m/s. (2 p.) </p>",
+   "text": "[2.1]\n[kuva]\n\n[2.2]\nKuula osuu veden pintaan aikavälillä b. (2 p.)\nPerustelu: Kuvaajan s(t) mittauspisteet aikavälillä 0,4–1,4 s osuvat hyvin tarkasti pisteisiin sovitetulle paraabelille. Tämä kertoo, että liike on tällä aikavälillä mittaustarkkuuden rajoissa tasaisesti kiihtyvää. 1,5 sekunnin kohdalla oleva mittauspiste ei osu käyrälle, joten välillä 1,4–1,5 s kiihtyvyys on muuttunut. Tämä johtuu kuulan osumisesta veteen.\n(Newtonin II lain mukaan ΣF = ma, joten kiihtyvyyden muutoksen täytyy aiheutua kokonaisvoiman muuttumisesta. Se taas johtuu kuulan osumisesta veteen, sillä vedessä kuulaan alkaa vaikuttaa gravitaation, tukivoiman ja kitkan lisäksi myös huomattava väliaineen vastus.)\n[kuva] (4p.)\n\n[2.3]\nKun kuula liikkuu vedessä, kuulaan kohdistuva väliaineen vastus riippuu nopeudesta. Kuulan nopeus asettuu sellaiseksi, että kuulaan vaikuttavat voimat tasapainottavat toisensa. Tällöin kuulan kiihtyvyys on nolla ja nopeus vakio. Tätä tilannetta esittää kuvaajan osuus, jossa datapisteet ovat suoralla.\n[kuva] Kuulan nopeus on suoran kulmakerroin. (3 p.)\nSuoran sovituksella saadaan v = 0,205 m/s. (2 p.)"
+  },
+  "3": {
+   "html": "<p class=\"hvp-sub\"><b>3.1</b></p>\n<p> Lämpöenergia on pääosin peräisin auringosta. Geotermisen energian osuus kasvaa merkittäväksi vasta kilometrien syvyydessä. </p>\n<p class=\"hvp-sub\"><b>3.2</b></p>\n<p> Veteen siirtynyt lämpömäärä on <m>\\Delta Q=cm\\Delta T=c\\rho V(T_2-T_1).</m> Veden tiheys <m>7\\,^\\circ\\rm{C}</m>:n lämpötilassa on <m>\\rho=999,\\!90\\,\\rm{kg/m}^3.</m> Lämpökerroin eli lämpömäärän ja kulutetun sähköenergian suhde on <m>\\eta=\\frac{\\Delta Q}{E}=\\frac{c\\rho V(T_2-T_1)}{E}=\\frac{4,19\\,\\frac{\\rm kJ}{\\rm kgK}\\cdot 999,90\\,\\frac{\\rm kg}{\\rm{m}^3}\\cdot 0,35\\,\\rm{m}^3\\cdot 53\\,\\rm{K}}{7,4\\,\\rm{kWh}}</m> <m>=\\frac{77,71672755\\,\\rm{MJ}}{7,4\\,\\rm{kW}\\cdot 3600\\,\\rm{s}}\\approx 2,\\!9.</m> </p> <p> Vesi lämpenee teholla <m>P=\\frac{\\Delta Q}{\\Delta t}=\\frac{77,71672755\\,\\rm{MJ}}{2,5\\cdot 3600\\,\\rm{s}}=8635,\\!19195\\,\\rm{W}\\approx 8,\\!6\\,\\rm{kW.}</m> </p>\n<p class=\"hvp-sub\"><b>3.3</b></p>\n3.3 HVP kuva [kuva] YTL <p> <m>Q_1=</m> maasta siirtynyt lämpömäärä </p> <p> <m>Q_2=</m> vesisäiliöön siirtynyt lämpömäärä </p> <p> <m>W=</m> lämpöpumpun sähköenergialla tekemä työ </p> <p> Suureille pätee yhtälö <m>Q_1+W=Q_2.</m> </p>",
+   "text": "[3.1]\nLämpöenergia on pääosin peräisin auringosta. Geotermisen energian osuus kasvaa merkittäväksi vasta kilometrien syvyydessä.\n\n[3.2]\nVeteen siirtynyt lämpömäärä on $\\Delta Q=cm\\Delta T=c\\rho V(T_2-T_1).$ Veden tiheys $7\\,^\\circ\\rm{C}$ :n lämpötilassa on $\\rho=999,\\!90\\,\\rm{kg/m}^3.$ Lämpökerroin eli lämpömäärän ja kulutetun sähköenergian suhde on $\\eta=\\frac{\\Delta Q}{E}=\\frac{c\\rho V(T_2-T_1)}{E}=\\frac{4,19\\,\\frac{\\rm kJ}{\\rm kgK}\\cdot 999,90\\,\\frac{\\rm kg}{\\rm{m}^3}\\cdot 0,35\\,\\rm{m}^3\\cdot 53\\,\\rm{K}}{7,4\\,\\rm{kWh}}$ $=\\frac{77,71672755\\,\\rm{MJ}}{7,4\\,\\rm{kW}\\cdot 3600\\,\\rm{s}}\\approx 2,\\!9.$\nVesi lämpenee teholla $P=\\frac{\\Delta Q}{\\Delta t}=\\frac{77,71672755\\,\\rm{MJ}}{2,5\\cdot 3600\\,\\rm{s}}=8635,\\!19195\\,\\rm{W}\\approx 8,\\!6\\,\\rm{kW.}$\n\n[3.3]\n3.3 HVP kuva [kuva] YTL $Q_1=$ maasta siirtynyt lämpömäärä\n$Q_2=$ vesisäiliöön siirtynyt lämpömäärä\n$W=$ lämpöpumpun sähköenergialla tekemä työ\nSuureille pätee yhtälö $Q_1+W=Q_2.$"
+  },
+  "4": {
+   "html": "<p class=\"hvp-sub\"><b>4.1</b></p>\n[kuva]\n<p class=\"hvp-sub\"><b>4.2</b></p>\n<p> Kun kitkaa ei huomioida, voimien tasapaino prässin kiskojen suuntaan on <m>F-G\\cos 45^\\circ=0.</m> </p> <p> (2 p.) </p> <p> Painoihin ja kelkkaan vaikuttava painovoima on <m>G=m_{k+p}g</m>, joten kuntoilijan on kohdistettava kelkkaan vähintään voima <m>F=m_{k+p}g\\cos 45^\\circ=160\\,\\rm{kg}\\cdot 9,\\!80665\\,\\frac{\\rm m}{\\rm{s}^2}\\cos 45^\\circ =1109,\\!495795\\,\\rm{N}\\approx 1100\\,\\rm{N}.</m> </p> <p> (4 p.) </p>\n<p class=\"hvp-sub\"><b>4.3</b></p>\n<p> Yhden jalkojen suoristuksen aikana kelkkaan ja painoihin tehdään työ <m>W=Fs=1109,\\!495795\\,\\rm{N}\\cdot 55\\,\\rm{cm}=610,\\!2226872\\,\\rm{J}.</m> </p> <p> (2 p.) </p> <p> Kun tämä tehdään 2,8 sekunnin aikana, on keskimääräinen teho <m>P=\\frac{W}{\\Delta t}=\\frac{610,2226872\\,\\rm{J}}{2,8\\,\\rm{s}}=217,936674\\,\\rm{W}\\approx 220\\,\\rm{W}.</m> </p> <p> (4 p.) </p>",
+   "text": "[4.1]\n[kuva]\n\n[4.2]\nKun kitkaa ei huomioida, voimien tasapaino prässin kiskojen suuntaan on $F-G\\cos 45^\\circ=0.$\n(2 p.)\nPainoihin ja kelkkaan vaikuttava painovoima on $G=m_{k+p}g$ , joten kuntoilijan on kohdistettava kelkkaan vähintään voima $F=m_{k+p}g\\cos 45^\\circ=160\\,\\rm{kg}\\cdot 9,\\!80665\\,\\frac{\\rm m}{\\rm{s}^2}\\cos 45^\\circ =1109,\\!495795\\,\\rm{N}\\approx 1100\\,\\rm{N}.$\n(4 p.)\n\n[4.3]\nYhden jalkojen suoristuksen aikana kelkkaan ja painoihin tehdään työ $W=Fs=1109,\\!495795\\,\\rm{N}\\cdot 55\\,\\rm{cm}=610,\\!2226872\\,\\rm{J}.$\n(2 p.)\nKun tämä tehdään 2,8 sekunnin aikana, on keskimääräinen teho $P=\\frac{W}{\\Delta t}=\\frac{610,2226872\\,\\rm{J}}{2,8\\,\\rm{s}}=217,936674\\,\\rm{W}\\approx 220\\,\\rm{W}.$\n(4 p.)"
+  },
+  "5": {
+   "html": "<p class=\"hvp-sub\"><b>5.1</b></p>\n<p>Oikea vaihtoehto: <b>AC</b> <span class=\"pts\">(3 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.2</b></p>\n<p>Oikea vaihtoehto: <b>B</b> <span class=\"pts\">(3 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.3</b></p>\n<p>Oikea vaihtoehto: <b>C</b> <span class=\"pts\">(3 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.4</b></p>\n<p>Oikea vaihtoehto: <b>D</b> <span class=\"pts\">(3 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.5</b></p>\n<p>Oikea vaihtoehto: <b>Aallonpituus on 6 cm.</b> <span class=\"pts\">(3 p.)</span></p>",
+   "text": "[5.1]\nOikea vaihtoehto: AC (3 p.)\n\n[5.2]\nOikea vaihtoehto: B (3 p.)\n\n[5.3]\nOikea vaihtoehto: C (3 p.)\n\n[5.4]\nOikea vaihtoehto: D (3 p.)\n\n[5.5]\nOikea vaihtoehto: Aallonpituus on 6 cm. (3 p.)",
+   "choices": [
+    {
+     "n": "5.1",
+     "options": [
+      {
+       "text": "AD",
+       "score": 0
+      },
+      {
+       "text": "EF",
+       "score": 0
+      },
+      {
+       "text": "CD",
+       "score": 0
+      },
+      {
+       "text": "CF",
+       "score": 0
+      },
+      {
+       "text": "BE",
+       "score": 0
+      },
+      {
+       "text": "DF",
+       "score": 0
+      },
+      {
+       "text": "CE",
+       "score": 0
+      },
+      {
+       "text": "BD",
+       "score": 0
+      },
+      {
+       "text": "AC",
+       "score": 3
+      },
+      {
+       "text": "AB",
+       "score": 0
+      },
+      {
+       "text": "DE",
+       "score": 0
+      },
+      {
+       "text": "AE",
+       "score": 0
+      },
+      {
+       "text": "BC",
+       "score": 0
+      },
+      {
+       "text": "BF",
+       "score": 0
+      },
+      {
+       "text": "AF",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.2",
+     "options": [
+      {
+       "text": "D",
+       "score": 0
+      },
+      {
+       "text": "B",
+       "score": 3
+      },
+      {
+       "text": "A",
+       "score": 0
+      },
+      {
+       "text": "C",
+       "score": 0
+      },
+      {
+       "text": "E",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.3",
+     "options": [
+      {
+       "text": "A",
+       "score": 0
+      },
+      {
+       "text": "C",
+       "score": 3
+      },
+      {
+       "text": "D",
+       "score": 0
+      },
+      {
+       "text": "E",
+       "score": 0
+      },
+      {
+       "text": "B",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.4",
+     "options": [
+      {
+       "text": "A",
+       "score": 0
+      },
+      {
+       "text": "C",
+       "score": 0
+      },
+      {
+       "text": "D",
+       "score": 3
+      },
+      {
+       "text": "B",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.5",
+     "options": [
+      {
+       "text": "Aallonpituus vaihtelee välillä 0,2–0,6 cm.",
+       "score": 0
+      },
+      {
+       "text": "Aallonpituus on 5 cm.",
+       "score": 0
+      },
+      {
+       "text": "Aallonpituus on 6 cm.",
+       "score": 3
+      },
+      {
+       "text": "Aallonpituus on 12 cm.",
+       "score": 0
+      },
+      {
+       "text": "Aallonpituus on 3 cm.",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "6": {
+   "html": "<p class=\"hvp-sub\"><b>6.1</b></p>\n<p> Kondensaattori, jonka kapasitanssi on <m>C=0,95\\,\\mu\\rm{F},</m> on koko ajan kytkettynä jännitelähteeseen, joten sen jännite pysyy vakiona: <m>U=24\\,\\rm{V}.</m> Kondensaattorin kapasitanssi on suoraan verrannollinen kondensaattorilevyjen välisen eristeen suhteelliseen permittiivisyyteen. Kun ilma (suhteellinen permittiivisyys <m>\\approx 1</m>) korvataan eristeellä, jonka suhteellinen permittiivisyys on <m>\\varepsilon_r=4,5,</m> kondensaattorin kapasitanssi kasvaa arvoon <m>\\varepsilon_r C.</m> </p> <p> (2 p.) </p> <p> Kondensaattorin energian muutos on <m>\\Delta E=E_2-E_1=\\tfrac{1}{2}\\varepsilon_{\\rm r}CU^2\\tfrac{1}{2}-CU^2=\\tfrac{1}{2}(\\varepsilon_{\\rm r}-1)CU^2=0,\\!9576\\,\\rm{mJ}\\approx 0,\\!96\\,\\rm{mJ}.</m> </p> <p> (3 p.) </p>\n<p class=\"hvp-sub\"><b>6.2</b></p>\n<p> Ympäristöstään eristetyn kondensaattorin varaus säilyy. </p> <p> (2 p.) </p> <p> Alussa kondensaattorin kapasitanssi ja jännite ovat <m>C=1,\\!9\\,\\mu\\rm{F}</m> ja <i>U</i> = 12 V, joten sen varaus on <m>Q=CU=22,\\!8\\,\\mu\\rm{C}.</m> Kondensaattorin kapasitanssi on kääntäen verrannollinen levyjen väliseen etäisyyteen, joten etäisyyden nelinkertaistaminen pienentää kapasitanssin arvoon <i>C</i>/4. Kondensaattorin energian muutokseksi saadaan <m>\\Delta E=E_2-E_1=\\frac{Q^2}{2C/4}-\\frac{Q^2}{2C}=\\frac{3Q^2}{2C}=0,\\!4104\\,\\rm{mJ}\\approx 0,\\!41\\,\\rm{mJ}.</m> </p> <p> (4 p.) </p>\n<p class=\"hvp-sub\"><b>6.3</b></p>\n<p> Kondensaattorilevyt vetävät toisiaan puoleensa sähköstaattisilla voimilla. Levyjen siirtämiseksi etäämmälle toisistaan niihin on siis kohdistettava ulospäin suuntautuvat voimat. Nämä voimat tekevät positiivisen työn, joka varastoituu kondensaattorin sähkökentän energiaksi. </p>",
+   "text": "[6.1]\nKondensaattori, jonka kapasitanssi on $C=0,95\\,\\mu\\rm{F},$ on koko ajan kytkettynä jännitelähteeseen, joten sen jännite pysyy vakiona: $U=24\\,\\rm{V}.$ Kondensaattorin kapasitanssi on suoraan verrannollinen kondensaattorilevyjen välisen eristeen suhteelliseen permittiivisyyteen. Kun ilma (suhteellinen permittiivisyys $\\approx 1$ ) korvataan eristeellä, jonka suhteellinen permittiivisyys on $\\varepsilon_r=4,5,$ kondensaattorin kapasitanssi kasvaa arvoon $\\varepsilon_r C.$\n(2 p.)\nKondensaattorin energian muutos on $\\Delta E=E_2-E_1=\\tfrac{1}{2}\\varepsilon_{\\rm r}CU^2\\tfrac{1}{2}-CU^2=\\tfrac{1}{2}(\\varepsilon_{\\rm r}-1)CU^2=0,\\!9576\\,\\rm{mJ}\\approx 0,\\!96\\,\\rm{mJ}.$\n(3 p.)\n\n[6.2]\nYmpäristöstään eristetyn kondensaattorin varaus säilyy.\n(2 p.)\nAlussa kondensaattorin kapasitanssi ja jännite ovat $C=1,\\!9\\,\\mu\\rm{F}$ ja U = 12 V, joten sen varaus on $Q=CU=22,\\!8\\,\\mu\\rm{C}.$ Kondensaattorin kapasitanssi on kääntäen verrannollinen levyjen väliseen etäisyyteen, joten etäisyyden nelinkertaistaminen pienentää kapasitanssin arvoon C/4. Kondensaattorin energian muutokseksi saadaan $\\Delta E=E_2-E_1=\\frac{Q^2}{2C/4}-\\frac{Q^2}{2C}=\\frac{3Q^2}{2C}=0,\\!4104\\,\\rm{mJ}\\approx 0,\\!41\\,\\rm{mJ}.$\n(4 p.)\n\n[6.3]\nKondensaattorilevyt vetävät toisiaan puoleensa sähköstaattisilla voimilla. Levyjen siirtämiseksi etäämmälle toisistaan niihin on siis kohdistettava ulospäin suuntautuvat voimat. Nämä voimat tekevät positiivisen työn, joka varastoituu kondensaattorin sähkökentän energiaksi."
+  },
+  "7": {
+   "html": "<p class=\"hvp-sub\"><b>7.1</b></p>\n<p> Liikkuva magneetti indusoi käämiin jännitteen, joka synnyttää virran. </p> <p> (2 p.) </p> <p> Virtapiirissä kulkevalla virralla on tietty energia, ja tämä energia on peräisin magneetin liike-energiasta. Energian säilyminen edellyttää, että kun käämiin siirtyy energiaa, magneetin liike-energia pienenee. </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>7.2</b></p>\n<p> Käämiin indusoituu induktiolain mukainen jännite <m>U=-N\\,d\\phi/dt,</m> jossa <m>\\phi</m> on magneettivuo käämin läpi. Vuon muutosnopeus on tehtävän mukaan verrannollinen magneetin nopeuteen. Voidaan siis kirjoittaa <m>d\\phi/dt\\propto v</m> eli <m>d\\phi/dt=kv,</m> missä <m>k</m> on verrannollisuusvakio. </p> <p> (2 p.) </p> <p> Tästä seuraa jännitteelle <m>U=-Nkv.</m> Induktiojännite aiheuttaa virran <m>I</m>, ja Ohmin lain mukaan voimme kirjoittaa <m>U=RI.</m> Sähkövirran aiheuttama tehohäviö <m>P=U^2/R=(Nkv)^2/R.</m> </p> <p> (2 p.) </p> <p> Tästä lausekkeesta nähdään, että häviöteho kasvaa, jos resistanssia <m>R</m> pienennetään. </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>7.3</b></p>\n<p> Osatehtävän mukaan magneetti menettää energiaa sen liikkuessa johtavan kappaleen läpi, koska putkeen indusoituu induktiojännitteen aiheuttama pyörrevirta. Magneetti ehtii pysähtyä kokonaan, joten kaikki liike-energia on siirtynyt induktion takia putkeen. </p> <p> Alussa magneetin kokonaisliike-energia oli <m>\\tfrac{1}{2}mv^2=\\tfrac{1}{2}\\cdot 0,\\!052\\,\\rm{kg}\\cdot (0,\\!3\\,\\rm{m/s})^2=0,\\!00234\\,\\rm{J}\\approx 2,\\!3\\,\\rm{mJ}.</m> </p> <p> Tämän verran energiaa magneetista siirtyy putkeen pyörrevirtojen lämmittäessä putkea. </p>",
+   "text": "[7.1]\nLiikkuva magneetti indusoi käämiin jännitteen, joka synnyttää virran.\n(2 p.)\nVirtapiirissä kulkevalla virralla on tietty energia, ja tämä energia on peräisin magneetin liike-energiasta. Energian säilyminen edellyttää, että kun käämiin siirtyy energiaa, magneetin liike-energia pienenee.\n(2 p.)\n\n[7.2]\nKäämiin indusoituu induktiolain mukainen jännite $U=-N\\,d\\phi/dt,$ jossa $\\phi$ on magneettivuo käämin läpi. Vuon muutosnopeus on tehtävän mukaan verrannollinen magneetin nopeuteen. Voidaan siis kirjoittaa $d\\phi/dt\\propto v$ eli $d\\phi/dt=kv,$ missä $k$ on verrannollisuusvakio.\n(2 p.)\nTästä seuraa jännitteelle $U=-Nkv.$ Induktiojännite aiheuttaa virran $I$ , ja Ohmin lain mukaan voimme kirjoittaa $U=RI.$ Sähkövirran aiheuttama tehohäviö $P=U^2/R=(Nkv)^2/R.$\n(2 p.)\nTästä lausekkeesta nähdään, että häviöteho kasvaa, jos resistanssia $R$ pienennetään.\n(2 p.)\n\n[7.3]\nOsatehtävän mukaan magneetti menettää energiaa sen liikkuessa johtavan kappaleen läpi, koska putkeen indusoituu induktiojännitteen aiheuttama pyörrevirta. Magneetti ehtii pysähtyä kokonaan, joten kaikki liike-energia on siirtynyt induktion takia putkeen.\nAlussa magneetin kokonaisliike-energia oli $\\tfrac{1}{2}mv^2=\\tfrac{1}{2}\\cdot 0,\\!052\\,\\rm{kg}\\cdot (0,\\!3\\,\\rm{m/s})^2=0,\\!00234\\,\\rm{J}\\approx 2,\\!3\\,\\rm{mJ}.$\nTämän verran energiaa magneetista siirtyy putkeen pyörrevirtojen lämmittäessä putkea."
+  },
+  "8": {
+   "html": "<p class=\"hvp-sub\"><b>8.1</b></p>\n<p> Esimerkiksi sopivat kokeet, joissa havaitaan sähkömagneettiselle aaltoliikkeelle tyypillisiä ilmiöitä, kuten </p> <ul> <li> superpositio eli summautuminen </li> <li> polarisaatio </li> <li> taittuminen rajapinnassa. </li> </ul> <p> Esimerkkejä kokeista (3 pistettä/esimerkki): </p> <ul> <li> Valon diffraktio kaksoisraossa tai hilassa: eri raoista kulkenut valo muodostaa rakosysteemin taakse diffraktiokuvion, jossa eri matkan kulkeneet valoaallot summautuvat toisiaan joko vahvistaen tai heikentäen. </li> <li> Interferenssi ohuissa kalvoissa: kalvon eri pinnoilta heijastuvassa valossa havaitaan värejä, jotka johtuvat toisten aallonpituuksien voimistumisesta ja toisten heikkenemisestä eripituisen matkan kulkeneiden aaltojen superposition vuoksi. </li> <li> Kaksi peräkkäin asetettua polarisaatiosuodatinta: Kun toista kierretään, havaitaan, että läpi pääsevän valon määrä muuttuu. Valolla on siis ominaisuus, joka liittyy etenemissuuntaan nähden poikittaiseen suuntaan. Aaltomallin mukaan kyseessä on sähkömagneettisen aaltoliikkeen sähkökentän värähtelysuunta. </li> <li> Myös polarisoituminen heijastuksessa, sironnassa, kahtaistaittavassa kiteessä: Esimerkiksi sironnassa aaltoluonne ilmenee siten, että aineeseen saapuva valo saa rakenneosat värähtelemään liikesuuntaan nähden kohtisuorassa suunnassa. Näin syntyvä sirontasäteily on polarisoitunutta saapuvan valon suuntaan nähden kohtisuoraan. </li> <li> Valon taittuminen: Esimerkiksi ilman ja veden rajapinnassa valo taittuu niin, että valonsäteen ja pinnan normaalin välinen kulma on vedessä pienempi kuin ilmassa. Kulmien sinien suhde on aineparikohtainen vakio. Ilmiö selittyy valon aaltoluonteella, kun valon eteneminen mallinnetaan Huygensin periaatteen mukaisesti aaltorintamana. Sen jokainen piste lähettää alkeisaaltoja, joiden superpositio muodostaa uuden aaltorintaman. Taittumisen suunnasta ja aaltomallista saadaan ennuste, että valon nopeus on vedessä pienempi kuin ilmassa. Tämä on todettu mittauksilla, joten aaltomalli on pätevä kuvaamaan taittumista. </li> </ul>\n<p class=\"hvp-sub\"><b>8.2</b></p>\n<p> Yhdestä oikeasta selityksestä 3 p. Esimerkkejä: </p> <ul> <li> Suunnataan hyvin heikko valo osumaan ilmaisimeen, joka voi olla joko valokuvausfilmi tai sähköinen laite, kuten valomonistinputki tai herkkä kuva-anturi. Heikko valo tuottaa filmille erillisiä, pistemäisiä jälkiä. Valomonistinputkesta saadaan sähköisiä pulsseja, jotka vastaavat ilmaisimen havaitsemia ”valohiukkasia” eli fotoneja. Kuva-anturilla taas havaitaan vuorovaikutusten erillisyys sekä ajan että paikan suhteen. Tyypillisesti koejärjestelyssä halutaan samalla näkyviin myös valon aaltoluonne, jolloin valon reitillä on kaksoisrako. Tällöin esimerkiksi filmille syntyy yksittäisten pisteiden muodostama kaksoisraon diffraktiokuvio. </li> <li> Valosähköisessä ilmiössä metallikappaleeseen osuva valo irrottaa metallista elektroneja. Tämä havaitaan joko kappaleelle annetun negatiivisen varauksen häviämisenä tai valokennossa elektrodilta toiselle kulkevana sähkövirtana. Jotta elektroneja irtoaisi, valon aallonpituuden täytyy olla tiettyä metallista riippuvaa raja-arvoa pienempi. Jos aallonpituus on raja-arvoa suurempi, valon intensiteetin kasvattaminen ei saa elektroneja irtoamaan. Ilmiön selitys edellyttää, että valo vuorovaikuttaa metallin elektronien kanssa tavalla, joka muistuttaa hiukkasten törmäyksiä. </li> <li> Comptonin sironnassa aineesta sironneessa röntgensäteilyssä havaitaan alkuperäisen aallonpituuden lisäksi toinen, suurempi aallonpituus, joka poikkeaa alkuperäisestä aallonpituudesta sitä enemmän, mitä suurempaan kulmaan säteily on sironnut. Tämänkin ilmiön selitys edellyttää, että säteily on vuorovaikutuksessa aineen elektronien kanssa hiukkasten kimmoista törmäystä muistuttavalla tavalla, jossa energia ja liikemäärä säilyvät. </li> </ul>\n<p class=\"hvp-sub\"><b>8.3</b></p>\n<p> Sähkömagneettisen säteilyn energian kvantittuminen tarkoittaa, että energiaa voi siirtyä säteilyn ja aineen välillä vain tietynsuuruisina annoksina. Tähän sisältyy ajatus, että itse säteily koostuu aaltopaketeista, fotoneista, joilla on tietty energia. Esimerkiksi sopivat kokeet, joissa esiintyvät ilmiöt selittävä malli edellyttää tätä (3 p. yhdestä oikeasta esimerkistä). </p> <ul> <li> Valosähköinen ilmiö: Energiaa siirtyy säteilystä elektroneille kvantteina, joiden energia on <m>E=hf.</m> Elektronin irrottamiseen metallista tarvitaan vähintään metallille ominaisen irrotustyön suuruinen energia. Jos säteilyn kvanttien energia on tätä pienempi, elektroneja ei irtoa, vaikka säteilyn intensiteetti olisi kuinka suuri. </li> <li> Comptonin sironta: Tässäkin energiaa siirtyy saapuvan säteilyn fotonista elektronille kvanttina, jonka energia on <m>E_1=hf_1.</m> Samanaikaisesti elektroni lähettää fotonin, jonka energia on <m>E_2=hf_2.</m> Energioiden erotus <m>E_1-E_2=h(f_1-f_2)</m> jää elektronille. Sen, että sironneen säteilyn fotonien energia riippuu sirontakulmasta, selittää malli, jossa energian kvantittumisen lisäksi myös säteilyn liikemäärä on kvantittunut. </li> <li> Parinmuodostus, jossa syntyy hiukkanen–antihiukkanen-pareja: Esimerkiksi suurienerginen gammasäteily tuottaa elektroni–positroni-pareja. Ilmiö havaittiin ensin sumukammiossa hiukkasparin jättäminä jälkinä. Selittävän mallin mukaan gammasäteilyn fotonin energia <m>E=hf</m> muuttuu lain <m>E=mc^2</m> mukaisesti hiukkasparin kokonaismassan energiaksi. Gammasäteilyn taajuuden ja sen myötä fotonin energian täytyy olla tarpeeksi suuri, että ilmiö voi tapahtua. </li> <li> Luminesenssi: Ilmiö esiintyy esimerkiksi loisteaineella päällystetyllä varjostimella. Kun sitä valaistaan tarpeeksi lyhytaaltoisella valolla, varjostimen aine alkaa lähettää valoa. Saapuva valo siirtää loisteaineen atomeja matalammilta viritystiloilta korkeammille, ja loiste syntyy viritystilojen purkautuessa. Atomin virittyminen tilalta toiselle vaatii tilojen erotuksen suuruisen energiakvantin. Jos tuleva valo ei sisällä tarpeeksi lyhytaaltoisia fotoneja, virittymistä ei tapahdu eikä luminesenssia havaita. </li> <li> Spektri: Koe, jossa mitataan absorptiospektri tai emissiospektri, jos kokelas on pystynyt sitomaan selityksen fotoneihin. </li> </ul>",
+   "text": "[8.1]\nEsimerkiksi sopivat kokeet, joissa havaitaan sähkömagneettiselle aaltoliikkeelle tyypillisiä ilmiöitä, kuten\n\n- superpositio eli summautuminen\n- polarisaatio\n- taittuminen rajapinnassa.\nEsimerkkejä kokeista (3 pistettä/esimerkki):\n\n- Valon diffraktio kaksoisraossa tai hilassa: eri raoista kulkenut valo muodostaa rakosysteemin taakse diffraktiokuvion, jossa eri matkan kulkeneet valoaallot summautuvat toisiaan joko vahvistaen tai heikentäen.\n- Interferenssi ohuissa kalvoissa: kalvon eri pinnoilta heijastuvassa valossa havaitaan värejä, jotka johtuvat toisten aallonpituuksien voimistumisesta ja toisten heikkenemisestä eripituisen matkan kulkeneiden aaltojen superposition vuoksi.\n- Kaksi peräkkäin asetettua polarisaatiosuodatinta: Kun toista kierretään, havaitaan, että läpi pääsevän valon määrä muuttuu. Valolla on siis ominaisuus, joka liittyy etenemissuuntaan nähden poikittaiseen suuntaan. Aaltomallin mukaan kyseessä on sähkömagneettisen aaltoliikkeen sähkökentän värähtelysuunta.\n- Myös polarisoituminen heijastuksessa, sironnassa, kahtaistaittavassa kiteessä: Esimerkiksi sironnassa aaltoluonne ilmenee siten, että aineeseen saapuva valo saa rakenneosat värähtelemään liikesuuntaan nähden kohtisuorassa suunnassa. Näin syntyvä sirontasäteily on polarisoitunutta saapuvan valon suuntaan nähden kohtisuoraan.\n- Valon taittuminen: Esimerkiksi ilman ja veden rajapinnassa valo taittuu niin, että valonsäteen ja pinnan normaalin välinen kulma on vedessä pienempi kuin ilmassa. Kulmien sinien suhde on aineparikohtainen vakio. Ilmiö selittyy valon aaltoluonteella, kun valon eteneminen mallinnetaan Huygensin periaatteen mukaisesti aaltorintamana. Sen jokainen piste lähettää alkeisaaltoja, joiden superpositio muodostaa uuden aaltorintaman. Taittumisen suunnasta ja aaltomallista saadaan ennuste, että valon nopeus on vedessä pienempi kuin ilmassa. Tämä on todettu mittauksilla, joten aaltomalli on pätevä kuvaamaan taittumista.\n\n[8.2]\nYhdestä oikeasta selityksestä 3 p. Esimerkkejä:\n\n- Suunnataan hyvin heikko valo osumaan ilmaisimeen, joka voi olla joko valokuvausfilmi tai sähköinen laite, kuten valomonistinputki tai herkkä kuva-anturi. Heikko valo tuottaa filmille erillisiä, pistemäisiä jälkiä. Valomonistinputkesta saadaan sähköisiä pulsseja, jotka vastaavat ilmaisimen havaitsemia ”valohiukkasia” eli fotoneja. Kuva-anturilla taas havaitaan vuorovaikutusten erillisyys sekä ajan että paikan suhteen. Tyypillisesti koejärjestelyssä halutaan samalla näkyviin myös valon aaltoluonne, jolloin valon reitillä on kaksoisrako. Tällöin esimerkiksi filmille syntyy yksittäisten pisteiden muodostama kaksoisraon diffraktiokuvio.\n- Valosähköisessä ilmiössä metallikappaleeseen osuva valo irrottaa metallista elektroneja. Tämä havaitaan joko kappaleelle annetun negatiivisen varauksen häviämisenä tai valokennossa elektrodilta toiselle kulkevana sähkövirtana. Jotta elektroneja irtoaisi, valon aallonpituuden täytyy olla tiettyä metallista riippuvaa raja-arvoa pienempi. Jos aallonpituus on raja-arvoa suurempi, valon intensiteetin kasvattaminen ei saa elektroneja irtoamaan. Ilmiön selitys edellyttää, että valo vuorovaikuttaa metallin elektronien kanssa tavalla, joka muistuttaa hiukkasten törmäyksiä.\n- Comptonin sironnassa aineesta sironneessa röntgensäteilyssä havaitaan alkuperäisen aallonpituuden lisäksi toinen, suurempi aallonpituus, joka poikkeaa alkuperäisestä aallonpituudesta sitä enemmän, mitä suurempaan kulmaan säteily on sironnut. Tämänkin ilmiön selitys edellyttää, että säteily on vuorovaikutuksessa aineen elektronien kanssa hiukkasten kimmoista törmäystä muistuttavalla tavalla, jossa energia ja liikemäärä säilyvät.\n\n[8.3]\nSähkömagneettisen säteilyn energian kvantittuminen tarkoittaa, että energiaa voi siirtyä säteilyn ja aineen välillä vain tietynsuuruisina annoksina. Tähän sisältyy ajatus, että itse säteily koostuu aaltopaketeista, fotoneista, joilla on tietty energia. Esimerkiksi sopivat kokeet, joissa esiintyvät ilmiöt selittävä malli edellyttää tätä (3 p. yhdestä oikeasta esimerkistä).\n\n- Valosähköinen ilmiö: Energiaa siirtyy säteilystä elektroneille kvantteina, joiden energia on $E=hf.$ Elektronin irrottamiseen metallista tarvitaan vähintään metallille ominaisen irrotustyön suuruinen energia. Jos säteilyn kvanttien energia on tätä pienempi, elektroneja ei irtoa, vaikka säteilyn intensiteetti olisi kuinka suuri.\n- Comptonin sironta: Tässäkin energiaa siirtyy saapuvan säteilyn fotonista elektronille kvanttina, jonka energia on $E_1=hf_1.$ Samanaikaisesti elektroni lähettää fotonin, jonka energia on $E_2=hf_2.$ Energioiden erotus $E_1-E_2=h(f_1-f_2)$ jää elektronille. Sen, että sironneen säteilyn fotonien energia riippuu sirontakulmasta, selittää malli, jossa energian kvantittumisen lisäksi myös säteilyn liikemäärä on kvantittunut.\n- Parinmuodostus, jossa syntyy hiukkanen–antihiukkanen-pareja: Esimerkiksi suurienerginen gammasäteily tuottaa elektroni–positroni-pareja. Ilmiö havaittiin ensin sumukammiossa hiukkasparin jättäminä jälkinä. Selittävän mallin mukaan gammasäteilyn fotonin energia $E=hf$ muuttuu lain $E=mc^2$ mukaisesti hiukkasparin kokonaismassan energiaksi. Gammasäteilyn taajuuden ja sen myötä fotonin energian täytyy olla tarpeeksi suuri, että ilmiö voi tapahtua.\n- Luminesenssi: Ilmiö esiintyy esimerkiksi loisteaineella päällystetyllä varjostimella. Kun sitä valaistaan tarpeeksi lyhytaaltoisella valolla, varjostimen aine alkaa lähettää valoa. Saapuva valo siirtää loisteaineen atomeja matalammilta viritystiloilta korkeammille, ja loiste syntyy viritystilojen purkautuessa. Atomin virittyminen tilalta toiselle vaatii tilojen erotuksen suuruisen energiakvantin. Jos tuleva valo ei sisällä tarpeeksi lyhytaaltoisia fotoneja, virittymistä ei tapahdu eikä luminesenssia havaita.\n- Spektri: Koe, jossa mitataan absorptiospektri tai emissiospektri, jos kokelas on pystynyt sitomaan selityksen fotoneihin."
+  },
+  "9": {
+   "html": "<p class=\"hvp-sub\"><b>9.1</b></p>\n<p> Kalaan vaikuttavat painovoima ja noste, eli kokonaisvoima on <m>\\Sigma \\bar F=\\bar G+\\bar N,</m> jossa voimien suunnat ovat vastakkaisia. Määritetään positiivinen suunta alaspäin, jolloin <m>F=G-N.</m> Voimakuvioksi saadaan seuraava: </p> [kuva] <p> (2 p.) </p> <p> Kokonaisvoima juuri merenpinnan alapuolella on <m>F_0=G-N=0\\,\\Rightarrow\\, mg-\\rho V_0g=0</m> eli <m>mg=\\rho V_0g,</m> jossa <m>V_0</m> on kalan kokonaistilavuus ja <m>m</m> on kalan massa. </p> <p> Sukelluksessa ulkoinen paine ja kalan tilavuus muuttuvat, jolloin kokonaisvoiman arvo on <m>F_1=mg-\\rho V_1g=\\rho V_0g-\\rho(V_0-\\Delta V)g=\\rho\\Delta Vg,</m> jossa <m>\\Delta V</m> on kalan kokonaistilavuuden muutos. </p> <p> (2 p.) </p> <p> Normaaliolosuhteissa ilma käyttäytyy kuten ideaalikaasu, joten ideaalikaasun tilanyhtälön avulla voidaan ratkaista tilavuuden muutos. Lämpötila ja ainemäärä pysyvät muutoksessa vakiona, joten <m>pV\\ =</m> vakio. Näin ollen <m>p_0V_0'=p_1V_1'</m> eli <m>V_1'=V_0'\\frac{p_0}{p_1},</m> jossa <m>p</m> on ulkoinen paine ja <m>V'</m> on uimarakon tilavuus eri tilanteissa. Kalan tilavuuden muutos on yhtä suuri kuin uimarakon tilavuuden muutos eli <m>\\Delta V=V_0'-V_0'\\tfrac{p_0}{p_1}.</m> </p> <p> (2 p.) </p> <p> Ulkoinen paine juuri pinnan alapuolella, <m>p_0,</m> on yhtä suuri kuin ilmanpaine, kun taas 7,6 metrin syvyydessä kokonaispaineeseen lisätään myös hydrostaattinen paine, <m>\\rho gh_1,</m> jolloin tilavuuden muutokseksi saadaan <m>\\Delta V=V_0'\\Bigl(1-\\frac{p_0}{p_0+\\rho gh_1}\\Bigr).</m> </p> <p> Kokonaisvoimaksi 12 metrin syvyydessä saadaan <M>F_1=\\rho g V_0'\\Bigl(1-\\frac{p_0}{p_0+\\rho gh_1}\\Bigr)</M> <M>=1,\\!00\\,\\frac{\\rm kg}{\\rm{dm}^3}\\cdot 9,\\!81\\,\\frac{\\rm m}{\\rm{s}^2}\\cdot0,\\!079\\,\\rm{dm}^3\\Bigl(1-\\frac{101300\\,\\rm{Pa}}{101300\\,\\rm{Pa}+1000\\,\\frac{\\rm kg}{\\rm{m}^3}\\cdot 9,81\\,\\frac{\\rm m}{\\rm{s}^2}\\cdot 7,6\\,\\rm{m}}\\Bigr)</M> <M>=0,\\!32856515808\\,\\rm{N}\\approx 0,\\!33\\,\\rm{N}.</M> </p> <p> Kokonaisvoima on 0,33 N, ja sen suunta on alaspäin. </p> <p> (2 p.) </p> <p> (Tasapainotilanteessa, juuri merenpinnan alapuolella, kalaan vaikuttava noste oli <m>N=\\rho V_0 g\\approx 6,\\!11\\,\\rm{N},</m> joten uudessa tilanteessa noste on noin <m>0,\\!3286\\,\\rm{N}/6,\\!112\\,\\rm{N}\\approx 5\\,\\%</m> pienempi kuin kalan paino.) </p>\n<p class=\"hvp-sub\"><b>9.2</b></p>\n<p> Ideaalikaasun tilanyhtälön, <m>pV=nRT,</m> avulla voidaan ratkaista tarvittavan lisäilman massa tilanteessa, jossa uimarakon sisällä olevaan kylmempään ilmaan vaikuttaa suurempi paine. Uimarakossa olevan ilman alkuperäinen ainemäärä oli <m>n_0=\\tfrac{p_0V_0'}{RT_0}</m> ja kellumiseen tarvittava ainemäärä on <m>n_1=\\tfrac{p_1V_1'}{RT_1},</m> jolloin lisäilman ainemäärä on <m>\\Delta n=n_1-n_0=\\tfrac{p_1V_1'}{RT_1}-\\tfrac{p_0V_0'}{RT_0}.</m> </p> <p> Kala kelluu taas, kun uimarakon tilavuus on sama kuin se oli juuri merenpinnan alapuolella eli <m>V_0'=V_1',</m> joten saadaan <m>\\Delta n=\\frac{V_0'}{R}\\Bigl(\\frac{p_1}{T_1}-\\frac{p_0}{T_0}\\Bigr)=\\frac{V_0'}{R}\\Bigl(\\frac{p_0+\\rho gh_1}{T_1}-\\frac{p_0}{T_0}\\Bigr).</m> </p> <p> (3 p.) </p> <p> Lisäilman massa on <m>\\Delta m=\\Delta n\\cdot M=M\\frac{V_0'}{R}\\Bigl(\\frac{p_0+\\rho gh_1}{T_1}-\\frac{p_0}{T_0}\\Bigr),</m> jossa <m>M=29,\\!0\\,\\rm{g/mol}</m> on ilman moolimassa, <m>V_0'=0,\\!079\\,\\rm{dm}^3=0,\\!000079\\,\\rm{m}^3</m> on uimarakon alkuperäinen tilavuus, <m>T_1=273,\\!15\\,\\rm{K}+11,\\!3\\,\\rm{K}=284,\\!45\\,\\rm{K}</m> on lämpötila 7,6 metrin syvyydessä, <m>T_0=273,\\!15\\,\\rm{K}+17,\\!7\\,\\rm{K}=290,\\!85\\,\\rm{K}</m> on lämpötila pinnalla ja <m>h_1=7,\\!6\\,\\rm{m}</m> on kalan syvyys merenpinnan alapuolella. </p> <p> Saadaan <m>\\Delta m=0,\\!07438507719\\,\\rm{g}\\approx 74\\,\\rm{mg}.</m> </p> <p> (3 p.) </p> <p> (Tyypillinen virhe: Ilman <m>\\Delta T</m>:tä saadaan tulokseksi <m>\\Delta m=0,\\!07222569516\\,\\rm{g}\\approx 72\\,\\rm{mg}.</m>) </p>\n<p class=\"hvp-sub\"><b>9.3</b></p>\n<p> Resonanssia esiintyy, kun uimarakkoon syntyy seisova aalto. Suljetun putken molemmissa päissä pitää silloin olla solmukohdat, joten resonanssia synnyttävän äänen aallonpituus voi suurimmillaan olla <m>\\lambda=2\\ell.</m> </p> <p> (2 p.) </p> <p> Aaltoyhtälön, <m>v=\\lambda f,</m> avulla voidaan ilmaista putken pituus taajuuden funktiona <m>\\ell=\\frac{1}{2}\\lambda=\\frac{v}{2f}.</m> </p> <p> Äänen nopeus uimarakossa on <m>v=343\\,\\rm{m/s}</m> ja taajuus, <m>f=2,\\!4\\,\\rm{kHz},</m> pysyy samana väliaineesta riippumatta. Uimarakon pituudeksi saadaan <m>\\ell=\\frac{343\\,\\rm{m/s}}{2\\cdot 2,24\\,\\rm{kHz}}=0,\\!071458333\\,\\rm{m}\\approx 7,\\!1\\rm{cm}.</m> </p> <p> (2 p.) </p> <p> Kalan etäisyys kaikuluotaimesta on puolet ääniaallon etenemästä matkasta <m>x=\\tfrac{1}{2}s=\\tfrac{1}{2}vt,</m> jossa <m>v=1484\\,\\rm{m/s}</m> on äänen nopeus vedessä. Etäisyydeksi saadaan <m>x=\\tfrac{1}{2}\\cdot 1484\\,\\tfrac{m}{s}\\cdot 12\\,\\rm{ms}\\approx 8,\\!9\\,\\rm{m}.</m> </p> <p> (2 p.) </p>",
+   "text": "[9.1]\nKalaan vaikuttavat painovoima ja noste, eli kokonaisvoima on $\\Sigma \\bar F=\\bar G+\\bar N,$ jossa voimien suunnat ovat vastakkaisia. Määritetään positiivinen suunta alaspäin, jolloin $F=G-N.$ Voimakuvioksi saadaan seuraava:\n[kuva] (2 p.)\nKokonaisvoima juuri merenpinnan alapuolella on $F_0=G-N=0\\,\\Rightarrow\\, mg-\\rho V_0g=0$ eli $mg=\\rho V_0g,$ jossa $V_0$ on kalan kokonaistilavuus ja $m$ on kalan massa.\nSukelluksessa ulkoinen paine ja kalan tilavuus muuttuvat, jolloin kokonaisvoiman arvo on $F_1=mg-\\rho V_1g=\\rho V_0g-\\rho(V_0-\\Delta V)g=\\rho\\Delta Vg,$ jossa $\\Delta V$ on kalan kokonaistilavuuden muutos.\n(2 p.)\nNormaaliolosuhteissa ilma käyttäytyy kuten ideaalikaasu, joten ideaalikaasun tilanyhtälön avulla voidaan ratkaista tilavuuden muutos. Lämpötila ja ainemäärä pysyvät muutoksessa vakiona, joten $pV\\ =$ vakio. Näin ollen $p_0V_0'=p_1V_1'$ eli $V_1'=V_0'\\frac{p_0}{p_1},$ jossa $p$ on ulkoinen paine ja $V'$ on uimarakon tilavuus eri tilanteissa. Kalan tilavuuden muutos on yhtä suuri kuin uimarakon tilavuuden muutos eli $\\Delta V=V_0'-V_0'\\tfrac{p_0}{p_1}.$\n(2 p.)\nUlkoinen paine juuri pinnan alapuolella, $p_0,$ on yhtä suuri kuin ilmanpaine, kun taas 7,6 metrin syvyydessä kokonaispaineeseen lisätään myös hydrostaattinen paine, $\\rho gh_1,$ jolloin tilavuuden muutokseksi saadaan $\\Delta V=V_0'\\Bigl(1-\\frac{p_0}{p_0+\\rho gh_1}\\Bigr).$\nKokonaisvoimaksi 12 metrin syvyydessä saadaan\n$$F_1=\\rho g V_0'\\Bigl(1-\\frac{p_0}{p_0+\\rho gh_1}\\Bigr)$$\n\n$$=1,\\!00\\,\\frac{\\rm kg}{\\rm{dm}^3}\\cdot 9,\\!81\\,\\frac{\\rm m}{\\rm{s}^2}\\cdot0,\\!079\\,\\rm{dm}^3\\Bigl(1-\\frac{101300\\,\\rm{Pa}}{101300\\,\\rm{Pa}+1000\\,\\frac{\\rm kg}{\\rm{m}^3}\\cdot 9,81\\,\\frac{\\rm m}{\\rm{s}^2}\\cdot 7,6\\,\\rm{m}}\\Bigr)$$\n\n$$=0,\\!32856515808\\,\\rm{N}\\approx 0,\\!33\\,\\rm{N}.$$\n\nKokonaisvoima on 0,33 N, ja sen suunta on alaspäin.\n(2 p.)\n(Tasapainotilanteessa, juuri merenpinnan alapuolella, kalaan vaikuttava noste oli $N=\\rho V_0 g\\approx 6,\\!11\\,\\rm{N},$ joten uudessa tilanteessa noste on noin $0,\\!3286\\,\\rm{N}/6,\\!112\\,\\rm{N}\\approx 5\\,\\%$ pienempi kuin kalan paino.)\n\n[9.2]\nIdeaalikaasun tilanyhtälön, $pV=nRT,$ avulla voidaan ratkaista tarvittavan lisäilman massa tilanteessa, jossa uimarakon sisällä olevaan kylmempään ilmaan vaikuttaa suurempi paine. Uimarakossa olevan ilman alkuperäinen ainemäärä oli $n_0=\\tfrac{p_0V_0'}{RT_0}$ ja kellumiseen tarvittava ainemäärä on $n_1=\\tfrac{p_1V_1'}{RT_1},$ jolloin lisäilman ainemäärä on $\\Delta n=n_1-n_0=\\tfrac{p_1V_1'}{RT_1}-\\tfrac{p_0V_0'}{RT_0}.$\nKala kelluu taas, kun uimarakon tilavuus on sama kuin se oli juuri merenpinnan alapuolella eli $V_0'=V_1',$ joten saadaan $\\Delta n=\\frac{V_0'}{R}\\Bigl(\\frac{p_1}{T_1}-\\frac{p_0}{T_0}\\Bigr)=\\frac{V_0'}{R}\\Bigl(\\frac{p_0+\\rho gh_1}{T_1}-\\frac{p_0}{T_0}\\Bigr).$\n(3 p.)\nLisäilman massa on $\\Delta m=\\Delta n\\cdot M=M\\frac{V_0'}{R}\\Bigl(\\frac{p_0+\\rho gh_1}{T_1}-\\frac{p_0}{T_0}\\Bigr),$ jossa $M=29,\\!0\\,\\rm{g/mol}$ on ilman moolimassa, $V_0'=0,\\!079\\,\\rm{dm}^3=0,\\!000079\\,\\rm{m}^3$ on uimarakon alkuperäinen tilavuus, $T_1=273,\\!15\\,\\rm{K}+11,\\!3\\,\\rm{K}=284,\\!45\\,\\rm{K}$ on lämpötila 7,6 metrin syvyydessä, $T_0=273,\\!15\\,\\rm{K}+17,\\!7\\,\\rm{K}=290,\\!85\\,\\rm{K}$ on lämpötila pinnalla ja $h_1=7,\\!6\\,\\rm{m}$ on kalan syvyys merenpinnan alapuolella.\nSaadaan $\\Delta m=0,\\!07438507719\\,\\rm{g}\\approx 74\\,\\rm{mg}.$\n(3 p.)\n(Tyypillinen virhe: Ilman $\\Delta T$ :tä saadaan tulokseksi $\\Delta m=0,\\!07222569516\\,\\rm{g}\\approx 72\\,\\rm{mg}.$ )\n\n[9.3]\nResonanssia esiintyy, kun uimarakkoon syntyy seisova aalto. Suljetun putken molemmissa päissä pitää silloin olla solmukohdat, joten resonanssia synnyttävän äänen aallonpituus voi suurimmillaan olla $\\lambda=2\\ell.$\n(2 p.)\nAaltoyhtälön, $v=\\lambda f,$ avulla voidaan ilmaista putken pituus taajuuden funktiona $\\ell=\\frac{1}{2}\\lambda=\\frac{v}{2f}.$\nÄänen nopeus uimarakossa on $v=343\\,\\rm{m/s}$ ja taajuus, $f=2,\\!4\\,\\rm{kHz},$ pysyy samana väliaineesta riippumatta. Uimarakon pituudeksi saadaan $\\ell=\\frac{343\\,\\rm{m/s}}{2\\cdot 2,24\\,\\rm{kHz}}=0,\\!071458333\\,\\rm{m}\\approx 7,\\!1\\rm{cm}.$\n(2 p.)\nKalan etäisyys kaikuluotaimesta on puolet ääniaallon etenemästä matkasta $x=\\tfrac{1}{2}s=\\tfrac{1}{2}vt,$ jossa $v=1484\\,\\rm{m/s}$ on äänen nopeus vedessä. Etäisyydeksi saadaan $x=\\tfrac{1}{2}\\cdot 1484\\,\\tfrac{m}{s}\\cdot 12\\,\\rm{ms}\\approx 8,\\!9\\,\\rm{m}.$\n(2 p.)"
+  },
+  "10": {
+   "html": "<p class=\"hvp-sub\"><b>10.1</b></p>\n<p> Verkkovirtaan kytketty viallinen laite saattaa aiheuttaa sähköiskun, jolloin ihmisestä tulee virtapiirin osa ja sähkövirta kulkee hänen lävitseen. Sähkövirta voi häiritä ihmisen hermoston toimintaa tai aiheuttaa palovamman. Viallinen laite saattaa myös kuumentua liikaa ja aiheuttaa kotona tulipalon. </p>\n<p class=\"hvp-sub\"><b>10.2</b></p>\n<p> Termisellä alueella sähkövirta on vain muutamia kertoja katkaisijan nimellisvirran suuruinen. Liian pitkään jatkuessaan tällaiset tapaukset johtavat piirin ylikuumenemiseen ja lopulta tulipaloon. Termisellä alueella varaudutaan siis tilanteeseen, jossa virtapiirin jokin laite käyttää nimellisvirtaa suurempaa sähkövirtaa pitkän aikaa. </p> <p> (3 p.) </p> <p> Magneettisella alueella sähkövirrat ovat termistä aluetta suurempia ja sähkövirta katkaistaan hyvin nopeasti. Suurilla sähkövirroilla katkaisu tapahtuu verkkovirran taajuutta nopeammin. Magneettisella alueella varaudutaan siis tapauksiin, joissa piiriin syntyy äkillisesti hyvin suuri sähkövirta, eli esimerkiksi oikosulkuihin. </p> <p> (3 p.) </p>\n<p class=\"hvp-sub\"><b>10.3</b></p>\n<p> Sähköenergian teho on <m>P=UI,</m> joten laitteeseen siirtyneen energian suuruus on <m>E=Pt=UIt,</m> missä johdonsuojakatkaisijan laukaisukäyrästä luettuna <m>10\\,\\rm{s}\\le t\\le 45\\,\\rm{s}.</m> </p> <p> (2 p.) </p> <p> Energiaa siirtyy vähintään <m>E_1=UIt_1=230\\,\\rm{V}\\cdot 32\\,\\rm{A}\\cdot 10\\,\\rm{s}=73600\\,\\rm{J}\\approx 74000\\,\\rm{J}.</m> </p> <p> (2 p.) </p> <p> Energiaa siirtyy enintään <m>E_2=UIt_2=230\\,\\rm{V}\\cdot 32\\,\\rm{A}\\cdot 45\\,\\rm{s}=331200\\,\\rm{J}\\approx 330000\\,\\rm{J}.</m> </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>10.4</b></p>\n<p> Johdonsuojakatkaisijalta jää havaitsematta joitain piirin virhetilanteita. Esimerkkejä näistä tilanteista: </p> <ul> <li> Piiriin syötetty ja piiristä palaava sähkövirta eivät ole yhtä suuria. Puuttuvaa sähkövirran osaa kutsutaan vuotovirraksi, ja sen havaitsemiseen tarvitaan erillinen laite. </li> <li> Piirin jännite ja sähkövirta eivät ole samassa vaiheessa. Tällöin piirissä kulkee loisvirta, jota johdonsuojakatkaisija ei pysty havaitsemaan. </li> <li> Kolmivaihevirran yksi vaihe putoaa nollaan. </li> <li> Jännitteen laadussa on pieniä häiriöitä, kuten kohinaa tai muita lyhytaikaisia poikkeamia sinimuotoisesta jännitteestä. Koska johdonsuojakatkaisija tarkkailee vain sähkövirran suuruutta, se ei pysty havaitsemaan tällaisia häiriöitä. </li> </ul> <p> 2 p. kustakin oikeasta esimerkistä </p> <p> Sähkövirran katkeaminen virtapiiristä ei ole suojaamista vaativa vika. Sähköiskun saaminen ei ole virtapiirin vika, vaan vian seuraus. </p>",
+   "text": "[10.1]\nVerkkovirtaan kytketty viallinen laite saattaa aiheuttaa sähköiskun, jolloin ihmisestä tulee virtapiirin osa ja sähkövirta kulkee hänen lävitseen. Sähkövirta voi häiritä ihmisen hermoston toimintaa tai aiheuttaa palovamman. Viallinen laite saattaa myös kuumentua liikaa ja aiheuttaa kotona tulipalon.\n\n[10.2]\nTermisellä alueella sähkövirta on vain muutamia kertoja katkaisijan nimellisvirran suuruinen. Liian pitkään jatkuessaan tällaiset tapaukset johtavat piirin ylikuumenemiseen ja lopulta tulipaloon. Termisellä alueella varaudutaan siis tilanteeseen, jossa virtapiirin jokin laite käyttää nimellisvirtaa suurempaa sähkövirtaa pitkän aikaa.\n(3 p.)\nMagneettisella alueella sähkövirrat ovat termistä aluetta suurempia ja sähkövirta katkaistaan hyvin nopeasti. Suurilla sähkövirroilla katkaisu tapahtuu verkkovirran taajuutta nopeammin. Magneettisella alueella varaudutaan siis tapauksiin, joissa piiriin syntyy äkillisesti hyvin suuri sähkövirta, eli esimerkiksi oikosulkuihin.\n(3 p.)\n\n[10.3]\nSähköenergian teho on $P=UI,$ joten laitteeseen siirtyneen energian suuruus on $E=Pt=UIt,$ missä johdonsuojakatkaisijan laukaisukäyrästä luettuna $10\\,\\rm{s}\\le t\\le 45\\,\\rm{s}.$\n(2 p.)\nEnergiaa siirtyy vähintään $E_1=UIt_1=230\\,\\rm{V}\\cdot 32\\,\\rm{A}\\cdot 10\\,\\rm{s}=73600\\,\\rm{J}\\approx 74000\\,\\rm{J}.$\n(2 p.)\nEnergiaa siirtyy enintään $E_2=UIt_2=230\\,\\rm{V}\\cdot 32\\,\\rm{A}\\cdot 45\\,\\rm{s}=331200\\,\\rm{J}\\approx 330000\\,\\rm{J}.$\n(2 p.)\n\n[10.4]\nJohdonsuojakatkaisijalta jää havaitsematta joitain piirin virhetilanteita. Esimerkkejä näistä tilanteista:\n\n- Piiriin syötetty ja piiristä palaava sähkövirta eivät ole yhtä suuria. Puuttuvaa sähkövirran osaa kutsutaan vuotovirraksi, ja sen havaitsemiseen tarvitaan erillinen laite.\n- Piirin jännite ja sähkövirta eivät ole samassa vaiheessa. Tällöin piirissä kulkee loisvirta, jota johdonsuojakatkaisija ei pysty havaitsemaan.\n- Kolmivaihevirran yksi vaihe putoaa nollaan.\n- Jännitteen laadussa on pieniä häiriöitä, kuten kohinaa tai muita lyhytaikaisia poikkeamia sinimuotoisesta jännitteestä. Koska johdonsuojakatkaisija tarkkailee vain sähkövirran suuruutta, se ei pysty havaitsemaan tällaisia häiriöitä.\n2 p. kustakin oikeasta esimerkistä\nSähkövirran katkeaminen virtapiiristä ei ole suojaamista vaativa vika. Sähköiskun saaminen ei ole virtapiirin vika, vaan vian seuraus."
+  },
+  "11": {
+   "html": "<p class=\"hvp-sub\"><b>11.1</b></p>\n<p> Induktiolain mukaan virtasilmukkaan syntyy induktiojännite, kun magneettivuo silmukan läpi muuttuu ajan funktiona. Videossa esitetyssä tilanteessa magneetti on alun perin paikallaan suprajohtavaksi muuttuvan kiekon päällä. Magneettivuo kiekon läpi on siis koko ajan vakio ja magneettivuon muutos per aikayksikkö nolla. Suprajohteen pintaan muodostuvia pyörrevirtoja ei siten voida selittää klassisen sähkömagneettisen induktion avulla. </p> <p> (3 p.) </p> <p> Kun kiekko jäähdytetään, se muuttuu suprajohtavaksi. Suprajohteen perusominaisuuksiin kuuluu se, että johde sulkee ulkoisen magneettikentän pois pinnassaan olevien pyörrevirtojen aiheuttamalla vastakkaissuuntaisella magneettikentällä. Vastakkaissuuntaiset magneettikentät hylkivät toisiaan, joten magneetti nousee ilmaan. </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>11.2</b></p>\n<p> Aineiston mukaan suprajohde hylkii aina ulkoisia magneettikenttiä muodostamalla pyörrevirtoja pinnalle. Tämä tapahtuu riippumatta siitä, onko magneetin pohjoisnapa vai etelänapa suunnattu kohti suprajohdetta. Jos magneetti käännetään toisinpäin, myös suprajohteen pinnassa olevien pyörrevirtojen suunta kääntyy, jolloin suprajohteen ja magneetin hylkivä voima pysyy ennallaan ja magneetti jatkaa leijumistaan. </p>\n<p class=\"hvp-sub\"><b>11.3</b></p>\n<p> Sähkönsiirrossa on aina muutaman prosentin vastushäviö. Jos voitaisiin käyttää suprajohteita, sähköä voisi siirtää häviöttä, mikä säästäisi vuosittain paljon rahaa. Kaapelit voisivat olla melko ohuita, koska niiden sähkövastus on nolla. </p> <p> (2 p.) </p> <p> Kaikissa elektronisissa laitteissa sähkövirroista johtuvat tehonhäviöt lämmittävät komponentteja. Tämä voi johtaa ylikuumenemiseen. Siksi laitteisiin on usein lisätty tuuletusaukkoja ja jäähdytysrimoja. Jos johtimet olisivat suprajohtavia, tuuletusaukkoja ja rimoja ei tarvittaisi. Laitteet voisivat olla pienempiä, ja komponentit voisi asentaa lähemmäs toisiaan piirilevyillä. </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>11.4</b></p>\n<p> Koska materiaalit ovat keraamisia, niistä on hankala tehdä kaapeleita. Kaapeleiden tulee kestää mekaanisia rasituksia katkeamatta, mihin keraamiset materiaalit harvemmin pystyvät. (Esimerkiksi videossa näkyvä suprajohtava kiekko on täynnä halkeamia.) </p> <p> (2 p.) </p> <p> Suprajohtavan kaapelin kriittistä virrantiheyttä ei myöskään saa ylittää. Kriittinen virrantiheys kerrottuna kaapelin poikkipinta-alalla määrittää kaapelissa kulkevan suurimman mahdollisen virran, eli kaapelilla tulisi olla tietty minimipaksuus, jos siinä halutaan kuljettaa voimakkaita virtoja. Mikäli virrantiheys ylittyy, kaapeli lämpenee ja muuttuu hetkessä normaaliksi, mikä voi johtaa sen sulamiseen. </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>11.5</b></p>\n<p> Suprajohtavan käämin luoma voimakas magneettikenttä kohdistuu myös suprajohtavaan lankaan itse käämissä. Aineiston mukaan tyypin I suprajohteilla <i>B</i><sub>c</sub> on arvoltaan pieni. Mikäli se ylittyy käämissä, johdelanka siirtyy yhtäkkiä normaaliin tilaan ja johteessa kulkeva virta saattaa vaurioittaa lankaa. Tyypin II suprajohteen tapauksessa johdelanka pysyy suprajohtavana, kunhan magneettivuon tiheys ei ylitä arvoa <i>B</i><sub>c2</sub> käämin sisällä. Aineiston mukaan tyypin II suprajohteilla <i>B</i><sub>c2</sub>:n arvo on suuri. Tyypin II suprajohteita on siksi turvallisempaa käyttää käämeissä kuin tyypin I johteita. </p>",
+   "text": "[11.1]\nInduktiolain mukaan virtasilmukkaan syntyy induktiojännite, kun magneettivuo silmukan läpi muuttuu ajan funktiona. Videossa esitetyssä tilanteessa magneetti on alun perin paikallaan suprajohtavaksi muuttuvan kiekon päällä. Magneettivuo kiekon läpi on siis koko ajan vakio ja magneettivuon muutos per aikayksikkö nolla. Suprajohteen pintaan muodostuvia pyörrevirtoja ei siten voida selittää klassisen sähkömagneettisen induktion avulla.\n(3 p.)\nKun kiekko jäähdytetään, se muuttuu suprajohtavaksi. Suprajohteen perusominaisuuksiin kuuluu se, että johde sulkee ulkoisen magneettikentän pois pinnassaan olevien pyörrevirtojen aiheuttamalla vastakkaissuuntaisella magneettikentällä. Vastakkaissuuntaiset magneettikentät hylkivät toisiaan, joten magneetti nousee ilmaan.\n(2 p.)\n\n[11.2]\nAineiston mukaan suprajohde hylkii aina ulkoisia magneettikenttiä muodostamalla pyörrevirtoja pinnalle. Tämä tapahtuu riippumatta siitä, onko magneetin pohjoisnapa vai etelänapa suunnattu kohti suprajohdetta. Jos magneetti käännetään toisinpäin, myös suprajohteen pinnassa olevien pyörrevirtojen suunta kääntyy, jolloin suprajohteen ja magneetin hylkivä voima pysyy ennallaan ja magneetti jatkaa leijumistaan.\n\n[11.3]\nSähkönsiirrossa on aina muutaman prosentin vastushäviö. Jos voitaisiin käyttää suprajohteita, sähköä voisi siirtää häviöttä, mikä säästäisi vuosittain paljon rahaa. Kaapelit voisivat olla melko ohuita, koska niiden sähkövastus on nolla.\n(2 p.)\nKaikissa elektronisissa laitteissa sähkövirroista johtuvat tehonhäviöt lämmittävät komponentteja. Tämä voi johtaa ylikuumenemiseen. Siksi laitteisiin on usein lisätty tuuletusaukkoja ja jäähdytysrimoja. Jos johtimet olisivat suprajohtavia, tuuletusaukkoja ja rimoja ei tarvittaisi. Laitteet voisivat olla pienempiä, ja komponentit voisi asentaa lähemmäs toisiaan piirilevyillä.\n(2 p.)\n\n[11.4]\nKoska materiaalit ovat keraamisia, niistä on hankala tehdä kaapeleita. Kaapeleiden tulee kestää mekaanisia rasituksia katkeamatta, mihin keraamiset materiaalit harvemmin pystyvät. (Esimerkiksi videossa näkyvä suprajohtava kiekko on täynnä halkeamia.)\n(2 p.)\nSuprajohtavan kaapelin kriittistä virrantiheyttä ei myöskään saa ylittää. Kriittinen virrantiheys kerrottuna kaapelin poikkipinta-alalla määrittää kaapelissa kulkevan suurimman mahdollisen virran, eli kaapelilla tulisi olla tietty minimipaksuus, jos siinä halutaan kuljettaa voimakkaita virtoja. Mikäli virrantiheys ylittyy, kaapeli lämpenee ja muuttuu hetkessä normaaliksi, mikä voi johtaa sen sulamiseen.\n(2 p.)\n\n[11.5]\nSuprajohtavan käämin luoma voimakas magneettikenttä kohdistuu myös suprajohtavaan lankaan itse käämissä. Aineiston mukaan tyypin I suprajohteilla Bc on arvoltaan pieni. Mikäli se ylittyy käämissä, johdelanka siirtyy yhtäkkiä normaaliin tilaan ja johteessa kulkeva virta saattaa vaurioittaa lankaa. Tyypin II suprajohteen tapauksessa johdelanka pysyy suprajohtavana, kunhan magneettivuon tiheys ei ylitä arvoa Bc2 käämin sisällä. Aineiston mukaan tyypin II suprajohteilla Bc2:n arvo on suuri. Tyypin II suprajohteita on siksi turvallisempaa käyttää käämeissä kuin tyypin I johteita."
+  }
+ }
+}

@@ -1,8 +1,10 @@
 import type { Lang } from './i18n'
+import type { Subject } from './subjects'
 
 export type TopicId =
   | 'alg' | 'fun' | 'geo' | 'ag' | 'vec' | 'trig' | 'explog'
   | 'der' | 'int' | 'lim' | 'seq' | 'prob' | 'num' | 'algo' | 'fin'
+  | 'fymix' | 'fy3' | 'fy4' | 'fy5' | 'fy6' | 'fy7' | 'fy8'
 
 export const TOPICS: { id: TopicId; hue: number; name: Record<Lang, string> }[] = [
   { id: 'alg', hue: 215, name: { zh: '代数与方程', fi: 'Algebra ja yhtälöt', en: 'Algebra & equations' } },
@@ -20,7 +22,17 @@ export const TOPICS: { id: TopicId; hue: number; name: Record<Lang, string> }[] 
   { id: 'num', hue: 240, name: { zh: '数论与证明', fi: 'Lukuteoria ja todistaminen', en: 'Number theory & proof' } },
   { id: 'algo', hue: 100, name: { zh: '算法与数值方法', fi: 'Algoritmit ja numeriikka', en: 'Algorithms & numerics' } },
   { id: 'fin', hue: 75, name: { zh: '金融数学', fi: 'Talousmatematiikka', en: 'Financial math' } },
+  // physics: the national course modules, as tagged in the user's own overview of the exams
+  { id: 'fymix', hue: 220, name: { zh: '综合基础题', fi: 'Monivalinnat eri aiheista', en: 'Mixed basics' } },
+  { id: 'fy3', hue: 20, name: { zh: 'FY3 能量与热', fi: 'FY3 Energia ja lämpö', en: 'FY3 Energy & heat' } },
+  { id: 'fy4', hue: 215, name: { zh: 'FY4 力与运动', fi: 'FY4 Voima ja liike', en: 'FY4 Force & motion' } },
+  { id: 'fy5', hue: 180, name: { zh: 'FY5 周期运动与波', fi: 'FY5 Jaksollinen liike ja aallot', en: 'FY5 Oscillation & waves' } },
+  { id: 'fy6', hue: 50, name: { zh: 'FY6 电学', fi: 'FY6 Sähkö', en: 'FY6 Electricity' } },
+  { id: 'fy7', hue: 285, name: { zh: 'FY7 电磁与光', fi: 'FY7 Sähkömagnetismi ja valo', en: 'FY7 Electromagnetism & light' } },
+  { id: 'fy8', hue: 140, name: { zh: 'FY8 物质、辐射与量子', fi: 'FY8 Aine, säteily ja kvantittuminen', en: 'FY8 Matter, radiation & quanta' } },
 ]
+
+export const topicsOf = (s: Subject) => TOPICS.filter((t) => t.id.startsWith('fy') === (s === 'fy'))
 
 export const TOPIC_BY_ID = Object.fromEntries(TOPICS.map((t) => [t.id, t])) as Record<TopicId, (typeof TOPICS)[number]>
 

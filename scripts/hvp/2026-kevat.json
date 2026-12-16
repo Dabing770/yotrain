@@ -13,7 +13,183 @@
   },
   "2": {
    "html": "<p class=\"hvp-sub\"><b>2.1.1</b></p>\n<p>Oikea vaihtoehto: <b>Derivaatan kuvaaja leikkaa <m>y</m>-akselin pisteessä <m>(0, 12).</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>2.1.2</b></p>\n<p>Oikea vaihtoehto: <b>Ei mikään yllä olevista.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>2.2.1</b></p>\n<p>Oikea vaihtoehto: <b>Derivaatan kuvaaja leikkaa <m>x</m>-akselin pisteessä <m>(4, 0).</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>2.2.2</b></p>\n<p>Oikea vaihtoehto: <b>Derivaatan kuvaaja on suora, jonka kulmakerroin on <m>-1.</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>2.3.1</b></p>\n<p>Oikea vaihtoehto: <b>Derivaatan nollakohdat ovat <m>x=-\\frac23</m> ja <m>x=\\frac23.</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>2.3.2</b></p>\n<p>Oikea vaihtoehto: <b>Derivaatan kuvaaja on ylöspäin aukeava paraabeli.</b> <span class=\"pts\">(2 p.)</span></p>",
-   "text": "[2.1.1]\nOikea vaihtoehto: Derivaatan kuvaaja leikkaa $y$ -akselin pisteessä $(0, 12).$ (2 p.)\n\n[2.1.2]\nOikea vaihtoehto: Ei mikään yllä olevista. (2 p.)\n\n[2.2.1]\nOikea vaihtoehto: Derivaatan kuvaaja leikkaa $x$ -akselin pisteessä $(4, 0).$ (2 p.)\n\n[2.2.2]\nOikea vaihtoehto: Derivaatan kuvaaja on suora, jonka kulmakerroin on $-1.$ (2 p.)\n\n[2.3.1]\nOikea vaihtoehto: Derivaatan nollakohdat ovat $x=-\\frac23$ ja $x=\\frac23.$ (2 p.)\n\n[2.3.2]\nOikea vaihtoehto: Derivaatan kuvaaja on ylöspäin aukeava paraabeli. (2 p.)"
+   "text": "[2.1.1]\nOikea vaihtoehto: Derivaatan kuvaaja leikkaa $y$ -akselin pisteessä $(0, 12).$ (2 p.)\n\n[2.1.2]\nOikea vaihtoehto: Ei mikään yllä olevista. (2 p.)\n\n[2.2.1]\nOikea vaihtoehto: Derivaatan kuvaaja leikkaa $x$ -akselin pisteessä $(4, 0).$ (2 p.)\n\n[2.2.2]\nOikea vaihtoehto: Derivaatan kuvaaja on suora, jonka kulmakerroin on $-1.$ (2 p.)\n\n[2.3.1]\nOikea vaihtoehto: Derivaatan nollakohdat ovat $x=-\\frac23$ ja $x=\\frac23.$ (2 p.)\n\n[2.3.2]\nOikea vaihtoehto: Derivaatan kuvaaja on ylöspäin aukeava paraabeli. (2 p.)",
+   "choices": [
+    {
+     "n": "2.1.1",
+     "options": [
+      {
+       "text": "Derivaatan nollakohdat ovat $x = -2$ ja $x = 2.$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja leikkaa $y$ -akselin pisteessä $(0, 12).$",
+       "score": 2
+      },
+      {
+       "text": "Derivaatan nollakohdat ovat $x=-\\frac23$ ja $x=\\frac23.$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja leikkaa $x$ -akselin pisteessä $(4, 0).$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan arvo kohdassa $x=1$ on $2.$",
+       "score": 0
+      },
+      {
+       "text": "Ei mikään yllä olevista.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.1.2",
+     "options": [
+      {
+       "text": "Derivaatan kuvaaja on suora, jonka kulmakerroin on $-6.$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja on suora, jonka kulmakerroin on $-1.$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja on ylöspäin aukeava paraabeli.",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja on alaspäin aukeava paraabeli.",
+       "score": 0
+      },
+      {
+       "text": "Derivaatta on kolmannen asteen polynomi.",
+       "score": 0
+      },
+      {
+       "text": "Ei mikään yllä olevista.",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "n": "2.2.1",
+     "options": [
+      {
+       "text": "Derivaatan nollakohdat ovat $x = -2$ ja $x = 2.$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja leikkaa $y$ -akselin pisteessä $(0, 12).$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan nollakohdat ovat $x=-\\frac23$ ja $x=\\frac23.$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja leikkaa $x$ -akselin pisteessä $(4, 0).$",
+       "score": 2
+      },
+      {
+       "text": "Derivaatan arvo kohdassa $x=1$ on $2.$",
+       "score": 0
+      },
+      {
+       "text": "Ei mikään yllä olevista.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.2.2",
+     "options": [
+      {
+       "text": "Derivaatan kuvaaja on suora, jonka kulmakerroin on $-6.$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja on suora, jonka kulmakerroin on $-1.$",
+       "score": 2
+      },
+      {
+       "text": "Derivaatan kuvaaja on ylöspäin aukeava paraabeli.",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja on alaspäin aukeava paraabeli.",
+       "score": 0
+      },
+      {
+       "text": "Derivaatta on kolmannen asteen polynomi.",
+       "score": 0
+      },
+      {
+       "text": "Ei mikään yllä olevista.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.3.1",
+     "options": [
+      {
+       "text": "Derivaatan nollakohdat ovat $x = -2$ ja $x = 2.$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja leikkaa $y$ -akselin pisteessä $(0, 12).$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan nollakohdat ovat $x=-\\frac23$ ja $x=\\frac23.$",
+       "score": 2
+      },
+      {
+       "text": "Derivaatan kuvaaja leikkaa $x$ -akselin pisteessä $(4, 0).$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan arvo kohdassa $x=1$ on $2.$",
+       "score": 0
+      },
+      {
+       "text": "Ei mikään yllä olevista.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "2.3.2",
+     "options": [
+      {
+       "text": "Derivaatan kuvaaja on suora, jonka kulmakerroin on $-6.$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja on suora, jonka kulmakerroin on $-1.$",
+       "score": 0
+      },
+      {
+       "text": "Derivaatan kuvaaja on ylöspäin aukeava paraabeli.",
+       "score": 2
+      },
+      {
+       "text": "Derivaatan kuvaaja on alaspäin aukeava paraabeli.",
+       "score": 0
+      },
+      {
+       "text": "Derivaatta on kolmannen asteen polynomi.",
+       "score": 0
+      },
+      {
+       "text": "Ei mikään yllä olevista.",
+       "score": 0
+      }
+     ]
+    }
+   ]
   },
   "3": {
    "html": "<p>1.</p> <p> Esimerkki 1 piste ja perustelut 3 pistettä. Esimerkiksi: </p> <p> Valitaan <m>a=b=c=3</m>. (1 p.) </p> <p> Nyt <m>\\ln 3+\\ln 3+\\ln 3=\\ln 27</m> ja <m>\\ln (3+3+3)=\\ln 9.</m> (2 p.) </p> <p> Koska logaritmi on aidosti kasvava ja <m>9\\ne 27,</m> ei yhtälö päde. (1 p.) </p> <p>2.</p> <p> Esimerkki 2 pistettä ja perustelut 6 pistettä. Esimerkiksi: </p> <p> Valitaan <m>a=1</m> ja <m>b=2</m> ja <m>c=3.</m> (2 p.) </p> <p> Koska <m>\\ln 1+\\ln 2 +\\ln 3 =\\ln (1\\cdot 2 \\cdot 3)=\\ln 6</m> (3 p.) </p> <p> ja <m>\\ln (1+2+3)=\\ln 6</m>, väite toteutuu. (3 p.) </p>",

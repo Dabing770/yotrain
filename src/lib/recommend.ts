@@ -18,12 +18,13 @@ export type Recommendation = {
   reason: { kind: 'weak'; n: number; avg: number } | { kind: 'new'; done: number; total: number }
 }
 
-const TIER: Record<string, number> = { A: 0, B1: 1, B2: 2 }
+const TIER: Record<string, number> = { A: 0, B1: 1, B2: 2, '1': 0, '2': 1, '3': 2 }
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
-/** Part of the exam that suits a score level: A basics, B1 middle, B2 hardest. */
+/** Part of the exam that suits a score level: A / part 1 basics, B1 / part 2 middle, B2 / part 3 hardest. */
 const tierFor = (avg: number | undefined) => (avg === undefined || avg < 0.5 ? 0 : avg < 0.75 ? 1 : 2)
 
 /**
+ * `index` and `db` hold one subject (see subjects.ts).
  * Questions to do next, best first. Weak topics (recent average under 75 %) alternate with the
  * least practised ones; within a topic the difficulty follows the recent scores.
  */

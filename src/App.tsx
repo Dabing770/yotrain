@@ -1,10 +1,11 @@
 import { Component, lazy, Suspense, useEffect, type ReactNode } from 'react'
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { HashRouter, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useT } from './i18n'
 import { useMemo } from 'react'
-import { useDb, useDbLoaded, useSettings } from './store'
+import { getDb, updateSettings, useDbLoaded, useSettings } from './store'
+import { SUBJECTS, SUBJECT_NAME, subjectOf, useSubject, useSubjectDb } from './subjects'
 import { wrongItems } from './lib/review'
-import { Loading } from './components/ui'
+import { Loading, Segmented } from './components/ui'
 import Home from './pages/Home'
 import Library from './pages/Library'
 import ExamPage from './pages/ExamPage'
@@ -61,9 +62,42 @@ function ScrollToTop() {
   return null
 }
 
+/** Opening an exam, a question or a mock of the other subject switches the site to that subject. */
+function FollowSubject() {
+  const { pathname } = useLocation()
+  const loaded = useDbLoaded()
+  useEffect(() => {
+    const [, page, id] = pathname.split('/')
+    const examId = page === 'mock' ? getDb().mocks.find((m) => m.id === id)?.examId : page === 'exam' || page === 'practice' ? id : undefined
+    if (examId) updateSettings({ subject: subjectOf(examId) })
+  }, [pathname, loaded])
+  return null
+}
+
+function SubjectSwitch() {
+  const { t, lang } = useT()
+  const subject = useSubject()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  return (
+    <div className="subject-switch" aria-label={t('subject')}>
+      <Segmented
+        value={subject}
+        options={SUBJECTS.map((s) => ({ value: s, label: SUBJECT_NAME[s][lang] }))}
+        onChange={(s) => {
+          if (s === subject) return
+          updateSettings({ subject: s })
+          // these pages belong to one subject (and the library's filters too): start from the other one's library
+          if (/^\/(exam|practice|mock|library)/.test(pathname)) navigate('/library')
+        }}
+      />
+    </div>
+  )
+}
+
 function Nav() {
   const { t } = useT()
-  const db = useDb()
+  const db = useSubjectDb()
   const wrongCount = useMemo(() => wrongItems(db).length, [db])
   const items = [
     { to: '/', label: t('navHome'), end: true },
@@ -89,6 +123,7 @@ function Nav() {
             </NavLink>
           ))}
         </nav>
+        <SubjectSwitch />
       </div>
     </header>
   )
@@ -100,6 +135,7 @@ export default function App() {
   return (
     <HashRouter>
       <ScrollToTop />
+      <FollowSubject />
       <Nav />
       <main className="main">
         {!loaded ? (

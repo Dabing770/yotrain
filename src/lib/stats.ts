@@ -34,5 +34,5 @@ export function topicStats(index: Index, db: Db) {
       graded: ratios.length,
       avg: ratios.length ? ratios.reduce((a, b) => a + b, 0) / ratios.length : undefined,
     }
-  })
+  }).filter((s) => s.total > 0) // topics of the other subject
 }

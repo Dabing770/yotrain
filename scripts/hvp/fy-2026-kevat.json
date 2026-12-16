@@ -1,0 +1,508 @@
+{
+ "examId": "fy-2026-kevat",
+ "kind": "xml",
+ "from": "https://yle.fi/plus/abitreenit/2026/kevat/fysiikka/main-bundle.js",
+ "general": {
+  "html": "<p>Alustavat hyvän vastauksen piirteet 25.3.2026</p> <p>Alustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.</p> <p> Fysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti. </p> <p> Hyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi. </p> <p> Matemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö. </p>",
+  "text": "Alustavat hyvän vastauksen piirteet 25.3.2026\nAlustavat hyvän vastauksen piirteet on suuntaa-antava kuvaus kokeen tehtäviin odotetuista vastauksista ja tarkoitettu ensisijaisesti tueksi alustavaa arvostelua varten. Alustavat hyvän vastauksen piirteet eivät välttämättä sisällä ja kuvaa tehtävien kaikkia hyväksyttyjä vastauksia. Alustavat hyvän vastauksen piirteet eivät ole osa Ylioppilastutkintolautakunnan yleisissä määräyksissä ja ohjeissa tarkoitettua tietoa siitä, miten arvosteluperusteita on sovellettu yksittäisen kokelaan koesuoritukseen. Alustavat hyvän vastauksen piirteet eivät sido Ylioppilastutkintolautakuntaa lopullisen arvostelun perusteiden laadinnassa.\nFysiikan ylioppilaskokeessa arvioinnin kohteita ovat lukion opetussuunnitelman perusteiden mukaisen fysiikan tiedon osaaminen ja soveltamisen taito. Kokeessa arvioidaan myös kokelaan kokeellisen tiedonhankinnan ja -käsittelyn taitoja. Näitä ovat muun muassa kokeensuunnittelu, yleisimpien mittavälineiden käytön hallinta, tulosten esittäminen ja tulkitseminen sekä johtopäätösten tekeminen. Kokeessa arvioidaan niin ikään kokelaan kykyä ymmärtää ja eritellä fysiikan luonteen mukaisia aineistoja. Arvioinnissa kiinnitetään huomiota siihen, että vastauksissa on käytetty fysiikan käsitteitä ja käsiterakenteita asianmukaisesti ja että vastaukset on esitetty selkeästi ja asiasisällön puolesta johdonmukaisesti ja hyvin jäsennellysti.\nHyvä vastaus sisältää vastauksen perustelut, ellei tehtävänannossa ole toisin mainittu. Siitä käy ilmi, että kokelas on tunnistanut oikein fysikaalisen ilmiön ja tarkastelee tilannetta fysikaalisesti mielekkäällä tavalla. Kokelas osaa kuvata sovellettavan fysikaalisen mallin ja perustella, miksi mallia voidaan käyttää kyseisessä tilanteessa. Kun vastaukseen liittyy tilannekuvioita, voimakuvioita, kytkentäkaavioita tai graafisia esityksiä, nämä on tehty selkeästi ja fysiikassa noudatettujen yleisten periaatteiden mukaisesti. Esimerkiksi voimakuviossa voimavektorit on erotettu vektorien komponenteista selkeästi.\nMatemaattista käsittelyä vaativan tehtävän hyvässä vastauksessa on suureyhtälöt ja kaavat perusteltu tavalla, joka osoittaa kokelaan hahmottaneen tilanteen fysiikan kannalta oikein. Vastauksessa on esitetty tarvittavat laskut ja muut riittävät perustelut sekä lopputulos. Suureiden arvojen sijoituksia yhtälöön ei tarvitse kirjoittaa näkyviin, jos vastauksessa on selkeästi esitetty, mitä symbolia, lukuarvoa ja yksikköä kullekin suureelle käytetään. Symbolisten laskentaohjelmistojen avulla tehdyt ratkaisut hyväksytään, kunhan ratkaisusta käy ilmi, mihin tilanteeseen ja yhtälöihin ratkaisu symboleineen perustuu ja lopputuloksen yhteydessä on esitetty tehtävänannossa kysytyn suureen suhteen ratkaistu suureyhtälö."
+ },
+ "questions": {
+  "1": {
+   "html": "<p class=\"hvp-sub\"><b>1.1</b></p>\n<p>Oikea vaihtoehto: <b>väärin</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.2</b></p>\n<p>Oikea vaihtoehto: <b>väärin</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.3</b></p>\n<p>Oikea vaihtoehto: <b>oikein</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.4</b></p>\n<p>Oikea vaihtoehto: <b>oikein</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.5</b></p>\n<p>Oikea vaihtoehto: <b>oikein</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.6</b></p>\n<p>Oikea vaihtoehto: <b>oikein</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.7</b></p>\n<p>Oikea vaihtoehto: <b>väärin</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.8</b></p>\n<p>Oikea vaihtoehto: <b>oikein</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.9</b></p>\n<p>Oikea vaihtoehto: <b>väärin</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.10</b></p>\n<p>Oikea vaihtoehto: <b>väärin</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.11</b></p>\n<p>Oikea vaihtoehto: <b>väärin</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.12</b></p>\n<p>Oikea vaihtoehto: <b>väärin</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.13</b></p>\n<p>Oikea vaihtoehto: <b>väärin</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.14</b></p>\n<p>Oikea vaihtoehto: <b>oikein</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.15</b></p>\n<p>Oikea vaihtoehto: <b>väärin</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.16</b></p>\n<p>Oikea vaihtoehto: <b>oikein</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.17</b></p>\n<p>Oikea vaihtoehto: <b>oikein</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.18</b></p>\n<p>Oikea vaihtoehto: <b>väärin</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.19</b></p>\n<p>Oikea vaihtoehto: <b>oikein</b> <span class=\"pts\">(1 p.)</span></p>\n<p class=\"hvp-sub\"><b>1.20</b></p>\n<p>Oikea vaihtoehto: <b>väärin</b> <span class=\"pts\">(1 p.)</span></p>",
+   "text": "[1.1]\nOikea vaihtoehto: väärin (1 p.)\n\n[1.2]\nOikea vaihtoehto: väärin (1 p.)\n\n[1.3]\nOikea vaihtoehto: oikein (1 p.)\n\n[1.4]\nOikea vaihtoehto: oikein (1 p.)\n\n[1.5]\nOikea vaihtoehto: oikein (1 p.)\n\n[1.6]\nOikea vaihtoehto: oikein (1 p.)\n\n[1.7]\nOikea vaihtoehto: väärin (1 p.)\n\n[1.8]\nOikea vaihtoehto: oikein (1 p.)\n\n[1.9]\nOikea vaihtoehto: väärin (1 p.)\n\n[1.10]\nOikea vaihtoehto: väärin (1 p.)\n\n[1.11]\nOikea vaihtoehto: väärin (1 p.)\n\n[1.12]\nOikea vaihtoehto: väärin (1 p.)\n\n[1.13]\nOikea vaihtoehto: väärin (1 p.)\n\n[1.14]\nOikea vaihtoehto: oikein (1 p.)\n\n[1.15]\nOikea vaihtoehto: väärin (1 p.)\n\n[1.16]\nOikea vaihtoehto: oikein (1 p.)\n\n[1.17]\nOikea vaihtoehto: oikein (1 p.)\n\n[1.18]\nOikea vaihtoehto: väärin (1 p.)\n\n[1.19]\nOikea vaihtoehto: oikein (1 p.)\n\n[1.20]\nOikea vaihtoehto: väärin (1 p.)",
+   "choices": [
+    {
+     "n": "1.1",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 0
+      },
+      {
+       "text": "väärin",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "1.2",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 0
+      },
+      {
+       "text": "väärin",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "1.3",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 1
+      },
+      {
+       "text": "väärin",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.4",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 1
+      },
+      {
+       "text": "väärin",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.5",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 1
+      },
+      {
+       "text": "väärin",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.6",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 1
+      },
+      {
+       "text": "väärin",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.7",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 0
+      },
+      {
+       "text": "väärin",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "1.8",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 1
+      },
+      {
+       "text": "väärin",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.9",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 0
+      },
+      {
+       "text": "väärin",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "1.10",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 0
+      },
+      {
+       "text": "väärin",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "1.11",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 0
+      },
+      {
+       "text": "väärin",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "1.12",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 0
+      },
+      {
+       "text": "väärin",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "1.13",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 0
+      },
+      {
+       "text": "väärin",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "1.14",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 1
+      },
+      {
+       "text": "väärin",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.15",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 0
+      },
+      {
+       "text": "väärin",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "1.16",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 1
+      },
+      {
+       "text": "väärin",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.17",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 1
+      },
+      {
+       "text": "väärin",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.18",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 0
+      },
+      {
+       "text": "väärin",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "n": "1.19",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 1
+      },
+      {
+       "text": "väärin",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "1.20",
+     "options": [
+      {
+       "text": "oikein",
+       "score": 0
+      },
+      {
+       "text": "väärin",
+       "score": 1
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "html": "<p> Alla oleva kuvaaja liittyy osatehtäviin –: </p> [kuva]\n<p class=\"hvp-sub\"><b>2.1</b></p>\n<p> Kuvaajasta luetaan yhtenäisellä viivalla merkitystä kohdasta tuulen nopeus, 2,2 m/s. </p>\n<p class=\"hvp-sub\"><b>2.2</b></p>\n<p> Kuvaajasta luetaan katkoviivalla merkityistä kohdista pienin ja suurin maksimitehoa vastaava tuulen nopeus, jotka ovat 9 m/s ja 15 m/s. </p>\n<p class=\"hvp-sub\"><b>2.3</b></p>\n<p> Voimalan tehon <i>P</i> vaihteluväliksi luetaan kuvaajasta 700 kW – 900 kW. </p> <p> (2 p.) </p> <p> Tuotettu energia on <m>E=Pt</m>, missä <m>t=\\ 40\\ \\min</m>, joten energian <m>E</m> vaihteluväli on <m>470\\,\\rm{kWh}-600\\,\\rm{kWh}\\ (1,7\\,\\rm{GJ}-2,2\\,\\rm{GJ}).</m> </p> <p> (3 p.) </p>\n<p class=\"hvp-sub\"><b>2.4</b></p>\n<p> Teho muuttuu satunnaisesti seuraavista syistä: </p> <ul> <li> Tuulen nopeus vaihtelee paikallisesti. (Tuulen nopeus voi olla erisuuruinen roottorin eri kohdissa, ja se, millä tavoin tuulen nopeus poikkeaa konehuoneen katolla mitatusta nopeudesta, vaihtelee koko ajan satunnaisesti.) </li> <li> Tuulen suunta vaihtelee. (Tuulivoimalan suuntaa voidaan kääntää sen mukaan, mistä suunnasta tuulee, mutta hetkellisiin suunnan muutoksiin voimala ei reagoi. Tuulen suunnan vaihtelut 10 minuutin mittausajan sisällä ovat satunnaisia, ja mitä enemmän ja suurempia nämä vaihtelut ovat, sitä vähemmän tehoa saadaan.) </li> <li> Ilman tiheys vaihtelee. (Lämpötilan, ilmanpaineen ja ilmankosteuden muuttuminen. Samalla nopeudella virtaavan tuulen energia muuttuu tiheyden muuttuessa. Lämpötilan tai ilmanpaineen muutokset voivat muuttaa energiatiheyttä ja tehoa jopa 10 %.) </li> <li> Lapoihin voi muodostua jäätä. (Jään muodostuminen muuttaa lapojen muotoa, mikä heikentää voimalan tehoa.) </li> </ul> <p> Tehon muutosta eivät selitä seuraavat syyt: </p> <ul> <li> Tuulen nopeuden vaihtelu (yleisesti tai mitatun 10 minuutin sisällä), sillä tämä vaihtelu otetaan huomioon tuulen nopeuden keskiarvon mittauksella. </li> <li> Lapojen massan kasvaminen jään muodostumisen takia. </li> <li> Voimalan kuluminen, rikkoutuminen tai virhetilanteet. </li> </ul> <p> Pisteitys: 1 p./syy (vastauksessa ei tarvita suluissa olevia tarkentavia selityksiä, mutta selitys ei saa olla ristiriidassa niiden kanssa). </p>",
+   "text": "Alla oleva kuvaaja liittyy osatehtäviin –:\n[kuva]\n\n[2.1]\nKuvaajasta luetaan yhtenäisellä viivalla merkitystä kohdasta tuulen nopeus, 2,2 m/s.\n\n[2.2]\nKuvaajasta luetaan katkoviivalla merkityistä kohdista pienin ja suurin maksimitehoa vastaava tuulen nopeus, jotka ovat 9 m/s ja 15 m/s.\n\n[2.3]\nVoimalan tehon P vaihteluväliksi luetaan kuvaajasta 700 kW – 900 kW.\n(2 p.)\nTuotettu energia on $E=Pt$ , missä $t=\\ 40\\ \\min$ , joten energian $E$ vaihteluväli on $470\\,\\rm{kWh}-600\\,\\rm{kWh}\\ (1,7\\,\\rm{GJ}-2,2\\,\\rm{GJ}).$\n(3 p.)\n\n[2.4]\nTeho muuttuu satunnaisesti seuraavista syistä:\n\n- Tuulen nopeus vaihtelee paikallisesti. (Tuulen nopeus voi olla erisuuruinen roottorin eri kohdissa, ja se, millä tavoin tuulen nopeus poikkeaa konehuoneen katolla mitatusta nopeudesta, vaihtelee koko ajan satunnaisesti.)\n- Tuulen suunta vaihtelee. (Tuulivoimalan suuntaa voidaan kääntää sen mukaan, mistä suunnasta tuulee, mutta hetkellisiin suunnan muutoksiin voimala ei reagoi. Tuulen suunnan vaihtelut 10 minuutin mittausajan sisällä ovat satunnaisia, ja mitä enemmän ja suurempia nämä vaihtelut ovat, sitä vähemmän tehoa saadaan.)\n- Ilman tiheys vaihtelee. (Lämpötilan, ilmanpaineen ja ilmankosteuden muuttuminen. Samalla nopeudella virtaavan tuulen energia muuttuu tiheyden muuttuessa. Lämpötilan tai ilmanpaineen muutokset voivat muuttaa energiatiheyttä ja tehoa jopa 10 %.)\n- Lapoihin voi muodostua jäätä. (Jään muodostuminen muuttaa lapojen muotoa, mikä heikentää voimalan tehoa.)\nTehon muutosta eivät selitä seuraavat syyt:\n\n- Tuulen nopeuden vaihtelu (yleisesti tai mitatun 10 minuutin sisällä), sillä tämä vaihtelu otetaan huomioon tuulen nopeuden keskiarvon mittauksella.\n- Lapojen massan kasvaminen jään muodostumisen takia.\n- Voimalan kuluminen, rikkoutuminen tai virhetilanteet.\nPisteitys: 1 p./syy (vastauksessa ei tarvita suluissa olevia tarkentavia selityksiä, mutta selitys ei saa olla ristiriidassa niiden kanssa)."
+  },
+  "3": {
+   "html": "<p class=\"hvp-sub\"><b>3.1</b></p>\n<p> Kapselissa vallitsee dynaaminen tasapaino neste- ja kaasufaasien välillä. Paine on tällöin kylläisen hiilidioksidihöyryn paine kyseisessä lämpötilassa. Paine voidaan lukea faasikaaviosta höyrystymiskäyrältä, neste- ja höyryfaasien rajalta. Paine 22 °C:n lämpötilassa on 60 bar = 6,0 MPa. </p>\n<p class=\"hvp-sub\"><b>3.2</b></p>\n<p>Oikea vaihtoehto: <b>pysyy vakiona.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>3.3</b></p>\n<p> Kun kapseli puhkaistaan, paine sen sisällä laskee pienemmäksi kuin kylläisen höyryn paine. Tällöin nestettä höyrystyy enemmän kuin sitä tiivistyy. </p> <p> Vaihtoehtoinen selitys: Faasikaavion höyrystymiskäyrältä nähdään, että kun hiilidioksidin paine laskee 6,0 MPa:n alapuolelle, painetta vastaava kiehumispiste laskee huoneenlämpötilan alapuolelle ja neste alkaa kiehua. </p>\n<p class=\"hvp-sub\"><b>3.4</b></p>\n<p> Höyrystyminen vaatii lämpöenergiaa. Videon tilanteessa höyrystyminen tapahtuu niin nopeasti, että lämpöenergiaa ei ehdi siirtyä ympäristöstä kiehuvaan nesteeseen samalla teholla kuin energiaa kuluu nesteen höyrystymiseen. Tällöin suuri osa höyrystymiseen tarvittavasta energiasta on peräisin nesteen sisäenergiasta, mikä ilmenee nesteen lämpötilan ja sen kanssa termisessä kontaktissa olevan kapselin lämpötilan laskuna. (Faasikaaviolla muutosta ei voi perustella, sillä kaavio on voimassa vain tasapainotilassa.) </p>\n<p class=\"hvp-sub\"><b>3.5</b></p>\n<p> Lopputilanne: </p> <p> Ideaalikaasun tilanyhtälö: <m>pV\\ =\\ nRT</m> </p> <m>m=8,0\\,\\rm{g}</m> <m>T=22,0\\,^\\circ\\rm{C} = 295,2\\,\\rm{K}</m> <p> Normaali-ilmanpaine: <m>p =101325\\,\\rm{Pa}</m> </p> <p> Kaasuvakio: <m>R=8,314510\\,\\rm{Pa\\cdot m}^3/(\\rm{mol}\\cdot\\rm{K})</m> </p> <p> Hiilidioksidin moolimassa on </p> <m>M=M(\\rm{C})+2\\cdot M(\\rm{O})=(12,0 + 2\\cdot 16,0) \\,\\rm{g/mol}=44,0\\,\\rm{g/mol}</m> <p> Ideaalikaasun tilanyhtälöstä saadaan tilavuudeksi </p> <m>V=nRT/p=(m/M)\\cdot RT/p=((8,0 g)/(44,0\\,\\rm{g/mol}))\\cdot(8,314510\\,\\rm{Pa\\cdot m}^3/\\rm(mol\\cdot\\rm{K}))(295,2\\,\\rm{K})/(101325\\,\\rm{Pa})=0,004404\\,\\rm{m}^3\\approx 4,4\\,\\rm{L}</m>",
+   "text": "[3.1]\nKapselissa vallitsee dynaaminen tasapaino neste- ja kaasufaasien välillä. Paine on tällöin kylläisen hiilidioksidihöyryn paine kyseisessä lämpötilassa. Paine voidaan lukea faasikaaviosta höyrystymiskäyrältä, neste- ja höyryfaasien rajalta. Paine 22 °C:n lämpötilassa on 60 bar = 6,0 MPa.\n\n[3.2]\nOikea vaihtoehto: pysyy vakiona. (2 p.)\n\n[3.3]\nKun kapseli puhkaistaan, paine sen sisällä laskee pienemmäksi kuin kylläisen höyryn paine. Tällöin nestettä höyrystyy enemmän kuin sitä tiivistyy.\nVaihtoehtoinen selitys: Faasikaavion höyrystymiskäyrältä nähdään, että kun hiilidioksidin paine laskee 6,0 MPa:n alapuolelle, painetta vastaava kiehumispiste laskee huoneenlämpötilan alapuolelle ja neste alkaa kiehua.\n\n[3.4]\nHöyrystyminen vaatii lämpöenergiaa. Videon tilanteessa höyrystyminen tapahtuu niin nopeasti, että lämpöenergiaa ei ehdi siirtyä ympäristöstä kiehuvaan nesteeseen samalla teholla kuin energiaa kuluu nesteen höyrystymiseen. Tällöin suuri osa höyrystymiseen tarvittavasta energiasta on peräisin nesteen sisäenergiasta, mikä ilmenee nesteen lämpötilan ja sen kanssa termisessä kontaktissa olevan kapselin lämpötilan laskuna. (Faasikaaviolla muutosta ei voi perustella, sillä kaavio on voimassa vain tasapainotilassa.)\n\n[3.5]\nLopputilanne:\nIdeaalikaasun tilanyhtälö: $pV\\ =\\ nRT$\n$m=8,0\\,\\rm{g}$ $T=22,0\\,^\\circ\\rm{C} = 295,2\\,\\rm{K}$ Normaali-ilmanpaine: $p =101325\\,\\rm{Pa}$\nKaasuvakio: $R=8,314510\\,\\rm{Pa\\cdot m}^3/(\\rm{mol}\\cdot\\rm{K})$\nHiilidioksidin moolimassa on\n$M=M(\\rm{C})+2\\cdot M(\\rm{O})=(12,0 + 2\\cdot 16,0) \\,\\rm{g/mol}=44,0\\,\\rm{g/mol}$ Ideaalikaasun tilanyhtälöstä saadaan tilavuudeksi\n$V=nRT/p=(m/M)\\cdot RT/p=((8,0 g)/(44,0\\,\\rm{g/mol}))\\cdot(8,314510\\,\\rm{Pa\\cdot m}^3/\\rm(mol\\cdot\\rm{K}))(295,2\\,\\rm{K})/(101325\\,\\rm{Pa})=0,004404\\,\\rm{m}^3\\approx 4,4\\,\\rm{L}$",
+   "choices": [
+    {
+     "n": "3.2",
+     "options": [
+      {
+       "text": "pienenee.",
+       "score": 0
+      },
+      {
+       "text": "kasvaa.",
+       "score": 0
+      },
+      {
+       "text": "pysyy vakiona.",
+       "score": 2
+      }
+     ]
+    }
+   ]
+  },
+  "4": {
+   "html": "<p class=\"hvp-sub\"><b>4.1</b></p>\n<p> Kiitoradalla liikkuvan lentokoneen kiihtyvyyden pystysuora komponentti on nolla. Kyseisessä suunnassa pätee siis tasapainoehto <m>N+F_{\\rm nosto}-G=0</m>, jossa <m>N</m> on pinnan tukivoima, <m>F_{\\rm nosto}</m> ilman nostovoima ja <m>G</m> painovoima. Koneen irrotessa maasta <m>N=0</m>, joten kyseisellä hetkellä <m>F_{\\rm nosto}=G</m>. Sijoitetaan tähän tehtävänannossa esitetty nostovoiman lauseke ja <m>G=mg</m>, jossa <m>m=68000\\,{\\rm kg}</m> ja <m>g=9,81\\,{\\rm m/s}^2</m>. Näin saadaan </p> <p> <m>c_{\\rm nosto}A\\cdot(1/2)\\rho v^2=mg</m> </p> <p> jossa <m>c_{\\rm nosto}=1,8</m> on siipien muotokerroin, <m>A=125\\,{\\rm m}^2</m> siipien kokonaispinta-ala, <m>\\rho</m> ilman tiheys ja <m>v</m> lentokoneen nopeus irtoamishetkellä. Ratkaistaan koneen nopeuden neliö irtoamishetkellä: </p> <p> <m>v^2=2mg/(c_{\\rm nosto}A\\rho)</m> </p> <p> Koska lentokoneen alkunopeus on nolla ja liike tasaisesti kiihtyvää, on koneen loppunopeus <m>v=at</m>, jossa <m>a=1,5\\,{\\rm m/s}^2</m> on koneen kiihtyvyys ja <m>t</m> kiihdytysaika. Kiihdytysmatka on vastaavasti <m>s=at^2/2</m>. Eliminoimalla näistä <m>t</m> ja ratkaisemalla matka saadaan <m>s=v^2/2a</m>. Sijoitetaan tähän edellä johdettu nopeuden neliön lauseke. Kiihdytysmatkaksi saadaan </p> <p> <m>s=mg/(c_{\\rm nosto}A\\rho a)</m>. </p> <p> Pisteitys: </p> <ul> <li> Esitetty pystysuunnan voimatasapainon idea ja todettu tukivoiman häviäminen, 2 p. </li> <li> Voimatasapaino pystysuunnassa esitetty yhtälönä, jossa voimien lausekkeet, 2 p. </li> <li> Esitetty tarvittavat kinematiikan yhtälöt, 2 p. </li> <li> Annettu lauseke vaaditussa muodossa, 2 p. </li> </ul>\n<p class=\"hvp-sub\"><b>4.2</b></p>\n<p> Helsinki-Vantaan lentoasemalla ilman tiheys on <m>\\rho=1,25\\,{\\rm kg/m}^3</m>, jolloin kiihdytysmatka on <m>s=1581\\,{\\rm m}\\approx 1600\\,{\\rm m}</m>. </p>\n<p class=\"hvp-sub\"><b>4.3</b></p>\n<p> Määritetään ilman tiheys Changdu Bangdan lentoasemalla. </p> <p> Ideaalikaasun tilanyhtälössä <m>pV=nRT</m> on <m>p=0,60\\,{\\rm bar}=0,60\\cdot 10^5\\,{\\rm Pa}</m>, <m>V</m>, <m>n</m> ja <m>T=(–10\\,^\\circ{\\rm C}+273)\\,{\\rm K}=263\\,{\\rm K}</m> vastaavasti ilman paine, tilavuus, ainemäärä ja absoluuttinen lämpötila ja <m>R=8,31\\,{\\rm J/(mol}\\,{\\rm K)}</m> moolinen kaasuvakio. Sijoitetaan tilanyhtälöön <m>n=m_i/M=\\rho V/M</m>, jossa <m>m_i</m> ja <m>M=29\\,{\\rm g/mol}=0,029\\,{\\rm kg/mol}</m> ovat vastaavasti ilman massa ja moolimassa, ja ratkaistaan ilman tiheys: <m>\\rho=pM/(RT)=0,7961\\,\\rm{kg/m}^3</m>. Sijoittamalla tämä edellä johdettuun kiihdytysmatkan lausekkeeseen saadaan <m>s=2483\\,{\\rm m}\\approx 2500\\,{\\rm m}</m>. </p> <p> Moolimassan voi arvioida ilman koostumuksesta, joka löytyy koejärjestelmän taulukkoaineistoista, tai soveltamalla tietoa <m>M=RT\\rho/p</m> dataan, joka löytyy koejärjestelmän taulukkoaineistoista Ilmakehän ominaisuuksia. Vielä yksi tapa arvioida ilman tiheyttä on todeta, että tilanyhtälön perusteella suhde <m>r=\\rho/\\rho’=(n/V)/(n’/V’)=(p/T)/(p’/T’)</m>, jossa pilkulliset suureet vastaavat osatehtävän 4.2 tilannetta, jolloin vastaus on <m>r</m> kertaa osatehtävän 4.2 vastaus. </p>",
+   "text": "[4.1]\nKiitoradalla liikkuvan lentokoneen kiihtyvyyden pystysuora komponentti on nolla. Kyseisessä suunnassa pätee siis tasapainoehto $N+F_{\\rm nosto}-G=0$ , jossa $N$ on pinnan tukivoima, $F_{\\rm nosto}$ ilman nostovoima ja $G$ painovoima. Koneen irrotessa maasta $N=0$ , joten kyseisellä hetkellä $F_{\\rm nosto}=G$ . Sijoitetaan tähän tehtävänannossa esitetty nostovoiman lauseke ja $G=mg$ , jossa $m=68000\\,{\\rm kg}$ ja $g=9,81\\,{\\rm m/s}^2$ . Näin saadaan\n$c_{\\rm nosto}A\\cdot(1/2)\\rho v^2=mg$\njossa $c_{\\rm nosto}=1,8$ on siipien muotokerroin, $A=125\\,{\\rm m}^2$ siipien kokonaispinta-ala, $\\rho$ ilman tiheys ja $v$ lentokoneen nopeus irtoamishetkellä. Ratkaistaan koneen nopeuden neliö irtoamishetkellä:\n$v^2=2mg/(c_{\\rm nosto}A\\rho)$\nKoska lentokoneen alkunopeus on nolla ja liike tasaisesti kiihtyvää, on koneen loppunopeus $v=at$ , jossa $a=1,5\\,{\\rm m/s}^2$ on koneen kiihtyvyys ja $t$ kiihdytysaika. Kiihdytysmatka on vastaavasti $s=at^2/2$ . Eliminoimalla näistä $t$ ja ratkaisemalla matka saadaan $s=v^2/2a$ . Sijoitetaan tähän edellä johdettu nopeuden neliön lauseke. Kiihdytysmatkaksi saadaan\n$s=mg/(c_{\\rm nosto}A\\rho a)$ .\nPisteitys:\n\n- Esitetty pystysuunnan voimatasapainon idea ja todettu tukivoiman häviäminen, 2 p.\n- Voimatasapaino pystysuunnassa esitetty yhtälönä, jossa voimien lausekkeet, 2 p.\n- Esitetty tarvittavat kinematiikan yhtälöt, 2 p.\n- Annettu lauseke vaaditussa muodossa, 2 p.\n\n[4.2]\nHelsinki-Vantaan lentoasemalla ilman tiheys on $\\rho=1,25\\,{\\rm kg/m}^3$ , jolloin kiihdytysmatka on $s=1581\\,{\\rm m}\\approx 1600\\,{\\rm m}$ .\n\n[4.3]\nMääritetään ilman tiheys Changdu Bangdan lentoasemalla.\nIdeaalikaasun tilanyhtälössä $pV=nRT$ on $p=0,60\\,{\\rm bar}=0,60\\cdot 10^5\\,{\\rm Pa}$ , $V$ , $n$ ja $T=(–10\\,^\\circ{\\rm C}+273)\\,{\\rm K}=263\\,{\\rm K}$ vastaavasti ilman paine, tilavuus, ainemäärä ja absoluuttinen lämpötila ja $R=8,31\\,{\\rm J/(mol}\\,{\\rm K)}$ moolinen kaasuvakio. Sijoitetaan tilanyhtälöön $n=m_i/M=\\rho V/M$ , jossa $m_i$ ja $M=29\\,{\\rm g/mol}=0,029\\,{\\rm kg/mol}$ ovat vastaavasti ilman massa ja moolimassa, ja ratkaistaan ilman tiheys: $\\rho=pM/(RT)=0,7961\\,\\rm{kg/m}^3$ . Sijoittamalla tämä edellä johdettuun kiihdytysmatkan lausekkeeseen saadaan $s=2483\\,{\\rm m}\\approx 2500\\,{\\rm m}$ .\nMoolimassan voi arvioida ilman koostumuksesta, joka löytyy koejärjestelmän taulukkoaineistoista, tai soveltamalla tietoa $M=RT\\rho/p$ dataan, joka löytyy koejärjestelmän taulukkoaineistoista Ilmakehän ominaisuuksia. Vielä yksi tapa arvioida ilman tiheyttä on todeta, että tilanyhtälön perusteella suhde $r=\\rho/\\rho’=(n/V)/(n’/V’)=(p/T)/(p’/T’)$ , jossa pilkulliset suureet vastaavat osatehtävän 4.2 tilannetta, jolloin vastaus on $r$ kertaa osatehtävän 4.2 vastaus."
+  },
+  "5": {
+   "html": "<p class=\"hvp-sub\"><b>5.1</b></p>\n<p>Oikea vaihtoehto: <b>Tasapainoasemassa.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.2</b></p>\n<p>Oikea vaihtoehto: <b><m>A\\sqrt{\\frac{k}{m}}</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.3</b></p>\n<p>Oikea vaihtoehto: <b>Värähtelyn ääriasemassa kauimpana tasapainoasemasta.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.4</b></p>\n<p>Oikea vaihtoehto: <b><m>\\frac{kA}{m}</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.5</b></p>\n<p>Oikea vaihtoehto: <b><m>4A</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.6</b></p>\n<p>Oikea vaihtoehto: <b><m>nk</m></b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>5.7</b></p>\n<p>Oikea vaihtoehto: <b><m>\\frac{k}{n}</m></b> <span class=\"pts\">(3 p.)</span></p>",
+   "text": "[5.1]\nOikea vaihtoehto: Tasapainoasemassa. (2 p.)\n\n[5.2]\nOikea vaihtoehto: $A\\sqrt{\\frac{k}{m}}$ (2 p.)\n\n[5.3]\nOikea vaihtoehto: Värähtelyn ääriasemassa kauimpana tasapainoasemasta. (2 p.)\n\n[5.4]\nOikea vaihtoehto: $\\frac{kA}{m}$ (2 p.)\n\n[5.5]\nOikea vaihtoehto: $4A$ (2 p.)\n\n[5.6]\nOikea vaihtoehto: $nk$ (2 p.)\n\n[5.7]\nOikea vaihtoehto: $\\frac{k}{n}$ (3 p.)",
+   "choices": [
+    {
+     "n": "5.1",
+     "options": [
+      {
+       "text": "Tasapainoaseman ja ääriaseman puolivälissä.",
+       "score": 0
+      },
+      {
+       "text": "Värähtelyn ääriasemassa kauimpana tasapainoasemasta.",
+       "score": 0
+      },
+      {
+       "text": "Tasapainoasemassa.",
+       "score": 2
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.2",
+     "options": [
+      {
+       "text": "$2A\\sqrt{\\frac{k}{m}}$",
+       "score": 0
+      },
+      {
+       "text": "$A\\sqrt{\\frac{k}{m}}$",
+       "score": 2
+      },
+      {
+       "text": "$A\\sqrt{\\frac{2k}{m}}$",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.3",
+     "options": [
+      {
+       "text": "Tasapainoaseman ja ääriaseman puolivälissä.",
+       "score": 0
+      },
+      {
+       "text": "Värähtelyn ääriasemassa kauimpana tasapainoasemasta.",
+       "score": 2
+      },
+      {
+       "text": "Tasapainoasemassa.",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.4",
+     "options": [
+      {
+       "text": "$\\frac{kA}{m}$",
+       "score": 2
+      },
+      {
+       "text": "$\\frac{kA}{2m}$",
+       "score": 0
+      },
+      {
+       "text": "$\\frac{2kA}{m}$",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.5",
+     "options": [
+      {
+       "text": "$2A$",
+       "score": 0
+      },
+      {
+       "text": "$A$",
+       "score": 0
+      },
+      {
+       "text": "$4A$",
+       "score": 2
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.6",
+     "options": [
+      {
+       "text": "$nk$",
+       "score": 2
+      },
+      {
+       "text": "$k$",
+       "score": 0
+      },
+      {
+       "text": "$\\frac{k}{n}$",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "n": "5.7",
+     "options": [
+      {
+       "text": "$\\frac{k}{n}$",
+       "score": 3
+      },
+      {
+       "text": "$\\frac{k}{n+1}$",
+       "score": 0
+      },
+      {
+       "text": "$nk$",
+       "score": 0
+      },
+      {
+       "text": "$k$",
+       "score": 0
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "6": {
+   "html": "<p class=\"hvp-sub\"><b>6.1</b></p>\n<p>Oikea vaihtoehto: <b>Mittari 1 mittaa jännitettä ja mittari 2 sähkövirtaa.</b> <span class=\"pts\">(2 p.)</span></p>\n<p class=\"hvp-sub\"><b>6.2</b></p>\n<p> Kynnysjännitettä suuremmilla jännitteillä LED johtaa sähköä erittäin hyvin, mutta se kestää vain rajallisen sähkövirran. Ilman vastusta piirissä oleva virta kasvaisi helposti suureksi ja rikkoisi LEDin. </p>\n<p class=\"hvp-sub\"><b>6.3</b></p>\n<p> Kynnysjännitteellä tarkoitetaan LEDissä tapahtuvaa potentiaalihäviötä tilanteessa, jossa LED johtaa sähköä ja sen potentiaalihäviö on sähkövirrasta riippumaton vakio. </p> <p> Kirchhoffin jännitelain mukaan virtapiirin mitattu kokonaisjännite on kynnysjännitteen <i>U</i>₀ ja vastuksessa tapahtuvan potentiaalihäviön <i>RI</i> summa </p> <p> <i>U</i> = <i>U</i>₀ + <i>RI</i>. </p> <p> Kuvan kuvaajan nousevaan, lineaariseen osaan sovitetun suoran yhtälö on siten </p> <p> <i>I</i> = (<i>U</i> − <i>U</i>₀)/<i>R</i>. </p> <p> Jännitehäviö koko piirissä on kynnysjännitteen suuruinen, kun <i>I</i> = 0, eli kynnysjännite voidaan lukea suoralta kohdasta, jossa suora leikkaa <i>U</i>-akselin. Kuvaajan merkintöjen mukaisesti kynnysjännite on noin 1,9 V. </p> [kuva] <p> Vaihtoehtoinen vastaus: </p> <p> Kynnysjännitteellä tarkoitetaan pienintä myötäsuuntaista jännitettä, jolla LED johtaa sähkövirtaa havaittavasti. Piiriin siis syntyy sähkövirta, kun LEDin jännite on vähintään kynnysjännitteen suuruinen. </p> <p> Tehtävässä mitataan LEDin jännitteen ja vastuksen napajännitteen summaa. Kun kokonaisjännite on kynnysjännitteen suuruinen, havaitaan pieni sähkövirta. Tällöin potentiaalihäviö vastuksessa on hyvin pieni, joten mitattu jännite on lähes yhtä suuri kuin kynnysjännite. Kynnysjännite voidaan siis lukea kohdasta, jossa kuvaaja alkaa nousta. </p> <p> Kuvaajan merkintöjen mukaisesti kynnysjännite on noin 1,5 V. </p> [kuva] <p> Kynnysjännitteen voi määritellä kahdella eri tavalla. Vastauksena voi antaa kumman tahansa. </p> <p> Pisteitys: 2 p. kynnysjännitteen määritelmästä, 3 p. kynnysjännitteen määrittämisestä. Määritelmän ja määrittämismenetelmän tulee vastata toisiaan. </p>\n<p class=\"hvp-sub\"><b>6.4</b></p>\n<p> Kynnysjännitettä suuremmilla jännitteillä piirin jännitehäviön muutos johtuu ainoastaan piirissä olevasta vastuksesta, joka noudattaa Ohmin lakia. Kuvaajassa tämä vastaa aluetta, jossa sähkövirta kasvaa lineaarisesti jännitteen funktiona. </p> <p> Sähkövirran yhtälö on </p> <p> <i>I</i> = (<i>U</i> – <i>U</i>₀)/<i>R</i> = <i>U</i>/<i>R</i> – <i>U</i>₀/<i>R</i>. </p> <p> Vastuksen resistanssi on siis sovitetun suoran kulmakertoimen käänteisluku. Luetaan arvot kuvaajasta ja lasketaan niiden avulla vastuksen resistanssi: </p> <p> <i>R</i> = Δ<i>U</i>/Δ<i>I</i> = (2,5 V – 1,9 V)/(12,7 mA – 0,0 mA) = 47,24 Ω. </p>",
+   "text": "[6.1]\nOikea vaihtoehto: Mittari 1 mittaa jännitettä ja mittari 2 sähkövirtaa. (2 p.)\n\n[6.2]\nKynnysjännitettä suuremmilla jännitteillä LED johtaa sähköä erittäin hyvin, mutta se kestää vain rajallisen sähkövirran. Ilman vastusta piirissä oleva virta kasvaisi helposti suureksi ja rikkoisi LEDin.\n\n[6.3]\nKynnysjännitteellä tarkoitetaan LEDissä tapahtuvaa potentiaalihäviötä tilanteessa, jossa LED johtaa sähköä ja sen potentiaalihäviö on sähkövirrasta riippumaton vakio.\nKirchhoffin jännitelain mukaan virtapiirin mitattu kokonaisjännite on kynnysjännitteen U₀ ja vastuksessa tapahtuvan potentiaalihäviön RI summa\nU = U₀ + RI.\nKuvan kuvaajan nousevaan, lineaariseen osaan sovitetun suoran yhtälö on siten\nI = (U − U₀)/R.\nJännitehäviö koko piirissä on kynnysjännitteen suuruinen, kun I = 0, eli kynnysjännite voidaan lukea suoralta kohdasta, jossa suora leikkaa U-akselin. Kuvaajan merkintöjen mukaisesti kynnysjännite on noin 1,9 V.\n[kuva] Vaihtoehtoinen vastaus:\nKynnysjännitteellä tarkoitetaan pienintä myötäsuuntaista jännitettä, jolla LED johtaa sähkövirtaa havaittavasti. Piiriin siis syntyy sähkövirta, kun LEDin jännite on vähintään kynnysjännitteen suuruinen.\nTehtävässä mitataan LEDin jännitteen ja vastuksen napajännitteen summaa. Kun kokonaisjännite on kynnysjännitteen suuruinen, havaitaan pieni sähkövirta. Tällöin potentiaalihäviö vastuksessa on hyvin pieni, joten mitattu jännite on lähes yhtä suuri kuin kynnysjännite. Kynnysjännite voidaan siis lukea kohdasta, jossa kuvaaja alkaa nousta.\nKuvaajan merkintöjen mukaisesti kynnysjännite on noin 1,5 V.\n[kuva] Kynnysjännitteen voi määritellä kahdella eri tavalla. Vastauksena voi antaa kumman tahansa.\nPisteitys: 2 p. kynnysjännitteen määritelmästä, 3 p. kynnysjännitteen määrittämisestä. Määritelmän ja määrittämismenetelmän tulee vastata toisiaan.\n\n[6.4]\nKynnysjännitettä suuremmilla jännitteillä piirin jännitehäviön muutos johtuu ainoastaan piirissä olevasta vastuksesta, joka noudattaa Ohmin lakia. Kuvaajassa tämä vastaa aluetta, jossa sähkövirta kasvaa lineaarisesti jännitteen funktiona.\nSähkövirran yhtälö on\nI = (U – U₀)/R = U/R – U₀/R.\nVastuksen resistanssi on siis sovitetun suoran kulmakertoimen käänteisluku. Luetaan arvot kuvaajasta ja lasketaan niiden avulla vastuksen resistanssi:\nR = ΔU/ΔI = (2,5 V – 1,9 V)/(12,7 mA – 0,0 mA) = 47,24 Ω.",
+   "choices": [
+    {
+     "n": "6.1",
+     "options": [
+      {
+       "text": "Mittari 1 mittaa sähkövirtaa ja mittari 2 jännitettä.",
+       "score": 0
+      },
+      {
+       "text": "Mittari 1 mittaa jännitettä ja mittari 2 sähkövirtaa.",
+       "score": 2
+      },
+      {
+       "text": "En vastaa.",
+       "score": 0
+      }
+     ]
+    }
+   ]
+  },
+  "7": {
+   "html": "<p class=\"hvp-sub\"><b>7.1</b></p>\n[kuva]\n<p class=\"hvp-sub\"><b>7.2</b></p>\n<p> Auringosta lähteneet varatut hiukkaset muuttivat paikallista magneettikenttää. Muuttuva magneettivuo johdinsilmukan läpi indusoi lähdejännitteen. Lennätin perustuu sähköisiin signaaleihin, jotka kulkevat sähköjohdoissa. Koska lennätinjärjestelmissä oli pitkiä sähköjohtoja, niistä muodostui pinta-alaltaan suuria silmukoita. Siksi johtoihin indusoitui suuria jännitteitä ja sitä kautta suuria virtoja. Osatehtävässä piirretystä kuvaajasta havaitaan, että pystysuora magneettivuon tiheys muuttuu erityisen jyrkästi, kun <i>t</i> = 1150 min. Nimenomaan pystysuora magneettikenttä läpäisee Maan pinnan tasossa olevan johdinsilmukan, joten sen muutos aiheutti induktiojännitteen lennätinjohdoista muodostuviin silmukoihin. </p>\n<p class=\"hvp-sub\"><b>7.3</b></p>\n<p> Kuvaajan perusteella suurin magneettivuon tiheyden muutosnopeus oli noin hetkellä 1143–1155 minuuttia. Sovitetaan tälle välille suora. </p> [kuva] <p> Suorasovitteen perusteella suurin magneettivuon tiheyden muutosnopeus on </p> <p> <i>dB</i><sub>z</sub>/<i>dt</i> = −9,092 nT/min = 0,15153 nT/s. </p> <p> (2 p.) </p> <p> Indusoitunut lähdejännite on </p> <p> <i>e</i> = −<i>dφ</i>/<i>dt</i> = −<i>A</i> <i>dB</i><sub>z</sub>/<i>dt</i>, </p> <p> jossa <i>A</i> on silmukan pinta-ala. </p> <p> Koska jännite <i>e</i> = <i>IR</i> ja resistanssi <i>R</i> = <i>ρL</i>, jossa <i>L</i> on johtimen pituus, suurin virta on </p> <p> <i>I</i> = − (<i>dB</i><sub>z</sub>/<i>dt</i>)·(<i>A</i>/<i>ρL</i>) = 0,26 A. </p> <p> (4 p.) </p> <p> (Sovitus alueelle 1139–1168 min antaa –7,07 nT/min ja 0,20 A. Suurin kahden pisteen välinen erotus antaa –9,72 nT/min ja 0,28 A.) </p>",
+   "text": "[7.1]\n[kuva]\n\n[7.2]\nAuringosta lähteneet varatut hiukkaset muuttivat paikallista magneettikenttää. Muuttuva magneettivuo johdinsilmukan läpi indusoi lähdejännitteen. Lennätin perustuu sähköisiin signaaleihin, jotka kulkevat sähköjohdoissa. Koska lennätinjärjestelmissä oli pitkiä sähköjohtoja, niistä muodostui pinta-alaltaan suuria silmukoita. Siksi johtoihin indusoitui suuria jännitteitä ja sitä kautta suuria virtoja. Osatehtävässä piirretystä kuvaajasta havaitaan, että pystysuora magneettivuon tiheys muuttuu erityisen jyrkästi, kun t = 1150 min. Nimenomaan pystysuora magneettikenttä läpäisee Maan pinnan tasossa olevan johdinsilmukan, joten sen muutos aiheutti induktiojännitteen lennätinjohdoista muodostuviin silmukoihin.\n\n[7.3]\nKuvaajan perusteella suurin magneettivuon tiheyden muutosnopeus oli noin hetkellä 1143–1155 minuuttia. Sovitetaan tälle välille suora.\n[kuva] Suorasovitteen perusteella suurin magneettivuon tiheyden muutosnopeus on\ndBz/dt = −9,092 nT/min = 0,15153 nT/s.\n(2 p.)\nIndusoitunut lähdejännite on\ne = −dφ/dt = −A dBz/dt,\njossa A on silmukan pinta-ala.\nKoska jännite e = IR ja resistanssi R = ρL, jossa L on johtimen pituus, suurin virta on\nI = − (dBz/dt)·(A/ρL) = 0,26 A.\n(4 p.)\n(Sovitus alueelle 1139–1168 min antaa –7,07 nT/min ja 0,20 A. Suurin kahden pisteen välinen erotus antaa –9,72 nT/min ja 0,28 A.)"
+  },
+  "8": {
+   "html": "<p class=\"hvp-sub\"><b>8.1</b></p>\n<p> Aktiivisuuden yhtälö: </p> <m>A(t)=A_0e^{-\\lambda t}.</m> <p> Puoliintumisajan <m>t=T_{1/2}</m> kohdalla aktiivisuus on <m>A_0/2,</m> joten </p> <p> <m>A(T_{1/2})=A_0 e^{-\\lambda T_{1/2}}=A_0/2</m> </p> <p> <m>e^{-\\lambda T_{1/2}}=1/2</m> </p> <p> <m>-\\lambda T_{1/2}=-\\ln 2</m> </p> <p> <m>T_{1/2}=\\ln 2/\\lambda.</m> </p>\n<p class=\"hvp-sub\"><b>8.2</b></p>\n<p> Jos alkuperäinen aktiivisuus on <m>A_0</m>, uusi aktiivisuus saadaan yhtälöstä <m>A(T)=A_T=A_0e^{-\\lambda T},</m> missä <m>T=7,\\!0\\,\\rm{d}.</m> Aktiivisuuksien suhde on <m>R=A_T/A_0=e^{-\\lambda T}.</m> Sijoitetaan <m>\\lambda=\\ln 2\\,/\\,T_{1/2}</m> ja otetaan luonnollinen logaritmi, jolloin saadaan <m>\\ln R=-\\ln 2\\,T/T_{1/2}.</m> Tästä voidaan ratkaista puoliintumisaika: </p> <m>T_{1/2}=-\\ln 2\\,T/\\ln R=-\\ln 2\\,T/\\ln(A_T/A_0)\\ \\ [{\\rm{TAI}\\rm{:}}\\ T_{1/2}=+\\ln 2\\,T/\\ln(A_0/A_T)].</m> <p> Sijoittamalla lähteen <m>L_A</m> annetut aktiivisuusarvot saadaan <m>T_{1/2,A}\\approx 215,\\!906\\,\\rm{d}\\approx 220\\,\\rm{d}.</m> </p> <p> Vastaavasti lähteelle <m>L_B</m> saadaan <m>T_{1/2,B}\\approx 0,\\!66346\\,\\rm{d}\\approx 0,66\\,\\rm{d}\\approx 16\\,\\rm{h}.</m> </p>\n<p class=\"hvp-sub\"><b>8.3</b></p>\n<p> Aktiivisuuden <m>A</m> ja radioaktiivisten ytimien lukumäärän <m>N</m> yhteys on <m>A=\\lambda N=(\\ln 2\\,/\\,T_{1/2})N.</m> Näin ollen ytimien lukumäärien suhde saadaan aktiivisuuksien suhteesta seuraavasti: </p> <m>A_A/A_B=(N_A T_{1/2,B})/(N_B T_{1/2,A})\\ \\ \\ N_A/N_B=(A_A T_{1/2,A})/(A_B T_{1/2,B})</m> <p> Sijoittamalla lukuarvot saadaan ytimien lukumäärien suhde alussa </p> <m>N_A/N_B=(A_A T_{1/2,A})/(A_B T_{1/2,B})=(4,\\!5\\,\\rm{MBq}\\cdot 215,\\!906\\,\\rm{d})/(4,\\!5\\,\\rm{MBq}\\cdot 0,\\!66346\\,\\rm{d})\\approx 330.</m>",
+   "text": "[8.1]\nAktiivisuuden yhtälö:\n$A(t)=A_0e^{-\\lambda t}.$ Puoliintumisajan $t=T_{1/2}$ kohdalla aktiivisuus on $A_0/2,$ joten\n$A(T_{1/2})=A_0 e^{-\\lambda T_{1/2}}=A_0/2$\n$e^{-\\lambda T_{1/2}}=1/2$\n$-\\lambda T_{1/2}=-\\ln 2$\n$T_{1/2}=\\ln 2/\\lambda.$\n\n[8.2]\nJos alkuperäinen aktiivisuus on $A_0$ , uusi aktiivisuus saadaan yhtälöstä $A(T)=A_T=A_0e^{-\\lambda T},$ missä $T=7,\\!0\\,\\rm{d}.$ Aktiivisuuksien suhde on $R=A_T/A_0=e^{-\\lambda T}.$ Sijoitetaan $\\lambda=\\ln 2\\,/\\,T_{1/2}$ ja otetaan luonnollinen logaritmi, jolloin saadaan $\\ln R=-\\ln 2\\,T/T_{1/2}.$ Tästä voidaan ratkaista puoliintumisaika:\n$T_{1/2}=-\\ln 2\\,T/\\ln R=-\\ln 2\\,T/\\ln(A_T/A_0)\\ \\ [{\\rm{TAI}\\rm{:}}\\ T_{1/2}=+\\ln 2\\,T/\\ln(A_0/A_T)].$ Sijoittamalla lähteen $L_A$ annetut aktiivisuusarvot saadaan $T_{1/2,A}\\approx 215,\\!906\\,\\rm{d}\\approx 220\\,\\rm{d}.$\nVastaavasti lähteelle $L_B$ saadaan $T_{1/2,B}\\approx 0,\\!66346\\,\\rm{d}\\approx 0,66\\,\\rm{d}\\approx 16\\,\\rm{h}.$\n\n[8.3]\nAktiivisuuden $A$ ja radioaktiivisten ytimien lukumäärän $N$ yhteys on $A=\\lambda N=(\\ln 2\\,/\\,T_{1/2})N.$ Näin ollen ytimien lukumäärien suhde saadaan aktiivisuuksien suhteesta seuraavasti:\n$A_A/A_B=(N_A T_{1/2,B})/(N_B T_{1/2,A})\\ \\ \\ N_A/N_B=(A_A T_{1/2,A})/(A_B T_{1/2,B})$ Sijoittamalla lukuarvot saadaan ytimien lukumäärien suhde alussa\n$N_A/N_B=(A_A T_{1/2,A})/(A_B T_{1/2,B})=(4,\\!5\\,\\rm{MBq}\\cdot 215,\\!906\\,\\rm{d})/(4,\\!5\\,\\rm{MBq}\\cdot 0,\\!66346\\,\\rm{d})\\approx 330.$"
+  },
+  "9": {
+   "html": "<p class=\"hvp-sub\"><b>9.1</b></p>\n<p> Nestemäinen virtaava laava jäähtyy ensin laavan sulamispisteeseen vapauttaen lämpömäärän <m>Q_1=c_1m\\Delta T_1,</m> minkä jälkeen se jähmettyy ja muuttuu kiinteäksi vapauttaen lämpömäärän <m>Q_2=sm.</m> </p> <p> Laavasta pois siirtyvä kokonaislämpömäärä on </p> <m>Q=Q_1+Q_2=c_1m\\Delta T_1+sm=2\\,168\\,968\\,\\rm{kJ},</m> <p> jossa <m>m=\\rho V=2900\\,\\rm{kg}</m> on laavan massa, <m>c_1=1,120\\,\\rm{kJ/(kg\\,K)}</m> on nestemäisen basaltin ominaislämpökapasiteetti, <m>\\Delta T_1=1200\\,^\\circ\\text{C}-984\\,^\\circ\\text{C}=216\\,^\\circ\\text{C}</m> on lämpötilaero ja <m>s=506\\,\\rm{kJ/kg}</m> on basaltin ominaissulamislämpö. </p> <p> (4 p.) </p> <p> Lämpömäärä siirtyy johtumalla pois laavasta keskimääräisellä teholla <m>15\\,\\rm{kW}</m>, jolloin tehon kaavasta <m>P=Q/t</m> voidaan laskea laavan virtausaika <m>t=Q/P=144\\,597,87\\,\\rm{s}.</m> Virtausmatka voidaan laskea virtausnopeuden <m>0,25\\,\\rm{m/s}</m> avulla: <m>s=vt=vQ/P=36\\,149,47\\,\\rm{m}\\approx 36\\,\\rm{km}.</m> </p> <p> (3 p.) </p>\n<p class=\"hvp-sub\"><b>9.2</b></p>\n<p> Laavan korkeimmissa lämpötiloissa lämmönsiirtymistavan A lämpövirran tiheys (y-akselilla) on ympäristöstä riippumatta melkein yhtä suuri kaikissa tilanteissa. </p> <p> Lämmön siirtyminen säteilemällä on vahvasti riippuvainen lämpötilasta <m>(\\sim T^4),</m> jolloin ympäristön paljon matalampi lämpötila ei vaikuta kokonaislämpövirran tiheyteen yhtä paljon kuin laavan tai kiviaineksen korkea lämpötila. Näin ollen lämmönsiirtymistapa A on lämmön siirtyminen säteilyllä. </p> <p> (3 p.) </p> <p> Laavan lämpötilasta riippumatta lämmönsiirtymistavan B lämpövirran tiheys (x-akselilla) on vahvasti riippuvainen ympäristöstä. </p> <p> Lämmön siirtyminen kuljettumalla on vahvasti riippuvainen väliaineesta, kun lämpö siirtyy liikkuvan aineen mukana. Tiheämmissä väliaineissa, kuten vedessä, lämpö siirtyy helpommin kuin esimerkiksi ilmakehän kaasuissa. Pienempien taivaankappaleiden pinnoilla, jossa ympäristö on lähes tyhjiö, kuljettuminen on lähes olematonta. Näin ollen lämmönsiirtymistapa B on lämmön siirtyminen kuljettumalla. </p> <p> (3 p.) </p>\n<p class=\"hvp-sub\"><b>9.3</b></p>\n[kuva] <p> Kuvaajan mukaan lämmönsiirtymistavan A lämpövirran tiheys on noin <m>q_s=260\\,\\rm{kW/m}^2</m> ja lämmönsiirtymistavan B lämpövirran tiheys on noin <m>q_k=11\\,\\rm{kW/m}^2.</m> </p> <p> Tehtävänannossa annetaan johtumisen aiheuttama lämpövirran tiheys, joka on <m>q_j=12\\,\\rm{kW/m}^2.</m> Kaikkien lämmönsiirtymistapojen yhteenlaskettu lämpövirran tiheys on <m>q=q_j+q_k+q_s=283\\,\\rm{kW/m}^2\\approx 280\\,\\rm{kW/m}^2.</m> </p> <p> Lämpövirran tiheys on lämpövirta pinta-alayksikköä kohden. Lämmönsiirtymistapojen lämpömäärien ja lämpövirtojen suhde on näin ollen verrannollinen lämpövirtojen tiheyden suhteeseen eli <m>\\frac{Q_j}{Q}\\sim\\frac{H_j}{H}\\sim\\frac{q_j}{q}=\\frac{12\\,\\rm{kW/m}^2}{283\\,\\rm{kW/m}^2}=0,04240\\approx 4,2\\,\\%.</m> </p> <p> Ainoastaan 4,2 % lämpömäärästä siirtyy johtumalla. </p>\n<p class=\"hvp-sub\"><b>9.4</b></p>\n<p> Lämpö johtuu basaltissa huonosti, joten lämmön siirtyessä tehokkaasti pois laavasta kuljettumalla tai säteilemällä laavan pinta jäähtyy nopeammin kuin laavan sisällä oleva nestemäinen basaltti. </p> <p> Nopeasti virtaava laava sekoittuu videon perusteella paremmin kuin hitaasti virtaava laava, eli lämpö siirtyy laavan sisällä kuljettumalla, jolloin nopeasti virtaavan laavan pinta pysyy kuumana pidemmän ajan. Hitaasti virtaavan laavan pinnalle syntyy tummia kiinteitä basalttilaattoja, joiden lämpötila on huomattavasti matalampi. Lämpö siirtyy kuljettumalla tai säteilyllä hitaammin pois tästä kylmemmästä pinnasta, joten lopullinen lämpövuo on näin ollen pienempi hitaasti virtaavasta laavasta. </p>",
+   "text": "[9.1]\nNestemäinen virtaava laava jäähtyy ensin laavan sulamispisteeseen vapauttaen lämpömäärän $Q_1=c_1m\\Delta T_1,$ minkä jälkeen se jähmettyy ja muuttuu kiinteäksi vapauttaen lämpömäärän $Q_2=sm.$\nLaavasta pois siirtyvä kokonaislämpömäärä on\n$Q=Q_1+Q_2=c_1m\\Delta T_1+sm=2\\,168\\,968\\,\\rm{kJ},$ jossa $m=\\rho V=2900\\,\\rm{kg}$ on laavan massa, $c_1=1,120\\,\\rm{kJ/(kg\\,K)}$ on nestemäisen basaltin ominaislämpökapasiteetti, $\\Delta T_1=1200\\,^\\circ\\text{C}-984\\,^\\circ\\text{C}=216\\,^\\circ\\text{C}$ on lämpötilaero ja $s=506\\,\\rm{kJ/kg}$ on basaltin ominaissulamislämpö.\n(4 p.)\nLämpömäärä siirtyy johtumalla pois laavasta keskimääräisellä teholla $15\\,\\rm{kW}$ , jolloin tehon kaavasta $P=Q/t$ voidaan laskea laavan virtausaika $t=Q/P=144\\,597,87\\,\\rm{s}.$ Virtausmatka voidaan laskea virtausnopeuden $0,25\\,\\rm{m/s}$ avulla: $s=vt=vQ/P=36\\,149,47\\,\\rm{m}\\approx 36\\,\\rm{km}.$\n(3 p.)\n\n[9.2]\nLaavan korkeimmissa lämpötiloissa lämmönsiirtymistavan A lämpövirran tiheys (y-akselilla) on ympäristöstä riippumatta melkein yhtä suuri kaikissa tilanteissa.\nLämmön siirtyminen säteilemällä on vahvasti riippuvainen lämpötilasta $(\\sim T^4),$ jolloin ympäristön paljon matalampi lämpötila ei vaikuta kokonaislämpövirran tiheyteen yhtä paljon kuin laavan tai kiviaineksen korkea lämpötila. Näin ollen lämmönsiirtymistapa A on lämmön siirtyminen säteilyllä.\n(3 p.)\nLaavan lämpötilasta riippumatta lämmönsiirtymistavan B lämpövirran tiheys (x-akselilla) on vahvasti riippuvainen ympäristöstä.\nLämmön siirtyminen kuljettumalla on vahvasti riippuvainen väliaineesta, kun lämpö siirtyy liikkuvan aineen mukana. Tiheämmissä väliaineissa, kuten vedessä, lämpö siirtyy helpommin kuin esimerkiksi ilmakehän kaasuissa. Pienempien taivaankappaleiden pinnoilla, jossa ympäristö on lähes tyhjiö, kuljettuminen on lähes olematonta. Näin ollen lämmönsiirtymistapa B on lämmön siirtyminen kuljettumalla.\n(3 p.)\n\n[9.3]\n[kuva] Kuvaajan mukaan lämmönsiirtymistavan A lämpövirran tiheys on noin $q_s=260\\,\\rm{kW/m}^2$ ja lämmönsiirtymistavan B lämpövirran tiheys on noin $q_k=11\\,\\rm{kW/m}^2.$\nTehtävänannossa annetaan johtumisen aiheuttama lämpövirran tiheys, joka on $q_j=12\\,\\rm{kW/m}^2.$ Kaikkien lämmönsiirtymistapojen yhteenlaskettu lämpövirran tiheys on $q=q_j+q_k+q_s=283\\,\\rm{kW/m}^2\\approx 280\\,\\rm{kW/m}^2.$\nLämpövirran tiheys on lämpövirta pinta-alayksikköä kohden. Lämmönsiirtymistapojen lämpömäärien ja lämpövirtojen suhde on näin ollen verrannollinen lämpövirtojen tiheyden suhteeseen eli $\\frac{Q_j}{Q}\\sim\\frac{H_j}{H}\\sim\\frac{q_j}{q}=\\frac{12\\,\\rm{kW/m}^2}{283\\,\\rm{kW/m}^2}=0,04240\\approx 4,2\\,\\%.$\nAinoastaan 4,2 % lämpömäärästä siirtyy johtumalla.\n\n[9.4]\nLämpö johtuu basaltissa huonosti, joten lämmön siirtyessä tehokkaasti pois laavasta kuljettumalla tai säteilemällä laavan pinta jäähtyy nopeammin kuin laavan sisällä oleva nestemäinen basaltti.\nNopeasti virtaava laava sekoittuu videon perusteella paremmin kuin hitaasti virtaava laava, eli lämpö siirtyy laavan sisällä kuljettumalla, jolloin nopeasti virtaavan laavan pinta pysyy kuumana pidemmän ajan. Hitaasti virtaavan laavan pinnalle syntyy tummia kiinteitä basalttilaattoja, joiden lämpötila on huomattavasti matalampi. Lämpö siirtyy kuljettumalla tai säteilyllä hitaammin pois tästä kylmemmästä pinnasta, joten lopullinen lämpövuo on näin ollen pienempi hitaasti virtaavasta laavasta."
+  },
+  "10": {
+   "html": "<p class=\"hvp-sub\"><b>10.1</b></p>\n<p> Spektri 5 sekunnin mittausajalla: </p> [kuva] <p> Spektri 100 sekunnin mittausajalla: </p> [kuva] <p> Näytteestä lähteneitä ja ympäristöstä tulevia gammafotoneja osuu harvakseltaan ilmaisimeen satunnaisille energioille. Vasta riittävän pitkällä mittausajalla jokaisella energia-alueella havaitaan fotoneita. </p>\n<p class=\"hvp-sub\"><b>10.2</b></p>\n<p> Mittausajan on edellisen osatehtävän perusteella oltava riittävän pitkä. Valitaan mittausajaksi <m>t=1000\\,\\rm{s}.</m> Pelkkää taustasäteilyä mitattaessa havaitaan koko spektrin alueelle osuneen 19 743 gammafotonia. Kun näyte asetetaan ilmaisimen eteen, havaitaan samassa ajassa 25 872 fotonia. Näytteestä tulevia fotoneja oli <m>N_{\\rm n\\ddot{a}yte}=N_{\\rm tausta} = 25872-19743=6129.</m> </p> <p> Ilmaisimeen osuu näytteestä peräisin olevia gammafotoneja taajuudella <m>f=N_{\\rm n\\ddot{a}yte}/t=6,1\\,\\rm{Hz}.</m> </p>\n<p class=\"hvp-sub\"><b>10.3</b></p>\n<p> Edellisessä osatehtävässä ajassa <m>t=1000\\,\\rm{s}.</m> havaitaan näytteestä peräisin olevia fotoneja <m>N_1=6184</m> kappaletta. Asetetaan ilmaisimen ja näytteen väliin 1 mm:n paksuinen lyijylevy. Tällöin näytteen kanssa havaitaan <m>N=21226</m> fotonia koko spektrin alueella, taustan pysyessä muuttumattomana. Siten lyijylevyn läpi kulki <m>N_2=N-N_{\\rm tausta} = 1483</m> fotonia. </p> <p> Lyijylevyyn absorboituneiden fotoneiden osuus on <m>(N_1-N_2)/N_1=(6129-1483)/6129\\approx 0,\\!76.</m> </p>\n<p class=\"hvp-sub\"><b>10.4</b></p>\n<p> 340–350 keV:n alueella mittausajassa <m>t=1000\\,\\rm{s}</m> tausta on 352 gammafotonia. Näytteen kanssa havaitaan yhteensä <m>N_a=1863</m> fotonia. Kun näytteen ja ilmaisimen väliin asetetaan 2,0 mm lyijyä, havaitaan samassa mittausajassa <m>N_b=1123</m> fotonia. Heikennyslain mukaan intensiteetti vaimenee väliaineessa <m>I=I_0e^{-\\mu d},</m> missä <m>\\mu</m> on matkavaimennuskerroin ja <m>d</m> on väliaineen paksuus. Heikennyslaista seuraa, että <m>\\mu=-(1/d)\\ln(I/I_0) .</m> </p> <p> Ilman lyijyvaimenninta näytteen gammafotoneita havaitaan <m>N_0=N_a-N_{\\rm tausta} = 1511</m> ja lyijyvaimentimen kanssa <m>N=N_b-N_{\\rm tausta} = 771.</m> </p> <p> Siten matkavaimennuskerroin 344 keV:n gammasäteilylle on <m>\\mu=-\\frac{1}{2,0\\,\\rm{mm}}\\,\\ln(\\frac{771}{1511})\\approx 0,336 /\\rm{mm}.</m> </p>",
+   "text": "[10.1]\nSpektri 5 sekunnin mittausajalla:\n[kuva] Spektri 100 sekunnin mittausajalla:\n[kuva] Näytteestä lähteneitä ja ympäristöstä tulevia gammafotoneja osuu harvakseltaan ilmaisimeen satunnaisille energioille. Vasta riittävän pitkällä mittausajalla jokaisella energia-alueella havaitaan fotoneita.\n\n[10.2]\nMittausajan on edellisen osatehtävän perusteella oltava riittävän pitkä. Valitaan mittausajaksi $t=1000\\,\\rm{s}.$ Pelkkää taustasäteilyä mitattaessa havaitaan koko spektrin alueelle osuneen 19 743 gammafotonia. Kun näyte asetetaan ilmaisimen eteen, havaitaan samassa ajassa 25 872 fotonia. Näytteestä tulevia fotoneja oli $N_{\\rm n\\ddot{a}yte}=N_{\\rm tausta} = 25872-19743=6129.$\nIlmaisimeen osuu näytteestä peräisin olevia gammafotoneja taajuudella $f=N_{\\rm n\\ddot{a}yte}/t=6,1\\,\\rm{Hz}.$\n\n[10.3]\nEdellisessä osatehtävässä ajassa $t=1000\\,\\rm{s}.$ havaitaan näytteestä peräisin olevia fotoneja $N_1=6184$ kappaletta. Asetetaan ilmaisimen ja näytteen väliin 1 mm:n paksuinen lyijylevy. Tällöin näytteen kanssa havaitaan $N=21226$ fotonia koko spektrin alueella, taustan pysyessä muuttumattomana. Siten lyijylevyn läpi kulki $N_2=N-N_{\\rm tausta} = 1483$ fotonia.\nLyijylevyyn absorboituneiden fotoneiden osuus on $(N_1-N_2)/N_1=(6129-1483)/6129\\approx 0,\\!76.$\n\n[10.4]\n340–350 keV:n alueella mittausajassa $t=1000\\,\\rm{s}$ tausta on 352 gammafotonia. Näytteen kanssa havaitaan yhteensä $N_a=1863$ fotonia. Kun näytteen ja ilmaisimen väliin asetetaan 2,0 mm lyijyä, havaitaan samassa mittausajassa $N_b=1123$ fotonia. Heikennyslain mukaan intensiteetti vaimenee väliaineessa $I=I_0e^{-\\mu d},$ missä $\\mu$ on matkavaimennuskerroin ja $d$ on väliaineen paksuus. Heikennyslaista seuraa, että $\\mu=-(1/d)\\ln(I/I_0) .$\nIlman lyijyvaimenninta näytteen gammafotoneita havaitaan $N_0=N_a-N_{\\rm tausta} = 1511$ ja lyijyvaimentimen kanssa $N=N_b-N_{\\rm tausta} = 771.$\nSiten matkavaimennuskerroin 344 keV:n gammasäteilylle on $\\mu=-\\frac{1}{2,0\\,\\rm{mm}}\\,\\ln(\\frac{771}{1511})\\approx 0,336 /\\rm{mm}.$"
+  },
+  "11": {
+   "html": "<p class=\"hvp-sub\"><b>11.1</b></p>\n<p> Paineen muutosta putken pituuden funktiona esittävässä kuvaajassa mittauspisteet asettuvat hyvin suoralle yhtä pistettä lukuun ottamatta. Tämä on kysytty virheellinen mittauspiste. Muissa mittausaineistoissa ei ole havaittavissa yhtä selviä poikkeamia. </p> [kuva]\n<p class=\"hvp-sub\"><b>11.2</b></p>\n<p> Tutkitaan paineen muutokseen vaikuttavien tekijöiden riippuvuuksia piirtämällä kuvaajat kaikista mittausaineistoista. </p> [kuva] [kuva] [kuva] [kuva] <p> Graafisista esityksistä voidaan päätellä seuraavat riippuvuudet: </p> <p> Δ<i>p</i> ~ <i>L</i> (2 p.) </p> <p> Δ<i>p</i> ~ <i>v</i>² (3 p.) </p> <p> Δ<i>p</i> ~ 1/<i>D</i> (3 p.) </p> <p> (<i>T</i>, Δ<i>p</i>) -kuvaajassa mittauspisteiden arvot ovat hyvin lähellä toisiaan. Arvojen vähäisen, satunnaiselta vaikuttavan vaihtelun voi tulkita johtuvan mittausten pienistä epätarkkuuksista. Paineen muutos ei siis näiden mittaustulosten perusteella riipu lämpötilasta. </p> <p> (2 p.) </p> <p> Yhdistetään havaitut paineen alenemaan vaikuttavat tekijät yhdeksi lausekkeeksi, jolloin saadaan riippuvuus Δ<i>p</i> ~ <i>v</i>²<i>L</i>/<i>D</i>. </p> <p> (2 p.) </p>\n<p class=\"hvp-sub\"><b>11.3</b></p>\n<p> Tutkitaan osatehtävässä johdetun riippuvuuden yksiköitä. Vasemmalla puolella on paine, jonka yksikkö on pascal. Se on perusyksiköiden avulla lausuttuna N/ m² = (kgm/s²)/m² = kg/(ms²). </p> <p> Oikealla puolella olevien suureiden yksiköksi saadaan [<i>v</i>]² · [<i>L</i>] / [<i>D</i>] = (m/s)²· m / m = m²/s². </p> <p> Eri puolien yksiköt eivät vastaa toisiaan, joten osatehtävässä johdetussa riippuvuudessa täytyy olla vielä jokin muu tekijä (tai useamman tekijän tulo), jonka yksikkö on kg/m³, jotta riippuvuuden kummallekin puolelle tulisi sama yksikkö. </p>",
+   "text": "[11.1]\nPaineen muutosta putken pituuden funktiona esittävässä kuvaajassa mittauspisteet asettuvat hyvin suoralle yhtä pistettä lukuun ottamatta. Tämä on kysytty virheellinen mittauspiste. Muissa mittausaineistoissa ei ole havaittavissa yhtä selviä poikkeamia.\n[kuva]\n\n[11.2]\nTutkitaan paineen muutokseen vaikuttavien tekijöiden riippuvuuksia piirtämällä kuvaajat kaikista mittausaineistoista.\n[kuva] [kuva] [kuva] [kuva] Graafisista esityksistä voidaan päätellä seuraavat riippuvuudet:\nΔp ~ L (2 p.)\nΔp ~ v² (3 p.)\nΔp ~ 1/D (3 p.)\n(T, Δp) -kuvaajassa mittauspisteiden arvot ovat hyvin lähellä toisiaan. Arvojen vähäisen, satunnaiselta vaikuttavan vaihtelun voi tulkita johtuvan mittausten pienistä epätarkkuuksista. Paineen muutos ei siis näiden mittaustulosten perusteella riipu lämpötilasta.\n(2 p.)\nYhdistetään havaitut paineen alenemaan vaikuttavat tekijät yhdeksi lausekkeeksi, jolloin saadaan riippuvuus Δp ~ v²L/D.\n(2 p.)\n\n[11.3]\nTutkitaan osatehtävässä johdetun riippuvuuden yksiköitä. Vasemmalla puolella on paine, jonka yksikkö on pascal. Se on perusyksiköiden avulla lausuttuna N/ m² = (kgm/s²)/m² = kg/(ms²).\nOikealla puolella olevien suureiden yksiköksi saadaan [v]² · [L] / [D] = (m/s)²· m / m = m²/s².\nEri puolien yksiköt eivät vastaa toisiaan, joten osatehtävässä johdetussa riippuvuudessa täytyy olla vielä jokin muu tekijä (tai useamman tekijän tulo), jonka yksikkö on kg/m³, jotta riippuvuuden kummallekin puolelle tulisi sama yksikkö."
+  }
+ }
+}
