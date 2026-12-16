@@ -1,0 +1,698 @@
+1.1.1.0	- Suureet: massa, nopeus, tiheys, energia
+1.1.1.1	- Yksiköt: sekunti, newton, kelvin, pascal
+1.1.1.3	Tunnistaminen: yksikkö voi olla lukuarvon perässä (5 newtonia), suure on mitattava ominaisuus.
+1.1.2.8	Pinta-alan muunnoksessa etuliitteen kerroin korotetaan toiseen ja tilavuuden muunnoksessa kolmanteen potenssiin. Tämän unohtaminen on yleisin virhe.
+1.1.4.0	Matkan yksikön pitää olla m.
+1.1.4.2	- A: $\frac{\mathrm m}{\mathrm s}\cdot\mathrm s=\mathrm m$, mahdollinen
+1.1.4.3	- B: $\frac{\mathrm m}{\mathrm s^2}$, ei mahdollinen
+1.1.4.4	- C: $\frac{\mathrm m}{\mathrm s^2}\cdot\mathrm s^2=\mathrm m$, mahdollinen
+1.1.4.5	- D: $\frac{\mathrm m}{\mathrm s}$, ei mahdollinen
+1.1.4.7	**Vastaus**: A ja C. Yksikkötarkastelulla voi sulkea pois vääriä kaavoja, mutta se ei todista kerrointa (esim. $\tfrac12$) oikeaksi.
+1.1.5.0	- A $10^{-15}$ m: atomin ydin
+1.1.5.1	- B $10^{-10}$ m: atomi
+1.1.5.2	- C $10^{0}$ m: ihminen
+1.1.5.3	- D $10^{7}$ m: Maan halkaisija
+1.1.5.4	- E $10^{21}$ m: Linnunradan halkaisija
+1.1.5.6	Atomi on noin $10^5$ kertaa ytimensä kokoinen, joten atomi on enimmäkseen tyhjää.
+1.1.6.0	a) Lukema nousee arvosta 50 ml arvoon 74 ml, joten $V=74\ \mathrm{ml}-50\ \mathrm{ml}=24\ \mathrm{ml}=24\ \mathrm{cm^3}$.
+1.1.7.0	a) Yksi vuosi $=365\cdot24\cdot3600\ \mathrm{s}=3{,}15\cdot10^7\ \mathrm{s}$.
+1.1.7.4	b) Mittakaava on $\dfrac{0{,}10}{1{,}39\cdot10^9}$, joten $s'=2{,}9\cdot 10^{6}\ \mathrm{m}\approx 2900\ \mathrm{km}$.
+1.1.8.0	a) $n=\dfrac mM=\dfrac{200\ \mathrm{g}}{18{,}0\ \mathrm{g/mol}}\approx 11{,}1\ \mathrm{mol}$, $N=nN_A\approx 6{,}7\cdot 10^{24}$
+1.1.8.2	b) $L=N\cdot0{,}28\cdot10^{-9}\ \mathrm{m}\approx 1{,}9\cdot 10^{15}\ \mathrm{m}$, joka on noin $12\,000$ kertaa Maan ja Auringon välinen etäisyys.
+1.2.1.0	Vasen reuna on kohdassa 2,0 cm ja oikea kohdassa 6,7 cm: $6{,}7\ \mathrm{cm}-2{,}0\ \mathrm{cm}=4{,}7\ \mathrm{cm}$.
+1.2.1.2	Asteikon jakoväli on 0,1 cm, joten lukematarkkuus on noin $\pm0{,}1\ \mathrm{cm}$. Kappale ei ala asteikon nollasta, joten pituus on reunojen lukemien erotus.
+1.2.2.0	a) 2, b) 3, c) 3, d) 4
+1.2.2.2	Luvun alussa olevia nollia ei lasketa. Desimaaliosan lopussa olevat nollat lasketaan, koska ne kertovat mittaustarkkuuden.
+1.2.3.2	Kerto- ja jakolaskun tulos annetaan epätarkimman lähtöarvon mukaan. Tässä se on 3,1 (kaksi merkitsevää numeroa).
+1.2.4.0	- Systemaattinen virhe: a, c. Tulos poikkeaa joka kerta samaan suuntaan.
+1.2.4.1	- Satunnainen virhe: b, d. Virhettä voi pienentää toistamalla mittauksen ja laskemalla keskiarvon.
+1.2.4.3	Systemaattista virhettä ei voi poistaa toistamalla mittausta. Mittalaite pitää kalibroida tai tulos korjata.
+1.2.5.0	a) Keskiarvo on $\dfrac{14{,}2+14{,}5+14{,}3+14{,}1+14{,}4}{5}\ \mathrm{s}=14{,}3\ \mathrm{s}$ ja $T=\dfrac{14{,}3\ \mathrm{s}}{10}=1{,}43\ \mathrm{s}$.
+1.2.5.2	b) Sekuntikellon käynnistyksen ja pysäytyksen reaktiovirhe on suunnilleen vakio. Kun mitataan kymmenen heilahdusta, virhe jakautuu kymmenelle jaksolle, joten yhden jakson virhe on noin kymmenesosa.
+1.2.6.2	b) Esimerkiksi ilmanvastus pienentää kiihtyvyyttä, tai ajanotto aloitetaan liian aikaisin, jolloin aika on liian pitkä.
+1.2.7.0	a) A: osumat ovat lähellä toisiaan, joten hajonta on pieni.
+1.2.7.2	b) A: kaikki osumat poikkeavat keskipisteestä samaan suuntaan. Näin käy esimerkiksi, kun mittalaitetta ei ole nollattu.
+1.2.7.4	c) B: osumat ovat hajallaan, mutta keskipisteen ympärillä, joten keskiarvo on lähellä oikeaa arvoa.
+1.2.8.0	- Muutettava suure: langan pituus $l$, esimerkiksi 20, 40, 60, 80 ja 100 cm. Pituus mitataan ripustuspisteestä punnuksen keskipisteeseen.
+1.2.8.1	- Mitattava suure: 10 heilahduksen aika, josta jaksonaika $T$ saadaan jakamalla luvulla 10.
+1.2.8.2	- Vakioitavat suureet: punnuksen massa, alkukulma (pieni kulma) ja punnuksen muoto.
+1.2.8.3	- Välineet: lanka, punnus, statiivi, mittanauha ja sekuntikello.
+1.2.8.4	- Käsittely: mittaus toistetaan jokaisella pituudella 3 kertaa ja lasketaan keskiarvo. Piirretään $T$–$l$-kuvaaja. Se ei ole suora, joten piirretään lisäksi $T^2$–$l$-kuvaaja, jonka pitäisi olla origon kautta kulkeva suora.
+1.2.8.6	Hyvässä suunnitelmassa muutetaan vain yhtä suuretta kerrallaan.
+1.3.1.0	a) Luetaan suoralta ajan 6,0 s kohdalta: 15 m.
+1.3.1.2	b) Kulmakerroin on nopeus: $v=\dfrac{\Delta s}{\Delta t}=\dfrac{25\ \mathrm{m}}{10\ \mathrm{s}}=2{,}5\ \mathrm{m/s}$
+1.3.2.0	$k=\dfrac{25{,}0-7{,}0}{8{,}0-2{,}0}\,\dfrac{\mathrm m}{\mathrm s}=3{,}0\ \mathrm{m/s}$. Suure on nopeus.
+1.3.2.2	Kulmakertoimen yksikkö on pystyakselin yksikkö jaettuna vaaka-akselin yksiköllä.
+1.3.3.0	a) Valitaan suoralta kaksi kaukana toisistaan olevaa pistettä, esimerkiksi (0; 0) ja (50 cm³; 135 g): $k=\dfrac{135\ \mathrm{g}}{50\ \mathrm{cm^3}}=2{,}7\ \mathrm{g/cm^3}$
+1.3.3.2	b) Koska $m=\rho V$, kulmakerroin on tiheys, noin $2700\ \mathrm{kg/m^3}$.
+1.3.4.0	a) Vaaka-akselille venymä ja pystyakselille voima. Merkitään mittauspisteet ja sovitetaan niihin suora. Pisteet ovat lähellä origon kautta kulkevaa suoraa.
+1.3.4.2	b) Kulmakerroin on noin $0{,}50\ \mathrm{N/cm}=50\ \mathrm{N/m}$.
+1.3.5.0	Kuvaajasta: pituus on alussa 18 cm ja 6 h kuluttua 9 cm, joten kulmakerroin on $-1{,}5\ \mathrm{cm/h}$ ja malli $L=18\ \mathrm{cm}-1{,}5\ \mathrm{cm/h}\cdot t$.
+1.3.5.2	a) $L=18-1{,}5\cdot3{,}5=12{,}8$ cm, noin 13 cm.
+1.3.5.4	b) $L=0$, kun $t=\dfrac{18}{1{,}5}\ \mathrm{h}=12\ \mathrm{h}$.
+1.3.5.6	c) Kohta a on interpolointia ja kohta b ekstrapolointia. Interpolointi on luotettavampaa, koska arvo on mittausalueen sisällä.
+1.3.6.0	a) Pituus, kun $F=0$, eli jousen lepopituus.
+1.3.7.0	a) A: origon kautta kulkeva suora.
+1.3.7.2	b) B: suora, jonka vakiotermi ei ole nolla.
+1.3.7.4	c) D: $xy$ on vakio, joten kun $x$ kaksinkertaistuu, $y$ puolittuu.
+1.3.7.6	C on paraabeli $y\propto x^2$. Suoraan verrannollisuuden kuvaaja kulkee aina **origon kautta**.
+1.3.8.0	a) $s$–$t$-kuvaaja on paraabeli, mutta $s$–$t^2$-kuvaaja on suora, jonka kulmakerroin on $\tfrac12g$. Suoran sovittaminen ja sopivuuden arvioiminen on helpompaa.
+1.3.8.2	b) $t^2$: 0,040; 0,090; 0,160; 0,250 s². Sovitteen kulmakerroin on $4{,}88\ \mathrm{m/s^2}$, joten $g=2k\approx 9{,}8\ \mathrm{m/s^2}$.
+2.1.1.0	a) jousen potentiaalienergia
+2.1.1.2	b) kemiallinen energia
+2.1.1.4	c) liike-energia
+2.1.1.6	d) (painovoiman) potentiaalienergia
+2.1.1.8	e) ydinenergia
+2.1.2.0	a) kemiallinen energia → sähköenergia → säteilyenergia + lämpö
+2.1.2.2	b) ilman liike-energia → roottorin liike-energia → sähköenergia
+2.1.2.4	c) liike-energia → sähköenergia → akun kemiallinen energia
+2.1.2.6	Jokaisessa vaiheessa osa energiasta muuttuu lämmöksi.
+2.1.4.0	a) $v=\dfrac{50}{3{,}6}\ \mathrm{m/s}=13{,}9\ \mathrm{m/s}$, $E_k=\tfrac12\cdot1500\cdot13{,}9^2\ \mathrm{J}\approx 140\ \mathrm{kJ}$
+2.1.4.2	b) Koska $E_k\propto v^2$, nopeuden kaksinkertaistuessa liike-energia **nelinkertaistuu**. Siksi jarrutusmatka on suurella nopeudella paljon pidempi.
+2.1.5.0	a) B. Alimmassa kohdassa potentiaalienergia on pienin ja liike-energia suurin.
+2.1.5.4	c) Korkeusero on $12-5{,}0=7{,}0$ m: $v=\sqrt{2\cdot9{,}81\cdot7{,}0}\ \mathrm{m/s}\approx 12\ \mathrm{m/s}$
+2.1.5.6	Massa supistuu pois, joten sitä ei tarvitse tietää.
+2.1.6.0	Käytettävissä oleva mekaaninen työ: $W=0{,}25\cdot950\ \mathrm{kJ}=238\ \mathrm{kJ}$
+2.1.6.4	Loput 75 % muuttuu lämmöksi.
+2.1.7.0	a) Energia säilyy: $60\ \mathrm{J}-48\ \mathrm{J}=12\ \mathrm{J}$
+2.1.8.2	b) $\dfrac{0{,}6}{2{,}0}=30\ \%$. Energia muuttuu pallon ja lattian sisäenergiaksi ja vähän ääneksi. Kokonaisenergia säilyy.
+2.1.8.4	c) Jokaisessa pompussa jää jäljelle 70 %: $h_3=0{,}70\cdot1{,}4\ \mathrm{m}\approx 0{,}98\ \mathrm{m}$
+2.2.1.4	Tarkistus: $1\ \mathrm{kWh}=3{,}6\ \mathrm{MJ}$.
+2.2.2.0	Tehojen erotus on $51\ \mathrm{W}=0{,}051\ \mathrm{kW}$ ja aika $365\cdot5{,}0\ \mathrm{h}=1825\ \mathrm{h}$.
+2.2.2.2	$E=0{,}051\cdot1825\ \mathrm{kWh}\approx 93\ \mathrm{kWh}$, joten säästö on $14$ €.
+2.2.3.0	Hyötyteho: $P=\dfrac{mgh}{t}=\dfrac{500\cdot9{,}81\cdot12}{20}\ \mathrm{W}\approx 2940\ \mathrm{W}$
+2.2.4.0	a) Lasketaan pinta-ala osissa:
+2.2.4.6	c) Pinta-ala kuvaa energiaa, koska $E=Pt$.
+2.2.5.4	c) $m=\dfrac{Pt}{H}=\dfrac{1050\cdot10^6\cdot86400}{25\cdot10^6}\ \mathrm{kg}\approx 3{,}6\cdot 10^{6}\ \mathrm{kg}$, noin 3 600 tonnia.
+2.2.6.0	a) $I=\dfrac{10\cdot10^6}{110\cdot10^3}\ \mathrm{A}\approx 90{,}9\ \mathrm{A}$, $P_h=4{,}0\cdot90{,}9^2\ \mathrm{W}\approx 33\ \mathrm{kW}$ (noin 0,3 %)
+2.2.6.2	b) $I=500\ \mathrm{A}$, $P_h=4{,}0\cdot500^2\ \mathrm{W}=1{,}0\ \mathrm{MW}$ (10 %)
+2.2.6.4	Mitä suurempi jännite, sitä pienempi virta. Häviöt ovat verrannollisia suureeseen $I^2$, joten pitkillä siirtomatkoilla käytetään suurjännitettä.
+2.2.7.0	a) Hyötysuhteet kerrotaan: $\eta=0{,}40\cdot0{,}95\cdot0{,}90\cdot0{,}90\approx 0{,}31$
+2.2.8.2	b) Polttoaine: $\dfrac{20}{0{,}58}\ \mathrm{MWh}\approx 34\ \mathrm{MWh}$; sähkö: $0{,}30\cdot34{,}5\ \mathrm{MWh}\approx 10\ \mathrm{MWh}$
+2.2.8.4	c) Kun sähköä tuotetaan lämpövoimakoneella, vapautuu aina matalalämpöistä lämpöä. Pelkässä sähköntuotannossa se menee hukkaan, yhteistuotannossa se käytetään kaukolämpönä.
+2.3.1.0	a) tuulivoima, vesivoima, aurinkovoima, puuhake (bioenergiaa)
+2.3.1.4	c) ydinvoima: uraani on uusiutumaton mutta ei fossiilinen polttoaine, ja käytön aikana CO₂-päästöjä ei juuri synny.
+2.3.2.0	a) Vuodessa on 8 760 h.
+2.3.2.2	Tuulivoimala: $0{,}35\cdot5{,}0\ \mathrm{MW}\cdot8760\ \mathrm{h}\approx 15\ \mathrm{GWh}$
+2.3.2.4	Ydinreaktori: $0{,}90\cdot1600\ \mathrm{MW}\cdot8760\ \mathrm{h}\approx 12{,}6\ \mathrm{TWh}$
+2.3.2.6	b) $\dfrac{12\,600}{15{,}3}\approx 820$ voimalaa
+2.3.3.2	b) vesi, tuuli, bio, aurinko: $\dfrac{15+20+12+1}{93}\approx 52\ \%$
+2.3.3.6	Ydinvoima ei ole uusiutuvaa eikä fossiilista.
+2.3.4.0	a) Kivihiili: $0{,}90\cdot5000\ \mathrm{kg}=4500\ \mathrm{kg}$; maakaasu: $0{,}40\cdot5000\ \mathrm{kg}=2000\ \mathrm{kg}$
+2.3.4.4	Maakaasun päästöt ovat pienemmät, mutta sekin on fossiilinen polttoaine.
+2.3.5.0	a) Veden massa sekunnissa on $150\cdot1000\ \mathrm{kg}$. $P=\eta\dfrac{mgh}{t}=0{,}90\cdot1{,}5\cdot10^5\cdot9{,}81\cdot14\ \mathrm{W}\approx 19\ \mathrm{MW}$
+2.3.5.2	b) Edut: uusiutuva ja säädettävä (säätövoima). Haitat: pato estää kalojen vaelluksen, ja vedenpinnan vaihtelu vaikuttaa rantojen luontoon.
+2.3.6.4	c) Lämmitystarve on suurin talvella, mutta silloin päivä on lyhyt ja Aurinko matalalla, joten tuotto on pienin. Kesän ylimääräistä sähköä on vaikea varastoida talveen.
+2.3.7.0	a) A: Auringon lyhytaaltoinen säteily (pääosin näkyvää valoa), joka enimmäkseen läpäisee ilmakehän. B: maanpinnan lähettämä infrapunasäteily. C: kasvihuonekaasujen absorboima ja takaisin maanpintaan säteilemä infrapunasäteily.
+2.3.7.2	b) Kun CO₂ lisääntyy, infrapunasäteilyä absorboituu ja säteilee takaisin enemmän, joten C kasvaa. Maanpinta lämpenee, kunnes tuleva ja lähtevä energia ovat taas yhtä suuret (energiatasapaino).
+2.3.8.0	a) Sähköauto: $18\cdot0{,}050\ \mathrm{kg}=0{,}90\ \mathrm{kg}$; bensiiniauto: $6{,}0\cdot2{,}35\ \mathrm{kg}=14{,}1\ \mathrm{kg}$
+2.3.8.2	b) Päästöt ovat $13{,}2$ kg pienemmät 100 km kohti: $\dfrac{5000}{13{,}2}\cdot100\ \mathrm{km}\approx 38\cdot10^3\ \mathrm{km}$
+2.3.8.4	c) Väite ei ole tarkka. Ajossa ei synny pakokaasuja, mutta sähkön tuotannosta ja akun valmistuksesta syntyy päästöjä. Mitä puhtaampaa sähkö on, sitä suurempi on sähköauton etu.
+3.1.1.4	c) Massa ei muutu. Massa on kappaleen oma ominaisuus, paino on vuorovaikutuksen voimakkuus.
+3.1.2.0	Voima on siirtymän suuntainen: $W=Fs=80\cdot6{,}0\ \mathrm{J}=480\ \mathrm{J}$
+3.1.3.0	a) Työtä ei tehdä, koska siirtymää ei ole.
+3.1.3.2	b) Työ on positiivinen, koska paino on siirtymän suuntainen.
+3.1.3.4	c) Työ on negatiivinen, koska kitka on siirtymälle vastakkaissuuntainen.
+3.1.3.6	d) Työtä ei tehdä, koska voima on kohtisuorassa siirtymää vastaan, $\cos90^\circ=0$.
+3.1.4.2	b) $\cos0^\circ=1$, $W=60\cdot15\ \mathrm{J}=900\ \mathrm{J}$, joten työ on suurempi.
+3.1.5.0	Työ on $F$–$s$-kuvaajan fysikaalinen pinta-ala.
+3.1.5.2	a) Suorakulmio: $50\cdot4{,}0\ \mathrm{J}=200\ \mathrm{J}$
+3.1.5.4	b) Lisätään kolmio $\tfrac12\cdot50\cdot4{,}0\ \mathrm{J}=100\ \mathrm{J}$, jolloin kokonaistyö on $300\ \mathrm{J}$.
+3.1.6.4	c) Mekaaninen työ on 0, koska tanko ei liiku. Lihakset kuluttavat silti kemiallista energiaa, joka muuttuu lämmöksi.
+3.1.7.2	b) Kitkan työ kuluttaa koko liike-energian: $F_\mu s=E_k\Rightarrow F_\mu=\dfrac{2{,}4}{0{,}80}\ \mathrm{N}=3{,}0\ \mathrm{N}$
+3.1.8.2	b) Painon komponentti tason suunnassa: $mg\dfrac hl=80\cdot9{,}81\cdot\dfrac{1{,}2}{4{,}0}\ \mathrm{N}\approx 235\ \mathrm{N}$. Kun kitka lisätään, saadaan $F\approx 330\ \mathrm{N}$.
+3.1.8.4	c) $W=Fs\approx 1300\ \mathrm{J}$, mikä on **enemmän** kuin suoraan nostettaessa, koska kitka tekee työtä. Etuna on pienempi voima: suoraan nostettaessa tarvitaan $780$ N.
+3.2.1.0	a) avoin: sekä ainetta (vesihöyryä) että energiaa siirtyy.
+3.2.1.2	b) suljettu: vain energiaa siirtyy, aineen määrä ei muutu.
+3.2.1.4	c) likimain eristetty: ainetta ja energiaa ei juuri siirry.
+3.2.2.2	b) $t=77-273{,}15\approx -196\ \mathrm{{}^\circ C}$ (typen kiehumispiste)
+3.2.2.4	c) 10 K. Yksi aste on molemmilla asteikoilla yhtä suuri, vain nollakohta on eri.
+3.2.3.0	a) B (pystyssä): sama paino jakautuu pienemmälle pinta-alalle.
+3.2.3.4	A: $p=\dfrac{35{,}3}{0{,}27\cdot0{,}13}\ \mathrm{Pa}\approx 1{,}0\ \mathrm{kPa}$
+3.2.3.6	B: $p=\dfrac{35{,}3}{0{,}13\cdot0{,}075}\ \mathrm{Pa}\approx 3{,}6\ \mathrm{kPa}$
+3.2.4.6	Veden alla paine kasvaa noin yhden ilmakehän verran 10 m:n matkalla.
+3.2.5.0	a) Vakiotermi: 100 kPa.
+3.2.5.2	b) $p=p_0+\rho gh$, joten kulmakerroin $=\rho g=\dfrac{(160-100)\ \mathrm{kPa}}{5{,}0\ \mathrm{m}}=12\ \mathrm{kPa/m}$ ja $\rho=\dfrac{12\cdot10^3}{9{,}81}\ \mathrm{kg/m^3}\approx 1200\ \mathrm{kg/m^3}$. Neste on vettä tiheämpää, esimerkiksi glyserolin kaltaista nestettä.
+3.2.6.0	Paine on kaikkien astioiden pohjalla **yhtä suuri**. $p=\rho gh$ riippuu vain nesteen tiheydestä ja syvyydestä, ei astian muodosta eikä veden kokonaismäärästä.
+3.2.7.2	b) $G=0{,}34\cdot9{,}81\ \mathrm{N}\approx 3{,}3\ \mathrm{N}<N$, joten kappale nousee pintaan.
+3.2.7.4	c) Kelluvalla kappaleella noste on yhtä suuri kuin paino: $\rho_vV_{\text{upp}}=m\Rightarrow\dfrac{V_{\text{upp}}}{V}=\dfrac{0{,}34}{0{,}40}=85\ \%$
+3.2.8.0	a) Paine on nesteessä kaikkialla sama: $\dfrac{F_1}{A_1}=\dfrac{F_2}{A_2}\Rightarrow F_1=\dfrac{4{,}0}{200}\cdot1200\cdot9{,}81\ \mathrm{N}\approx 240\ \mathrm{N}$
+3.2.8.2	b) Nesteen tilavuus ei muutu: $A_1s_1=A_2s_2\Rightarrow s_1=\dfrac{200}{4{,}0}\cdot0{,}10\ \mathrm{m}=5{,}0\ \mathrm{m}$
+3.2.8.4	c) Ei voi. $W_1=F_1s_1\approx 1{,}2\ \mathrm{kJ}$ ja $W_2=1200\cdot9{,}81\cdot0{,}10\ \mathrm{J}\approx 1{,}2\ \mathrm{kJ}$ ovat yhtä suuret: voima pienenee, mutta työ ei.
+3.3.1.0	a) johtuminen
+3.3.1.2	b) säteily, koska ihminen ei ole kuuman ilman nousureitillä
+3.3.1.4	c) kuljettuminen eli konvektio
+3.3.1.6	d) säteily, koska tyhjiössä lämpö siirtyy vain säteilemällä
+3.3.2.0	Kaasu tekee työtä ympäristöön, joten kaasuun tehty työ on $W=-200\ \mathrm{J}$.
+3.3.2.2	$\Delta U=Q+W=500\ \mathrm{J}-200\ \mathrm{J}=300\ \mathrm{J}$, joten sisäenergia kasvaa.
+3.3.3.0	a) Oikein (lämpöopin toinen pääsääntö).
+3.3.3.2	b) Väärin. Kappaleella on sisäenergiaa. Lämpömäärä tarkoittaa vain siirtyvää energiaa.
+3.3.3.4	c) Oikein. Esimerkiksi kun kaasu puristetaan nopeasti kokoon, siihen tehdään työtä.
+3.3.3.6	d) Väärin. Osa lämmöstä siirtyy aina kylmempään säiliöön.
+3.3.4.0	a) Käsi tekee kaasuun työtä $W>0$. Tapahtuma on nopea, joten lämpöä ei ehdi siirtyä ja $Q\approx0$. Siksi $\Delta U=W>0$: sisäenergia ja lämpötila kasvavat, ja lämpöä siirtyy sitten pumpun seinämiin.
+3.3.4.2	b) Nesteen höyrystyminen vaatii energiaa, ja laajeneva kaasu tekee työtä ympäristöön. Molemmat pienentävät sisäenergiaa, joten lämpötila laskee.
+3.3.5.4	c) $\eta_{\max}=\dfrac{600-300}{600}=50\ \%$. Todellinen hyötysuhde on pienempi kuin teoreettinen enimmäisarvo, joten tulos on järkevä.
+3.3.6.4	c) Lämpöpumppu ei muuta sähköä lämmöksi vaan **siirtää** sähköenergian avulla lämpöä ulkoa sisälle. Lämmitysteho 4,2 kW = sähkö 1,2 kW + ulkoilmasta 3,0 kW, joten energia säilyy.
+3.3.7.0	a) B → C ja D → A: tilavuus ei muutu (isokoorinen).
+3.3.7.4	c) Vaiheessa C → D kaasuun tehdään työtä $100\cdot3{,}0\ \mathrm{J}=300\ \mathrm{J}$. Nettotyö $=900-300=600$ J, mikä on kierron rajaama pinta-ala.
+3.3.8.2	b) $m=\dfrac{Pt}{H}=\dfrac{75\cdot10^3\cdot3600}{43\cdot10^6}\ \mathrm{kg}\approx 6{,}3\ \mathrm{kg}$, $V=\dfrac{6{,}28}{0{,}75}\ \mathrm{l}\approx 8{,}4\ \mathrm{l}$
+3.3.8.4	c) Loput 68 % (noin $51$ kW) muuttuu lämmöksi. Lämpövoimakoneen täytyy luovuttaa lämpöä kylmempään. Jäähdytin siirtää sen ilmaan ja estää ylikuumenemisen.
+3.4.2.0	$\Delta T=\dfrac{Q}{cm}$: kun lämpömäärä ja massa ovat samat, lämpötila nousee sitä enemmän, mitä pienempi $c$ on. Hiekan $c$ on noin $\dfrac15$ veden arvosta, joten hiekka lämpenee noin 5 kertaa niin paljon. Lisäksi vesi sekoittuu ja auringonvalo tunkeutuu veteen, joten lämpö jakautuu suurempaan vesimäärään.
+3.4.3.2	Sulamisen aikana lämpötila ei muutu, koska energia kuluu kiderakenteen purkamiseen.
+3.4.4.0	a) Vaakasuoran osan lämpötila: 80 °C.
+3.4.4.2	b) Sulaminen kestää $600-200=400$ s: $Q=200\cdot400\ \mathrm{J}=80\ \mathrm{kJ}$, $s=\dfrac{80}{0{,}50}\ \mathrm{kJ/kg}=160\ \mathrm{kJ/kg}$
+3.4.4.4	c) Lämpeneminen 20 °C:sta 80 °C:seen kestää 200 s: $c=\dfrac{Pt}{m\Delta T}=\dfrac{200\cdot200}{0{,}50\cdot60}\ \mathrm{J/(kg\cdot K)}\approx 1{,}3\ \mathrm{kJ/(kg\cdot K)}$
+3.4.5.0	Kahvin luovuttama lämpö = maidon vastaanottama lämpö. Koska $c$ on sama, se supistuu pois:
+3.4.6.0	Veden vastaanottama lämpö: $Q=4{,}19\cdot1{,}0\cdot85\ \mathrm{kJ}\approx 356\ \mathrm{kJ}$
+3.4.6.2	Kulunut sähköenergia: $E=2{,}0\cdot3{,}3\cdot60\ \mathrm{kJ}=396\ \mathrm{kJ}$
+3.4.7.4	Lämpömäärä on noin $9{,}6$-kertainen kuumaan veteen verrattuna. Suurin osa siitä vapautuu tiivistymisessä.
+3.4.8.0	a) Jään lämpeneminen ja täydellinen sulaminen vaatii $2{,}1\cdot0{,}060\cdot10+333\cdot0{,}060\approx 21{,}2$ kJ. Vesi voi luovuttaa 0 °C:seen jäähtyessään enintään $4{,}19\cdot0{,}30\cdot22\approx 27{,}7$ kJ. Jälkimmäinen on suurempi, joten kaikki jää sulaa.
+3.4.8.2	b) Loppuenergia lämmittää kaiken veden (0,36 kg) 0 °C:sta: $t=\dfrac{27{,}7-21{,}2}{4{,}19\cdot0{,}36}\ \mathrm{{}^\circ C}\approx 4{,}3\ \mathrm{{}^\circ C}$
+3.5.2.0	a) Silta pitenee lämmetessään. Liikuntasauma antaa sille tilaa, joten suuria jännityksiä ei synny.
+3.5.2.2	b) Metallin lämpötilakerroin on suurempi kuin lasin, joten kansi laajenee enemmän ja löystyy.
+3.5.2.4	c) Kesällä lämpötila on korkeampi, joten johdot pitenevät ja roikkuvat enemmän.
+3.5.3.0	Reikä **suurenee**. Kun levy lämpenee tasaisesti, kaikki mitat kasvavat samassa suhteessa, myös reiän halkaisija $d=d_0(1+\alpha\Delta T)$. Tilanne on kuin valokuvan suurennoksessa.
+3.5.4.0	a) Messinki pitenee enemmän ja jää kaaren ulkopuolelle. Kuvassa messinki on päällä, joten vapaa pää taipuu **alaspäin**.
+3.5.4.2	b) Jäähtyessään messinki lyhenee enemmän, joten vapaa pää taipuu ylöspäin.
+3.5.4.4	c) Termostaatti, johdonsuojakatkaisijan lämpölaukaisu.
+3.5.6.0	Kulmakerroin: $\dfrac{\Delta l}{\Delta T}=\dfrac{1{,}10\ \mathrm{mm}}{80\ \mathrm{K}}=0{,}0138\ \mathrm{mm/K}$
+3.5.7.0	a) Kisko pitenee kummastakin päästään puolet koko pitenemästään, joten kahden vierekkäisen kiskon väliin tarvitaan yhden kiskon koko pitenemän levyinen rako: $\Delta l=12\cdot10^{-6}\cdot25\cdot70\ \mathrm{m}=21\ \mathrm{mm}$
+3.5.7.2	b) Kisko ei pääse pitenemään, joten siihen syntyy suuri puristusjännitys. Kisko voi taipua sivulle (hellekäyrä), ja juna voi suistua raiteilta.
+3.5.8.0	a) $\Delta T=\dfrac{\Delta d}{\alpha d_0}=\dfrac{0{,}05}{12\cdot10^{-6}\cdot49{,}95}\ \mathrm{K}\approx 83\ \mathrm{K}$, joten rengas lämmitetään noin lämpötilaan $100\ \mathrm{{}^\circ C}$.
+3.5.8.2	b) Jäähtyessään rengas pyrkii palautumaan alkuperäiseen kokoonsa, mutta akseli estää sen. Rengas puristuu tiukasti akselin ympärille.
+3.5.8.4	c) $\Delta d=12\cdot10^{-6}\cdot50{,}00\cdot216\ \mathrm{mm}\approx 0{,}13\ \mathrm{mm}>0{,}05$ mm, joten se onnistuu.
+3.6.1.0	Isoterminen muutos: $p_1V_1=p_2V_2\Rightarrow p_2=\dfrac{100\cdot20}{8{,}0}\ \mathrm{kPa}=250\ \mathrm{kPa}$
+3.6.2.0	- A: paine ei muutu → isobaarinen
+3.6.2.1	- B: tilavuus ei muutu → isokoorinen
+3.6.2.2	- C: hyperbeli $p\propto\dfrac1V$ → isoterminen
+3.6.3.0	Isobaarinen muutos: $\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}$, $V_2=3{,}0\cdot\dfrac{255}{295}\ \mathrm{l}\approx 2{,}6\ \mathrm{l}$
+3.6.3.2	Lämpötilat on ilmoitettava kelvineinä.
+3.6.4.0	Muutetaan ensin absoluuttiseksi paineeksi: $p_1=220+100=320$ kPa.
+3.6.6.0	a) Kun suoraa jatketaan arvoon $p=0$ asti, saadaan noin −270 °C (muutaman asteen lukemavirhe hyväksytään).
+3.6.6.2	b) Ero arvoon −273 °C on vain noin 1 %, joten tulos on hyvä.
+3.6.6.4	c) Hyvin matalassa lämpötilassa kaasu nesteytyy, eikä molekyylien välisiä voimia voi jättää huomiotta. Kaasu ei enää käyttäydy kuin ideaalikaasu.
+3.6.7.2	Paineen laskun vaikutus on suurempi kuin jäähtymisen, joten tilavuus kasvaa.
+3.6.8.0	Yhtälöstä $pV=\dfrac mMRT$ saadaan $\rho=\dfrac{pM}{RT}$.
+3.6.8.2	a) Ulkona: $\rho_u=\dfrac{101\cdot10^3\cdot0{,}0290}{8{,}314\cdot283}\ \mathrm{kg/m^3}\approx 1{,}24\ \mathrm{kg/m^3}$
+3.6.8.4	Sisällä: $\rho_s=\dfrac{101\cdot10^3\cdot0{,}0290}{8{,}314\cdot368}\ \mathrm{kg/m^3}\approx 0{,}957\ \mathrm{kg/m^3}$
+3.6.8.6	b) Noste on yhtä suuri kuin kokonaispaino: $\rho_uVg=\rho_sVg+mg$
+4.1.1.2	Keskinopeus = kokonaismatka / kokonaisaika. Se ei ole osuuksien nopeuksien (120 ja 90 km/h) keskiarvo.
+4.1.3.0	a) 20–30 s: kuvaaja on vaakasuora.
+4.1.3.4	c) $v=\dfrac{0-30}{50-30}\ \mathrm{m/s}=-1{,}5\ \mathrm{m/s}$. Miinusmerkki tarkoittaa, että liike suuntautuu takaisin päin.
+4.1.4.2	b) $a=\dfrac{0-3{,}0}{4{,}0}\ \mathrm{m/s^2}=-0{,}75\ \mathrm{m/s^2}$, joten hidastuvuuden suuruus on $0{,}75\ \mathrm{m/s^2}$
+4.1.4.4	c) Fysikaalinen pinta-ala (puolisuunnikas): $s=\tfrac12\cdot2{,}0\cdot3{,}0+6{,}0\cdot3{,}0+\tfrac12\cdot4{,}0\cdot3{,}0=27$ m
+4.1.6.4	b) Jarrutusaika on $t=\dfrac{v_0}{a}\approx 3{,}17\ \mathrm{s}$ ja matka $s_2=\dfrac{v_0}{2}t\approx 35\ \mathrm{m}$
+4.1.7.0	a) Ylimmässä kohdassa $v=0$: $t=\dfrac{v_0}{g}=\dfrac{12}{9{,}81}\ \mathrm{s}\approx 1{,}2\ \mathrm{s}$
+4.1.7.4	c) Kiihtyvyys on edelleen $9{,}81\ \mathrm{m/s^2}$ alaspäin. Nopeus on nolla, mutta kiihtyvyys ei ole.
+4.1.8.0	a) Matkat ovat yhtä pitkät: $6{,}0t=\tfrac12\cdot1{,}5t^2\Rightarrow t=\dfrac{2\cdot6{,}0}{1{,}5}\ \mathrm{s}=8{,}0\ \mathrm{s}$ (toinen ratkaisu $t=0$ on lähtöhetki)
+4.1.8.4	c) $v=1{,}5\cdot8{,}0\ \mathrm{m/s}=12\ \mathrm{m/s}$, mikä on kaksi kertaa A:n nopeus.
+4.2.2.0	a) Newtonin I laki (jatkavuuden laki): ihminen jatkaa liikettään entisellä nopeudella.
+4.2.2.2	b) Newtonin II laki: sama voima antaa pienemmälle massalle suuremman kiihtyvyyden.
+4.2.2.4	c) Newtonin III laki: raketti työntää kaasua taaksepäin, ja kaasu työntää rakettia yhtä suurella voimalla eteenpäin.
+4.2.3.0	a) Voima, jolla kirja vetää Maata puoleensa (kohdistuu Maahan).
+4.2.3.2	b) Voima, jolla kirja painaa pöytää (kohdistuu pöytään).
+4.2.3.4	c) Molemmat voimat kohdistuvat **samaan kappaleeseen** (kirjaan). Voima ja vastavoima kohdistuvat aina eri kappaleisiin ja ovat samaa vuorovaikutusta.
+4.2.4.0	a) A: $a=\dfrac{10}{2{,}0}=5{,}0\ \mathrm{m/s^2}$, oikealle.
+4.2.4.2	B: $\dfrac{10-4}{2{,}0}=3{,}0\ \mathrm{m/s^2}$, oikealle.
+4.2.4.4	C: kokonaisvoima on nolla, $a=0$.
+4.2.4.6	b) Voi. Kun kokonaisvoima on nolla, kappale on levossa **tai** liikkuu suoraviivaisesti vakionopeudella.
+4.2.5.0	a) 100 N, vastakkaiseen suuntaan (Newtonin III laki).
+4.2.5.2	b) Antti: $a=\dfrac{100}{80}\ \mathrm{m/s^2}\approx 1{,}2\ \mathrm{m/s^2}$; Bella: $a=\dfrac{100}{50}\ \mathrm{m/s^2}=2{,}0\ \mathrm{m/s^2}$.
+4.2.5.4	Voimat ovat yhtä suuret, mutta pienemmän massan kiihtyvyys on suurempi.
+4.2.6.0	Valitaan positiivinen suunta ylöspäin: $N-mg=ma$.
+4.2.6.6	c) $a=0$, $N\approx 590\ \mathrm{N}$, sama kuin levossa.
+4.2.7.0	a) $a=\dfrac1mF$, joten kulmakerroin on $\dfrac1m$.
+4.2.7.2	b) Kulmakerroin on $\dfrac{2{,}5\ \mathrm{m/s^2}}{2{,}0\ \mathrm{N}}=1{,}25\ \mathrm{1/kg}$, $m=\dfrac1{1{,}25}\ \mathrm{kg}=0{,}80\ \mathrm{kg}$
+4.2.8.0	a) Tarkastellaan autoa ja perävaunua yhtenä systeeminä: $a=\dfrac{3200-500-300}{2000}\ \mathrm{m/s^2}=1{,}2\ \mathrm{m/s^2}$
+4.2.8.2	b) Tarkastellaan vain perävaunua: $T-300\ \mathrm{N}=400\cdot1{,}2\ \mathrm{N}\Rightarrow T=780\ \mathrm{N}$
+4.2.8.4	Tarkistus (vain auto): $3200-500-780=1920=1600\cdot1{,}2$, täsmää.
+4.3.1.0	Voimat ovat kohtisuorassa toisiaan vastaan: $F=\sqrt{30^2+40^2}\ \mathrm{N}=50\ \mathrm{N}$
+4.3.1.2	$\tan\alpha=\dfrac{40}{30}\Rightarrow\alpha\approx 53^\circ$ vaakasuunnasta (oikealta) ylöspäin.
+4.3.2.0	**B**. Kun nopeus on vakio, kokonaisvoima on nolla: vetovoima ja kitka ovat yhtä suuret ja vastakkaissuuntaiset, samoin tukivoima ja paino.
+4.3.2.2	Kuviossa A vetovoima on kitkaa suurempi, joten laatikko kiihtyisi. Kuviosta C puuttuu kitka.
+4.3.3.0	a) Nopeus on vakio, joten kokonaisvoima on nolla: $F_i=mg=95\cdot9{,}81\ \mathrm{N}\approx 930\ \mathrm{N}$
+4.3.3.2	b) Paino $\bar G$ alaspäin ja ilmanvastus $\bar F_i$ ylöspäin. Nuolet ovat yhtä pitkät.
+4.3.4.0	a) Voimia on kaksi: paino suoraan alaspäin ja tukivoima kohtisuoraan rinteestä ylöspäin. Tukivoima on lyhyempi kuin paino.
+4.3.4.2	b) $mg\sin\alpha=ma\Rightarrow a=g\sin15^\circ\approx 2{,}5\ \mathrm{m/s^2}$. Kiihtyvyys ei riipu massasta.
+4.3.5.0	a) Tasapaino pystysuunnassa: $2T\sin30^\circ=mg\Rightarrow T=\dfrac{4{,}0\cdot9{,}81}{2\sin30^\circ}\ \mathrm{N}\approx 39\ \mathrm{N}$
+4.3.5.2	b) $\sin\alpha$ pienenee, joten jännitysvoima kasvaa. Kun naru on lähes vaakasuora, jännitysvoima on hyvin suuri. Siksi pyykkinarua ei voi kiristää täysin vaakasuoraksi.
+4.3.6.0	a) Koko systeemi: $(m_1-m_2)g=(m_1+m_2)a\Rightarrow a=\dfrac{1{,}0\cdot9{,}81}{5{,}0}\ \mathrm{m/s^2}\approx 2{,}0\ \mathrm{m/s^2}$
+4.3.6.2	b) Tarkastellaan 2,0 kg:n punnusta: $T-m_2g=m_2a\Rightarrow T=2{,}0\cdot(9{,}81+1{,}96)\ \mathrm{N}\approx 24\ \mathrm{N}$
+4.3.6.4	Jännitysvoima on punnusten painojen $20$ N ja $29$ N välissä, joten tulos on järkevä.
+4.3.7.0	a) Vaakasuunta: $F\cos25^\circ-F_\mu=ma\Rightarrow a=\dfrac{50\cos25^\circ-30}{20}\ \mathrm{m/s^2}\approx 0{,}77\ \mathrm{m/s^2}$
+4.3.7.2	b) Pystysuunta: $N+F\sin25^\circ=mg\Rightarrow N=20\cdot9{,}81-50\sin25^\circ\approx 175$ N
+4.3.7.4	Vino veto ylöspäin pienentää tukivoimaa, joten $N\ne mg$.
+4.3.8.0	a) Koko systeemi: $m_pg=(m_v+m_p)a\Rightarrow a=\dfrac{0{,}30\cdot9{,}81}{1{,}50}\ \mathrm{m/s^2}\approx 2{,}0\ \mathrm{m/s^2}$
+4.3.8.2	b) Vaunu: $T=m_va=1{,}2\cdot1{,}96\ \mathrm{N}\approx 2{,}4\ \mathrm{N}$
+4.3.8.4	c) Punnus kiihtyy alaspäin, joten siihen vaikuttava kokonaisvoima on alaspäin: $m_pg-T=m_pa>0$. Siksi $T<m_pg\approx 2{,}9\ \mathrm{N}$.
+4.4.2.0	a) Hyödyllinen. Kitkaa lisätään hiekoittamalla tai nastakengillä.
+4.4.2.2	b) Haitallinen. Kitkaa pienennetään voitelemalla.
+4.4.2.4	c) Hyödyllinen. Jarrupaloissa käytetään materiaalia, jonka kitkakerroin on suuri, ja jarrut pidetään kuivina.
+4.4.3.0	a) Vasemmalle, liukumissuunnalle vastakkaiseen suuntaan.
+4.4.3.2	b) **Eteenpäin**. Rengas työntää tietä taaksepäin ja tie rengasta eteenpäin, joten lepokitka kiihdyttää autoa.
+4.4.3.4	c) Rinteen suuntaisesti ylöspäin, koska se estää liukumisen alas.
+4.4.4.0	a) 20 N. Kappale ei vielä liu'u, joten lepokitka on yhtä suuri kuin vetovoima.
+4.4.4.2	b) Täysin kehittynyt lepokitka on 40 N: $\mu_0=\dfrac{40}{10\cdot9{,}81}\approx 0{,}41$. Liukukitka on 30 N: $\mu=\dfrac{30}{10\cdot9{,}81}\approx 0{,}31$
+4.4.5.0	$\mu mg=ma\Rightarrow a=\mu g$, joten hidastuvuus ei riipu massasta. $v=\dfrac{60}{3{,}6}\ \mathrm{m/s}\approx 16{,}7\ \mathrm{m/s}$
+4.4.5.2	a) Kuiva tie: $7{,}8\ \mathrm{m/s^2}$; jäinen tie: $0{,}98\ \mathrm{m/s^2}$
+4.4.5.4	b) $s=\dfrac{v^2}{2a}$: kuivalla tiellä $18\ \mathrm{m}$ ja jäisellä $140\ \mathrm{m}$ eli 8-kertainen matka.
+4.4.6.0	a) Juuri ennen liukumista tason suunnassa $mg\sin\alpha=\mu_0N$ ja tasoa vastaan kohtisuorassa $N=mg\cos\alpha$. Jaetaan yhtälöt puolittain: $\mu_0=\dfrac{\sin\alpha}{\cos\alpha}=\tan\alpha$
+4.4.6.2	b) $\mu_0=\tan24^\circ\approx 0{,}45$. Massaa ei tarvitse tietää.
+4.4.7.0	a) Nopeuden kasvaessa ilmanvastus $F_i\propto v^2$ kasvaa ja kokonaisvoima $mg-F_i$ pienenee, joten kiihtyvyys pienenee.
+4.4.7.2	b) Kuvaaja lähestyy arvoa 55 m/s.
+4.4.7.4	c) Voimat ovat yhtä suuret ja vastakkaissuuntaiset. Kokonaisvoima on nolla, joten nopeus ei muutu.
+4.4.8.0	a) Vain lepokitka kiihdyttää laatikkoa: $\mu_0mg=ma_{\max}\Rightarrow a_{\max}=0{,}45\cdot9{,}81\ \mathrm{m/s^2}\approx 4{,}4\ \mathrm{m/s^2}$
+4.4.8.2	b) Auton lavan laatikkoon kohdistama lepokitka, jonka suunta on eteenpäin.
+4.4.8.4	c) $3{,}0<4{,}4$, joten laatikko ei liu'u ja $F=ma=50\cdot3{,}0\ \mathrm{N}=150\ \mathrm{N}$. Lauseketta $\mu_0N\approx 220\ \mathrm{N}$ ei voi käyttää, koska se on lepokitkan suurin arvo.
+4.5.2.0	a) Säilyy (likimain), koska vain paino tekee työtä.
+4.5.2.2	b) Ei säily, koska kitka muuttaa liike-energiaa sisäenergiaksi.
+4.5.2.4	c) Ei säily. Liike-energia pysyy samana, mutta potentiaalienergia pienenee, koska ilmanvastus tekee negatiivista työtä.
+4.5.3.0	a) A ja C (ylimmät kohdat, joissa nopeus on nolla).
+4.5.3.4	Langan jännitysvoima on kohtisuorassa nopeutta vastaan eikä tee työtä, joten mekaaninen energia säilyy.
+4.5.4.0	a) Sininen suora (kasvaa korkeuden kasvaessa) on potentiaalienergia ja punainen liike-energia. Niiden summa on koko ajan 20 J.
+4.5.4.2	b) $E_p=mgh$: $m=\dfrac{20}{9{,}81\cdot4{,}0}\ \mathrm{kg}\approx 0{,}51\ \mathrm{kg}$
+4.5.4.4	c) Suorat leikkaavat, kun $h=2{,}0$ m. Kumpaakin energiaa on 10 J.
+4.5.5.0	$E_p=85\cdot9{,}81\cdot15\ \mathrm{J}\approx 12{,}5\ \mathrm{kJ}$, $E_k=\tfrac12\cdot85\cdot13^2\ \mathrm{J}\approx 7{,}18\ \mathrm{kJ}$
+4.5.5.2	Häviö on $12{,}5-7{,}18\approx 5{,}3$ kJ. Se on muuttunut ilmanvastuksen ja kitkan vuoksi sisäenergiaksi.
+4.5.7.0	a) Nopeus on vakio: $F=mg\sin\alpha+F_v=1300\cdot9{,}81\cdot\sin4{,}0^\circ+450\approx 1340$ N
+4.5.8.0	a) Energiaperiaate: $mgh-Fs=\tfrac12mv^2$
+4.5.8.4	b) Vastarinne on yhtä jyrkkä, joten nousukorkeutta $h'$ vastaa matka $s'=\dfrac{6{,}0}{2{,}5}h'=2{,}4h'$:
+4.6.3.0	Ihmisen liikemäärän muutos $\Delta p=mv$ on määrätty, joten myös impulssi $F\Delta t$ on määrätty. Turvatyyny pidentää pysähtymisaikaa $\Delta t$, jolloin keskimääräinen voima $F=\dfrac{\Delta p}{\Delta t}$ pienenee. Tyyny myös suurentaa kosketuspinta-alaa ja pienentää siten painetta.
+4.6.4.2	b) Ennen: $\tfrac12\cdot12000\cdot3{,}0^2=54$ kJ; jälkeen: $\tfrac12\cdot30000\cdot1{,}2^2\approx 21{,}6$ kJ; häviö: $\dfrac{54-21{,}6}{54}=60\ \%$
+4.6.5.0	a) Impulssi on $F$–$t$-kuvaajan fysikaalinen pinta-ala: $I=\tfrac12\cdot6{,}0\cdot10^{-3}\cdot600\ \mathrm{Ns}=1{,}8\ \mathrm{Ns}$
+4.6.6.0	a) Kokonaisliikemäärä on nolla: $0=65\cdot2{,}4+110u\Rightarrow u=-1{,}4\ \mathrm{m/s}$. Miinusmerkki tarkoittaa, että vene liikkuu taaksepäin.
+4.6.6.2	b) Osa energiasta kuluu veneen liikkeeseen taaksepäin, joten samalla ponnistuksella hyppääjän nopeus laituriin nähden on pienempi. Lisäksi vene loittonee laiturista.
+4.6.7.0	Valitaan positiivinen suunta seinästä poispäin:
+4.6.7.2	a) $\Delta p=0{,}20\cdot6{,}0-0{,}20\cdot(-8{,}0)=2{,}8\ \mathrm{kg\cdot m/s}$. Pallon kimmotessa nopeuden muutos on nopeuksien suuruuksien **summa**.
+4.6.8.0	a) $0{,}30\cdot0{,}80=0{,}30u_A+0{,}50\cdot0{,}60\Rightarrow u_A=\dfrac{0{,}24-0{,}30}{0{,}30}\ \mathrm{m/s}=-0{,}20\ \mathrm{m/s}$, joten A kimpoaa takaisin.
+4.6.8.2	b) Ennen: $\tfrac12\cdot0{,}30\cdot0{,}80^2=0{,}096$ J
+4.6.8.4	Jälkeen: $\tfrac12\cdot0{,}30\cdot0{,}20^2+\tfrac12\cdot0{,}50\cdot0{,}60^2=0{,}096$ J
+4.6.8.6	Liike-energia on sama ennen törmäystä ja sen jälkeen, joten törmäys on täysin kimmoisa.
+5.1.2.0	Oven avaamiseen tarvitaan tietty momentti $M=Fr$. Mitä kauempana käsi on saranoista (kiertymisakselista), sitä pidempi on voiman varsi $r$ ja sitä pienempi voima $F$ riittää. Saranoiden läheltä työnnettäessä tarvitaan paljon suurempi voima.
+5.1.3.0	Valitaan akseliksi tukipiste. Momentit ovat yhtä suuret: $30g\cdot2{,}0=40g\cdot x\Rightarrow x=\dfrac{60}{40}\ \mathrm{m}=1{,}5\ \mathrm{m}$
+5.1.3.2	$g$ supistuu pois. Painavampi lapsi istuu lähempänä tukipistettä.
+5.1.4.0	Valitaan akseliksi vasen pää (jolloin $N_1$ ei vaikuta): $N_2\cdot4{,}0=12g\cdot2{,}0+25g\cdot1{,}0$
+5.1.4.4	Tasapaino pystysuunnassa: $N_1=37\cdot9{,}81-N_2\approx 240$ N
+5.1.4.6	Laatikko on lähempänä vasenta päätä, joten vasen tukivoima on suurempi. Lankun paino vaikuttaa lankun keskipisteeseen.
+5.1.5.2	b) Vain vartta vastaan kohtisuora komponentti vaikuttaa: $M=Fr\sin60^\circ=50\cdot0{,}30\cdot\sin60^\circ\ \mathrm{Nm}\approx 13\ \mathrm{Nm}$
+5.1.6.0	Valitaan akseliksi kyynärnivel: $F\cdot0{,}040=1{,}5g\cdot0{,}15+4{,}0g\cdot0{,}35$
+5.1.6.4	Voima on noin 10 kertaa kuulan paino, koska lihaksen voiman varsi on hyvin lyhyt.
+5.1.7.0	a) Painopisteen kautta kulkeva pystysuora kulkee juuri tukipinnan reunan kautta. Kun suora osuu tukipinnan ulkopuolelle, painon momentti kaataa kappaleen.
+5.1.7.2	b) Mitä korkeammalla painopiste on, sitä pienempi kallistus riittää siirtämään painon vaikutussuoran pyörien välisen tukipinnan ulkopuolelle.
+5.1.8.0	a) Valitaan akseliksi vasen pää: $N\cdot1{,}5=30g\cdot2{,}5+60g\cdot5{,}0$
+5.1.8.2	$N=\dfrac{375\cdot9{,}81}{1{,}5}\ \mathrm{N}\approx 2450\ \mathrm{N}$, noin 2,5 kN ylöspäin.
+5.1.8.4	b) Tasapaino pystysuunnassa (positiivinen suunta ylöspäin): $F=90\cdot9{,}81-2450\approx -1600$ N. Miinusmerkki tarkoittaa, että kiinnitys vetää lautaa **alaspäin**.
+5.2.1.0	$v=\dfrac{2\pi\cdot4{,}0}{8{,}0}\ \mathrm{m/s}\approx 3{,}1\ \mathrm{m/s}$, $a_n=\dfrac{v^2}{r}\approx 2{,}5\ \mathrm{m/s^2}$
+5.2.2.0	**B**, suoraviivaisesti tangentin suuntaan. Kun lanka katkeaa, vaakasuuntaista voimaa ei enää ole. Jatkavuuden lain mukaan pallo säilyttää sen hetkisen nopeutensa, joka on radan tangentin suuntainen.
+5.2.2.2	Palloa ”ulospäin heittävää” voimaa ei ole.
+5.2.3.4	b) $a_n=\dfrac{v^2}{r}\approx 3900\ \mathrm{m/s^2}$, noin $400$-kertainen kiihtyvyyteen $g$ verrattuna.
+5.2.4.0	a) Renkaiden ja tien välinen lepokitka, joka suuntautuu kaarteen keskipistettä kohti.
+5.2.5.0	Ympyräradan keskipiste on alapuolella, joten kokonaisvoima on alaspäin: $mg-N=m\dfrac{v^2}{r}$
+5.2.5.2	a) $N=1000\left(9{,}81-\dfrac{15^2}{40}\right)\ \mathrm{N}\approx 4{,}2\ \mathrm{kN}$, mikä on pienempi kuin paino.
+5.2.5.4	b) $N=0$: $v=\sqrt{gr}=\sqrt{9{,}81\cdot40}\ \mathrm{m/s}\approx 20\ \mathrm{m/s}$
+5.2.6.0	a) Paino ja jännitysvoima suuntautuvat molemmat keskipistettä kohti (alaspäin): $T+mg=m\dfrac{v^2}{r}\Rightarrow T=0{,}20\left(\dfrac{3{,}5^2}{0{,}80}-9{,}81\right)\ \mathrm{N}\approx 1{,}1\ \mathrm{N}$
+5.2.6.2	b) Mekaaninen energia säilyy, korkeusero on $2r=1{,}6$ m: $v=\sqrt{3{,}5^2+2\cdot9{,}81\cdot1{,}6}\ \mathrm{m/s}\approx 6{,}6\ \mathrm{m/s}$
+5.2.6.4	c) $T-mg=m\dfrac{v^2}{r}\Rightarrow T\approx 13\ \mathrm{N}$. Lanka katkeaa helpoimmin alimmassa kohdassa.
+5.2.7.0	a) $F=\dfrac mr v^2$. Koska $m$ ja $r$ ovat vakioita, $F$ on suoraan verrannollinen suureeseen $v^2$.
+5.2.7.2	b) Kulmakerroin on $\dfrac mr=\dfrac{3{,}0\ \mathrm{N}}{10\ \mathrm{m^2/s^2}}=0{,}30\ \mathrm{kg/m}$, $r=\dfrac{0{,}15}{0{,}30}\ \mathrm{m}=0{,}50\ \mathrm{m}$
+5.2.8.2	b) Pystysuunta: $T\cos\alpha=mg$; vaakasuunta: $T\sin\alpha=m\dfrac{v^2}{r}$. Jaetaan yhtälöt puolittain: $\tan\alpha=\dfrac{v^2}{gr}$,
+5.3.1.2	Voima on noin $10^9$ kertaa pienempi kuin ihmisen paino (noin 600 N), joten sitä ei huomaa.
+5.3.2.0	Etäisyys Maan keskipisteestä kasvaa arvosta $R$ arvoon $2R$. Koska $F\propto\dfrac1{r^2}$, voima pienenee neljäsosaan: $\dfrac{800}{4}\ \mathrm{N}=200\ \mathrm{N}$
+5.3.2.2	Huomaa, että $r$ mitataan **Maan keskipisteestä**.
+5.3.3.0	a) $g=\dfrac{GM}{(R+h)^2}=\dfrac{6{,}674\cdot10^{-11}\cdot5{,}97\cdot10^{24}}{(6{,}78\cdot10^6)^2}\ \mathrm{m/s^2}\approx 8{,}7\ \mathrm{m/s^2}$, noin 88 % arvosta Maan pinnalla.
+5.3.3.2	b) Avaruusasema ja astronautit ”putoavat vapaasti” Maan ympäri samalla kiihtyvyydellä. Niiden välillä ei ole tukivoimaa, joten astronautit tuntevat olevansa painottomia.
+5.3.4.0	$G\dfrac{Mm}{r^2}=m\dfrac{v^2}{r}\Rightarrow v=\sqrt{\dfrac{GM}{r}}$, $r=6{,}37\cdot10^6+0{,}41\cdot10^6=6{,}78\cdot10^6$ m
+5.3.6.0	a) Suurin: A (lähimpänä Aurinkoa, periheli); pienin: B (kauimpana, apheli).
+5.3.6.2	b) Mekaaninen energia säilyy. Lähestyttäessä Aurinkoa gravitaation potentiaalienergia pienenee ja liike-energia kasvaa, loitotessa päinvastoin. Tämä sopii myös Keplerin II lakiin: yhtä pitkissä ajoissa planeetan ja Auringon yhdysjana pyyhkii yhtä suuret pinta-alat.
+5.3.7.0	a) $T^2$ on suoraan verrannollinen suureeseen $r^3$: origon kautta kulkeva suora, jonka kulmakerroin on $k=\dfrac{4\pi^2}{GM}$.
+5.4.1.0	a) 4,0 cm (tasapainoasemasta suurimpaan poikkeamaan)
+5.4.1.2	b) Kahden peräkkäisen huipun väli: $T=0{,}80$ s
+5.4.2.0	Tasapainossa $kx=mg\Rightarrow k=\dfrac{0{,}50\cdot9{,}81}{0{,}098}\ \mathrm{N/m}\approx 50\ \mathrm{N/m}$
+5.4.4.2	b) Koska $T\propto\sqrt m$, jaksonaika kaksinkertaistuu.
+5.4.4.4	c) Ei muutu. Harmonisen värähtelyn jaksonaika ei riipu amplitudista.
+5.4.6.0	a) Kulmakerroin: $k=\dfrac{8{,}0\ \mathrm{N}}{0{,}20\ \mathrm{m}}=40\ \mathrm{N/m}$
+5.4.6.2	b) Kuvaajan alle jäävän kolmion pinta-ala: $W=\tfrac12\cdot0{,}20\cdot8{,}0\ \mathrm{J}=0{,}80\ \mathrm{J}$, mikä vastaa lauseketta $\tfrac12kx^2$.
+5.4.7.0	a) Tasapainoasemassa jousen koko potentiaalienergia on muuttunut liike-energiaksi: $\tfrac12mv^2=\tfrac12kA^2\Rightarrow v=A\sqrt{\dfrac km}=0{,}060\sqrt{\dfrac{80}{0{,}20}}\ \mathrm{m/s}=1{,}2\ \mathrm{m/s}$
+5.4.7.2	b) Ääriasemissa, joissa voima on suurin: $a=\dfrac{kA}{m}=\dfrac{80\cdot0{,}060}{0{,}20}\ \mathrm{m/s^2}=24\ \mathrm{m/s^2}$
+5.4.8.0	a) Korotetaan $T=2\pi\sqrt{\dfrac lg}$ puolittain toiseen potenssiin: $T^2=\dfrac{4\pi^2}{g}l$, joka on origon kautta kulkeva suora.
+5.4.8.2	b) $T^2$: 0,81; 1,61; 2,40; 3,24; 4,04 s². Piirretään $T^2$–$l$-kuvaaja ja sovitetaan suora, jonka kulmakerroin on $k\approx 4{,}04\ \mathrm{s^2/m}$
+5.5.2.0	- Pitkittäinen aalto (värähtely etenemissuunnan suuntaista): a, c
+5.5.2.1	- Poikittainen aalto (värähtely kohtisuorassa etenemissuuntaa vastaan): b, d
+5.5.3.0	Amplitudi on 2,0 cm ja aallonpituus $\lambda=0{,}80$ m (kahden vierekkäisen aallonharjan väli).
+5.5.4.0	a) **B**: kiinteästä päästä heijastuessaan pulssi kääntyy ylösalaisin (vaihe kääntyy). Köysi vetää seinää ylöspäin, ja Newtonin III lain mukaan seinä vetää köyttä alaspäin.
+5.5.4.2	b) **A**: vapaasta päästä heijastuessaan pulssi ei käänny.
+5.5.5.0	a) $f=\dfrac{12}{60\ \mathrm{s}}=0{,}20\ \mathrm{Hz}$, $v=\lambda f=15\cdot0{,}20\ \mathrm{m/s}=3{,}0\ \mathrm{m/s}$
+5.5.5.2	b) Käytännössä ei siirry. Aalto kuljettaa energiaa, ei ainetta. Pallo liikkuu lähinnä ylös ja alas paikallaan (tuuli ja virtaukset voivat siirtää sitä).
+5.5.6.0	Ääni kulkee matkan edestakaisin, joten $s=\tfrac12vt$.
+5.5.7.0	a) Taajuus ei muutu: $\lambda_1=\dfrac{0{,}40}{10}\ \mathrm{m}=4{,}0\ \mathrm{cm}$, $\lambda_2=\dfrac{0{,}25}{10}\ \mathrm{m}=2{,}5\ \mathrm{cm}$
+5.5.7.4	Kun aalto hidastuu, se taittuu pinnan normaaliin päin.
+5.5.8.2	b) Kolme. Jokaisesta asemasta saadaan ympyrä, jonka keskipiste on asema. Kaksi ympyrää leikkaa yleensä kahdessa pisteessä, ja kolmas ympyrä ratkaisee, kumpi piste on oikea.
+5.6.1.0	a) $4{,}0=2\lambda$: aallot ovat samassa vaiheessa, joten ääni vahvistuu (vahva).
+5.6.1.2	b) $3{,}0=1{,}5\lambda$: aallot ovat vastakkaisessa vaiheessa, joten ääni heikkenee (heikko).
+5.6.1.4	c) Ääni vahvistuu.
+5.6.2.0	Diffraktio on voimakasta, kun aallonpituus on samaa suuruusluokkaa kuin este tai aukko. Äänen aallonpituus on noin 0,1–10 m eli samaa luokkaa kuin nurkat ja oviaukot, joten ääni taipuu niiden taakse. Näkyvän valon aallonpituus on noin $5\cdot10^{-7}$ m eli paljon pienempi, joten valo kulkee lähes suoraan. Myös äänen heijastuminen seinistä auttaa.
+5.6.3.0	a) Poikkeamat lasketaan yhteen (superpositio): $+2{,}0\ \mathrm{cm}+(-1{,}0\ \mathrm{cm})=1{,}0\ \mathrm{cm}$ ylöspäin.
+5.6.3.2	b) Pulssit ovat samanlaiset kuin ennen kohtaamista ja jatkavat alkuperäisiin suuntiinsa.
+5.6.4.0	a) Kolme kupua: $L=3\cdot\dfrac\lambda2\Rightarrow\lambda=\dfrac{2\cdot1{,}2}{3}\ \mathrm{m}=0{,}80\ \mathrm{m}$
+5.6.5.0	a) $\lambda=\dfrac{340}{200}\ \mathrm{m}=1{,}7\ \mathrm{m}$. Matkaero on $0{,}85\ \mathrm{m}=\dfrac\lambda2$ eli aallot ovat vastakkaisessa vaiheessa, joten ääni on heikko.
+5.6.5.2	b) Tarvitaan matkaero $=\lambda=0{,}85$ m: $f=\dfrac{340}{0{,}85}\ \mathrm{Hz}=400\ \mathrm{Hz}$
+5.6.6.2	b) $f=\dfrac{v}{4L}=\dfrac{340}{2{,}40}\ \mathrm{Hz}\approx 140\ \mathrm{Hz}$, oktaavia matalampi.
+5.6.7.0	a) Piikit ovat kohdissa 220, 660 ja 1100 Hz eli perustaajuuden 1-, 3- ja 5-kertaisina. Vain parittomat kerrannaiset esiintyvät, joten putki on toisesta päästä suljettu.
+5.6.8.0	a) Kahden peräkkäisen resonanssin väli on puoli aallonpituutta: $\dfrac\lambda2=49{,}2-16{,}0=33{,}2$ cm, $\lambda=0{,}664$ m
+5.6.8.4	c) Kupu on todellisuudessa hieman putken suun ulkopuolella (pääkorjaus). Pelkästä ensimmäisestä resonanssista saataisiin $4\cdot0{,}160\cdot512\approx 328$ m/s, mikä on liian pieni. Erotusta käytettäessä korjaus kumoutuu.
+5.7.1.0	$s=vt=340\cdot4{,}0\ \mathrm{m}\approx 1400\ \mathrm{m}$, noin 1,4 km. Valon kulkuaika on merkityksettömän lyhyt.
+5.7.2.0	- äänenkorkeus ↔ taajuus
+5.7.2.1	- voimakkuus ↔ amplitudi
+5.7.2.2	- sointiväri ↔ spektri (yläsävelten suhteelliset voimakkuudet)
+5.7.3.0	a) A: amplitudi on suurempi.
+5.7.3.2	b) B: samassa ajassa on enemmän värähdyksiä, joten taajuus on suurempi.
+5.7.5.0	Intensiteetit lasketaan yhteen, desibelejä ei voi laskea suoraan yhteen.
+5.7.6.0	Etäisyys kymmenkertaistuu ja $I\propto\dfrac1{r^2}$, joten intensiteetti pienenee osaan $\dfrac1{100}$:
+5.7.7.0	a) Nousu 9 dB = 3 puolitusta: $\dfrac{8\ \mathrm{h}}{2^3}=1{,}0\ \mathrm{h}$, mikä vastaa kuvaajaa.
+5.7.7.2	b) $105-20=85$ dB, mikä on juuri 8 tunnin raja.
+5.7.8.0	a) $I=10^{-12}\cdot10^{10{,}5}\ \mathrm{W/m^2}\approx 0{,}032\ \mathrm{W/m^2}$, $P=4\pi r^2I=4\pi\cdot5{,}0^2\cdot0{,}0316\ \mathrm{W}\approx 9{,}9\ \mathrm{W}$
+5.7.8.2	b) Lasku 20 dB = intensiteetti pienenee osaan $\dfrac1{100}$, joten etäisyys kymmenkertaistuu: $50$ m
+5.7.8.4	c) Kaiutin suuntaa ääntä, maa ja seinät heijastavat sitä, ilma ja yleisö absorboivat sitä, ja kaiuttimia on yleensä useita.
+6.1.3.0	a) X on kytketty sarjaan lampun kanssa → virtamittari. Y on kytketty lampun rinnalle → jännitemittari.
+6.1.3.2	b) Virtamittarin resistanssin pitää olla hyvin pieni, jotta se ei muuta virtaa. Jännitemittarin resistanssin pitää olla hyvin suuri, jotta sen läpi ei juuri kulje virtaa.
+6.1.4.0	a) A: origon kautta kulkeva suora, joten $U$ ja $I$ ovat suoraan verrannollisia.
+6.1.4.4	c) Kuvaaja loivenee, joten $\dfrac UI$ kasvaa. Komponentti voi olla hehkulamppu: hehkulanka kuumenee ja sen resistanssi kasvaa.
+6.1.6.0	a) $R\propto l$: $4{,}0\ \mathrm{\Omega }$
+6.1.6.2	b) $R\propto\dfrac1A$. Kun halkaisija kaksinkertaistuu, poikkipinta-ala nelinkertaistuu: $\dfrac{2{,}0}{4}\ \mathrm{\Omega }=0{,}50\ \mathrm{\Omega }$
+6.1.7.0	a) Kuiva iho: $\dfrac{230}{100\cdot10^3}\ \mathrm{A}=2{,}3\ \mathrm{mA}$; märkä iho: $\dfrac{230}{1{,}0\cdot10^3}\ \mathrm{A}=230\ \mathrm{mA}$
+6.1.7.2	b) Märällä iholla virta voi olla 230 mA, mikä on hengenvaarallista. Vikavirtasuoja katkaisee virran nopeasti jo 30 mA:n vikavirralla. Tavallinen sulake (10 A) ei reagoi näin pieneen virtaan.
+6.2.1.0	$I=\dfrac PU=\dfrac{1800}{230}\ \mathrm{A}\approx 7{,}8\ \mathrm{A}$, $R=\dfrac UI\approx 29\ \mathrm{\Omega }$
+6.2.2.0	$E=2{,}5\cdot1{,}5\ \mathrm{kWh}\approx 3{,}75\ \mathrm{kWh}$, hinta $0{,}56$ €
+6.2.3.0	a) Laitteet ovat rinnan, joten virrat lasketaan yhteen: $I=\dfrac{2000+900}{230}\ \mathrm{A}\approx 12{,}6\ \mathrm{A}$
+6.2.3.2	b) Katkaisee, koska 12,6 A > 10 A. Sulake estää johtojen ylikuumenemisen ja tulipalon.
+6.2.4.0	a) A: luokka I, maadoitusmerkki. B: luokka II, kaksinkertainen neliö tarkoittaa kaksoiseristystä. C: luokka III, laite toimii suojajännitteellä (esimerkiksi 12 V).
+6.2.4.2	b) Laitteen kuori on yhdistetty maahan suojajohtimella. Jos vaihejohdin koskettaa kuorta, suojajohtimen kautta kulkee suuri virta ja sulake katkaisee virran heti. Kuori ei jää jännitteiseksi.
+6.2.5.2	b) $P=\dfrac{6{,}0^2}{6{,}0}\ \mathrm{W}=6{,}0\ \mathrm{W}$. Kun jännite puolittuu, teho pienenee neljäsosaan.
+6.2.5.4	Todellisuudessa hehkulanka on viileämpi ja sen resistanssi pienempi, joten teho on hieman suurempi.
+6.2.6.4	$t=\dfrac QP\approx 250\ \mathrm{s}$, noin 4 minuuttia.
+6.2.7.0	a) Joulen laki: $P=RI^2$. Teho on suoraan verrannollinen virran neliöön, joten kuvaaja on paraabeli.
+6.2.7.2	b) Luetaan piste (3,0 A; 36 W): $R=\dfrac{P}{I^2}=\dfrac{36}{9{,}0}\ \mathrm{\Omega }=4{,}0\ \mathrm{\Omega }$
+6.2.8.0	a) Johtimen kokonaispituus on 100 m: $R=1{,}7\cdot10^{-8}\cdot\dfrac{100}{1{,}5\cdot10^{-6}}\ \mathrm{\Omega }\approx 1{,}1\ \mathrm{\Omega }$
+6.2.8.6	d) Kelalla oleva johto ei pääse luovuttamaan lämpöä, joten sen lämpötila nousee. Eriste voi sulaa, mistä voi seurata oikosulku tai tulipalo.
+6.3.1.0	$R=30\ \mathrm{\Omega }$, $I=\dfrac{12}{30}\ \mathrm{A}=0{,}40\ \mathrm{A}$
+6.3.1.2	$U_1=10\cdot0{,}40\ \mathrm{V}=4{,}0\ \mathrm{V}$, $U_2=20\cdot0{,}40\ \mathrm{V}=8{,}0\ \mathrm{V}$. Jännitteiden summa on 12 V.
+6.3.2.0	$\dfrac1R=\dfrac1{10}+\dfrac1{15}\Rightarrow R=6{,}0\ \mathrm{\Omega }$ (pienempi kuin kumpikaan vastuksista)
+6.3.2.2	$I_1=\dfrac{12}{10}\ \mathrm{A}=1{,}2\ \mathrm{A}$, $I_2=\dfrac{12}{15}\ \mathrm{A}=0{,}80\ \mathrm{A}$, kokonaisvirta $2{,}0\ \mathrm{A}$
+6.3.3.0	a) A: koko virta kulkee sen läpi, B ja C saavat kumpikin puolet.
+6.3.3.2	b) Kokonaisresistanssi kasvaa (arvosta $1{,}5R$ arvoon $2R$), joten kokonaisvirta pienenee ja A himmenee. C saa nyt koko virran, ja sen jännite nousee arvosta $\tfrac13U$ arvoon $\tfrac12U$, joten C kirkastuu.
+6.3.4.0	a) Rinnankytkentä: $\dfrac{6{,}0\cdot12}{6{,}0+12}\ \mathrm{\Omega }=4{,}0\ \mathrm{\Omega }$, kokonaisresistanssi $4{,}0+4{,}0=8{,}0\ \mathrm{\Omega }$
+6.3.4.4	c) Rinnankytkennän jännite on $U=1{,}5\cdot4{,}0\ \mathrm{V}=6{,}0\ \mathrm{V}$; $I_2=\dfrac{6{,}0}{6{,}0}\ \mathrm{A}=1{,}0\ \mathrm{A}$, $I_3=\dfrac{6{,}0}{12}\ \mathrm{A}=0{,}50\ \mathrm{A}$
+6.3.5.0	Kirchhoffin I laki: solmuun tulevat virrat = solmusta lähtevät virrat. Tuleva virta on $2{,}0\ \mathrm{A}$ ja tunnetut lähtevät virrat yhteensä $0{,}5+0{,}8=1{,}3$ A, joten $I_4=0{,}7\ \mathrm{A}$ ja sen suunta on solmusta **poispäin**.
+6.3.6.0	Molempien paristojen plusnavat ovat ylhäällä, joten ne vaikuttavat vastakkaisiin suuntiin ja kumoavat osittain toisensa. Kierretään piiri 9,0 V:n pariston suuntaan (kuvassa myötäpäivään):
+6.3.6.4	Tulos on positiivinen, joten virta kulkee myötäpäivään ja 1,5 V:n paristo latautuu.
+6.3.7.0	a) Pariston kohdalla potentiaali nousee 6,0 V, joten $U=6{,}0$ V.
+6.3.7.2	b) $R_1$: lasku 4,0 V, $R_1=\dfrac{4{,}0}{0{,}20}\ \mathrm{\Omega }=20\ \mathrm{\Omega }$; $R_2$: lasku 2,0 V, $R_2=10\ \mathrm{\Omega }$. Johtimissa potentiaali ei muutu.
+6.3.8.2	b) Vastuksen $R_2$ ja laitteen rinnankytkennän resistanssi on $1{,}0\ \mathrm{k\Omega }$, joten $U_2=\dfrac{1{,}0}{2{,}0}\cdot12\ \mathrm{V}=6{,}0\ \mathrm{V}$. Jännite laskee.
+6.3.8.4	c) Jännitemittari kytketään mitattavan komponentin rinnalle. Jos sen resistanssi ei ole tarpeeksi suuri, se muuttaa mitattavaa jännitettä kuten kohdassa b.
+6.4.3.2	a) $U=1{,}5$ V. Kun virtaa ei kulje, napajännite on yhtä suuri kuin lähdejännite.
+6.4.4.0	a) Pystyakselin leikkauskohta ($I=0$): $E=4{,}5$ V
+6.4.4.2	b) Kulmakertoimen itseisarvo: $R_s=\dfrac{4{,}5-3{,}0}{2{,}0}\ \mathrm{\Omega }=0{,}75\ \mathrm{\Omega }$
+6.4.4.4	c) Oikosulussa $U=0$: $I=\dfrac{E}{R_s}=\dfrac{4{,}5}{0{,}75}\ \mathrm{A}=6{,}0\ \mathrm{A}$ (oletetaan, että lineaarinen malli pätee edelleen)
+6.4.6.0	a) Laturin ja akun plusnavat on yhdistetty, joten jännitteet vaikuttavat vastakkaisiin suuntiin: $I=\dfrac{14{,}4-12{,}0}{0{,}28+0{,}20}\ \mathrm{A}=5{,}0\ \mathrm{A}$
+6.4.6.2	b) $U=E+R_sI=12{,}0+0{,}20\cdot5{,}0=13{,}0$ V. Ladattaessa napajännite on **suurempi** kuin lähdejännite.
+6.4.6.4	c) $t=\dfrac{45\ \mathrm{Ah}}{5{,}0\ \mathrm{A}}=9{,}0\ \mathrm{h}$ (oletetaan, että virta on vakio)
+6.4.7.0	a) Sarjaan: $1{,}5+1{,}5=3{,}0$ V. Käytetään laitteissa, jotka tarvitsevat suuremman jännitteen.
+6.4.7.2	b) Rinnan: 1,5 V, mutta kapasiteetti kaksinkertaistuu ja sisäinen resistanssi puolittuu. Paristot kestävät kauemmin ja niistä saadaan suurempi virta.
+6.4.8.4	c) Tarvittava energia on $0{,}60\cdot60\ \mathrm{kWh}=36\ \mathrm{kWh}$, $t=\dfrac{36}{0{,}90\cdot11}\ \mathrm{h}\approx 3{,}6\ \mathrm{h}$
+6.5.1.2	Erimerkkiset varaukset vetävät toisiaan puoleensa.
+6.5.2.0	Hankaus antaa ilmapallolle negatiivisen varauksen. Se polarisoi seinän molekyylejä: positiivinen puoli on hieman lähempänä palloa ja negatiivinen hieman kauempana. Lähempänä olevien erimerkkisten varausten vetovoima on suurempi kuin kauempana olevien samanmerkkisten hylkimisvoima, joten kokonaisvoima on vetovoima.
+6.5.3.0	a) Kenttäviivat alkavat positiivisesta ja päättyvät negatiiviseen varaukseen: P on positiivinen ja R negatiivinen.
+6.5.3.2	b) Pisteessä X sähkökenttä on oikealle. Elektronin varaus on negatiivinen, joten voima on kentälle vastakkaissuuntainen eli **vasemmalle** (kohti P:tä).
+6.5.4.4	c) $\dfrac{2\cdot2}{(1/2)^2}=16$-kertainen: $5{,}8\ \mathrm{N}$
+6.5.5.4	c) $a=\dfrac Fm\approx 4{,}4\cdot 10^{15}\ \mathrm{m/s^2}$. Paino (noin $10^{-29}$ N) voidaan jättää kokonaan huomiotta.
+6.5.6.0	a) Ylempi levy on positiivinen: sähköisen voiman pitää olla ylöspäin, jotta se kumoaa painon.
+6.5.7.0	Molemmat positiiviset varaukset vetävät keskellä olevaa negatiivista varausta puoleensa:
+6.5.7.2	Vasemmalle $F_1=8{,}99\cdot10^9\cdot\dfrac{2{,}0\cdot1{,}0\cdot10^{-12}}{0{,}10^2}\ \mathrm{N}\approx 1{,}8\ \mathrm{N}$
+6.5.7.4	Oikealle $F_2=8{,}99\cdot10^9\cdot\dfrac{3{,}0\cdot1{,}0\cdot10^{-12}}{0{,}10^2}\ \mathrm{N}\approx 2{,}7\ \mathrm{N}$
+6.5.7.6	Kokonaisvoima on $0{,}90\ \mathrm{N}$ oikealle (kohti varausta +3,0 µC).
+6.5.8.0	a) Sähkökenttä on oikealle ja myös pallo poikkeaa oikealle. Voima on kentän suuntainen, joten varaus on positiivinen.
+6.5.8.2	b) Kolme voimaa on tasapainossa: $T\cos\alpha=mg$, $T\sin\alpha=QE$. Jaetaan yhtälöt puolittain, jolloin $QE=mg\tan\alpha$
+6.6.3.2	b) Homogeenisessa kentässä potentiaali muuttuu tasaisesti: $V=2{,}0\cdot10^3\cdot0{,}010\ \mathrm{V}=20\ \mathrm{V}$
+6.6.3.4	c) Suuremmasta potentiaalista pienempään: vasemmalle.
+6.6.4.2	Nopeus on noin 3 % valon nopeudesta, joten suhteellisuusteoriaa ei tarvita.
+6.6.5.4	c) $C\propto\dfrac1d$, joten kapasitanssi puolittuu.
+6.6.6.4	c) Varaus ja energia ovat hyvin pieniä, ja virta kulkee vain erittäin lyhyen ajan.
+6.6.7.0	a) $U_0=10$ V; jännitettä 3,7 V vastaa noin $\tau=5{,}0$ s.
+6.6.8.4	c) $Q=CU=150\cdot10^{-6}\cdot1800\ \mathrm{C}=0{,}27\ \mathrm{C}$, $I=\dfrac Qt=54\ \mathrm{mA}$
+6.6.8.6	d) Akku varastoi paljon energiaa, mutta sen teho on pieni. Kondensaattori voi luovuttaa koko energiansa muutamassa millisekunnissa.
+6.7.1.0	a) johde: kupari, hopea; puolijohde: pii, germanium; eriste: lasi, muovi
+6.7.1.2	b) Pii: resistanssi **pienenee**, koska useammat elektronit saavat energiaa ja siirtyvät johtavuusvyölle, jolloin varauksenkuljettajia on enemmän. Kupari: resistanssi **kasvaa**, koska vapaiden elektronien määrä ei muutu, mutta hilan lämpövärähtely voimistuu ja haittaa niiden liikettä enemmän.
+6.7.2.0	a) n-tyyppi: elektronit; p-tyyppi: aukot, jotka käyttäytyvät kuin positiiviset varaukset.
+6.7.2.2	b) n-tyyppinen. Fosforin ylimääräinen elektroni ei osallistu kovalenttisiin sidoksiin, joten siitä tulee helposti vapaa elektroni.
+6.7.3.0	**A**. Diodin piirrosmerkin kolmio osoittaa suunnan, johon diodi päästää virran (päästösuunta). Kuvassa A virta kulkee pariston plusnavasta kolmion suuntaan. Kuvassa B diodi on estosuunnassa, joten virtaa ei juuri kulje.
+6.7.4.0	a) Kohta, jossa virta alkaa kasvaa selvästi, on noin 0,7 V.
+6.7.4.2	b) noin 60 mA
+6.7.5.0	a) Vastuksen jännite on $5{,}0-2{,}1=2{,}9$ V, $R=\dfrac{2{,}9}{0{,}015}\ \mathrm{\Omega }\approx 190\ \mathrm{\Omega }$. Käytännössä valitaan 200 Ω tai 220 Ω.
+6.7.5.2	b) Kun kynnysjännite ylittyy, virta kasvaa jyrkästi, jolloin LED kuumenee liikaa ja palaa.
+6.7.6.0	$eU=\dfrac{hc}\lambda\Rightarrow\lambda=\dfrac{6{,}63\cdot10^{-34}\cdot3{,}00\cdot10^8}{1{,}60\cdot10^{-19}\cdot2{,}0}\ \mathrm{m}\approx 620\ \mathrm{nm}$, punainen (oranssinpunainen).
+6.7.6.2	Sinisen LEDin kynnysjännite on suurempi, noin 3 V.
+6.7.7.0	a) Kuvaajasta jännitteellä 0,50 V $I\approx5{,}6$ A: $P=0{,}50\cdot5{,}6\ \mathrm{W}=2{,}8\ \mathrm{W}$
+6.7.7.2	b) Säteilyn teho on $1000\cdot0{,}0156\ \mathrm{W}=15{,}6\ \mathrm{W}$, $\eta=\dfrac{2{,}8}{15{,}6}\approx 18\ \%$
+6.7.7.4	c) $\dfrac{12}{0{,}50}=24$ kennoa
+6.7.8.0	a) Diodi johtaa vain positiivisen puolijakson aikana: vastuksen jännite on sarja ”kumpuja”, joiden huippu on $9{,}0-0{,}7=8{,}3$ V. Negatiivisen puolijakson aikana diodi on estosuunnassa ja jännite on 0.
+6.7.8.4	c) Kytketään vastuksen rinnalle kondensaattori. Se latautuu huippujen aikana ja purkautuu niiden välissä, joten jännite tasoittuu.
+7.1.1.0	a) Samannimiset navat hylkivät toisiaan ja erinimiset vetävät toisiaan puoleensa.
+7.1.1.2	b) Kummassakin puolikkaassa on N- ja S-napa. Magneetti on aina dipoli, eikä yksittäistä magneettinapaa ole havaittu.
+7.1.2.0	rauta, nikkeli ja koboltti, jotka ovat ferromagneettisia aineita. Kupari, alumiini ja hopea ovat metalleja, mutta eivät ferromagneettisia.
+7.1.3.0	Kompassin N-napa osoittaa magneettikentän suuntaan. Magneetin ulkopuolella kenttäviivat kulkevat N-navasta S-napaan.
+7.1.3.2	- A (N-navan oikealla puolella): oikealle, poispäin N-navasta
+7.1.3.3	- B (magneetin yläpuolella keskellä): vasemmalle, N-päästä S-päähän päin
+7.1.3.4	- C (S-navan vasemmalla puolella): oikealle, kohti S-napaa
+7.1.4.0	a) Erinimiset navat vetävät toisiaan puoleensa, joten pohjoisessa on Maan magneettikentän **S-napa**.
+7.1.4.2	b) Siellä magneettikenttä on lähes pystysuora. Vaakakomponentti on hyvin pieni, joten neula ei asetu luotettavasti vaakasuuntaan.
+7.1.5.0	a) Raudassa on paljon alkeisalueita, joiden suunnat ovat tavallisesti satunnaiset, joten ne kumoavat toisensa. Ulkoisessa kentässä kentän suuntaiset alkeisalueet kasvavat ja muut kääntyvät, jolloin koko naula magnetoituu.
+7.1.5.2	b) Lämpöliike rikkoo alkeisalueiden järjestyksen. Curie-lämpötilan yläpuolella ferromagneettisuus häviää.
+7.1.6.0	a) Kuva 1: kenttäviivat kulkevat navasta toiseen, joten navat ovat erinimiset. Kuvassa 2 kenttäviivat väistävät toisiaan, joten navat ovat samannimiset ja hylkivät toisiaan.
+7.1.6.2	b) Täsmälleen napojen puolivälissä, jossa kentät ovat yhtä suuret ja vastakkaissuuntaiset.
+7.1.7.0	a) Kentät ovat kohtisuorassa toisiaan vastaan: $B=\sqrt{17^2+25^2}\ \mathrm{\mu T}\approx 30\ \mathrm{\mu T}$
+7.1.7.2	b) $\tan\alpha=\dfrac{25}{17}\Rightarrow\alpha\approx 56^\circ$ itään päin.
+7.1.8.0	a) Jos $F=\dfrac{k}{d^n}$, tulon $Fd^n$ pitäisi olla vakio.
+7.1.8.2	- $n=2$: 6,4; 4,3; 3,2; 2,5, ei vakio
+7.1.8.3	- $n=3$: $12{,}8$; $13{,}0$; $12{,}8$; $12{,}5$, likimain vakio
+7.1.8.4	- $n=4$: 25,6; 38,9; 51,2; 62,5, ei vakio
+7.1.8.6	Tässä aineistossa siis $F\propto\dfrac1{d^3}$.
+7.1.8.8	b) $F=\dfrac{12{,}8}{6{,}0^3}\ \mathrm{N}\approx 0{,}06\ \mathrm{N}$ (ekstrapolointi, joten virhe voi olla suuri)
+7.2.2.0	a) Oikean käden sääntö: nopeus on oikealle ja magneettikenttä kohtisuoraan paperin sisään, joten positiiviseen varaukseen kohdistuva voima on **ylöspäin**.
+7.2.2.2	b) Negatiivisella varauksella voima on päinvastainen: **alaspäin**.
+7.2.2.4	c) Varauksettomaan hiukkaseen ei kohdistu magneettista voimaa, joten se jatkaa suoraan.
+7.2.4.0	a) Magneettinen voima on koko ajan kohtisuorassa nopeutta vastaan ja sen suuruus on vakio, joten se toimii ympyräliikkeen keskeisvoimana.
+7.2.4.4	c) Ei muutu. Magneettinen voima on kohtisuorassa siirtymää vastaan eikä tee työtä, joten liike-energia säilyy.
+7.2.5.0	a) Sähköinen voima = magneettinen voima: $\lvert Q\rvert E=\lvert Q\rvert vB\Rightarrow v=\dfrac EB=\dfrac{3{,}0\cdot10^4}{0{,}015}\ \mathrm{m/s}=2{,}0\cdot 10^{6}\ \mathrm{m/s}$. Nopeus ei riipu varauksesta eikä massasta.
+7.2.5.2	b) Magneettinen voima on suoraan verrannollinen nopeuteen $v$, joten se on nyt suurempi kuin sähköinen voima. Hiukkanen poikkeaa magneettisen voiman suuntaan.
+7.2.6.0	a) A kaartuu ylöspäin: positiivinen; B kulkee suoraan: varaukseton; C kaartuu alaspäin: negatiivinen.
+7.2.6.2	b) $r=\dfrac{mv}{\lvert Q\rvert B}$, joten suurempi säde tarkoittaa suurempaa massaa. C:n rata kaartuu vähemmän (säde on suurempi), joten C:n massa on suurempi.
+7.2.7.0	a) Vaakasuunnassa nopeus on vakio: $t=\dfrac{0{,}050}{1{,}0\cdot10^7}\ \mathrm{s}=5{,}0\cdot 10^{-9}\ \mathrm{s}$
+7.2.7.4	c) $y=\tfrac12at^2\approx 4{,}4\ \mathrm{mm}$ kohti positiivista levyä. Liike muistuttaa vaakasuoraa heittoliikettä.
+7.2.8.0	a) $eU=\tfrac12mv^2\Rightarrow v=\sqrt{\dfrac{2eU}{m}}$. Sijoitetaan tämä lausekkeeseen $r=\dfrac{mv}{eB}$, jolloin $r=\dfrac1B\sqrt{\dfrac{2mU}{e}}$
+7.2.8.2	b) $r_{20}=\dfrac1{0{,}15}\sqrt{\dfrac{2\cdot20\cdot1{,}66\cdot10^{-27}\cdot2000}{1{,}60\cdot10^{-19}}}\ \mathrm{m}\approx 19{,}2\ \mathrm{cm}$, $r_{22}\approx 20{,}1\ \mathrm{cm}$
+7.2.8.4	c) Puolen kierroksen jälkeen etäisyys on halkaisijoiden erotus: $2(r_{22}-r_{20})\approx 1{,}9\ \mathrm{cm}$
+7.3.1.0	$B=\dfrac{4\pi\cdot10^{-7}\cdot10}{2\pi\cdot0{,}050}\ \mathrm{T}\approx 40\ \mathrm{\mu T}$. Kenttä on samaa suuruusluokkaa kuin Maan magneettikenttä, joten se vaikuttaa selvästi kompassiin.
+7.3.2.0	Tartutaan johtimeen oikealla kädellä niin, että peukalo osoittaa virran suuntaan (kohti katsojaa). Sormet kiertyvät **vastapäivään**.
+7.3.2.2	P (yläpuolella): vasemmalle; R (oikealla puolella): ylöspäin.
+7.3.4.2	b) Samansuuntaiset virrat **vetävät toisiaan puoleensa**. Kumpikin johdin on toisen magneettikentässä, ja oikean käden säännön mukaan voima on kohti toista johdinta. Vastakkaissuuntaiset virrat hylkivät toisiaan.
+7.3.5.0	a) Magneettikenttä on N-navasta S-napaan eli oikealle ja virta paperin sisään. Oikean käden säännön mukaan voima on **alaspäin**.
+7.3.5.2	b) Vaihdetaan virran suunta **tai** magneetin navat. Jos molemmat vaihdetaan, voiman suunta ei muutu.
+7.3.6.2	b) Suurennetaan virtaa, lisätään kierroksia pituusyksikköä kohti tai laitetaan käämiin rautasydän.
+7.3.7.0	$F=BIl$, joten $F$–$I$-kuvaajan kulmakerroin on $Bl$: $\dfrac{48\ \mathrm{mN}}{4{,}0\ \mathrm{A}}=12\ \mathrm{mN/A}$
+7.3.8.0	a) $F=NBIl=50\cdot0{,}30\cdot1{,}2\cdot0{,}060\ \mathrm{N}\approx 1{,}1\ \mathrm{N}$. Vastakkaisiin sivuihin kohdistuvat voimat ovat vastakkaissuuntaiset.
+7.3.8.2	b) Momentti on suurin, kun silmukan taso on magneettikentän suuntainen. Kummankin voiman varsi on 2,0 cm: $M=2\cdot1{,}08\cdot0{,}020\ \mathrm{Nm}\approx 0{,}043\ \mathrm{Nm}$
+7.3.8.4	c) Kun käämi on pyörähtänyt puoli kierrosta, momentin suunta vaihtuisi. Kommutaattori vaihtaa käämin virran suunnan puolen kierroksen välein, joten pyörimissuunta säilyy.
+7.4.1.0	a) kyllä, b) ei, c) kyllä, d) kyllä
+7.4.1.2	Ratkaisevaa on, että käämin läpi kulkeva magneettivuo **muuttuu**. Voimakaskaan kenttä ei indusoi jännitettä, jos se ei muutu.
+7.4.2.4	c) $\cos90^\circ=0$, $\Phi=0$
+7.4.4.4	c) Magneettinen voima vastustaa liikettä. Kun nopeus on vakio, vetävä voima on yhtä suuri: $F=BIl=0{,}50\cdot0{,}50\cdot0{,}20\ \mathrm{N}=0{,}050\ \mathrm{N}$
+7.4.4.6	Tarkistus: $Fv=0{,}15\ \mathrm{W}=RI^2$, joten koko mekaaninen teho muuttuu lämmöksi.
+7.4.5.0	a) 2,0–5,0 s: magneettivuo ei muutu.
+7.4.5.4	c) $\lvert e\rvert=100\cdot\dfrac{6{,}0\cdot10^{-3}}{1{,}0}\ \mathrm{V}=0{,}60\ \mathrm{V}$. Etumerkki on vastakkainen kuin kohdassa b. Mitä jyrkempi kuvaaja on, sitä suurempi on jännite.
+7.4.6.0	a) Putoava magneetti muuttaa magneettivuota putken seinämissä, joten niihin indusoituu jännite ja putkea kiertäviä pyörrevirtoja. Lenzin lain mukaan pyörrevirtojen kenttä vastustaa muutosta, joten magneettiin kohdistuu ylöspäin suuntautuva voima. Magneetin potentiaalienergia muuttuu putken sisäenergiaksi.
+7.4.6.2	b) Rako katkaisee koko putken ympäri kiertävät virrat, joten jarrutus heikkenee selvästi ja magneetti putoaa nopeammin. Pieniä paikallisia pyörrevirtoja syntyy silti.
+7.4.7.0	a) Hylkii. Lenzin laki: induktiovirta vastustaa magneettivuon kasvua eli magneetin lähestymistä.
+7.4.7.2	b) Renkaan magneetin puoleisesta pinnasta tulee N-napa, joten renkaan kenttä osoittaa kohti magneettia (katsojaan päin). Oikean käden säännön mukaan virta kiertää magneetin puolelta katsottuna **vastapäivään**.
+7.4.8.2	b) Ei voi. Lamppuun menevät johdot liikkuvat siiven mukana, joten niihin indusoituu yhtä suuri jännite, ja jännitteet kumoavat toisensa silmukassa. Toisin sanoen suljetun silmukan läpi kulkeva magneettivuo ei muutu, joten virtaa ei synny.
+7.5.1.0	$\hat u=\sqrt2\cdot230\ \mathrm{V}\approx 325\ \mathrm{V}$, $T=\dfrac1{50}\ \mathrm{s}=20\ \mathrm{ms}$
+7.5.2.0	$\hat u=12$ V, $T=40$ ms, $f=\dfrac1{0{,}040}\ \mathrm{Hz}=25\ \mathrm{Hz}$, $U=\dfrac{12}{\sqrt2}\ \mathrm{V}\approx 8{,}5\ \mathrm{V}$
+7.5.4.4	c) Kun käämin taso on magneettikentän suuntainen. Silloin magneettivuo on nolla, mutta se muuttuu nopeimmin.
+7.5.6.0	a) Vakiovirran magneettivuo ei muutu, joten toisiokäämiin ei indusoidu jännitettä. Jännitettä syntyy vain hetkellisesti, kun virta kytketään tai katkaistaan.
+7.5.6.2	b) Muuttuva magneettivuo synnyttää rautasydämeen pyörrevirtoja, jotka lämmittävät sydäntä ja aiheuttavat energiahäviöitä. Toisistaan eristetyt ohuet levyt katkaisevat suuret pyörrevirtasilmukat.
+7.5.7.0	a) Kun teho on vakio, suurempi jännite tarkoittaa pienempää virtaa ($P=UI$). Häviöteho $P_h=RI^2$ on suoraan verrannollinen virran neliöön, joten se pienenee vielä enemmän.
+7.5.7.4	c) $P_h=5{,}0\cdot72{,}7^2\ \mathrm{W}\approx 26\ \mathrm{kW}$, osuus $0{,}33\ \%$
+7.5.8.0	a) $\hat e=NBA\omega$. Kun $\omega$ kaksinkertaistuu, sekä huippuarvo että taajuus kaksinkertaistuvat.
+7.5.8.2	b) 15 km/h: $P=\dfrac{6{,}0^2}{12}\ \mathrm{W}=3{,}0\ \mathrm{W}$; 30 km/h: $P=\dfrac{12^2}{12}\ \mathrm{W}=12\ \mathrm{W}$ eli 4-kertainen.
+7.5.8.4	c) Alamäessä nopeus on suuri. Teho kasvaa nopeuden neliössä, joten hehkulanka ylikuumenee ja palaa.
+7.6.1.2	Järjestys on samalla taajuuden ja fotonin energian järjestys pienimmästä suurimpaan. Tyhjiössä kaikki etenevät valon nopeudella.
+7.6.2.2	b) $\lambda=\dfrac{3{,}00\cdot10^8}{2{,}4\cdot10^9}\ \mathrm{m}=0{,}125\ \mathrm{m}$, noin 13 cm
+7.6.3.0	- infrapuna ↔ lämpökamera
+7.6.3.1	- röntgen ↔ luiden kuvaus
+7.6.3.2	- ultravioletti ↔ desinfiointi
+7.6.3.3	- mikroaallot ↔ tutka
+7.6.4.2	b) $T=306$ K: $\lambda=\dfrac{2{,}90\cdot10^{-3}}{306}\ \mathrm{m}\approx 9{,}5\ \mathrm{\mu m}$
+7.6.4.4	c) Aurinko: näkyvä valo; iho: infrapuna. Siksi lämpökamera näkee ihmisen myös pimeässä.
+7.6.5.0	a) A: huipun aallonpituus on lyhin ja kuvaajan alle jäävä pinta-ala (kokonaissäteilyteho) suurin.
+7.6.5.2	b) B:n huippu on noin kohdassa 725 nm: $T=\dfrac{2{,}90\cdot10^{-3}}{725\cdot10^{-9}}\ \mathrm{K}\approx 4000\ \mathrm{K}$
+7.6.6.2	b) Huippu $\lambda=\dfrac{2{,}90\cdot10^{-3}}{2800}\ \mathrm{m}\approx 1{,}0\ \mathrm{\mu m}$ on infrapuna-alueella. Suurin osa energiasta on lämpösäteilyä ja vain pieni osa näkyvää valoa.
+7.6.7.0	Säteilyteho jakautuu tasaisesti pallopinnalle, jonka säde on Maan ja Auringon välinen etäisyys:
+7.6.8.0	a) Auringon säteet tulevat yhdensuuntaisina, joten Maa peittää niistä ympyrän $\pi R^2$. Maa säteilee kuitenkin infrapunasäteilyä koko pallopinnaltaan $4\pi R^2$.
+7.6.8.2	b) $0{,}70\cdot1361\cdot\pi R^2=\sigma T^4\cdot4\pi R^2\Rightarrow T=\sqrt[4]{\dfrac{0{,}70\cdot1361}{4\cdot5{,}67\cdot10^{-8}}}\ \mathrm{K}\approx 255\ \mathrm{K}$, noin $-19\ \mathrm{{}^\circ C}$
+7.6.8.4	c) Kasvihuoneilmiö: ilmakehä absorboi maanpinnan infrapunasäteilyä ja säteilee osan siitä takaisin maanpintaan.
+7.7.1.0	a) Tulokulma mitataan pinnan **normaalista**: $90^\circ-35^\circ=55^\circ$
+7.7.1.2	b) Heijastuskulma on yhtä suuri kuin tulokulma: $2\cdot55^\circ=110^\circ$
+7.7.2.0	$\sin\alpha_2=\dfrac{1{,}00\cdot\sin40^\circ}{1{,}33}\Rightarrow\alpha_2\approx 29^\circ$. Optisesti tiheämpään aineeseen tullessaan valo taittuu normaaliin päin.
+7.7.3.0	$v=\dfrac cn=\dfrac{3{,}00\cdot10^8}{1{,}50}\ \mathrm{m/s}=2{,}00\cdot 10^{8}\ \mathrm{m/s}$, $\lambda=\dfrac{600}{1{,}50}\ \mathrm{nm}=400\ \mathrm{nm}$
+7.7.3.2	Taajuus ei muutu, joten väri ei muutu.
+7.7.5.2	b) $45^\circ>41{,}8^\circ$, joten valo kokonaisheijastuu. Säde kääntyy 90° ja poistuu toisen kateettisivun läpi.
+7.7.5.4	c) $\sin\alpha_r=\dfrac{1{,}33}{1{,}50}\Rightarrow\alpha_r\approx 62^\circ>45^\circ$, joten valo ei enää kokonaisheijastu, vaan suurin osa siitä menee veteen.
+7.7.6.2	b) Kokonaisheijastuminen on mahdollista vain, kun valo tulee suuremman taitekertoimen aineesta pienemmän taitekertoimen aineen rajapintaan.
+7.7.6.4	c) Jyrkässä mutkassa tulokulma pienenee. Kun se on pienempi kuin rajakulma, valoa karkaa kuidusta.
+7.7.7.0	a) Punainen: $\alpha\approx 27{,}9^\circ$; violetti: $\alpha\approx 27{,}5^\circ$
+7.7.7.2	b) Violetti: taitekulma on pienempi, joten suunta muuttuu enemmän.
+7.7.7.4	c) Sateenkaari: valon dispersio ja heijastuminen vesipisaroissa.
+7.7.8.0	a) Valo, jonka tulokulma on rajakulmaa suurempi, heijastuu kokonaan takaisin veteen. Siksi valoa pääsee ulos vain ympyränmuotoiselta alueelta lampun yläpuolella.
+7.8.3.0	a) Valo on kirkkain, kun suodattimien suunnat ovat samat, ja lähes sammuu, kun ne ovat kohtisuorassa. Kierto 90° muuttaa kirkkaimman himmeimmäksi.
+7.8.3.2	b) Vedenpinnasta heijastunut valo on osittain polarisoitunutta ja värähtelee pääosin vaakasuunnassa. Aurinkolasit päästävät läpi vain pystysuunnassa värähtelevän valon.
+7.8.3.4	c) Valo on **poikittaista** aaltoliikettä. Pitkittäinen aalto ei voi polarisoitua.
+7.8.4.2	Ensimmäisen kertaluvun maksimi on $0{,}30$ m:n päässä keskikohdasta: $\tan\theta=\dfrac{0{,}30}{1{,}50}\Rightarrow\theta\approx 11{,}3^\circ$
+7.8.5.2	b) $\Delta y\propto\dfrac1d$, joten maksimien väli kaksinkertaistuu.
+7.8.6.0	a) $\sin\theta\le1\Rightarrow k\le\dfrac d\lambda=\dfrac{2000}{589}\approx 3{,}4$, joten $k_{\max}=3$.
+7.8.6.2	b) Keskellä 1 ja kummallakin puolella 3, yhteensä $7$ maksimia.
+7.8.7.0	a) B: maksimit ovat tiheämmässä. Mitä pienempi $\Delta y\approx\dfrac{\lambda D}{d}$ on, sitä suurempi on $d$.
+7.8.7.2	b) A:ssa maksimien väli on 8 mm ja B:ssä 4 mm, joten B:n rakojen väli on $2$ kertaa A:n rakojen väli.
+7.8.8.2	a) Violetti: $\theta\approx 13{,}9^\circ$; punainen: $\theta\approx 24{,}8^\circ$
+7.8.8.4	b) Toisen kertaluvun violetti: $\sin\theta=\dfrac{2\cdot400\cdot10^{-9}}{1{,}667\cdot10^{-6}}\Rightarrow\theta\approx 28{,}7^\circ$. Kulma on suurempi kuin ensimmäisen kertaluvun punaisella, joten spektrit eivät mene päällekkäin.
+7.8.8.6	c) Kun $k=0$, matkaero on nolla. Kaikki aallonpituudet vahvistuvat samassa kohdassa, joten maksimi on valkoinen.
+8.1.1.2	Tarkistus: $\dfrac{1240}{500}\ \mathrm{eV}=2{,}48\ \mathrm{eV}$
+8.1.2.0	$E=\dfrac{hc}\lambda$, joten lyhyempi aallonpituus tarkoittaa suurempaa energiaa.
+8.1.2.2	a) sininen valo, b) röntgensäteily, c) 200 nm, jonka energia on 2-kertainen aallonpituuteen 400 nm verrattuna.
+8.1.3.0	a) Väärin. Suurin liike-energia riippuu vain taajuudesta ja irrotustyöstä.
+8.1.3.2	b) Oikein. Fotoneja on enemmän (edellyttäen, että taajuus ylittää rajataajuuden).
+8.1.3.4	c) Väärin. Jos yhden fotonin energia ei riitä, valon voimakkuuden lisääminen ei auta.
+8.1.3.6	d) Oikein.
+8.1.4.0	a) $f=\dfrac{W_0}{h}=\dfrac{4{,}3}{4{,}136\cdot10^{-15}}\ \mathrm{Hz}\approx 1{,}0\cdot 10^{15}\ \mathrm{Hz}$, $\lambda=\dfrac{1240}{4{,}3}\ \mathrm{nm}\approx 290\ \mathrm{nm}$
+8.1.4.2	b) Ei voi. Näkyvän valon aallonpituus on noin 400–700 nm eli suurempi kuin 290 nm, joten fotonin energia ei riitä. Tarvitaan ultraviolettisäteilyä.
+8.1.6.0	a) Suoran ja vaaka-akselin leikkauskohta: noin $5{,}5\cdot10^{14}$ Hz
+8.1.6.2	b) $E_k=hf-W_0$, joten kulmakerroin on Planckin vakio $h$. Valitaan pisteet $(5{,}5\cdot10^{14}\ \mathrm{Hz};0)$ ja $(10{,}0\cdot10^{14}\ \mathrm{Hz};1{,}86\ \mathrm{eV})$: $h=\dfrac{1{,}86}{4{,}5\cdot10^{14}}\ \mathrm{eVs}\approx 4{,}1\cdot 10^{-15}\ \mathrm{eVs}$
+8.1.7.0	Yhden fotonin energia: $E=\dfrac{6{,}626\cdot10^{-34}\cdot2{,}998\cdot10^8}{650\cdot10^{-9}}\ \mathrm{J}\approx 3{,}06\cdot 10^{-19}\ \mathrm{J}$
+8.1.7.2	$n=\dfrac{5{,}0\cdot10^{-3}}{3{,}06\cdot 10^{-19}}\approx 1{,}6\cdot 10^{16}$ fotonia sekunnissa. Määrä on valtava, joten valo näyttää jatkuvalta.
+8.1.8.2	$\lambda=\dfrac hp\approx 0{,}10\ \mathrm{nm}$, samaa suuruusluokkaa kuin atomin koko.
+8.1.8.4	b) $\lambda=\dfrac{6{,}626\cdot10^{-34}}{0{,}15\cdot40}\ \mathrm{m}\approx 1{,}1\cdot 10^{-34}\ \mathrm{m}$, niin pieni, ettei aaltoluonnetta voi havaita.
+8.1.8.6	c) Diffraktio rajoittaa erotuskykyä: voidaan erottaa suunnilleen aallonpituuden kokoisia yksityiskohtia. Elektronien aallonpituus on tuhansia kertoja lyhyempi kuin näkyvän valon (noin 500 nm).
+8.2.1.0	a) 11 protonia, $23-11=12$ neutronia, 11 elektronia
+8.2.1.2	b) 26 protonia, $56-26=30$ neutronia, 26 elektronia
+8.2.2.0	a) Emissio: elektroni siirtyy alemmalle energiatasolle ja atomi lähettää fotonin. Absorptio: atomi vastaanottaa fotonin ja elektroni siirtyy ylemmälle energiatasolle.
+8.2.2.2	b) Atomin energiatasot ovat kvantittuneet. Vain tietyt energiaerot ovat mahdollisia, joten spektrissä näkyy vain tiettyjä aallonpituuksia.
+8.2.2.4	c) Jokaisella alkuaineella on omat spektriviivansa, joten niistä saadaan selville tähden koostumus. Viivojen siirtymästä saadaan myös tähden nopeus.
+8.2.3.2	$\lambda=\dfrac{1240}{1{,}89}\ \mathrm{nm}\approx 656\ \mathrm{nm}$, punaista valoa.
+8.2.4.0	a) Energiasta $-13{,}6$ eV energiaan 0: 13,6 eV
+8.2.4.2	b) $\lambda=\dfrac{1240}{13{,}6}\ \mathrm{nm}\approx 91{,}2\ \mathrm{nm}$ (ultravioletti)
+8.2.4.4	c) Ei voi. Energian pitäisi olla täsmälleen $10{,}2$ eV tai $12{,}1$ eV, eikä 11,0 eV vastaa mitään energiatasojen erotusta.
+8.2.5.0	a) Kolme: $3\to2$, $3\to1$, $2\to1$
+8.2.5.2	b) $3\to1$: 3,0 eV, $\lambda=413\ \mathrm{nm}$; $2\to1$: 1,9 eV, $\lambda=653\ \mathrm{nm}$; $3\to2$: 1,1 eV, $\lambda\approx 1130\ \mathrm{nm}$
+8.2.5.4	c) 413 nm (violetti) ja 653 nm (punainen) ovat näkyvää valoa; 1 130 nm on infrapunaa.
+8.2.6.0	a) $E_1=\dfrac{1240}{365}\ \mathrm{eV}\approx 3{,}40\ \mathrm{eV}$, $E_2=\dfrac{1240}{520}\ \mathrm{eV}\approx 2{,}38\ \mathrm{eV}$
+8.2.6.2	b) Erotus $1{,}01$ eV muuttuu välivaiheissa aineen sisäenergiaksi (värähtelyksi).
+8.2.6.4	c) Yleensä ei. Lähtevän fotonin energia ei voi olla suurempi kuin absorboituneen, joten aallonpituus on pidempi.
+8.2.7.0	a) Fotoni, jonka energia on sopiva, saa virittyneen atomin lähettämään samanlaisen fotonin: taajuus, suunta ja vaihe ovat samat.
+8.2.7.2	b) Ylemmällä energiatasolla pitää olla enemmän atomeja kuin alemmalla (populaatioinversio). Muuten absorptiota on enemmän kuin stimuloitua emissiota eikä valo vahvistu.
+8.2.7.4	c) Valo on yksiväristä, yhdensuuntaista ja koherenttia.
+8.2.8.2	b) $\Delta E=(4-1)E_1\approx 1{,}13\ \mathrm{eV}$, $\lambda=\dfrac{1240}{1{,}13}\ \mathrm{nm}\approx 1100\ \mathrm{nm}$ (infrapuna)
+8.2.8.4	c) $E\propto\dfrac1{L^2}$: mitä pienempi rakenne, sitä suuremmat energiaerot ja sitä **lyhyempi** aallonpituus (sinisempi valo). Kvanttipistenäytöissä väri säädetään pisteiden koolla.
+8.3.1.0	a) $^{12}\mathrm C$: 6 protonia, 6 neutronia; $^{14}\mathrm C$: 6 protonia, 8 neutronia
+8.3.1.2	b) Kemialliset ominaisuudet riippuvat elektroneista. Isotoopeilla on yhtä monta protonia, joten myös elektroneja on yhtä monta.
+8.3.2.0	Massalukujen summa ja varauslukujen summa ovat kummallakin puolella samat:
+8.3.2.4	b) $^{14}_7\mathrm N$ (neutroni muuttuu protoniksi)
+8.3.2.6	c) $^{18}_8\mathrm O$ (protoni muuttuu neutroniksi)
+8.3.3.0	- A: α, paperi pysäyttää sen
+8.3.3.1	- B: β, läpäisee paperin, muutaman millimetrin alumiinilevy pysäyttää sen
+8.3.3.2	- C: γ, läpäisee alumiinin, paksukin lyijylevy vain heikentää sitä
+8.3.4.2	Syntyy uraanin toinen isotooppi $^{234}\mathrm U$: kaksi $\beta^-$-hajoamista kumoaa α-hajoamisessa tapahtuneen varausluvun pienenemisen 2:lla.
+8.3.5.0	a) 1: α (positiivinen, kaartuu ylöspäin); 2: γ (varaukseton, kulkee suoraan); 3: $\beta^-$ (negatiivinen, kaartuu alaspäin)
+8.3.5.2	b) $r=\dfrac{mv}{\lvert Q\rvert B}$. Elektronin massa on tuhansia kertoja pienempi kuin α-hiukkasen. Vaikka elektronin nopeus on suurempi, radan säde on silti paljon pienempi.
+8.3.6.2	b) Ei muutu. Ydin vain siirtyy viritystilasta alempaan energiatilaan ja luovuttaa ylimääräisen energian.
+8.3.7.0	α-hajoamisen jälkeen on vain kaksi kappaletta (tytärydin ja α-hiukkanen), joten energian ja liikemäärän säilyminen määrää energian jakautumisen yksikäsitteisesti. β-hajoamisen jälkeen kappaleita on kolme: tytärydin, elektroni ja antineutriino, joten energia voi jakautua eri tavoin. Juuri tämän vuoksi neutriinon olemassaoloa aikanaan ehdotettiin.
+8.3.8.0	a) $\Delta m=209{,}98287-205{,}97447-4{,}00260=0{,}0058$ u, $Q=5{,}40$ MeV
+8.3.8.4	c) Ydin on ennen hajoamista levossa, joten hajoamistuotteiden liikemäärät ovat yhtä suuret ja vastakkaissuuntaiset. $E_k=\dfrac{p^2}{2m}$, joten kevyt α-hiukkanen saa suurimman osan liike-energiasta.
+8.4.1.0	$\dfrac{18}{6{,}0}=3$ puoliintumisaikaa: $80\cdot\left(\tfrac12\right)^3\ \mathrm{MBq}=10\ \mathrm{MBq}$
+8.4.2.0	a) Aktiivisuus laskee arvosta 800 kBq arvoon 400 kBq ajassa 5,0 d ja arvosta 400 arvoon 200 samoin ajassa 5,0 d, joten $T_{1/2}=5{,}0$ d.
+8.4.2.2	b) $800\to400\to200\to100$: 3 puoliintumisaikaa, $15$ d
+8.4.4.0	$t=6{,}5$ h: $A=500\cdot\left(\tfrac12\right)^{6{,}5/6{,}01}\ \mathrm{MBq}\approx 236\ \mathrm{MBq}$
+8.4.5.2	Oletetaan, että ilmakehän $^{14}$C-pitoisuus on ollut ennen sama kuin nyt.
+8.4.6.4	b) $m=\dfrac{N}{N_A}M=\dfrac{1{,}0\cdot 10^{15}}{6{,}022\cdot10^{23}}\cdot131\ \mathrm{g}\approx 0{,}22\ \mathrm{\mu g}$. Hyvin pienelläkin ainemäärällä on suuri aktiivisuus.
+8.4.7.0	a) $A=A_0e^{-\lambda t}\Rightarrow\ln A=\ln A_0-\lambda t$, joka on suora, jonka kulmakerroin on $-\lambda$.
+8.4.7.2	b) Kulmakerroin on $\dfrac{7{,}20-9{,}20}{20\ \mathrm{h}}=-0{,}10\ \mathrm{1/h}$, $\lambda=0{,}10\ \mathrm{1/h}$, $T_{1/2}=\dfrac{\ln2}{0{,}10}\ \mathrm{h}\approx 6{,}9\ \mathrm{h}$
+8.4.8.0	a) $T_e=\left(\dfrac1{8{,}02}+\dfrac1{80}\right)^{-1}\ \mathrm{d}\approx 7{,}29\ \mathrm{d}$, mikä on aina lyhyempi kuin kumpikaan puoliintumisajoista.
+8.5.2.0	a) $236-141-92=3$ neutronia
+8.5.2.2	b) neutroni $^1_0n$
+8.5.2.4	c) protoni $^1_1\mathrm H$
+8.5.3.0	a) Noin $A\approx56$–62 (raudan ja nikkelin lähellä), jossa kuvaaja on korkeimmillaan.
+8.5.3.2	b) Molemmissa reaktioissa tuotteet ovat lähempänä kuvaajan huippua. Sidosenergia nukleonia kohti kasvaa eli nukleonit sitoutuvat tiukemmin, ja erotus vapautuu energiana.
+8.5.4.2	$E_B=0{,}03038\cdot931{,}5\ \mathrm{MeV}\approx 28{,}3\ \mathrm{MeV}$, nukleonia kohti $7{,}07\ \mathrm{MeV}$
+8.5.4.4	Kun käytetään atomimassoja, elektronien massat kumoutuvat.
+8.5.5.0	$\Delta m=2{,}014102+3{,}016049-4{,}002603-1{,}008665=0{,}01888$ u, $Q\approx 17{,}6\ \mathrm{MeV}$
+8.5.5.2	Ytimet ovat positiivisia ja hylkivät toisiaan. Vasta hyvin korkeassa lämpötilassa niiden liike-energia riittää viemään ne niin lähelle toisiaan, että vahva vuorovaikutus alkaa vaikuttaa.
+8.5.6.0	a) $E=200\cdot10^6\cdot1{,}602\cdot10^{-19}\ \mathrm{J}=3{,}20\cdot 10^{-11}\ \mathrm{J}$, $\dfrac{3{,}0\cdot10^9}{3{,}20\cdot 10^{-11}}\approx 9{,}4\cdot 10^{19}$ fissiota sekunnissa
+8.5.6.2	b) $m=\dfrac{9{,}36\cdot 10^{19}\cdot86400}{6{,}022\cdot10^{23}}\cdot0{,}235\ \mathrm{kg}\approx 3{,}2\ \mathrm{kg}$. Samantehoinen hiilivoimala polttaa noin kymmenentuhatta tonnia hiiltä vuorokaudessa.
+8.5.7.0	a) Hidastin (esimerkiksi vesi) hidastaa nopeita neutroneja. Hitaat neutronit aiheuttavat todennäköisemmin uraani-235:n fission.
+8.5.7.2	b) Säätösauvat absorboivat neutroneja, joten niillä säädetään ketjureaktiota tai pysäytetään se.
+8.5.7.4	c) Jäähdyte siirtää lämmön pois polttoaineesta, ja lämmöllä tuotetaan höyryä. Myös reaktorin sammuttamisen jälkeen on poistettava jälkilämpö.
+8.5.8.0	a) $\Delta m=4\cdot1{,}007825-4{,}002603=0{,}02870$ u, $Q\approx 26{,}7\ \mathrm{MeV}$
+8.5.8.2	b) $\dfrac{\Delta m}{\Delta t}=\dfrac{P}{c^2}=\dfrac{3{,}83\cdot10^{26}}{(3{,}00\cdot10^8)^2}\ \mathrm{kg/s}\approx 4{,}26\cdot 10^{9}\ \mathrm{kg/s}$, noin 4 miljoonaa tonnia sekunnissa.
+8.6.1.0	röntgensäteily, alfasäteily ja gammasäteily.
+8.6.1.2	Ionisointi tarkoittaa, että säteilyn energia riittää irrottamaan elektroneja atomeista tai molekyyleistä. Se voi vaurioittaa solujen DNA:ta. Radioaaltojen, mikroaaltojen ja näkyvän valon fotonien energia on liian pieni.
+8.6.2.0	$D=\dfrac Em=\dfrac{0{,}14}{70}\ \mathrm{Gy}=2{,}0\ \mathrm{mGy}$, $H=1\cdot D=2{,}0\ \mathrm{mSv}$
+8.6.3.0	- Aika: lyhennetään altistusaikaa, sillä annos on suoraan verrannollinen aikaan.
+8.6.3.1	- Etäisyys: mennään kauemmas. Pistemäisen lähteen intensiteetti $\propto\dfrac1{r^2}$, joten etäisyyden kaksinkertaistuessa se pienenee neljäsosaan.
+8.6.3.2	- Suojaus: heikennetään γ-säteilyä lyijyllä tai betonilla.
+8.6.4.0	a) Kun $\dfrac I{I_0}=0{,}5$: $d_{1/2}\approx1{,}2$ cm
+8.6.4.2	b) $\dfrac{3{,}6}{1{,}2}=3$ puoliintumispaksuutta: $\left(\tfrac12\right)^3=12{,}5\ \%$
+8.6.5.4	Kehon ulkopuolella α-säteily pysähtyy ihon sarveiskerrokseen. Jos α-lähde joutuu kehon sisään hengityksen tai ruoan mukana, energia absorboituu hyvin pienelle alueelle, mikä on erityisen vaarallista (esimerkiksi radon).
+8.6.7.0	a) γ-säteily läpäisee kehon, joten se voidaan havaita kehon ulkopuolella. Fotonien energia on sopiva. Puoliintumisaika riittää tutkimukseen, mutta aine hajoaa nopeasti, joten annos jää pieneksi.
+8.6.7.2	b) α-hiukkanen kulkee kudoksessa vain joitakin kymmeniä mikrometrejä eikä pääse ulos kehosta, joten sillä ei voi kuvata. Koko energia jää kuitenkin läheisiin syöpäsoluihin, ja ympäröivä terve kudos kärsii vähemmän.
+8.6.8.2	b) $N=\dfrac A\lambda=\dfrac{A\,T_{1/2}}{\ln2}=\dfrac{1{,}5\cdot10^4\cdot3{,}82\cdot86400}{0{,}693}\approx 7{,}1\cdot 10^{9}$, $m=\dfrac{N}{N_A}M\approx 2{,}6\cdot 10^{-12}\ \mathrm{g}$
+8.6.8.4	c) Maaperän ja rakennusmateriaalien uraani ja radium hajoavat jatkuvasti ja tuottavat uutta radonia, jota pääsee sisään perustusten raoista. Keinoja: perustusten rakojen tiivistäminen, ilmanvaihdon tehostaminen ja ilman imeminen perustusten alta (radonimuri).
+8.7.1.0	Alkeishiukkaset: elektroni, u-kvarkki, fotoni ja neutriino.
+8.7.1.2	Protoni ja neutroni koostuvat kvarkeista, atomi ytimestä ja elektroneista.
+8.7.2.0	Protoni: $\tfrac23+\tfrac23-\tfrac13=+1$ eli $+e$
+8.7.2.2	Neutroni: $\tfrac23-\tfrac13-\tfrac13=0$
+8.7.3.0	- vahva ↔ gluoni
+8.7.3.1	- sähkömagneettinen ↔ fotoni
+8.7.3.2	- heikko ↔ W- ja Z-bosonit
+8.7.3.4	Gravitaatio ei kuulu standardimalliin.
+8.7.4.0	- A: s-kvarkki (outo)
+8.7.4.1	- B: myoni $\mu$
+8.7.4.2	- C: elektronin neutriino $\nu_e$
+8.7.4.3	- D: fotoni $\gamma$
+8.7.4.5	Sama rakenne toistuu jokaisessa perheessä: kaksi kvarkkia, yksi varattu leptoni ja yksi neutriino. Massat kasvavat perheestä toiseen.
+8.7.5.0	a) Kokonaisenergia on $2m_ec^2$, joten yhden fotonin energia on $511$ keV: $\lambda=\dfrac{1240}{511\cdot10^3}\ \mathrm{nm}\approx 2{,}43\ \mathrm{pm}$
+8.7.5.2	b) Kokonaisliikemäärä ennen annihilaatiota on noin nolla. Yhdellä fotonilla on aina liikemäärää, joten liikemäärä ei säilyisi. Kahden fotonin suunnat ovat vastakkaiset, joten niiden liikemäärät kumoavat toisensa.
+8.7.5.4	c) PET-kuvaus (positroniemissiotomografia).
+8.7.6.0	a) $udd\to uud$: yksi $d$-kvarkki muuttuu $u$-kvarkiksi.
+8.7.6.2	b) Vasen puoli: $-\tfrac13$; oikea puoli: $+\tfrac23-1+0=-\tfrac13$. Varaus säilyy.
+8.7.6.4	c) Heikko vuorovaikutus, jonka välittäjähiukkanen on W-bosoni.
+8.7.7.0	a) Ei mahdollinen: leptoniluku on vasemmalla 0 ja oikealla 1. Reaktiosta puuttuu $\bar\nu_e$.
+8.7.7.2	b) Ei mahdollinen: baryoniluku on vasemmalla 1 ja oikealla 0.
+8.7.7.4	c) Mahdollinen: varaus $-1=-1$; elektronin leptoniluku $0=1-1$; myonin leptoniluku $1=1$.
+8.7.8.0	a) $E=6{,}5\cdot10^{12}\cdot1{,}602\cdot10^{-19}\ \mathrm{J}\approx 1{,}0\cdot 10^{-6}\ \mathrm{J}$, mikä on $\dfrac{6{,}5\cdot10^{12}}{938\cdot10^6}\approx 6900$ kertaa protonin lepoenergia.
+8.8.1.0	1. Kvarkeista muodostuu protoneja ja neutroneja (ensimmäisen sekunnin aikana)
+8.8.1.2	2. Kevyet atomiytimet muodostuvat (ensimmäisten minuuttien aikana)
+8.8.1.4	3. Neutraalit atomit muodostuvat (noin 380 000 vuotta), ja maailmankaikkeudesta tulee läpinäkyvä
+8.8.1.6	4. Ensimmäiset tähdet syttyvät (joitakin satoja miljoonia vuosia)
+8.8.1.8	5. Aurinkokunta muodostuu (noin 4,6 miljardia vuotta sitten)
+8.8.1.10	Maailmankaikkeus laajenee ja jäähtyy, joten rakenteet muodostuvat pienistä suuriin.
+8.8.2.0	- Kaukaisten galaksien spektrin punasiirtymä, joka on sitä suurempi, mitä kauempana galaksi on: maailmankaikkeus laajenee.
+8.8.2.1	- Kosminen taustasäteily, jonka lämpötila on noin 2,7 K ja joka on lähes samanlaista joka suunnasta.
+8.8.2.2	- Kevyiden alkuaineiden osuudet: vetyä noin 75 % ja heliumia noin 25 % (massasta), mikä vastaa teoreettisia laskelmia.
+8.8.4.0	a) Kulmakerroin: $H_0=\dfrac{7000\ \mathrm{km/s}}{100\ \mathrm{Mpc}}=70\ \mathrm{km/s/Mpc}$
+8.8.4.2	b) Galakseilla on laajenemisen lisäksi omaa liikettä (lähigalaksien gravitaation vuoksi), ja myös etäisyyden mittauksessa on virhettä.
+8.8.5.0	$d=\dfrac v{H_0}=\dfrac{6000}{70}\ \mathrm{Mpc}\approx 86\ \mathrm{Mpc}$, noin 280 miljoonaa valovuotta
+8.8.6.0	Jos laajenemisnopeus on vakio, $t=\dfrac dv=\dfrac1{H_0}$.
+8.8.6.4	$t\approx 4{,}41\cdot 10^{17}\ \mathrm{s}$, noin 14 miljardia vuotta
+8.8.6.6	Tulos on lähellä hyväksyttyä arvoa, noin 13,8 miljardia vuotta, vaikka laajenemisnopeus ei todellisuudessa ole ollut vakio.
+8.8.7.0	a) $\lambda=\dfrac{2{,}90\cdot10^{-3}}{2{,}73}\ \mathrm{m}\approx 1{,}1\ \mathrm{mm}$, mikroaaltoja
+8.8.7.2	b) $\lambda\propto\dfrac1T$: $\dfrac{3000}{2{,}73}\approx 1100$-kertaiseksi. Maailmankaikkeuden mittakaava on kasvanut yhtä monta kertaa.
+8.8.8.0	a) Gravitaatio toimii keskeisvoimana: $G\dfrac{Mm}{r^2}=m\dfrac{v^2}{r}\Rightarrow M=\dfrac{v^2r}{G}$
+8.8.8.2	b) $M=\dfrac{(220\cdot10^3)^2\cdot2{,}5\cdot10^{20}}{6{,}674\cdot10^{-11}}\ \mathrm{kg}\approx 1{,}8\cdot 10^{41}\ \mathrm{kg}$, noin $9{,}1\cdot 10^{10}$ kertaa Auringon massa.
+8.8.8.4	c) Jos ainetta olisi vain näkyvä määrä, nopeuden pitäisi pienentyä etäisyyden kasvaessa (katkoviiva). Mitattu nopeus on lähes vakio, joten $M\propto r$ kasvaa edelleen: ulko-osissa on näkymätöntä massaa eli pimeää ainetta.

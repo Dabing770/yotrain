@@ -3,7 +3,7 @@
 Practise Finnish matriculation exam (YO) questions in advanced mathematics (pitkä matematiikka) and physics (fysiikka), 2019–2026, in the browser.
 
 - 32 exams, 384 questions (maths 16/208, physics 16/176) with their pictures and videos, formulas rendered with KaTeX (checked at build time: any formula KaTeX cannot render fails the build).
-- Physics also has a group of basic exercises, "Fysiikka harjoitus": 48 topics from modules FY1–FY8, 384 exercises with solutions (in Chinese), 112 pictures. They are written with AI, not exam questions, and stay out of the exam statistics, recommendations and mocks.
+- Physics also has a group of basic exercises, "Fysiikka harjoitus": 48 topics from modules FY1–FY8, 384 exercises with solutions in Finnish, 112 pictures. They are written with AI, not exam questions, and stay out of the exam statistics, recommendations and mocks.
 - Answer with YTL's open-source Abitti editor ([rich-text-editor](https://github.com/digabi/rich-text-editor)); equations are rendered locally to SVG with MathJax.
 - Multiple-choice items are picked and answer fields filled in directly in the question. Questions made of choice items only are scored instantly with the official answer key, without AI.
 - Single-question practice, 6-hour mock exams with the rules of each subject, history and per-topic statistics.
@@ -23,7 +23,7 @@ npm run build
 
 The source folders of both subjects are set in `scripts/subjects.mjs`. Maths ids have no prefix (`2026-kevat-1`), physics ids start with `fy-`. Topic tags live in `scripts/topics.json`. Physics attachments are downloaded to `.cache/` and pictures over 150 kB are shrunk to WebP for the site.
 
-`scripts/build-practice.mjs` (part of `npm run data`) turns the exercise notes into practice sets `fy-harj-<module>-<topic>`; their points (★ 3, ★★ 6, ★★★ 9) are set in `scripts/subjects.mjs`.
+`scripts/build-practice.mjs` (part of `npm run data`) turns the exercise notes into practice sets `fy-harj-<module>-<topic>`; their points (★ 3, ★★ 6, ★★★ 9) are set in `scripts/subjects.mjs`. The notes explain the solutions in Chinese; `scripts/practice-fi.tsv` holds the Finnish text, one line per solution line, and the build stops if a line is missing, its formulas differ from the note or Chinese is left.
 
 Choice items get a `data-choice` group in the question HTML (`- [ ]` lists, `Vaihtoehdot:` lists and `［a ／ b］`), and `choices` in the exam JSON holds the points of every option. The keys come from the exam XML; for exams that have them only in the PDF they are in `scripts/choice-keys.json`. The build fails if a key does not match the options.
 

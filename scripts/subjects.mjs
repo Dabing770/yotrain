@@ -22,4 +22,6 @@ export const PRACTICE = {
   prefix: 'fy-harj-',
   points: { 1: 3, 2: 6, 3: 9 },
 }
+/** Chinese characters and full-width punctuation: must not be left in what a solution shows */
+export const CJK = /[\u3000-\u9fff\uff00-\uffef]/
 export const SEASON_ID = { Kevät: 'kevat', Syksy: 'syksy' }

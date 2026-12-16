@@ -4,7 +4,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createRenderer, decimalComma } from '../shared/render.mjs'
-import { PRACTICE } from './subjects.mjs'
+import { CJK, PRACTICE } from './subjects.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const OUT = path.join(ROOT, 'public', 'data', 'exams')
@@ -14,6 +14,33 @@ const problems = []
 
 // "Which diagram is right?" with the options in the picture: options to pick from, and the right one.
 const PICK = { 'fy-harj-4-3-2': { options: ['A', 'B', 'C'], right: 'B' } }
+
+// The notes explain the solutions in Chinese; the site shows them in Finnish. One line per solution line:
+// "4.3.2.0<tab>text" = note 4.3, exercise 2, first line. Formulas must stay the same as in the note.
+const FI = new Map(
+  fs.readFileSync(path.join(import.meta.dirname, 'practice-fi.tsv'), 'utf8').split(/\r?\n/).filter(Boolean).map((l) => {
+    const tab = l.indexOf('\t')
+    return [l.slice(0, tab), l.slice(tab + 1)]
+  }),
+)
+const translated = new Set()
+const formulas = (s) => (s.match(/\$[^$]+\$/g) ?? []).sort().join(' ')
+const finnish = (solution, key, where) =>
+  solution
+    .split('\n')
+    .map((line, i) => {
+      if (!CJK.test(line)) return line
+      const fi = FI.get(`${key}.${i}`)
+      if (!fi) {
+        problems.push(`${where}: no Finnish text for line ${key}.${i}: ${line}`)
+        return line
+      }
+      translated.add(`${key}.${i}`)
+      if (formulas(fi) !== formulas(line)) problems.push(`${where}: formulas differ from the note in line ${key}.${i}`)
+      if (CJK.test(fi)) problems.push(`${where}: Chinese left in line ${key}.${i}`)
+      return fi
+    })
+    .join('\n')
 
 const errors = []
 const { render } = createRenderer({ errors, fix: decimalComma })
@@ -78,7 +105,7 @@ for (const dir of fs.readdirSync(PRACTICE.src).sort()) {
       const where = `${code} teht. ${number}`
       const answer = m[5].trim().split('\n')
       if (answer.some((l) => !l.startsWith('>'))) problems.push(`${where}: text after the solution`)
-      const solution = answer.map((l) => l.replace(/^> ?/, '')).join('\n').trim()
+      const solution = finnish(answer.map((l) => l.replace(/^> ?/, '')).join('\n').trim(), `${code}.${number}`, where)
       const pick = PICK[qid]
       const md = m[4].trim() + (pick ? `\n\n［${pick.options.join(' ／ ')}］` : '')
       const points = PRACTICE.points[m[2].length]
@@ -127,6 +154,7 @@ for (const dir of fs.readdirSync(PRACTICE.src).sort()) {
   }
 }
 for (const f of fs.readdirSync(path.join(PRACTICE.src, 'kuvat'))) if (!usedImages.has(f)) problems.push(`picture ${f} is not used`)
+for (const key of FI.keys()) if (!translated.has(key)) problems.push(`practice-fi.tsv: ${key} does not match any line of the notes`)
 
 fs.writeFileSync(INDEX, JSON.stringify(index))
 console.log(`Harjoitus: ${sets} sets, ${count} questions, ${usedImages.size} pictures`)

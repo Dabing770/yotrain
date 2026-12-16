@@ -1,6 +1,7 @@
 // Integrity check of the generated data (run after `npm run data`; CI runs it before building).
 import fs from 'node:fs'
 import path from 'node:path'
+import { CJK } from './subjects.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const DATA = path.join(ROOT, 'public', 'data')
@@ -30,6 +31,7 @@ for (const meta of sets) {
     if (q.points !== { h1: 3, h2: 6, h3: 9 }[q.part]) bad(`${where}: points ${q.points} in ${q.part}`)
     if (q.topics.join() !== meta.practice.module) bad(`${where}: topics ${q.topics}`)
     if (!q.md || !q.hvp?.text || !q.hvp.html) bad(`${where}: question or solution missing`)
+    if (CJK.test(q.hvp.text + q.hvp.html)) bad(`${where}: Chinese in the solution`)
     if (!index.questions.some((x) => x.id === q.id && x.examId === meta.id)) bad(`${where}: not in index`)
     for (const c of q.choices ?? []) if (Math.max(...c.points) !== q.points) bad(`${where}: choice key`)
     for (const v of [q.html, q.titleHtml, q.hvp.html]) {
