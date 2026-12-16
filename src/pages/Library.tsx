@@ -1,9 +1,10 @@
-import { useMemo } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo } from 'react'
+import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router-dom'
 import type { QuestionMeta } from '../data'
 import { PARTS, useSubject, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { fmtClock } from '../lib/format'
+import { placeIn, rememberPlace, type FromLibrary, type Returning } from '../lib/libraryReturn'
 import { topicsOf } from '../topics'
 import { questionStatus, statusTone, useDb } from '../store'
 import { ErrorBox, Loading, Segmented, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
@@ -26,17 +27,31 @@ export default function Library() {
   const q = params.get('q') ?? ''
   const filtered = topics.length > 0 || !!year || !!part || status !== 'all' || !!q
 
-  const setParam = (k: string, v: string) => {
+  // Coming back (our link or the browser's button): return to the row that was opened.
+  const location = useLocation()
+  const back = useNavigationType() === 'POP' || !!(location.state as Returning | null)?.returning
+  const ready = !!index
+  useEffect(() => {
+    const y = back && ready ? placeIn(location.search) : undefined
+    if (y === undefined) return
+    const id = requestAnimationFrame(() => window.scrollTo(0, y)) // after the scroll to the top on a new page
+    return () => cancelAnimationFrame(id)
+    // only on arrival, not when a filter changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready])
+
+  const setParam = (k: string, v: string, more: Record<string, string> = {}) => {
     const next = new URLSearchParams(params)
-    if (v) next.set(k, v)
-    else next.delete(k)
+    for (const [key, value] of Object.entries({ ...more, [k]: v })) {
+      if (value) next.set(key, value)
+      else next.delete(key)
+    }
     setParams(next, { replace: true })
   }
   const toggleTopic = (id: string) => {
     const s = new Set(topics)
     s.has(id) ? s.delete(id) : s.add(id)
-    setParam('topic', [...s].join(','))
-    if (view === 'exam') setParam('view', 'question')
+    setParam('topic', [...s].join(','), { view: 'question' })
   }
 
   const examById = useMemo(() => Object.fromEntries((index?.exams ?? []).map((e) => [e.id, e])), [index])
@@ -199,9 +214,15 @@ export default function Library() {
 function QuestionRow({ x, examLabel, fav }: { x: QuestionMeta; examLabel: string; fav: boolean }) {
   const db = useDb()
   const { t } = useT()
+  const { search } = useLocation()
   const st = questionStatus(db, x.id, x.points)
   return (
-    <Link to={`/practice/${x.examId}/${x.number}`} className="qrow">
+    <Link
+      to={`/practice/${x.examId}/${x.number}`}
+      state={{ library: search } satisfies FromLibrary}
+      onClick={() => rememberPlace(search)}
+      className="qrow"
+    >
       <span className="qrow-exam muted small">{examLabel}</span>
       <span className="qrow-num">{x.number}</span>
       <span className="qrow-title">

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { allQuestions, findQuestion, loadExam, useExam, type Exam, type Question } from '../data'
 import { useT } from '../i18n'
 import { actions, attemptScore, getDb, getSettings, uid, useDb, useSettings, type Attempt } from '../store'
@@ -16,6 +16,8 @@ import { countBlanks, countChoices, countFilled, NO_FIELDS, type FieldValues } f
 import { gatherPictures } from '../lib/images'
 import { gradeAnswer } from '../lib/deepseek'
 import { fmtClock, fmtDate } from '../lib/format'
+import type { FromLibrary, Returning } from '../lib/libraryReturn'
+import { topicName } from '../topics'
 
 export default function Practice() {
   const { examId, num } = useParams()
@@ -193,6 +195,11 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
     if (hasKey && !a.grade) doGrade(a)
   }
 
+  // opened from the library: the way back leads to that list, with its filters
+  const from = useLocation().state as FromLibrary | null
+  const library = inReview ? undefined : from?.library
+  const picked = new URLSearchParams(library).get('topic')?.split(',').filter(Boolean) ?? []
+
   // prev / next within the exam, or within the review queue
   const list = allQuestions(exam)
   const idx = list.findIndex((x) => x.id === q.id)
@@ -201,7 +208,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   const go = (id?: string) => {
     if (!id) return
     if (inReview) navigate(reviewUrl(id))
-    else navigate(`/practice/${exam.id}/${id.slice(id.lastIndexOf('-') + 1)}`)
+    else navigate(`/practice/${exam.id}/${id.slice(id.lastIndexOf('-') + 1)}`, { state: from })
   }
 
   return (
@@ -210,6 +217,11 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
         {inReview ? (
           <Link to="/review" className="crumb">
             ‹ {t('reviewTitle')}
+          </Link>
+        ) : library !== undefined ? (
+          <Link to={`/library${library}`} state={{ returning: true } satisfies Returning} className="crumb">
+            ‹ {t('navLibrary')}
+            {picked.length > 0 && ` · ${topicName(picked[0], lang)}${picked.length > 1 ? ` +${picked.length - 1}` : ''}`}
           </Link>
         ) : (
           <Link to={`/exam/${exam.id}`} className="crumb">
@@ -238,6 +250,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
       <div className="practice-grid">
         <article className="card question-card">
           <div className="q-meta">
+            {library !== undefined && <Link to={`/exam/${exam.id}`}>{examTitle(exam, t, lang)}</Link>}
             <span className="pill">{partLabel(q.part, t)}</span>
             <span className="muted">{t('maxPoints', { n: q.points })}</span>
             <TopicChips topics={q.topics} small />
