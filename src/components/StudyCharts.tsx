@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import type { Index } from '../data'
 import { useT } from '../i18n'
 import type { Db } from '../store'
-import { RANGES, buckets, calendarDays, dayStart, scoreTrend, studySummary, weekStart, type Bucket, type Range, type TrendPoint } from '../lib/activity'
+import { RANGES, buckets, calendarDays, dayLevels, dayStart, scoreTrend, studySummaries, weekStart, STUDIED, type Bucket, type Range, type TrendPoint } from '../lib/activity'
 import { fmtDate, fmtDay, fmtDuration, fmtShortDay, fmtWeekday, pct } from '../lib/format'
+import { SUBJECTS, SUBJECT_NAME, subjectDb, type Subject } from '../subjects'
 import { Segmented } from './ui'
 
 /** Upper end of the axis and its step, in minutes: round numbers, 2–4 steps. */
@@ -17,14 +18,31 @@ function axis(maxMin: number) {
 
 const edge = (f: number) => (f > 0.75 ? ' left' : f < 0.25 ? ' right' : '')
 
-/** Today / this week / streak / average, then bars for the chosen period. */
+/** One value per subject, each with its colour. */
+function BySubject({ value }: { value: (s: Subject) => string }) {
+  const { lang } = useT()
+  return (
+    <span className="by-subject small">
+      {SUBJECTS.map((s) => (
+        <span key={s}>
+          <i className={`sub-dot ${s}`} />
+          <span className="muted">{SUBJECT_NAME[s][lang]}</span>
+          <b>{value(s)}</b>
+        </span>
+      ))}
+    </span>
+  )
+}
+
+/** Today / this week / streak / average, then bars for the chosen period, split by subject. */
 export function StudyTime({ db, now }: { db: Db; now: number }) {
   const { t, lang } = useT()
   const [range, setRange] = useState<Range>('7d')
   const [hover, setHover] = useState<number | null>(null)
   // recompute once a minute at most, not on every clock tick
   const minute = Math.floor(now / 60000) * 60000
-  const sum = useMemo(() => studySummary(db, minute), [db, minute])
+  const sums = useMemo(() => studySummaries(db, minute), [db, minute])
+  const sum = sums.all
   const data = useMemo(() => buckets(db, range, minute), [db, range, minute])
 
   const dur = (sec: number) => fmtDuration(sec, lang)
@@ -47,10 +65,12 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
         <div>
           <span className="stat-label">{t('studyToday')}</span>
           <strong>{dur(sum.todaySec)}</strong>
+          <BySubject value={(s) => dur(sums[s].todaySec)} />
         </div>
         <div>
           <span className="stat-label">{t('studyWeek')}</span>
           <strong>{dur(sum.weekSec)}</strong>
+          <BySubject value={(s) => dur(sums[s].weekSec)} />
           <span className="muted small">
             {Math.abs(diff) < 60 ? t('studySame') : diff > 0 ? t('studyMore', { d: dur(diff) }) : t('studyLess', { d: dur(-diff) })}
           </span>
@@ -58,21 +78,33 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
         <div>
           <span className="stat-label">{t('studyStreak')}</span>
           <strong>{t('studyDays', { n: sum.streak })}</strong>
+          <BySubject value={(s) => t('studyDays', { n: sums[s].streak })} />
         </div>
         <div>
           <span className="stat-label">{t('studyAvg')}</span>
           <strong>{dur(sum.avgSec)}</strong>
+          <BySubject value={(s) => dur(sums[s].avgSec)} />
         </div>
       </div>
 
-      <Segmented
-        value={range}
-        onChange={(r) => {
-          setRange(r)
-          setHover(null)
-        }}
-        options={RANGES.map((r) => ({ value: r, label: t(`range${r}` as 'range7d') }))}
-      />
+      <div className="study-bar">
+        <Segmented
+          value={range}
+          onChange={(r) => {
+            setRange(r)
+            setHover(null)
+          }}
+          options={RANGES.map((r) => ({ value: r, label: t(`range${r}` as 'range7d') }))}
+        />
+        <div className="chart-legend small">
+          {SUBJECTS.map((s) => (
+            <span key={s}>
+              <i className={`sub-dot ${s}`} />
+              {SUBJECT_NAME[s][lang]}
+            </span>
+          ))}
+        </div>
+      </div>
 
       <div className="bars" role="group" aria-label={t('studyChartLabel')}>
         <div className="bars-axis" aria-hidden>
@@ -94,7 +126,7 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
                 className={`bars-col${hover === i ? ' on' : ''}`}
                 tabIndex={0}
                 role="img"
-                aria-label={`${period(b)}: ${b.sec ? dur(b.sec) : t('studyNone')}, ${t('studyAnswers', { n: b.answers })}`}
+                aria-label={`${period(b)}: ${b.sec ? `${dur(b.sec)} (${SUBJECTS.map((s) => `${SUBJECT_NAME[s][lang]} ${dur(b.by[s])}`).join(', ')})` : t('studyNone')}, ${t('studyAnswers', { n: b.answers })}`}
                 onPointerEnter={() => setHover(i)}
                 onPointerLeave={() => setHover((h) => (h === i ? null : h))}
                 onFocus={() => setHover(i)}
@@ -103,6 +135,7 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
                 {b.sec >= 30 && (
                   <div className="bars-bar" style={{ height: `${(b.sec / 60 / top) * 100}%` }}>
                     {i === maxI && hover === null && <span className="bars-val">{dur(b.sec)}</span>}
+                    {SUBJECTS.map((s) => b.by[s] >= 30 && <i key={s} className={`bars-seg ${s}`} style={{ flexGrow: b.by[s] }} />)}
                   </div>
                 )}
               </div>
@@ -115,6 +148,7 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
             >
               <strong>{hb.sec ? dur(hb.sec) : t('studyNone')}</strong>
               <span className="muted">{period(hb)}</span>
+              {hb.sec > 0 && <BySubject value={(s) => dur(hb.by[s])} />}
               {hb.mockSec > 0 && <span className="muted">{t('studyMock', { d: dur(hb.mockSec) })}</span>}
               {hb.answers > 0 && (
                 <span className="muted">
@@ -141,7 +175,12 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
             <thead>
               <tr>
                 <th>{t('studyPeriod')}</th>
-                <th className="num">{t('studyTitle')}</th>
+                {SUBJECTS.map((s) => (
+                  <th key={s} className="num">
+                    {SUBJECT_NAME[s][lang]}
+                  </th>
+                ))}
+                <th className="num">{t('studyTotal')}</th>
                 <th className="num">{t('studyAnswersCol')}</th>
                 <th className="num">{t('scoreRate')}</th>
               </tr>
@@ -150,6 +189,11 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
               {[...data].reverse().map((b) => (
                 <tr key={b.start}>
                   <td>{period(b)}</td>
+                  {SUBJECTS.map((s) => (
+                    <td key={s} className="num">
+                      {b.by[s] ? dur(b.by[s]) : '–'}
+                    </td>
+                  ))}
                   <td className="num">{b.sec ? dur(b.sec) : '–'}</td>
                   <td className="num">{b.answers || '–'}</td>
                   <td className="num">{b.avg !== undefined ? pct(b.avg) : '–'}</td>
@@ -164,25 +208,50 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
 }
 
 const WEEKS = 26
-const level = (sec: number) => (sec < 60 ? 0 : sec < 20 * 60 ? 1 : sec < 45 * 60 ? 2 : sec < 90 * 60 ? 3 : 4)
 
-/** One square per day, a column per week (Monday on top); darker = longer. */
-export function StudyCalendar({ db, now }: { db: Db; now: number }) {
+/** A calendar per subject, each shaded against its own days. */
+export function StudyCalendars({ db, now }: { db: Db; now: number }) {
+  const { t } = useT()
+  return (
+    <>
+      <div className="cals">
+        {SUBJECTS.map((s) => (
+          <StudyCalendar key={s} subject={s} db={db} now={now} />
+        ))}
+      </div>
+      <p className="muted small cal-note">{t('calNote')}</p>
+    </>
+  )
+}
+
+/** One square per day, a column per week (Monday on top). */
+function StudyCalendar({ subject, db, now }: { subject: Subject; db: Db; now: number }) {
   const { t, lang } = useT()
   const today = dayStart(now)
-  const days = useMemo(() => calendarDays(db, WEEKS, today), [db, today])
+  const days = useMemo(() => calendarDays(subjectDb(db, subject), WEEKS, today), [db, subject, today])
+  const level = useMemo(() => dayLevels(days), [days])
+  const total = days.reduce((x, d) => x + d.sec, 0)
+  const active = days.filter((d) => d.sec >= STUDIED).length
   const [hover, setHover] = useState<number | null>(null)
   const h = hover !== null ? days[hover] : undefined
   const col = hover !== null ? Math.floor(hover / 7) : 0
   const row = hover !== null ? hover % 7 : 0
   // month name above the first week that starts in a new month
+  const locale = lang === 'zh' ? 'zh-CN' : lang === 'fi' ? 'fi-FI' : 'en-GB'
   const months = Array.from({ length: WEEKS }, (_, w) => {
     const d = new Date(weekStart(now, w - WEEKS + 1))
     const prev = new Date(weekStart(now, w - WEEKS))
-    return w > 0 && w < WEEKS - 1 && d.getMonth() !== prev.getMonth() ? d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : lang === 'fi' ? 'fi-FI' : 'en-GB', { month: 'short' }) : ''
+    return w > 0 && w < WEEKS - 1 && d.getMonth() !== prev.getMonth() ? d.toLocaleDateString(locale, { month: 'short' }) : ''
   })
   return (
-    <div className="cal">
+    <div className={`cal ${subject}`}>
+      <div className="cal-head">
+        <h3>
+          <i className={`sub-dot ${subject}`} />
+          {SUBJECT_NAME[subject][lang]}
+        </h3>
+        <span className="muted small">{active ? t('calTotal', { d: fmtDuration(total, lang), n: active }) : t('studyNone')}</span>
+      </div>
       <div className="cal-months small muted" aria-hidden>
         {months.map((m, i) => (
           <span key={i}>
@@ -190,8 +259,13 @@ export function StudyCalendar({ db, now }: { db: Db; now: number }) {
           </span>
         ))}
       </div>
+      <div className="cal-days small muted" aria-hidden>
+        {days.slice(0, 7).map((d, i) => (
+          <span key={i}>{i % 2 === 0 && i < 6 ? new Date(d.start).toLocaleDateString(locale, { weekday: lang === 'zh' ? 'narrow' : 'short' }) : ''}</span>
+        ))}
+      </div>
       <div className="cal-box">
-        <div className="cal-grid" role="img" aria-label={t('calLabel')}>
+        <div className="cal-grid" role="img" aria-label={`${SUBJECT_NAME[subject][lang]}: ${t('calLabel')}`}>
           {days.map((d, i) => (
             <span
               key={d.start}
@@ -206,7 +280,7 @@ export function StudyCalendar({ db, now }: { db: Db; now: number }) {
             className={`chart-tip${row < 3 ? ' below' : ''}${edge((col + 0.5) / WEEKS)}`}
             style={{ left: `${((col + 0.5) / WEEKS) * 100}%`, top: `${((row + 0.5) / 7) * 100}%` }}
           >
-            <strong>{h.sec >= 60 ? fmtDuration(h.sec, lang) : t('studyNone')}</strong>
+            <strong>{h.sec >= STUDIED ? fmtDuration(h.sec, lang) : t('studyNone')}</strong>
             <span className="muted">{fmtDay(h.start, lang)}</span>
             {h.answers > 0 && <span className="muted">{t('studyAnswers', { n: h.answers })}</span>}
           </div>

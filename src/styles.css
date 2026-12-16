@@ -18,10 +18,23 @@
   --ok-soft: rgba(201, 122, 0, 0.13);
   --weak-soft: rgba(217, 58, 47, 0.11);
   --bar: rgba(245, 245, 247, 0.72);
+  --panel: rgba(255, 255, 255, 0.82);
   --chip-l: 94%;
   --chip-ink-l: 32%;
   --paper: #ffffff;
   --paper-ink: #111;
+  --eq-filter: none;
+  --ma: #0a66d8;
+  --fy: #00a383;
+  --cal-0: #ebedf0;
+  --ma-1: #bcd9fb;
+  --ma-2: #6fadf3;
+  --ma-3: #257de0;
+  --ma-4: #0b4a99;
+  --fy-1: #a5ebdc;
+  --fy-2: #45cdb2;
+  --fy-3: #009b7d;
+  --fy-4: #006350;
   --radius: 16px;
   --radius-s: 10px;
   color-scheme: light;
@@ -43,6 +56,21 @@
     --ok: #f0a32a;
     --weak: #ff5f52;
     --bar: rgba(22, 22, 23, 0.72);
+    --panel: rgba(44, 44, 46, 0.84);
+    --paper: #111113;
+    --paper-ink: #f5f5f7;
+    --eq-filter: invert(1);
+    --ma: #3b8cf2;
+    --fy: #00a888;
+    --cal-0: #2b2b2f;
+    --ma-1: #12365f;
+    --ma-2: #1c5ba6;
+    --ma-3: #3b8cf2;
+    --ma-4: #9ccbff;
+    --fy-1: #0b4036;
+    --fy-2: #00705d;
+    --fy-3: #00a888;
+    --fy-4: #6ff0d6;
     --chip-l: 22%;
     --chip-ink-l: 80%;
     color-scheme: dark;
@@ -63,6 +91,21 @@
   --ok: #f0a32a;
   --weak: #ff5f52;
   --bar: rgba(22, 22, 23, 0.72);
+  --panel: rgba(44, 44, 46, 0.84);
+  --paper: #111113;
+  --paper-ink: #f5f5f7;
+  --eq-filter: invert(1);
+  --ma: #3b8cf2;
+  --fy: #00a888;
+  --cal-0: #2b2b2f;
+  --ma-1: #12365f;
+  --ma-2: #1c5ba6;
+  --ma-3: #3b8cf2;
+  --ma-4: #9ccbff;
+  --fy-1: #0b4036;
+  --fy-2: #00705d;
+  --fy-3: #00a888;
+  --fy-4: #6ff0d6;
   --chip-l: 22%;
   --chip-ink-l: 80%;
   color-scheme: dark;
@@ -1259,6 +1302,7 @@ a:focus-visible {
 .practice-bar-right {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 .timer {
@@ -1332,13 +1376,9 @@ a:focus-visible {
   --chrome-h: 52px;
   --toolbar-h: 0px;
 }
-.answer-editor [data-testid='toolbar'] {
-  top: var(--chrome-h) !important;
-  z-index: 45 !important;
-  color: #111;
-}
 .rich-answer,
 .answer-editor [contenteditable] {
+  font-family: inherit;
   min-height: 260px;
   padding: 14px 16px;
   border: 1px solid var(--line-strong);
@@ -1363,11 +1403,9 @@ a:focus-visible {
   background: var(--surface-2);
   color: var(--text);
 }
-:root[data-theme='dark'] .answer-readonly img[src^='data:image/svg'],
-.answer-readonly img[src^='data:image/svg'] {
-  background: #fff;
-  border-radius: 4px;
-  padding: 1px 3px;
+/* equations are drawn in black ink: turn them white on dark paper */
+.rich-answer img[src^='data:image/svg'] {
+  filter: var(--eq-filter);
 }
 
 /* attempts + grading */
@@ -2506,9 +2544,67 @@ html[data-scrolled] .topbar {
   width: 100%;
   max-width: 36px;
   min-height: 2px;
-  border-radius: 4px 4px 0 0;
-  background: var(--accent);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
   transition: height 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.bars-seg {
+  flex: 1 1 0;
+  min-height: 2px;
+}
+.bars-seg:last-child {
+  border-radius: 4px 4px 0 0;
+}
+.bars-seg.ma,
+.sub-dot.ma {
+  background: var(--ma);
+}
+.bars-seg.fy,
+.sub-dot.fy {
+  background: var(--fy);
+}
+.sub-dot {
+  flex: none;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.by-subject {
+  display: grid;
+  gap: 1px;
+}
+.by-subject > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.by-subject b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.chart-tip .by-subject {
+  font-size: inherit;
+  margin: 2px 0;
+}
+.chart-tip .by-subject b {
+  margin-left: auto;
+  padding-left: 10px;
+}
+.study-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.study-bar .chart-legend {
+  margin: 0;
+}
+.study-bar .chart-legend span {
+  gap: 6px;
 }
 .bars-val {
   position: absolute;
@@ -2556,8 +2652,52 @@ html[data-scrolled] .topbar {
   cursor: pointer;
   color: var(--text-2);
 }
+.cals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+}
 .cal {
-  max-width: 760px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 6px;
+}
+.cal-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.cal-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cal-months,
+.cal-box,
+.cal-legend {
+  grid-column: 2;
+}
+.cal-months,
+.cal-days {
+  font-size: 0.75rem;
+}
+.cal-days {
+  grid-column: 1;
+  display: grid;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+}
+.cal-days span {
+  display: flex;
+  align-items: center;
+  height: 0;
+  min-height: 100%;
+  line-height: 1;
+}
+.cal-note {
+  margin: 16px 0 0;
 }
 .cal-months {
   display: flex;
@@ -2577,23 +2717,45 @@ html[data-scrolled] .topbar {
   grid-auto-flow: column;
 }
 .cal-day {
+  position: relative;
   aspect-ratio: 1;
-  border-radius: 25%;
-  border: 1.5px solid var(--surface);
-  background: var(--line);
-  background-clip: padding-box;
 }
-.cal-day.l1 {
-  background-color: color-mix(in srgb, var(--accent) 30%, var(--surface));
+/* the cell is the hover target, the square inside it is what you see: no dead gaps */
+.cal-day::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  border-radius: 3px;
+  background: var(--cal-0);
 }
-.cal-day.l2 {
-  background-color: color-mix(in srgb, var(--accent) 52%, var(--surface));
+@media (hover: hover) {
+  .cal-grid .cal-day:hover::before {
+    box-shadow: 0 0 0 1.5px var(--text-2);
+  }
 }
-.cal-day.l3 {
-  background-color: color-mix(in srgb, var(--accent) 76%, var(--surface));
+.ma .cal-day.l1::before {
+  background: var(--ma-1);
 }
-.cal-day.l4 {
-  background-color: var(--accent);
+.fy .cal-day.l1::before {
+  background: var(--fy-1);
+}
+.ma .cal-day.l2::before {
+  background: var(--ma-2);
+}
+.fy .cal-day.l2::before {
+  background: var(--fy-2);
+}
+.ma .cal-day.l3::before {
+  background: var(--ma-3);
+}
+.fy .cal-day.l3::before {
+  background: var(--fy-3);
+}
+.ma .cal-day.l4::before {
+  background: var(--ma-4);
+}
+.fy .cal-day.l4::before {
+  background: var(--fy-4);
 }
 .cal-legend {
   display: flex;
@@ -2621,6 +2783,11 @@ html[data-scrolled] .topbar {
   fill: var(--text);
   font-size: 12px;
   font-weight: 600;
+}
+@media (max-width: 900px) {
+  .cals {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 640px) {
   .study-tiles {
@@ -2818,3 +2985,324 @@ input.blank:read-only {
   }
 }
 
+
+/* ================================================================== equation toolbar */
+/* The markup is YTL's own (same buttons and order as in the exam); only the look is ours:
+   a floating panel of the same material as the top bar. Cells: insert/undo | symbols | more, help,
+   and the equation templates below. */
+.answer-editor [data-testid='toolbar'] {
+  --cell: 34px;
+  top: calc(var(--chrome-h) + 10px);
+  left: 50%;
+  width: min(1080px, calc(100vw - 32px));
+  translate: -50% 0;
+  z-index: 45;
+  grid-template-columns: minmax(96px, auto) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 10px;
+  padding: 7px 10px;
+  color: var(--text);
+  background: var(--panel);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
+  outline: none;
+  transform-origin: 50% 0;
+  animation: panel-in 0.24s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.answer-editor [data-testid='toolbar'][data-still] {
+  animation: none;
+}
+.answer-editor [data-testid='toolbar'][data-still] [data-testid='math-toolbar'] > div {
+  animation: panel-in 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+}
+.answer-editor [data-testid='toolbar'] button {
+  border-radius: 9px;
+  color: var(--text);
+  transition: background-color 0.12s ease, transform 0.1s ease-out, opacity 0.12s ease;
+}
+@media (hover: hover) {
+  .answer-editor [data-testid='toolbar'] button:hover {
+    background: var(--line);
+  }
+}
+.answer-editor [data-testid='toolbar'] button:active {
+  background: var(--line-strong);
+  transform: scale(0.94);
+}
+
+/* left: insert an equation, or undo/redo while one is open */
+.answer-editor [data-testid='toolbar'] > div:nth-child(1) {
+  grid-area: 1 / 1;
+  justify-content: flex-start;
+  width: auto;
+  background: none;
+}
+.answer-editor [data-testid='toolbar'] > div:nth-child(1) button {
+  height: var(--cell);
+  padding: 0 12px;
+  font-size: 0;
+  background: var(--accent-soft);
+  cursor: pointer;
+}
+.answer-editor [data-testid='toolbar'] > div:nth-child(1) button::after {
+  content: var(--insert-eq);
+  font: 600 0.88rem/1 system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.answer-editor [data-testid='math-toolbar'] > div:nth-child(2) {
+  grid-area: 1 / 1;
+  position: static;
+}
+
+/* symbols */
+.answer-editor [data-testid='toolbar'] > div:nth-child(2) {
+  grid-area: 1 / 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.answer-editor [data-testid='toolbar'] > div:nth-child(2) > div {
+  width: auto;
+  grid-auto-rows: var(--cell);
+}
+.answer-editor [data-testid='toolbar'] > div:nth-child(2) > div + div {
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+}
+.answer-editor [data-testid='special-character'] {
+  width: 32px;
+  height: var(--cell);
+  padding: 0;
+  font-size: 17px;
+}
+
+/* right: all symbols, help */
+.answer-editor [data-testid='toolbar'] > div:nth-child(3) {
+  grid-area: 1 / 3;
+  position: static;
+}
+.answer-editor [data-testid='toolbar'] > div:nth-child(3) button,
+.answer-editor [data-testid='math-toolbar'] > div:nth-child(2) button {
+  width: var(--cell);
+  height: var(--cell);
+  display: grid;
+  place-items: center;
+}
+.answer-editor [data-testid='toolbar'] svg path {
+  fill: var(--text-2);
+}
+.answer-editor [data-testid='toolbar'] svg polyline,
+.answer-editor [data-testid='toolbar'] svg g[stroke] {
+  stroke: var(--text-2);
+  stroke-width: 2.4;
+}
+.answer-editor [data-testid='toolbar'] svg {
+  width: 17px;
+}
+.answer-editor [data-testid='toolbar'] button:disabled {
+  opacity: 0.35;
+}
+
+/* the library points the arrow up while closed; down reads as "more below" */
+.answer-editor [data-testid='toggle-all-special-characters'] svg {
+  rotate: 180deg;
+}
+
+/* equation templates */
+.answer-editor [data-testid='math-toolbar']::before {
+  display: none;
+}
+.answer-editor [data-testid='math-toolbar'] > div:nth-child(1) {
+  grid-area: 2 / 1 / 3 / 4;
+  width: auto;
+  grid-template-columns: repeat(17, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: 42px;
+  gap: 2px;
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+.answer-editor [data-testid^='math-command-'] {
+  position: relative;
+  width: auto;
+  height: auto;
+  display: grid;
+  place-items: center;
+}
+.answer-editor [data-testid^='math-command-'] img {
+  max-width: 34px;
+  max-height: 32px;
+  padding: 0;
+  filter: var(--eq-filter);
+}
+
+/* what a button types, shown under it */
+.answer-editor [data-testid='toolbar'] button[data-latex]::before {
+  display: none;
+}
+.answer-editor [data-testid='toolbar'] button[data-latex]::after {
+  content: none;
+}
+@media (hover: hover) and (min-width: 1040px) {
+  .answer-editor [data-testid='toolbar'] button[data-latex]:hover::after {
+    content: attr(data-latex);
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 4px);
+    transform: translateX(-50%);
+    z-index: 32;
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: var(--text);
+    color: var(--bg);
+    font: 500 12px/1.3 ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    letter-spacing: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: tip-in 0.14s ease-out 0.25s both;
+  }
+}
+
+/* narrow windows: symbols and templates become strips that scroll sideways */
+@media (max-width: 1039px) {
+  .answer-editor [data-testid='toolbar'] {
+    width: calc(100vw - 16px);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0 6px;
+    padding: 6px 8px;
+    border-radius: 16px;
+  }
+  .answer-editor [data-testid='toolbar'] > div:nth-child(2),
+  .answer-editor [data-testid='math-toolbar'] > div:nth-child(1) {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+  }
+  .answer-editor [data-testid='toolbar'] > div:nth-child(2) {
+    justify-content: flex-start;
+    padding-right: 20px;
+  }
+  .answer-editor [data-testid='toolbar'] > div:nth-child(2) > div {
+    flex: none;
+  }
+  .answer-editor [data-testid='math-toolbar'] > div:nth-child(1) {
+    grid-template-columns: repeat(17, minmax(44px, 1fr));
+    padding-right: 20px;
+  }
+  /* all symbols: a block of its own below the first row */
+  .answer-editor [data-testid='toolbar'][data-expanded] > div:nth-child(2) {
+    grid-area: 2 / 1 / 3 / 4;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    gap: 0;
+    justify-items: center;
+    max-height: 30vh;
+    margin-top: 4px;
+    padding: 0 0 20px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+  }
+  .answer-editor [data-testid='toolbar'][data-expanded] > div:nth-child(2) > div {
+    display: contents;
+  }
+  .answer-editor [data-testid='toolbar'][data-expanded] [data-testid='math-toolbar'] > div:nth-child(1) {
+    grid-area: 3 / 1 / 4 / 4;
+  }
+}
+
+/* the equation being written: preview on the left, LaTeX on the right */
+.answer-editor .math-editor {
+  margin: 8px 0;
+  overflow: hidden;
+  border: 1.5px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.answer-editor .math-editor-equation-field,
+.answer-editor .math-editor-latex-field {
+  min-height: 46px;
+  padding: 10px 14px;
+  background: none;
+  color: var(--text);
+  outline: none !important;
+}
+.answer-editor .math-editor-equation-field {
+  width: 60%;
+  font-size: 1.15rem;
+  overflow-x: auto;
+}
+.answer-editor .math-editor-latex-field {
+  width: 40%;
+  border-left: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font: 0.85rem/1.7 ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  letter-spacing: 0;
+}
+.answer-editor .math-editor-latex-field:focus {
+  color: var(--text);
+}
+.answer-editor .math-editor .mq-cursor {
+  border-color: var(--accent);
+}
+.answer-editor .math-editor .mq-empty {
+  background: var(--line-strong);
+  border-radius: 3px;
+}
+.answer-editor .answer-area:focus img.equation {
+  background: none;
+}
+.answer-editor .answer-area img.equation {
+  cursor: pointer;
+  border-radius: 6px;
+}
+.answer-editor .answer-area img.equation.active {
+  display: none;
+}
+
+/* keyboard help */
+.answer-editor [aria-modal='true'] {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 22px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+.answer-editor [aria-modal='true'] span {
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-editor [data-testid='toolbar'],
+  .answer-editor [data-testid='math-toolbar'] > div,
+  .answer-editor [data-testid='toolbar'] button::after {
+    animation: none !important;
+  }
+  .answer-editor [data-testid='toolbar'] button:active {
+    transform: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .answer-editor [data-testid='toolbar'] {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

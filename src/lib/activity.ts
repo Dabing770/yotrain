@@ -1,12 +1,15 @@
 import { attemptScore, mockDuration, type Db } from '../store'
+import { subjectDb, subjectOf, type Subject } from '../subjects'
 
 /** Study time, derived from the records (so it also covers everything done before this existed). */
 
-type Session = { at: number; sec: number; mock: boolean }
+type Session = { at: number; sec: number; mock: boolean; subject: Subject }
 export type Bucket = {
   start: number
   end: number
   sec: number
+  /** the same seconds, split by subject */
+  by: Record<Subject, number>
   mockSec: number
   answers: number
   /** average score ratio of the graded answers handed in, if any */
@@ -37,14 +40,14 @@ export function sessions(db: Db): Session[] {
   const out: Session[] = []
   for (const a of db.attempts) {
     if (a.mode === 'mock' && a.mockId && mockIds.has(a.mockId)) continue
-    out.push({ at: a.submittedAt, sec: a.durationSec || 0, mock: a.mode === 'mock' })
+    out.push({ at: a.submittedAt, sec: a.durationSec || 0, mock: a.mode === 'mock', subject: subjectOf(a.questionId) })
   }
   for (const m of db.mocks) {
     const active = Object.values(m.times ?? {}).reduce((s, x) => s + x, 0)
     const wall = Math.min(MOCK_MAX, mockDuration(m))
-    out.push({ at: m.startedAt, sec: active || wall, mock: true })
+    out.push({ at: m.startedAt, sec: active || wall, mock: true, subject: subjectOf(m.examId) })
   }
-  for (const d of Object.values(db.drafts)) out.push({ at: d.updatedAt, sec: d.elapsedSec || 0, mock: false })
+  for (const [id, d] of Object.entries(db.drafts)) out.push({ at: d.updatedAt, sec: d.elapsedSec || 0, mock: false, subject: subjectOf(id) })
   return out.filter((s) => s.sec > 0)
 }
 
@@ -55,6 +58,7 @@ function fill(db: Db, starts: number[], end: number): Bucket[] {
     start,
     end: starts[i + 1] ?? end,
     sec: 0,
+    by: { ma: 0, fy: 0 },
     mockSec: 0,
     answers: 0,
     ratios: [],
@@ -64,6 +68,7 @@ function fill(db: Db, starts: number[], end: number): Bucket[] {
     const b = find(s.at)
     if (!b) continue
     b.sec += s.sec
+    b.by[s.subject] += s.sec
     if (s.mock) b.mockSec += s.sec
   }
   for (const a of db.attempts) {
@@ -93,7 +98,25 @@ export function calendarDays(db: Db, weeks: number, now: number) {
   return dailyBuckets(db, n, now)
 }
 
-export function studySummary(db: Db, now: number) {
+/** A day counts as studied from one minute. */
+export const STUDIED = 60
+
+/**
+ * Shade of a day, the way GitHub shades contributions: not by fixed limits but against your own
+ * days. The studied days in view are ranked and cut into quarters, so 1 is the lightest quarter
+ * and 4 the busiest; 0 is a day without study. Equal days always get the same shade.
+ */
+export function dayLevels(days: Bucket[]): (sec: number) => number {
+  const ranked = days.map((d) => d.sec).filter((s) => s >= STUDIED).sort((a, b) => a - b)
+  return (sec) => (sec < STUDIED ? 0 : Math.ceil((ranked.filter((s) => s <= sec).length / ranked.length) * 4))
+}
+
+/** The numbers for both subjects together and for each one. */
+export function studySummaries(db: Db, now: number) {
+  return { all: studySummary(db, now), ma: studySummary(subjectDb(db, 'ma'), now), fy: studySummary(subjectDb(db, 'fy'), now) }
+}
+
+function studySummary(db: Db, now: number) {
   const today = dayStart(now)
   const week = weekStart(now)
   const lastWeek = weekStart(now, -1)
@@ -111,8 +134,8 @@ export function studySummary(db: Db, now: number) {
     else if (s.at >= lastWeek) lastWeekSec += s.sec
     if (s.at >= month) monthSec += s.sec
   }
-  // a day counts from one minute; today not studied yet does not break the streak
-  const on = (day: number) => (perDay.get(day) ?? 0) >= 60
+  // today not studied yet does not break the streak
+  const on = (day: number) => (perDay.get(day) ?? 0) >= STUDIED
   let streak = 0
   for (let i = on(today) ? 0 : -1; on(dayStart(now, i)); i--) streak++
   return { todaySec, weekSec, lastWeekSec, avgSec: monthSec / 30, streak }

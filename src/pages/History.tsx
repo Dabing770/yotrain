@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { useSubjectDb, useSubjectIndex } from '../subjects'
+import { SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { attemptScore, mockDuration, useDb } from '../store'
 import { ErrorBox, Loading, examTitle, useNow } from '../components/ui'
@@ -8,7 +8,7 @@ import { topicStats } from '../lib/stats'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
 import TopicStatsList from '../components/TopicStatsList'
 import TimeAnalysis from '../components/TimeAnalysis'
-import { ScoreTrend, StudyCalendar, StudyTime } from '../components/StudyCharts'
+import { ScoreTrend, StudyCalendars, StudyTime } from '../components/StudyCharts'
 import { totalStudySec } from '../lib/activity'
 import { GradeBadge } from '../components/GradeBadge'
 import { gradeFor, mockTotal } from '../lib/grades'
@@ -19,6 +19,7 @@ export default function History() {
   const db = useSubjectDb()
   const fullDb = useDb() // study time and calendar: both subjects
   const now = useNow(60000)
+  const subject = useSubject()
   const topics = useMemo(() => (index ? topicStats(index, db) : []), [index, db])
   if (error) return <ErrorBox error={error} />
   if (!index) return <Loading />
@@ -28,6 +29,9 @@ export default function History() {
   const attempts = [...db.attempts].sort((a, b) => b.submittedAt - a.submittedAt)
   const mocks = [...db.mocks].sort((a, b) => b.startedAt - a.startedAt)
 
+  // study time and the calendars show both subjects side by side; the rest follows the switch
+  const only = <span className="muted small h-note">{SUBJECT_NAME[subject][lang]}</span>
+
   return (
     <div className="history">
       <header className="page-head">
@@ -35,9 +39,7 @@ export default function History() {
       </header>
 
       <section className="part-section">
-        <h2>
-          {t('studyTitle')} <span className="muted small h-note">{t('bothSubjects')}</span>
-        </h2>
+        <h2>{t('studyTitle')}</h2>
         <div className="card">
           {totalStudySec(fullDb) > 0 ? <StudyTime db={fullDb} now={now} /> : <p className="muted small">{t('studyEmpty')}</p>}
         </div>
@@ -45,17 +47,17 @@ export default function History() {
 
       {totalStudySec(fullDb) > 0 && (
         <section className="part-section">
-          <h2>
-            {t('calTitle')} <span className="muted small h-note">{t('bothSubjects')}</span>
-          </h2>
+          <h2>{t('calTitle')}</h2>
           <div className="card">
-            <StudyCalendar db={fullDb} now={now} />
+            <StudyCalendars db={fullDb} now={now} />
           </div>
         </section>
       )}
 
       <section className="part-section">
-        <h2>{t('trendTitle')}</h2>
+        <h2>
+          {t('trendTitle')} {only}
+        </h2>
         <div className="card">
           <ScoreTrend index={index} db={db} />
         </div>
@@ -63,7 +65,9 @@ export default function History() {
 
       {mocks.length > 0 && (
         <section className="part-section">
-          <h2>{t('mockHistory')}</h2>
+          <h2>
+          {t('mockHistory')} {only}
+        </h2>
           <div className="qlist card">
             {mocks.map((m) => {
               const { total, graded } = mockTotal(db, m)
@@ -86,21 +90,27 @@ export default function History() {
       )}
 
       <section className="part-section">
-        <h2>{t('byTopic')}</h2>
+        <h2>
+          {t('byTopic')} {only}
+        </h2>
         <div className="card topic-table">
           <TopicStatsList stats={topics} />
         </div>
       </section>
 
       <section className="part-section">
-        <h2>{t('timeTitle')}</h2>
+        <h2>
+          {t('timeTitle')} {only}
+        </h2>
         <div className="card">
           <TimeAnalysis index={index} db={db} />
         </div>
       </section>
 
       <section className="part-section">
-        <h2>{t('attempts')}</h2>
+        <h2>
+          {t('attempts')} {only}
+        </h2>
         {attempts.length === 0 ? (
           <p className="muted">{t('histEmpty')}</p>
         ) : (
