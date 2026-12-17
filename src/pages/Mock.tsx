@@ -10,6 +10,7 @@ import { composeAnswer, isKeyed, keyResult } from '../lib/compose'
 import { countBlanks, countChoices, countFilled, type FieldValues } from '../lib/fields'
 import { SUBJECT_NAME } from '../subjects'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
+import { studyTick } from '../lib/streak'
 import { runGrading, AttemptItem, FieldNote } from './Practice'
 import { RestButton, RestOverlay } from '../components/Rest'
 import HvpPanel from '../components/HvpPanel'
@@ -53,6 +54,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
       if (document.visibilityState !== 'visible' || submitting.current || paused.current) return
       const q = currentRef.current
       times.current[q] = (times.current[q] ?? 0) + 1
+      studyTick()
       if (++ticks % 5 === 0) flushTimes()
     }, 1000)
     return () => {

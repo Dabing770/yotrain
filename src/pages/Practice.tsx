@@ -17,6 +17,7 @@ import { countBlanks, countChoices, countFilled, NO_FIELDS, type FieldValues } f
 import { gatherPictures } from '../lib/images'
 import { gradeAnswer } from '../lib/deepseek'
 import { fmtClock, fmtDate } from '../lib/format'
+import { studyTick } from '../lib/streak'
 import type { FromLibrary, Returning } from '../lib/libraryReturn'
 import { topicName } from '../topics'
 
@@ -84,6 +85,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
     const id = window.setInterval(() => {
       if (document.visibilityState === 'visible' && !resting.current) {
         elapsedRef.current += 1
+        studyTick()
         setElapsed(elapsedRef.current)
       }
     }, 1000)

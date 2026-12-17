@@ -111,9 +111,53 @@ export function dayLevels(days: Bucket[]): (sec: number) => number {
   return (sec) => (sec < STUDIED ? 0 : Math.ceil((ranked.filter((s) => s <= sec).length / ranked.length) * 4))
 }
 
+/** "2026-12-17", in local time */
+export function dayKey(ts: number) {
+  const d = new Date(ts)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+/** Days with at least a minute in the records: day key -> the last record of that day. */
+export function studiedDays(db: Db): Record<string, number> {
+  const sec: Record<string, number> = {}
+  const at: Record<string, number> = {}
+  for (const s of sessions(db)) {
+    const k = dayKey(s.at)
+    sec[k] = (sec[k] ?? 0) + s.sec
+    at[k] = Math.max(at[k] ?? 0, s.at)
+  }
+  return Object.fromEntries(Object.entries(at).filter(([k]) => sec[k] >= STUDIED))
+}
+
+export type WeekDay = { start: number; lit: boolean; when: 'past' | 'today' | 'future' }
+export type Streak = { n: number; /** studied today already */ today: boolean; best: number; /** Monday first */ week: WeekDay[] }
+
+/** Days in a row up to today. Today not studied yet does not break the streak. */
+export function streakOf(lit: Db['lit'], now: number): Streak {
+  const on = (ts: number) => !!lit[dayKey(ts)]
+  const start = dayStart(now)
+  const today = on(start)
+  let n = 0
+  for (let i = today ? 0 : -1; on(dayStart(now, i)); i--) n++
+  let best = 0
+  let run = 0
+  let next = ''
+  for (const k of Object.keys(lit).sort()) {
+    run = k === next ? run + 1 : 1
+    best = Math.max(best, run)
+    const [y, m, d] = k.split('-').map(Number)
+    next = dayKey(new Date(y, m - 1, d + 1).getTime())
+  }
+  const week = Array.from({ length: 7 }, (_, i): WeekDay => {
+    const day = dayStart(weekStart(now), i)
+    return { start: day, lit: on(day), when: day < start ? 'past' : day === start ? 'today' : 'future' }
+  })
+  return { n, today, best, week }
+}
+
 /** The numbers for both subjects together and for each one. */
 export function studySummaries(db: Db, now: number) {
-  return { all: studySummary(db, now), ma: studySummary(subjectDb(db, 'ma'), now), fy: studySummary(subjectDb(db, 'fy'), now) }
+  return { all: { ...studySummary(db, now), streak: streakOf(db.lit, now).n }, ma: studySummary(subjectDb(db, 'ma'), now), fy: studySummary(subjectDb(db, 'fy'), now) }
 }
 
 function studySummary(db: Db, now: number) {

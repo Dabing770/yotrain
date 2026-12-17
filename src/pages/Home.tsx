@@ -10,6 +10,7 @@ import { getSkipped, recommendations, saveSkipped } from '../lib/recommend'
 import { topicName } from '../topics'
 import { fmtClock, fmtDate, fmtDuration, pct } from '../lib/format'
 import Icon, { Chev, type IconName } from '../components/Icon'
+import { StreakCard } from '../components/Streak'
 import TopicStatsList from '../components/TopicStatsList'
 import { wrongItems } from '../lib/review'
 
@@ -158,6 +159,7 @@ export default function Home() {
         </div>
 
         <div className="home-side">
+          <StreakCard />
           <div className="card stat-grid">
             <div className="stat">
               <span className="stat-label">{t('statDone')}</span>

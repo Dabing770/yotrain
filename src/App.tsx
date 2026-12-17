@@ -7,6 +7,7 @@ import { SUBJECTS, SUBJECT_NAME, subjectOf, useSubject, useSubjectDb } from './s
 import { wrongItems } from './lib/review'
 import { Loading, Segmented } from './components/ui'
 import Icon, { type IconName } from './components/Icon'
+import { StreakChip } from './components/Streak'
 import { useThumb } from './lib/useThumb'
 import Home from './pages/Home'
 import Library from './pages/Library'
@@ -109,6 +110,7 @@ function Nav() {
     { to: '/history', icon: 'chart', label: t('navHistory') },
     { to: '/settings', icon: 'settings', label: t('navSettings') },
   ]
+  const loaded = useDbLoaded()
   const nav = useRef<HTMLElement>(null)
   const thumb = useRef<HTMLSpanElement>(null)
   useThumb(nav, thumb, 'a.active', `${pathname} ${lang} ${wrongCount}`)
@@ -131,6 +133,7 @@ function Nav() {
             </NavLink>
           ))}
         </nav>
+        {loaded && <StreakChip />}
         <SubjectSwitch />
       </div>
     </header>

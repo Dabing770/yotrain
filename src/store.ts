@@ -152,10 +152,12 @@ export type Db = {
   deleted: Record<string, number>
   /** questions taken out of the wrong-answer book by hand; `at` = the answer it was taken out at */
   dismissed: Record<string, { at: number; updatedAt: number }>
+  /** days with study (local date "2026-12-17"), kept on their own so that moving or deleting a record never breaks the streak */
+  lit: Record<string, { updatedAt: number }>
 }
 
 const DB_KEY = 'yotrain.db.v1'
-const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {} }
+const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {} }
 
 let db: Db = EMPTY
 let loaded = false
@@ -255,6 +257,12 @@ export const actions = {
     delete dismissed[qid]
     commit({ ...db, dismissed, deleted: tomb([`dismiss:${qid}`]) }, true)
   },
+  /** Mark days as studied: day key -> when. Days already marked stay as they are. */
+  lightDays(days: Record<string, number>) {
+    const fresh = Object.entries(days).filter(([k]) => !db.lit[k])
+    if (!fresh.length) return
+    commit({ ...db, lit: { ...db.lit, ...Object.fromEntries(fresh.map(([k, at]) => [k, { updatedAt: at }])) } }, true)
+  },
   startMock(examId: string): Mock {
     const now = Date.now()
     const m: Mock = { id: uid(), examId, startedAt: now, endsAt: now + 6 * 3600 * 1000, answers: {}, updatedAt: now }
@@ -307,6 +315,7 @@ export const actions = {
       ...Object.keys(db.drafts).map((q) => `draft:${q}`),
       ...Object.keys(db.hints).map((q) => `hints:${q}`),
       ...Object.keys(db.dismissed ?? {}).map((q) => `dismiss:${q}`),
+      ...Object.keys(db.lit).map((k) => `lit:${k}`),
     ]
     await del(DB_KEY)
     commit({ ...EMPTY, favoritesAt: Date.now(), deleted: tomb(keys) }, true)
