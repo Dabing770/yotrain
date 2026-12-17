@@ -1,71 +1,49 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import type { Index } from '../data'
 import { useT } from '../i18n'
-import { makePracticePrompt, type PromptLevel } from '../lib/deepseek'
 import { pct } from '../lib/format'
-import { renderMd } from '../lib/markdown'
-import { focusTopics, loadPrompt, MIN_GRADED, RECENT, savePrompt, topicLevels, WEAK_BELOW, type SavedPrompt, type TopicLevel } from '../lib/weakness'
-import { getSettings, useSettings } from '../store'
-import { isPractice, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
-import { Segmented } from './ui'
+import { MIN_GRADED, RECENT, topicLevels, WEAK_BELOW, type TopicLevel } from '../lib/weakness'
+import type { Db } from '../store'
+import type { Subject } from '../subjects'
 
 const stateOf = (l: TopicLevel) => (l.few ? 'few' : l.weak ? 'weak' : 'fine')
 
-/** Settings: the weak topics of the chosen subject, and a prompt for another AI to make questions on them. */
-export default function Weakness() {
-  // a fresh section for each subject: the generated prompt belongs to one of them
-  return <Section key={useSubject()} />
-}
-
-function Section() {
+/** The weak topics of one subject, in its colour: radar chart and the same numbers as a list. */
+export default function Weakness({ index, db, subject }: { index: Index; db: Db; subject: Subject }) {
   const { t, lang } = useT()
-  const subject = useSubject()
-  const db = useSubjectDb()
-  const { data: index } = useSubjectIndex()
-  const levels = useMemo(() => (index ? topicLevels(index, db) : []), [index, db])
+  const levels = useMemo(() => topicLevels(index, db), [index, db])
   const tested = levels.filter((l) => l.avg !== undefined)
   const untested = levels.filter((l) => l.avg === undefined)
   // judged topics first, the weakest on top; then those with too few answers
   const ranked = [...tested].sort((a, b) => Number(a.few) - Number(b.few) || a.avg! - b.avg!)
 
-  if (!index) return null
+  if (!tested.length) return <p className="muted small">{t('weakNone')}</p>
   return (
-    <>
-      <h2 className="group-title">
-        {t('weakTitle')} · {SUBJECT_NAME[subject][lang]}
-      </h2>
-      <section className="card settings-group weakness">
-        {!tested.length ? (
-          <p className="muted small weak-none">{t('weakNone')}</p>
-        ) : (
-          <>
-            <div className="setting col">
-              <p className="muted small">{t('weakHelp', { n: RECENT, m: MIN_GRADED })}</p>
-              {tested.length >= 3 ? <Radar levels={tested} /> : <p className="small">{t('weakNeed3', { n: tested.length })}</p>}
-              <ul className="weak-list">
-                {ranked.map((l) => (
-                  <li key={l.topic.id}>
-                    <Link to={`/library?${l.practiceOnly ? 'group=harj&' : ''}view=question&topic=${l.topic.id}`}>
-                      <i className={`radar-key ${stateOf(l)}`} />
-                      <span className="weak-name">{l.topic.name[lang]}</span>
-                      <span className="muted small">
-                        {l.few && `${t('weakKeyFew')} · `}
-                        {t('weakN', { n: l.recent.length })}
-                      </span>
-                      <strong>{pct(l.avg!)}</strong>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {untested.length > 0 && (
-                <p className="muted small">{t('weakUntested', { list: untested.map((l) => l.topic.name[lang]).join(lang === 'zh' ? '、' : ', ') })}</p>
-              )}
-            </div>
-            <PromptMaker levels={levels} />
-          </>
-        )}
-      </section>
-    </>
+    <div className={`weakness ${subject}`}>
+      <p className="muted small">{t('weakHelp', { n: RECENT, m: MIN_GRADED })}</p>
+      <div className="weak-cols">
+        {tested.length >= 3 ? <Radar key={subject} levels={tested} /> : <p className="small">{t('weakNeed3', { n: tested.length })}</p>}
+        <ul className="weak-list">
+          {ranked.map((l) => (
+            <li key={l.topic.id}>
+              <Link to={`/library?${l.practiceOnly ? 'group=harj&' : ''}view=question&topic=${l.topic.id}`}>
+                <i className={`radar-key ${stateOf(l)}`} />
+                <span className="weak-name">{l.topic.name[lang]}</span>
+                <span className="muted small">
+                  {l.few && `${t('weakKeyFew')} · `}
+                  {t('weakN', { n: l.recent.length })}
+                </span>
+                <strong>{pct(l.avg!)}</strong>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {untested.length > 0 && (
+        <p className="muted small">{t('weakUntested', { list: untested.map((l) => l.topic.name[lang]).join(lang === 'zh' ? '、' : ', ') })}</p>
+      )}
+    </div>
   )
 }
 
@@ -119,12 +97,55 @@ function placeLabels(labels: Label[], r: number) {
   return out
 }
 
+/** A critically damped spring from 0 to 1 (no overshoot), `sec` after its start. */
+function springAt(sec: number, response: number) {
+  if (sec <= 0) return 0
+  const x = (2 * Math.PI * sec) / response
+  return 1 - (1 + x) * Math.exp(-x)
+}
+/** the web opens first, then the points leave the centre one after the other, clockwise */
+const WEB = 0.45
+const POINT = 0.6
+const FIRST = 0.15
+const SWEEP = 0.45
+const END = FIRST + SWEEP + POINT * 1.6
+
+/** Seconds since the chart came into view; END at once when motion is reduced (CSS fades it in then). */
+function useOpening(box: React.RefObject<HTMLElement>) {
+  const [sec, setSec] = useState(0)
+  useEffect(() => {
+    let raf = 0
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return
+        io.disconnect()
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setSec(END)
+        const start = performance.now()
+        const tick = (now: number) => {
+          const s = Math.min(END, (now - start) / 1000)
+          setSec(Math.max(0, s))
+          if (s < END) raf = requestAnimationFrame(tick)
+        }
+        raf = requestAnimationFrame(tick)
+      },
+      { threshold: 0.3 },
+    )
+    io.observe(box.current!)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+    }
+  }, [box])
+  return sec
+}
+
 /** One axis per topic with results, always in the same order; the centre is 0 %, the rim 100 %. */
 function Radar({ levels }: { levels: TopicLevel[] }) {
   const { t, lang } = useT()
   const box = useRef<HTMLDivElement>(null)
   const [w, setW] = useState(0)
   const [hover, setHover] = useState<number | null>(null)
+  const sec = useOpening(box)
   useLayoutEffect(() => {
     const el = box.current!
     const measure = () => setW(el.clientWidth)
@@ -149,27 +170,30 @@ function Radar({ levels }: { levels: TopicLevel[] }) {
   const at = (x: { cos: number; sin: number }, r: number) => [w / 2 + x.cos * r, cy0 + x.sin * r] as const
   const ring = (f: number) => axes.map((x) => at(x, R * f).join(',')).join(' ')
   const tip = hover !== null ? axes[hover] : undefined
+  const done = sec >= END
+  const web = done ? 1 : springAt(sec, WEB)
+  const grown = axes.map((_, i) => (done ? 1 : springAt(sec - FIRST - (i / axes.length) * SWEEP, POINT)))
 
   return (
     <div className="radar">
       <div className="radar-box" ref={box}>
         {w > 0 && (
-          <svg width={w} height={h} role="group" aria-label={t('weakChart')}>
-            {[0.25, 0.5, 1].map((f) => (
-              <polygon key={f} className="radar-ring" points={ring(f)} />
-            ))}
-            {axes.map((x) => {
-              const [x2, y2] = at(x, R)
-              return <line key={x.l.topic.id} className="radar-ring" x1={w / 2} y1={cy0} x2={x2} y2={y2} />
-            })}
-            <polygon className="radar-limit" points={ring(WEAK_BELOW)} />
-            <g className="radar-data" style={{ transformOrigin: `${w / 2}px ${cy0}px` }}>
-              <polygon className="radar-area" points={axes.map((x) => at(x, R * x.l.avg!).join(',')).join(' ')} />
-              {axes.map((x, i) => {
-                const [cx, cy] = at(x, R * x.l.avg!)
-                return <circle key={x.l.topic.id} className={`radar-dot ${stateOf(x.l)}`} cx={cx} cy={cy} r={hover === i ? 6.5 : 5} />
+          <svg className={sec > 0 ? 'open' : undefined} width={w} height={h} role="group" aria-label={t('weakChart')}>
+            <g opacity={web} transform={`translate(${w / 2} ${cy0}) scale(${0.5 + web / 2}) translate(${-w / 2} ${-cy0})`}>
+              {[0.25, 0.5, 1].map((f) => (
+                <polygon key={f} className="radar-ring" points={ring(f)} />
+              ))}
+              {axes.map((x) => {
+                const [x2, y2] = at(x, R)
+                return <line key={x.l.topic.id} className="radar-ring" x1={w / 2} y1={cy0} x2={x2} y2={y2} />
               })}
+              <polygon className="radar-limit" points={ring(WEAK_BELOW)} />
             </g>
+            <polygon className="radar-area" opacity={grown[0]} points={axes.map((x, i) => at(x, R * x.l.avg! * grown[i]).join(',')).join(' ')} />
+            {axes.map((x, i) => {
+              const [cx, cy] = at(x, R * x.l.avg! * grown[i])
+              return <circle key={x.l.topic.id} className={`radar-dot ${stateOf(x.l)}`} opacity={Math.min(1, grown[i] * 3)} cx={cx} cy={cy} r={hover === i ? 6.5 : 5} />
+            })}
             {axes.map((x, i) => {
               const [hx, hy] = at(x, R * x.l.avg!)
               return (
@@ -185,7 +209,7 @@ function Radar({ levels }: { levels: TopicLevel[] }) {
                   onBlur={() => setHover(null)}
                 >
                   <circle className="radar-hit" cx={hx} cy={hy} r={14} />
-                  <text textAnchor={x.anchor}>
+                  <text textAnchor={x.anchor} opacity={Math.min(1, grown[i] * 1.5)}>
                     {x.lines.map((s, j) => (
                       <tspan key={j} x={w / 2 + labels[i].x} y={cy0 + labels[i].top + FONT + j * LINE}>
                         {s}
@@ -209,7 +233,7 @@ function Radar({ levels }: { levels: TopicLevel[] }) {
         )}
       </div>
       <div className="chart-legend small">
-        <span>
+        <span className="weak">
           <i className="radar-key weak" /> {t('weakKey')}
         </span>
         <span>
@@ -222,132 +246,6 @@ function Radar({ levels }: { levels: TopicLevel[] }) {
           <i className="radar-key line" /> {t('weakKeyLine')}
         </span>
       </div>
-    </div>
-  )
-}
-
-// ------------------------------------------------------------------ prompt for another AI
-const COUNTS = ['5', '10', '15'] as const
-const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}…` : s)
-
-function PromptMaker({ levels }: { levels: TopicLevel[] }) {
-  const { t, lang } = useT()
-  const subject = useSubject()
-  const [s] = useSettings()
-  const [count, setCount] = useState<(typeof COUNTS)[number]>('5')
-  const [level, setLevel] = useState<PromptLevel>('mixed')
-  const [busy, setBusy] = useState(false)
-  const [err, setErr] = useState('')
-  const [copied, setCopied] = useState<'' | 'ok' | 'fail'>('')
-  const [saved, setSaved] = useState<SavedPrompt | undefined>(() => loadPrompt(subject))
-  const area = useRef<HTMLTextAreaElement>(null)
-  const analysis = useMemo(() => (saved?.analysis ? renderMd(saved.analysis) : ''), [saved?.analysis])
-  const focus = focusTopics(levels)
-
-  const keep = (p: SavedPrompt) => {
-    savePrompt(subject, p) // kept even if the page was left meanwhile
-    setSaved(p)
-    setCopied('')
-  }
-  const make = async () => {
-    setBusy(true)
-    setErr('')
-    try {
-      keep(
-        await makePracticePrompt(getSettings(), {
-          subject,
-          count: Number(count),
-          level,
-          topics: focus.map((l) => ({
-            name: l.topic.name[lang],
-            nameFi: l.topic.name.fi,
-            avg: l.avg!,
-            few: l.few,
-            answers: l.recent.map((x) => ({
-              title: x.q.title,
-              part: x.q.part,
-              practice: isPractice(x.q.id),
-              score: x.score,
-              max: x.a.maxPoints,
-              hints: x.a.hintsUsed ?? 0,
-              mistakes: x.ratio < 1 ? (x.a.grade?.mistakes ?? []).slice(0, 4).map((m) => clip(m.replace(/\s+/g, ' ').trim(), 300)) : [],
-            })),
-          })),
-        }),
-      )
-    } catch (e) {
-      setErr(String((e as Error).message || e))
-    } finally {
-      setBusy(false)
-    }
-  }
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(saved!.prompt)
-      setCopied('ok')
-    } catch {
-      // no clipboard access: the old way, and at worst the text is left selected
-      area.current?.select()
-      setCopied(document.execCommand('copy') ? 'ok' : 'fail')
-    }
-  }
-
-  return (
-    <div className="setting col">
-      <span className="setting-label">{t('wpTitle')}</span>
-      <p className="muted small">{t('wpHelp')}</p>
-      <p className="small">{t('wpFocus', { list: focus.map((l) => l.topic.name[lang]).join(lang === 'zh' ? '、' : ', ') })}</p>
-      <div className="wp-options">
-        <div>
-          <span className="small muted">{t('wpCount')}</span>
-          <Segmented value={count} onChange={setCount} options={COUNTS.map((c) => ({ value: c, label: c }))} />
-        </div>
-        <div>
-          <span className="small muted">{t('wpLevel')}</span>
-          <Segmented
-            value={level}
-            onChange={setLevel}
-            options={[
-              { value: 'basic', label: t('wpBasic') },
-              { value: 'mixed', label: t('wpMixed') },
-              { value: 'exam', label: t('wpExam') },
-            ]}
-          />
-        </div>
-      </div>
-      <div className="wp-actions">
-        <button className={`btn${saved ? '' : ' primary'}`} onClick={make} disabled={!s.apiKey || busy}>
-          {busy && <span className="spinner" />} {t(busy ? 'wpBusy' : saved ? 'wpAgain' : 'wpMake')}
-        </button>
-        {err && (
-          <span className="warn small" role="alert">
-            {t('wpFail')}: {err}
-          </span>
-        )}
-      </div>
-      <p className="muted small">{t(s.apiKey ? 'wpPrivacy' : 'wpNeedKey')}</p>
-      {saved && (
-        <div className="wp-result">
-          {analysis && (
-            <>
-              <h4>{t('wpAnalysis')}</h4>
-              <div className="md" dangerouslySetInnerHTML={{ __html: analysis }} />
-            </>
-          )}
-          <h4>
-            <label htmlFor="wp-text">{t('wpPrompt')}</label>
-          </h4>
-          <textarea id="wp-text" ref={area} rows={12} value={saved.prompt} onChange={(e) => keep({ ...saved, prompt: e.target.value })} />
-          <div className="wp-actions">
-            <button className="btn primary" onClick={copy} disabled={!saved.prompt.trim()}>
-              {t('wpCopy')}
-            </button>
-            <span className={`small ${copied === 'fail' ? 'warn' : 'ok'}`} role="status">
-              {copied === 'ok' ? `✓ ${t('wpCopied')}` : copied === 'fail' ? t('wpCopyFail') : ''}
-            </span>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

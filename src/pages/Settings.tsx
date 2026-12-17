@@ -6,7 +6,7 @@ import { testConnection, testVision } from '../lib/deepseek'
 import { getSyncState, gistUrl, mergeDb, onSyncState, syncNow } from '../lib/sync'
 import { fmtDate } from '../lib/format'
 import { clearPrompts } from '../lib/weakness'
-import Weakness from '../components/Weakness'
+import PracticePrompt from '../components/PracticePrompt'
 
 const MODELS = ['deepseek-chat', 'deepseek-reasoner']
 
@@ -185,7 +185,7 @@ export default function Settings() {
         </div>
       </section>
 
-      <Weakness />
+      <PracticePrompt />
 
       <h2 className="group-title">{t('setSync')}</h2>
       <section className="card settings-group">

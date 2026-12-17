@@ -8,6 +8,7 @@ import { ErrorBox, Loading, examTitle, useNow } from '../components/ui'
 import { topicStats } from '../lib/stats'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
 import TopicStatsList from '../components/TopicStatsList'
+import Weakness from '../components/Weakness'
 import TimeAnalysis from '../components/TimeAnalysis'
 import { ScoreTrend, StudyCalendars, StudyTime } from '../components/StudyCharts'
 import { StreakCard } from '../components/Streak'
@@ -60,6 +61,15 @@ export default function History() {
           </div>
         </section>
       )}
+
+      <section className="part-section">
+        <h2>
+          {t('weakTitle')} {only}
+        </h2>
+        <div className="card">
+          <Weakness index={index} db={db} subject={subject} />
+        </div>
+      </section>
 
       <section className="part-section">
         <h2>
