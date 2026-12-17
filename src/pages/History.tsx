@@ -10,6 +10,7 @@ import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
 import TopicStatsList from '../components/TopicStatsList'
 import TimeAnalysis from '../components/TimeAnalysis'
 import { ScoreTrend, StudyCalendars, StudyTime } from '../components/StudyCharts'
+import { StreakCard } from '../components/Streak'
 import { totalStudySec } from '../lib/activity'
 import { GradeBadge } from '../components/GradeBadge'
 import { gradeFor, mockTotal } from '../lib/grades'
@@ -41,6 +42,8 @@ export default function History() {
       <header className="page-head">
         <h1>{t('histTitle')}</h1>
       </header>
+
+      <StreakCard />
 
       <section className="part-section">
         <h2>{t('studyTitle')}</h2>
