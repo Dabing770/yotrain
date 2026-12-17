@@ -13,6 +13,7 @@ import Home from './pages/Home'
 import Library from './pages/Library'
 import ExamPage from './pages/ExamPage'
 import History from './pages/History'
+import Progress from './pages/Progress'
 import Review from './pages/Review'
 import Settings from './pages/Settings'
 
@@ -107,6 +108,7 @@ function Nav() {
     { to: '/', icon: 'home', label: t('navHome'), end: true },
     { to: '/library', icon: 'library', label: t('navLibrary') },
     { to: '/review', icon: 'wrong', label: t('navReview'), badge: wrongCount },
+    { to: '/progress', icon: 'trend', label: t('navProgress') },
     { to: '/history', icon: 'chart', label: t('navHistory') },
     { to: '/settings', icon: 'settings', label: t('navSettings') },
   ]
@@ -161,6 +163,7 @@ export default function App() {
               <Route path="/practice/:examId/:num" element={<Practice />} />
               <Route path="/mock/:mockId" element={<Mock />} />
               <Route path="/review" element={<Review />} />
+              <Route path="/progress" element={<Progress />} />
               <Route path="/history" element={<History />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="*" element={<Home />} />

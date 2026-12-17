@@ -133,12 +133,8 @@ function extractJson(text: string) {
 type Block = { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } }
 type Message = { role: string; content: string | Block[] }
 
-async function chat(settings: Settings, messages: Message[], json: boolean, signal?: AbortSignal, model = settings.model) {
-  const url = settings.baseUrl.replace(/\/+$/, '') + '/chat/completions'
-  const body: Record<string, unknown> = { model, messages, stream: false }
-  if (json) body.response_format = { type: 'json_object' }
-  if (!/reasoner/.test(model)) body.temperature = 0.2
-  const res = await fetch(url, {
+async function post(settings: Settings, body: Record<string, unknown>, signal?: AbortSignal) {
+  const res = await fetch(settings.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${settings.apiKey.trim()}` },
     body: JSON.stringify(body),
@@ -156,8 +152,48 @@ async function chat(settings: Settings, messages: Message[], json: boolean, sign
     ;(err as Error & { status?: number }).status = res.status
     throw err
   }
-  const data = await res.json()
+  return res
+}
+
+async function chat(settings: Settings, messages: Message[], json: boolean, signal?: AbortSignal, model = settings.model) {
+  const body: Record<string, unknown> = { model, messages, stream: false }
+  if (json) body.response_format = { type: 'json_object' }
+  if (!/reasoner/.test(model)) body.temperature = 0.2
+  const data = await (await post(settings, body, signal)).json()
   return String(data?.choices?.[0]?.message?.content ?? '')
+}
+
+/** Send a conversation; `onText` gets the answer piece by piece as it is written. */
+export async function streamChat(settings: Settings, messages: { role: string; content: string }[], onText: (chunk: string) => void, signal?: AbortSignal) {
+  if (!settings.apiKey.trim()) throw new Error('Missing API key')
+  const body: Record<string, unknown> = { model: settings.model, messages, stream: true }
+  if (!/reasoner/.test(settings.model)) body.temperature = 0.4
+  const res = await post(settings, body, signal)
+  // a server that does not stream answers in one piece
+  if (!res.body || /application\/json/.test(res.headers.get('content-type') ?? '')) {
+    onText(String((await res.json())?.choices?.[0]?.message?.content ?? ''))
+    return
+  }
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let rest = ''
+  const line = (l: string) => {
+    if (!l.startsWith('data:')) return
+    const data = l.slice(5).trim()
+    if (!data || data === '[DONE]') return
+    const j = JSON.parse(data)
+    if (j.error) throw new Error(j.error.message || 'Stream error')
+    const text = j.choices?.[0]?.delta?.content
+    if (text) onText(String(text))
+  }
+  for (;;) {
+    const { done, value } = await reader.read()
+    rest += done ? decoder.decode() : decoder.decode(value, { stream: true })
+    const lines = rest.split(/\r?\n/)
+    rest = done ? '' : lines.pop()!
+    lines.forEach(line)
+    if (done) return
+  }
 }
 
 const statusOf = (e: unknown) => (e as { status?: number }).status
@@ -305,7 +341,7 @@ ${input.previous.map((h, i) => `${i + 1}. ${h}`).join('\n') || '(none)'}`
   }
 }
 
-const PROMPT_LANG: Record<Lang, string> = { zh: 'Simplified Chinese', fi: 'Finnish', en: 'English' }
+export const PROMPT_LANG: Record<Lang, string> = { zh: 'Simplified Chinese', fi: 'Finnish', en: 'English' }
 const PROMPT_MARK = '=====PROMPT====='
 
 const PROMPT_SYSTEM = `You are an experienced teacher preparing a Finnish upper-secondary student for the matriculation examination (ylioppilastutkinto) in {SUBJECT}. From the student's results you (1) name their weak points and (2) write a prompt that the student will paste into ANOTHER AI assistant, which will then make practice questions for them.
@@ -339,7 +375,8 @@ export type PromptTopic = {
   answers: { title: string; part: string; practice: boolean; score: number; max: number; hints: number; mistakes: string[] }[]
 }
 
-function topicBlock(tp: PromptTopic) {
+/** One weak topic with its answers and mistakes, as text for the AI. */
+export function topicBlock(tp: PromptTopic) {
   const name = tp.name === tp.nameFi ? tp.nameFi : `${tp.nameFi} (${tp.name})`
   const lines = tp.answers.flatMap((a) => [
     `- ${a.title} [${a.practice ? 'basic exercise' : `exam part ${a.part}`}]: ${a.score}/${a.max} p.${a.hints ? `, ${a.hints} hint(s) used` : ''}`,

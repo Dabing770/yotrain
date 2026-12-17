@@ -1,6 +1,9 @@
 import type { Index, QuestionMeta } from '../data'
 import { TOPICS } from '../topics'
 import { attemptScore, type Attempt, type Db } from '../store'
+import { isPractice } from '../subjects'
+import type { Lang } from '../i18n'
+import type { PromptTopic } from './deepseek'
 
 /** A topic is judged only from this many graded questions on … */
 export const MIN_GRADED = 3
@@ -61,6 +64,27 @@ export function focusTopics(levels: TopicLevel[]): TopicLevel[] {
   if (weak.length) return weak.slice(0, 4)
   const lost = byScore.filter((l) => l.avg! < 1)
   return (lost.length ? lost : byScore).slice(0, 3)
+}
+
+const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}…` : s)
+
+/** These topics for the AI: results and the mistakes found in grading, without the answers themselves. */
+export function promptTopics(levels: TopicLevel[], lang: Lang): PromptTopic[] {
+  return levels.map((l) => ({
+    name: l.topic.name[lang],
+    nameFi: l.topic.name.fi,
+    avg: l.avg!,
+    few: l.few,
+    answers: l.recent.map((x) => ({
+      title: x.q.title,
+      part: x.q.part,
+      practice: isPractice(x.q.id),
+      score: x.score,
+      max: x.a.maxPoints,
+      hints: x.a.hintsUsed ?? 0,
+      mistakes: x.ratio < 1 ? (x.a.grade?.mistakes ?? []).slice(0, 4).map((m) => clip(m.replace(/\s+/g, ' ').trim(), 300)) : [],
+    })),
+  }))
 }
 
 // ------------------------------------------------------------------ the last generated prompt

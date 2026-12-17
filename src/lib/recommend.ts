@@ -17,6 +17,12 @@ const TIER: Record<string, number> = { A: 0, B1: 1, B2: 2, '1': 0, '2': 1, '3': 
 /** Part of the exam that suits a score level: A / part 1 basics, B1 / part 2 middle, B2 / part 3 hardest. */
 const tierFor = (avg: number | undefined) => (avg === undefined || avg < 0.5 ? 0 : avg < 0.75 ? 1 : 2)
 
+/** The newest exams (past exams of one subject, newest first) not taken as a mock yet: kept unseen for one. */
+export function reservedExams(index: Index, db: Db): Set<string> {
+  const mocked = new Set(db.mocks.filter((m) => m.submittedAt).map((m) => m.examId))
+  return new Set(index.exams.filter((e) => !mocked.has(e.id)).slice(0, RESERVED_EXAMS).map((e) => e.id))
+}
+
 /**
  * `index` and `db` hold one subject (see subjects.ts).
  * Questions to do next, best first. Weak topics (recent average under 75 %) alternate with the
@@ -45,9 +51,8 @@ export function recommendations(index: Index, db: Db): Recommendation[] {
   const weak = stats.filter((s) => s.avg !== undefined && s.avg < WEAK_BELOW).sort((a, b) => a.avg! - b.avg!).slice(0, 4)
   const fresh = stats.filter((s) => !weak.includes(s)).sort((a, b) => a.done / a.total - b.done / b.total)
 
-  const mocked = new Set(db.mocks.filter((m) => m.submittedAt).map((m) => m.examId))
   const examOrder = new Map(index.exams.map((e, i) => [e.id, i])) // newest first
-  const reserved = new Set(index.exams.filter((e) => !mocked.has(e.id)).slice(0, RESERVED_EXAMS).map((e) => e.id))
+  const reserved = reservedExams(index, db)
 
   const used = new Set<string>()
   const pick = (s: (typeof stats)[number], isWeak: boolean): Recommendation | undefined => {

@@ -5,6 +5,7 @@ import { Segmented } from '../components/ui'
 import { testConnection, testVision } from '../lib/deepseek'
 import { getSyncState, gistUrl, mergeDb, onSyncState, syncNow } from '../lib/sync'
 import { fmtDate } from '../lib/format'
+import { coach } from '../lib/coach'
 import { clearPrompts } from '../lib/weakness'
 import PracticePrompt from '../components/PracticePrompt'
 
@@ -289,6 +290,7 @@ export default function Settings() {
               if (confirm(t('clearDataConfirm'))) {
                 await actions.clearAll()
                 clearPrompts()
+                coach.clear()
                 setDataMsg(t('cleared'))
               }
             }}

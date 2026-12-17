@@ -2138,7 +2138,7 @@ select:focus-visible {
     grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
   }
 }
-@media (max-width: 820px) {
+@media (max-width: 960px) {
   .main {
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
@@ -2186,7 +2186,7 @@ select:focus-visible {
   }
 }
 /* small windows: the words are enough */
-@media (min-width: 821px) and (max-width: 1020px) {
+@media (min-width: 961px) and (max-width: 1140px) {
   .nav a .icon,
   .brand-name {
     display: none;
@@ -2196,6 +2196,12 @@ select:focus-visible {
   }
   .nav a {
     padding-inline: 11px;
+  }
+}
+/* the Finnish names are longer */
+@media (min-width: 961px) and (max-width: 1250px) {
+  :root:lang(fi) :is(.nav a .icon, .brand-name) {
+    display: none;
   }
 }
 @media (max-width: 700px) {
@@ -4321,5 +4327,389 @@ input.blank:read-only {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: center;
     gap: 36px;
+  }
+}
+
+/* ------------------------------------------------------------------ progress */
+.progress-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 20px;
+  align-items: start;
+}
+.progress-subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.progress-jump {
+  display: none;
+}
+.progress-card {
+  --sub: var(--ma);
+  /* one hue: the fuller the colour, the safer the topic */
+  --shaky: color-mix(in srgb, var(--sub) 42%, var(--surface));
+}
+.progress-card.fy {
+  --sub: var(--fy);
+}
+.progress-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.progress-top h2 {
+  margin: 0 0 2px;
+}
+.progress-top p {
+  margin: 0;
+}
+.progress-top p + p {
+  margin-top: 4px;
+}
+.progress-ring {
+  flex: none;
+  width: 112px;
+  height: 112px;
+}
+.progress-ring circle {
+  fill: none;
+  stroke-width: 11;
+}
+.progress-ring .track {
+  stroke: var(--fill);
+}
+.progress-ring g circle {
+  stroke-dasharray: var(--len) 100;
+  animation: ring-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ring-in {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+.progress-ring .solid {
+  stroke: var(--sub);
+}
+.progress-ring .shaky {
+  stroke: var(--shaky);
+}
+.progress-ring .ungraded {
+  stroke: var(--text-2);
+}
+.progress-ring text {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  fill: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.progress-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.progress-facts dt {
+  font-size: 0.78rem;
+  color: var(--text-2);
+}
+.progress-facts dd {
+  margin: 2px 0 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.progress-facts dd a {
+  display: block;
+  font-weight: 500;
+}
+.progress-card .chart-legend {
+  gap: 4px 14px;
+}
+.share-key {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--fill-2);
+}
+.share-key.solid,
+.share-bar .solid {
+  background: var(--sub);
+}
+.share-key.shaky,
+.share-bar .shaky {
+  background: var(--shaky);
+}
+.share-key.ungraded,
+.share-bar .ungraded {
+  background: var(--text-2);
+}
+.share-list.basics {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.share-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 12px;
+  align-items: baseline;
+  margin: 0 -8px;
+  padding: 7px 8px;
+  border-radius: var(--radius-s);
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+@media (hover: hover) {
+  .share-row:hover {
+    background: var(--fill);
+    text-decoration: none;
+  }
+}
+.share-row:active {
+  background: var(--fill-2);
+}
+.share-num {
+  font-variant-numeric: tabular-nums;
+}
+.share-bar {
+  grid-column: 1 / -1;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.share-bar > span {
+  display: flex;
+  gap: 2px;
+}
+.share-bar i {
+  flex: 0 0 0;
+  height: 7px;
+  background: var(--fill);
+}
+.share-bar i.solid,
+.share-bar i.shaky,
+.share-bar i.ungraded {
+  transform-origin: left;
+  animation: share-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes share-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* the conversation stays beside the figures while they scroll */
+.coach {
+  position: sticky;
+  top: 73px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 93px);
+  min-height: 420px;
+  max-height: 820px;
+  padding: 0;
+  overflow: hidden;
+  scroll-margin-top: 66px;
+}
+.coach-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 8px 12px 8px 20px;
+}
+.coach-head h2 {
+  margin: 0;
+}
+.coach-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 6px 20px 16px;
+}
+.coach-log > * {
+  flex: none;
+  margin: 0;
+}
+.coach-intro p {
+  margin: 0 0 14px;
+}
+.coach-ideas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.coach-ideas .btn {
+  text-align: left;
+}
+.bubble.me {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 9px 14px;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  transform-origin: right bottom;
+  animation: say 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes say {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+.coach-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.coach-reply > p {
+  margin: 0;
+}
+.coach-reply .md > :first-child {
+  margin-top: 0;
+}
+.coach-reply .md > :last-child {
+  margin-bottom: 0;
+}
+.coach-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.coach-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: var(--fill);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.1s ease-out, background-color 0.15s ease;
+}
+.live .coach-card:last-child {
+  animation: say 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .coach-card:hover {
+    background: var(--fill-2);
+    text-decoration: none;
+  }
+}
+.coach-card:active {
+  transform: scale(0.98);
+}
+.coach-card-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.coach-card .sub-dot {
+  display: inline-block;
+}
+.coach-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--line);
+}
+.coach-form textarea {
+  flex: 1;
+  resize: none;
+  max-height: 140px;
+  border-radius: 19px;
+  padding: 8px 14px;
+  line-height: 1.4;
+}
+.coach-send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+  cursor: pointer;
+  transition: transform 0.1s ease-out, opacity 0.15s ease;
+}
+.coach-send:active {
+  transform: scale(0.92);
+}
+.coach-send:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+.coach-send .icon {
+  width: 20px;
+  height: 20px;
+}
+.coach-send.stop i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: currentColor;
+}
+@media (max-width: 1040px) {
+  .progress-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .progress-jump {
+    display: inline-flex;
+  }
+  .coach {
+    position: static;
+    height: min(640px, calc(100dvh - 160px));
+  }
+}
+@media (max-width: 700px) {
+  .card.coach {
+    padding: 0;
+  }
+  .coach-head {
+    padding-left: 16px;
+  }
+  .coach-log {
+    padding-inline: 16px;
+  }
+  /* under 16px iOS zooms into the field */
+  .coach-form textarea {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-ring g circle,
+  .share-bar i.solid,
+  .share-bar i.shaky,
+  .share-bar i.ungraded,
+  .bubble.me,
+  .live .coach-card:last-child {
+    animation: none;
+  }
+}
+/* six sections in the tab bar: the Finnish names need smaller letters */
+@media (max-width: 430px) {
+  :root:lang(fi) .nav a {
+    font-size: 0.6rem;
+    letter-spacing: 0;
   }
 }

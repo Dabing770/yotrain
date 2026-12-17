@@ -9,6 +9,7 @@ Practise Finnish matriculation exam (YO) questions in advanced mathematics (pitk
 - Single-question practice, 6-hour mock exams with the rules of each subject, history and per-topic statistics.
 - Optional grading with DeepSeek: the API key is stored only in the browser and sent only to the DeepSeek API.
 - Weak points: a radar chart of the recent score rate by topic on the history page, and in Settings a prompt written by DeepSeek with which another AI can make practice questions on them.
+- Progress page: how far both subjects are, by topic, and an AI coach (DeepSeek) that knows the question bank and your results and recommends what to do next.
 - Interface in Chinese, Finnish and English. All records live in the browser (IndexedDB); export/import a JSON backup in Settings.
 
 The questions are YTL exam papers (official documents, not protected by copyright), transcribed from Yle Abitreenit. This project is not affiliated with YTL, Abitti or Yle.

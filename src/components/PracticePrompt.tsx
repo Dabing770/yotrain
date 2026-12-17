@@ -3,13 +3,12 @@ import { Link } from 'react-router-dom'
 import { useT } from '../i18n'
 import { makePracticePrompt, type PromptLevel } from '../lib/deepseek'
 import { renderMd } from '../lib/markdown'
-import { focusTopics, loadPrompt, savePrompt, topicLevels, type SavedPrompt, type TopicLevel } from '../lib/weakness'
+import { focusTopics, loadPrompt, promptTopics, savePrompt, topicLevels, type SavedPrompt, type TopicLevel } from '../lib/weakness'
 import { getSettings, useSettings } from '../store'
-import { isPractice, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
+import { SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { Segmented } from './ui'
 
 const COUNTS = ['5', '10', '15'] as const
-const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}…` : s)
 
 /** Settings: a prompt, written by DeepSeek, with which another AI makes questions on the weak topics. */
 export default function PracticePrompt() {
@@ -65,21 +64,7 @@ function PromptForm({ levels }: { levels: TopicLevel[] }) {
           subject,
           count: Number(count),
           level,
-          topics: focus.map((l) => ({
-            name: l.topic.name[lang],
-            nameFi: l.topic.name.fi,
-            avg: l.avg!,
-            few: l.few,
-            answers: l.recent.map((x) => ({
-              title: x.q.title,
-              part: x.q.part,
-              practice: isPractice(x.q.id),
-              score: x.score,
-              max: x.a.maxPoints,
-              hints: x.a.hintsUsed ?? 0,
-              mistakes: x.ratio < 1 ? (x.a.grade?.mistakes ?? []).slice(0, 4).map((m) => clip(m.replace(/\s+/g, ' ').trim(), 300)) : [],
-            })),
-          })),
+          topics: promptTopics(focus, lang),
         }),
       )
     } catch (e) {
