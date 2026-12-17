@@ -1,6 +1,6 @@
 import type { Index } from '../data'
 import type { Db, Mock } from '../store'
-import { isPractice, pickGroup, subjectDb, subjectOf, type Subject } from '../subjects'
+import { groupDb, pickGroup, subjectDb, subjectOf, type Subject } from '../subjects'
 import { TOPICS } from '../topics'
 import { dayStart, sessions, weekStart } from './activity'
 import { gradeFor, mockTotal, type YoGrade } from './grades'
@@ -73,12 +73,7 @@ export function subjectProgress(index: Index, fullDb: Db, subject: Subject, now:
     const firstAt = questions.flatMap((q) => first.get(q.id) ?? []).sort((a, b) => a - b)
     const recentNew = firstAt.filter((at) => at >= since).length
     const left = share.total - doneOf(share)
-    const work = sessions({
-      ...db,
-      attempts: db.attempts.filter((a) => isPractice(a.questionId) === practice),
-      drafts: Object.fromEntries(Object.entries(db.drafts).filter(([id]) => isPractice(id) === practice)),
-      mocks: practice ? [] : db.mocks,
-    })
+    const work = sessions(groupDb(db, practice))
     return {
       share,
       topics: TOPICS.map((topic) => ({ topic, share: shareOf(questions.filter((q) => q.topics.includes(topic.id))) })).filter((x) => x.share.total > 0),

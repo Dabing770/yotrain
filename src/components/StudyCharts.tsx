@@ -5,7 +5,7 @@ import { useT } from '../i18n'
 import type { Db } from '../store'
 import { RANGES, buckets, calendarDays, dayLevels, dayStart, scoreTrend, studySummaries, weekStart, STUDIED, type Bucket, type Range, type TrendPoint } from '../lib/activity'
 import { fmtDate, fmtDay, fmtDuration, fmtShortDay, fmtWeekday, pct } from '../lib/format'
-import { SUBJECTS, SUBJECT_NAME, subjectDb, type Subject } from '../subjects'
+import { SUBJECTS, SUBJECT_NAME, groupDb, subjectDb, type Subject } from '../subjects'
 import { Segmented } from './ui'
 
 /** Upper end of the axis and its step, in minutes: round numbers, 2–4 steps. */
@@ -209,15 +209,19 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
 
 const WEEKS = 26
 
-/** A calendar per subject, each shaded against its own days. */
+/** A calendar per subject and one for the basic exercises, each shaded against its own days. */
 export function StudyCalendars({ db, now }: { db: Db; now: number }) {
-  const { t } = useT()
+  const { t, lang } = useT()
+  const cals = useMemo(() => {
+    const [ma, fy] = [subjectDb(db, 'ma'), subjectDb(db, 'fy')]
+    return { ma, fy: groupDb(fy, false), harj: groupDb(fy, true) }
+  }, [db])
   return (
     <>
       <div className="cals">
-        {SUBJECTS.map((s) => (
-          <StudyCalendar key={s} subject={s} db={db} now={now} />
-        ))}
+        <StudyCalendar colour="ma" name={SUBJECT_NAME.ma[lang]} db={cals.ma} now={now} />
+        <StudyCalendar colour="fy" name={SUBJECT_NAME.fy[lang]} db={cals.fy} now={now} />
+        <StudyCalendar colour="harj" name={t('groupHarj')} db={cals.harj} now={now} />
       </div>
       <p className="muted small cal-note">{t('calNote')}</p>
     </>
@@ -225,10 +229,10 @@ export function StudyCalendars({ db, now }: { db: Db; now: number }) {
 }
 
 /** One square per day, a column per week (Monday on top). */
-function StudyCalendar({ subject, db, now }: { subject: Subject; db: Db; now: number }) {
+function StudyCalendar({ colour, name, db, now }: { colour: Subject | 'harj'; name: string; db: Db; now: number }) {
   const { t, lang } = useT()
   const today = dayStart(now)
-  const days = useMemo(() => calendarDays(subjectDb(db, subject), WEEKS, today), [db, subject, today])
+  const days = useMemo(() => calendarDays(db, WEEKS, today), [db, today])
   const level = useMemo(() => dayLevels(days), [days])
   const total = days.reduce((x, d) => x + d.sec, 0)
   const active = days.filter((d) => d.sec >= STUDIED).length
@@ -244,11 +248,11 @@ function StudyCalendar({ subject, db, now }: { subject: Subject; db: Db; now: nu
     return w > 0 && w < WEEKS - 1 && d.getMonth() !== prev.getMonth() ? d.toLocaleDateString(locale, { month: 'short' }) : ''
   })
   return (
-    <div className={`cal ${subject}`}>
+    <div className={`cal ${colour}`}>
       <div className="cal-head">
         <h3>
-          <i className={`sub-dot ${subject}`} />
-          {SUBJECT_NAME[subject][lang]}
+          <i className={`sub-dot ${colour}`} />
+          {name}
         </h3>
         <span className="muted small">{active ? t('calTotal', { d: fmtDuration(total, lang), n: active }) : t('studyNone')}</span>
       </div>
@@ -265,7 +269,7 @@ function StudyCalendar({ subject, db, now }: { subject: Subject; db: Db; now: nu
         ))}
       </div>
       <div className="cal-box">
-        <div className="cal-grid" role="img" aria-label={`${SUBJECT_NAME[subject][lang]}: ${t('calLabel')}`}>
+        <div className="cal-grid" role="img" aria-label={`${name}: ${t('calLabel')}`}>
           {days.map((d, i) => (
             <span
               key={d.start}

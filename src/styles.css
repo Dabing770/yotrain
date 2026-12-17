@@ -48,6 +48,10 @@
   --fy-2: #45cdb2;
   --fy-3: #009b7d;
   --fy-4: #006350;
+  --harj-1: #fbcfe4;
+  --harj-2: #f48ec1;
+  --harj-3: #e0479e;
+  --harj-4: #8f1f60;
   --radius: 18px;
   --radius-s: 10px;
   color-scheme: light;
@@ -94,6 +98,10 @@
     --fy-2: #00705d;
     --fy-3: #00a888;
     --fy-4: #6ff0d6;
+    --harj-1: #4a1a35;
+    --harj-2: #97356d;
+    --harj-3: #f472b6;
+    --harj-4: #ffcfe8;
     --chip-a: 0.2;
     --chip-ink-l: 80%;
     color-scheme: dark;
@@ -139,6 +147,10 @@
   --fy-2: #00705d;
   --fy-3: #00a888;
   --fy-4: #6ff0d6;
+  --harj-1: #4a1a35;
+  --harj-2: #97356d;
+  --harj-3: #f472b6;
+  --harj-4: #ffcfe8;
   --chip-a: 0.2;
   --chip-ink-l: 80%;
   color-scheme: dark;
@@ -3129,7 +3141,7 @@ a.mastery-row,
 }
 .cals {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 28px 40px;
 }
 .cal {
@@ -3147,6 +3159,7 @@ a.mastery-row,
 }
 .cal-head h3 {
   display: flex;
+  white-space: nowrap;
   align-items: center;
   gap: 8px;
 }
@@ -3214,11 +3227,17 @@ a.mastery-row,
 .fy .cal-day.l1::before {
   background: var(--fy-1);
 }
+.harj .cal-day.l1::before {
+  background: var(--harj-1);
+}
 .ma .cal-day.l2::before {
   background: var(--ma-2);
 }
 .fy .cal-day.l2::before {
   background: var(--fy-2);
+}
+.harj .cal-day.l2::before {
+  background: var(--harj-2);
 }
 .ma .cal-day.l3::before {
   background: var(--ma-3);
@@ -3226,11 +3245,17 @@ a.mastery-row,
 .fy .cal-day.l3::before {
   background: var(--fy-3);
 }
+.harj .cal-day.l3::before {
+  background: var(--harj-3);
+}
 .ma .cal-day.l4::before {
   background: var(--ma-4);
 }
 .fy .cal-day.l4::before {
   background: var(--fy-4);
+}
+.harj .cal-day.l4::before {
+  background: var(--harj-4);
 }
 .cal-legend {
   display: flex;
@@ -4449,6 +4474,22 @@ input.blank:read-only {
 .line-plot polyline.fy {
   stroke: var(--fy);
 }
+/* dashed as well as pink: to some eyes this pink and the green are the same */
+.line-plot polyline.harj {
+  stroke: var(--harj);
+  stroke-dasharray: 6 5;
+}
+.line-key {
+  flex: none;
+  width: 16px;
+  border-top: 2.5px solid var(--ma);
+}
+.line-key.fy {
+  border-color: var(--fy);
+}
+.line-key.harj {
+  border-top: 2.5px dashed var(--harj);
+}
 .line-dot {
   position: absolute;
   width: 9px;
@@ -4462,6 +4503,9 @@ input.blank:read-only {
 }
 .line-dot.fy {
   background: var(--fy);
+}
+.line-dot.harj {
+  background: var(--harj);
 }
 .line-cross {
   position: absolute;

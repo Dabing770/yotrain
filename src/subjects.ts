@@ -45,6 +45,16 @@ export function subjectDb(db: Db, s: Subject): Db {
   }
 }
 
+/** Only the work on past exams (mocks included), or only that on the practice sets. */
+export function groupDb(db: Db, practice: boolean): Db {
+  return {
+    ...db,
+    attempts: db.attempts.filter((a) => isPractice(a.questionId) === practice),
+    drafts: Object.fromEntries(Object.entries(db.drafts).filter(([id]) => isPractice(id) === practice)),
+    mocks: practice ? [] : db.mocks,
+  }
+}
+
 export function useSubject(): Subject {
   return useSettings()[0].subject
 }
