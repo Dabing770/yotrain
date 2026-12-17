@@ -249,7 +249,8 @@ select {
   z-index: 50;
 }
 /* The material sits on its own layer. At the top of the page there is none; once content runs
-   underneath it appears and fades out downwards instead of ending in a line. */
+   underneath it appears and fades out downwards instead of ending in a line.
+   (-webkit-backdrop-filter goes first everywhere: the minifier drops the standard one otherwise.) */
 .topbar::before {
   content: '';
   position: absolute;
@@ -257,8 +258,8 @@ select {
   z-index: -1;
   pointer-events: none;
   background: var(--bar);
-  backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
   -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
   mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
   opacity: 0;
@@ -1597,8 +1598,8 @@ select:focus-visible {
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(10px) saturate(140%);
   -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
   opacity: 0;
 }
 .lightbox img {
@@ -1864,8 +1865,8 @@ select:focus-visible {
   top: 53px;
   z-index: 30;
   background: var(--bar);
-  backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
   margin: -28px -20px 16px;
   padding: 12px 20px;
   border-bottom: 1px solid var(--line);
@@ -2146,8 +2147,8 @@ select:focus-visible {
     gap: 0;
     padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
     background: var(--bar);
-    backdrop-filter: saturate(180%) blur(24px);
     -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
     box-shadow: 0 -0.5px 0 var(--line-strong);
   }
   .nav-thumb {
@@ -2306,15 +2307,15 @@ select:focus-visible {
 @media (prefers-reduced-transparency: reduce) {
   .lightbox-scrim {
     background: rgba(0, 0, 0, 0.92);
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .topbar::before,
   .nav,
   .mock-bar {
     background: var(--bg);
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 @media (prefers-contrast: more) {
@@ -3288,8 +3289,8 @@ a.mastery-row,
   position: absolute;
   inset: 0;
   background: color-mix(in srgb, var(--bg) 78%, transparent);
-  backdrop-filter: blur(28px) saturate(150%);
   -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
 }
 .rest-panel {
   position: relative;
@@ -3326,8 +3327,8 @@ a.mastery-row,
 @media (prefers-reduced-transparency: reduce) {
   .rest-scrim {
     background: var(--bg);
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 @media (prefers-contrast: more) {
@@ -3439,8 +3440,8 @@ input.blank:read-only {
   padding: 7px 10px;
   color: var(--text);
   background: var(--panel);
-  backdrop-filter: saturate(180%) blur(24px);
   -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
   border: 1px solid var(--line);
   border-radius: 18px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
@@ -3738,7 +3739,7 @@ input.blank:read-only {
 @media (prefers-reduced-transparency: reduce) {
   .answer-editor [data-testid='toolbar'] {
     background: var(--surface);
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
