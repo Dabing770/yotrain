@@ -8,7 +8,7 @@ import { ErrorBox, Loading, useNow } from '../components/ui'
 import { fmtDuration, pct } from '../lib/format'
 import { doneOf, subjectProgress, type GroupProgress, type Share, type SubjectProgress } from '../lib/progress'
 import { useDb } from '../store'
-import { SUBJECTS, SUBJECT_NAME, type Subject } from '../subjects'
+import { SUBJECTS, SUBJECT_NAME } from '../subjects'
 
 /** How far both subjects are, side by side whatever the switch says, and a coach to ask what comes next. */
 export default function Progress() {
@@ -46,7 +46,7 @@ export default function Progress() {
             {subjects.map((p) => (
               <div key={p.subject} className="progress-stack">
                 <SubjectCard p={p} />
-                {p.practice && <BasicsCard g={p.practice} subject={p.subject} />}
+                {p.practice && <BasicsCard g={p.practice} />}
               </div>
             ))}
           </div>
@@ -83,11 +83,11 @@ function SubjectCard({ p }: { p: SubjectProgress }) {
 }
 
 /** The basic exercises have figures of their own and count towards nothing else here. */
-function BasicsCard({ g, subject }: { g: GroupProgress; subject: Subject }) {
+function BasicsCard({ g }: { g: GroupProgress }) {
   const { t } = useT()
   return (
     <GroupCard
-      className={subject}
+      className="harj"
       name={t('groupHarj')}
       g={g}
       done={t('progBasicsDone', { n: doneOf(g.share), m: g.share.total })}

@@ -39,21 +39,21 @@ export type TopicLevel = {
   /** too few answers to judge */
   few: boolean
   weak: boolean
-  /** only the practice sets have questions on it */
-  practiceOnly: boolean
 }
 
-/** Every topic of the subject, in the fixed order of TOPICS. */
+/**
+ * Every topic of the index, in the fixed order of TOPICS. Give it one group (pickGroup): the basic
+ * exercises are easier than the exam, so their results must not hide a topic that is weak there.
+ */
 export function topicLevels(index: Index, db: Db): TopicLevel[] {
   const latest = latestGraded(index, db)
-  const practice = new Set(index.exams.filter((e) => e.practice).map((e) => e.id))
   return TOPICS.flatMap((topic) => {
     const qs = index.questions.filter((q) => q.topics.includes(topic.id))
     if (!qs.length) return []
     const recent = latest.filter((x) => x.q.topics.includes(topic.id)).slice(0, RECENT)
     const avg = recent.length ? mean(recent.map((x) => x.ratio)) : undefined
     const few = recent.length < MIN_GRADED
-    return [{ topic, recent, avg, few, weak: !few && avg! < WEAK_BELOW, practiceOnly: qs.every((q) => practice.has(q.examId)) }]
+    return [{ topic, recent, avg, few, weak: !few && avg! < WEAK_BELOW }]
   })
 }
 
@@ -98,10 +98,10 @@ function readAll(): Record<string, SavedPrompt> {
     return {}
   }
 }
-export const loadPrompt = (subject: string): SavedPrompt | undefined => readAll()[subject]
-export function savePrompt(subject: string, p: SavedPrompt) {
+export const loadPrompt = (group: string): SavedPrompt | undefined => readAll()[group]
+export function savePrompt(group: string, p: SavedPrompt) {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ ...readAll(), [subject]: p }))
+    localStorage.setItem(KEY, JSON.stringify({ ...readAll(), [group]: p }))
   } catch {
     /* storage full or blocked: the prompt is still on the page */
   }

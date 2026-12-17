@@ -5,29 +5,56 @@ import { useT } from '../i18n'
 import { pct } from '../lib/format'
 import { MIN_GRADED, RECENT, topicLevels, WEAK_BELOW, type TopicLevel } from '../lib/weakness'
 import type { Db } from '../store'
-import type { Subject } from '../subjects'
+import { pickGroup, type Subject } from '../subjects'
 
 const stateOf = (l: TopicLevel) => (l.few ? 'few' : l.weak ? 'weak' : 'fine')
 
-/** The weak topics of one subject, in its colour: radar chart and the same numbers as a list. */
+/** The weak topics of one subject; past exams and basic exercises are judged apart. */
 export default function Weakness({ index, db, subject }: { index: Index; db: Db; subject: Subject }) {
+  const { t } = useT()
+  const exams = useMemo(() => topicLevels(pickGroup(index, false), db), [index, db])
+  // empty for a subject without basic exercises
+  const basics = useMemo(() => topicLevels(pickGroup(index, true), db), [index, db])
+  if (![...exams, ...basics].some((l) => l.avg !== undefined)) return <p className="muted small">{t('weakNone')}</p>
+  return (
+    <>
+      <p className="muted small weak-help">{t('weakHelp', { n: RECENT, m: MIN_GRADED })}</p>
+      <Group key={subject} levels={exams} colour={subject} title={basics.length ? t('groupYo') : undefined} />
+      {basics.length > 0 && <Group levels={basics} colour="harj" title={t('groupHarj')} practice />}
+    </>
+  )
+}
+
+/** Radar chart and the same numbers as a list, in the colour of the group. */
+function Group({ levels, colour, title, practice }: { levels: TopicLevel[]; colour: Subject | 'harj'; title?: string; practice?: boolean }) {
   const { t, lang } = useT()
-  const levels = useMemo(() => topicLevels(index, db), [index, db])
   const tested = levels.filter((l) => l.avg !== undefined)
   const untested = levels.filter((l) => l.avg === undefined)
   // judged topics first, the weakest on top; then those with too few answers
   const ranked = [...tested].sort((a, b) => Number(a.few) - Number(b.few) || a.avg! - b.avg!)
 
-  if (!tested.length) return <p className="muted small">{t('weakNone')}</p>
+  const head = title && (
+    <h3>
+      <i className={`sub-dot ${colour}`} />
+      {title}
+    </h3>
+  )
+  if (!tested.length)
+    return (
+      <div className={`weakness ${colour}`}>
+        {head}
+        <p className="muted small">{t('weakNone')}</p>
+      </div>
+    )
   return (
-    <div className={`weakness ${subject}`}>
-      <p className="muted small">{t('weakHelp', { n: RECENT, m: MIN_GRADED })}</p>
+    <div className={`weakness ${colour}`}>
+      {head}
       <div className="weak-cols">
-        {tested.length >= 3 ? <Radar key={subject} levels={tested} /> : <p className="small">{t('weakNeed3', { n: tested.length })}</p>}
+        {tested.length >= 3 ? <Radar levels={tested} label={title ? `${title}: ${t('weakChart')}` : t('weakChart')} /> : <p className="small">{t('weakNeed3', { n: tested.length })}</p>}
         <ul className="weak-list">
           {ranked.map((l) => (
             <li key={l.topic.id}>
-              <Link to={`/library?${l.practiceOnly ? 'group=harj&' : ''}view=question&topic=${l.topic.id}`}>
+              <Link to={`/library?${practice ? 'group=harj&' : ''}view=question&topic=${l.topic.id}`}>
                 <i className={`radar-key ${stateOf(l)}`} />
                 <span className="weak-name">{l.topic.name[lang]}</span>
                 <span className="muted small">
@@ -140,7 +167,7 @@ function useOpening(box: React.RefObject<HTMLElement>) {
 }
 
 /** One axis per topic with results, always in the same order; the centre is 0 %, the rim 100 %. */
-function Radar({ levels }: { levels: TopicLevel[] }) {
+function Radar({ levels, label }: { levels: TopicLevel[]; label: string }) {
   const { t, lang } = useT()
   const box = useRef<HTMLDivElement>(null)
   const [w, setW] = useState(0)
@@ -178,7 +205,7 @@ function Radar({ levels }: { levels: TopicLevel[] }) {
     <div className="radar">
       <div className="radar-box" ref={box}>
         {w > 0 && (
-          <svg className={sec > 0 ? 'open' : undefined} width={w} height={h} role="group" aria-label={t('weakChart')}>
+          <svg className={sec > 0 ? 'open' : undefined} width={w} height={h} role="group" aria-label={label}>
             <g opacity={web} transform={`translate(${w / 2} ${cy0}) scale(${0.5 + web / 2}) translate(${-w / 2} ${-cy0})`}>
               {[0.25, 0.5, 1].map((f) => (
                 <polygon key={f} className="radar-ring" points={ring(f)} />
@@ -192,7 +219,14 @@ function Radar({ levels }: { levels: TopicLevel[] }) {
             <polygon className="radar-area" opacity={grown[0]} points={axes.map((x, i) => at(x, R * x.l.avg! * grown[i]).join(',')).join(' ')} />
             {axes.map((x, i) => {
               const [cx, cy] = at(x, R * x.l.avg! * grown[i])
-              return <circle key={x.l.topic.id} className={`radar-dot ${stateOf(x.l)}`} opacity={Math.min(1, grown[i] * 3)} cx={cx} cy={cy} r={hover === i ? 6.5 : 5} />
+              const r = hover === i ? 6.5 : 5
+              const look = { className: `radar-dot ${stateOf(x.l)}`, opacity: Math.min(1, grown[i] * 3) }
+              // weak = a diamond as well as red: the red alone is too close to the pink
+              return stateOf(x.l) === 'weak' ? (
+                <rect key={x.l.topic.id} {...look} x={cx - r} y={cy - r} width={2 * r} height={2 * r} rx={1.5} transform={`rotate(45 ${cx} ${cy})`} />
+              ) : (
+                <circle key={x.l.topic.id} {...look} cx={cx} cy={cy} r={r} />
+              )
             })}
             {axes.map((x, i) => {
               const [hx, hy] = at(x, R * x.l.avg!)

@@ -117,7 +117,7 @@ export default function Home() {
                 </GoRow>
               )}
               {!!harj?.total && (
-                <GoRow to="/library?group=harj" icon="layers" tint="teal" title={t('harjCard')}>
+                <GoRow to="/library?group=harj" icon="layers" tint="pink" title={t('harjCard')}>
                   {t('groupHarj')} · {harj.done}/{harj.total} {t('questions')}
                 </GoRow>
               )}

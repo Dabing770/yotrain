@@ -176,10 +176,19 @@ function status(index: Index, db: Db, now: number, lang: Lang) {
 
   const part = (s: Subject) => {
     const own: Index = { ...index, exams: index.exams.filter((e) => e.subject === s), questions: index.questions.filter((q) => subjectOf(q.id) === s) }
+    const exams = pickGroup(own, false)
     const sdb = subjectDb(db, s)
     const p = subjectProgress(index, db, s, now)
-    const levels = topicLevels(own, sdb)
-    const share = new Map(p.exams.topics.map((x) => [x.topic.id, x.share]))
+    const levels = topicLevels(exams, sdb)
+    const basics = topicLevels(pickGroup(own, true), sdb)
+    const lines = (ls: typeof levels, topics: typeof p.exams.topics) =>
+      ls
+        .map((l) => {
+          const sh = topics.find((x) => x.topic.id === l.topic.id)!.share
+          return `- ${l.topic.id}: ${doneOf(sh)}/${sh.total}; ${l.avg === undefined ? 'nothing graded' : `${Math.round(l.avg * 100)} % over ${l.recent.length}${l.few ? ' (too few to judge)' : l.weak ? ' WEAK' : ''}`}`
+        })
+        .join('\n')
+    const mistakes = (ls: typeof levels) => promptTopics(focusTopics(ls), lang).map(topicBlock).join('\n')
     const latest = new Map<string, string>()
     for (const a of [...sdb.attempts].sort((x, y) => y.submittedAt - x.submittedAt)) {
       if (latest.has(a.questionId) || !known.has(a.questionId) || a.examId === mock?.examId) continue
@@ -189,16 +198,11 @@ function status(index: Index, db: Db, now: number, lang: Lang) {
     return `## ${LABEL[s]}
 Past exam questions answered: ${doneOf(p.exams.share)}/${p.exams.share.total}. Mock exams finished: ${p.mocks}${p.lastMock ? `, the last one ${p.lastMock.total}/120${p.lastMock.grade ? ` (grade ${p.lastMock.grade})` : ''}` : ''}.
 Study time: today ${min(sums[s].todaySec)}, this week ${min(sums[s].weekSec)}.
-${p.practice ? `Basic exercises, counted apart from the exam questions: answered ${doneOf(p.practice.share)}/${p.practice.share.total}, average ${p.practice.avg === undefined ? 'none' : pct(p.practice.avg)}, this week ${min(p.practice.weekSec)} of the study time above.\n` : ''}RESERVED for mock exams: ${[...reservedExams(pickGroup(own, false), sdb)].join(', ') || 'none'}
+${p.practice ? `Basic exercises, counted apart from the exam questions: answered ${doneOf(p.practice.share)}/${p.practice.share.total}, average ${p.practice.avg === undefined ? 'none' : pct(p.practice.avg)}, this week ${min(p.practice.weekSec)} of the study time above.\n` : ''}RESERVED for mock exams: ${[...reservedExams(exams, sdb)].join(', ') || 'none'}
 Topics (exam questions answered; average of the latest graded answers):
-${levels
-  .map((l) => {
-    const sh = share.get(l.topic.id)
-    return `- ${l.topic.id}: ${sh ? `${doneOf(sh)}/${sh.total}` : 'only basic exercises'}; ${l.avg === undefined ? 'nothing graded' : `${Math.round(l.avg * 100)} % over ${l.recent.length}${l.few ? ' (too few to judge)' : l.weak ? ' WEAK' : ''}`}`
-  })
-  .join('\n')}
+${lines(levels, p.exams.topics)}${p.practice ? `\nTopics in the basic exercises (the same, judged apart):\n${lines(basics, p.practice.topics)}` : ''}
 Answered questions, newest first (latest result): ${[...latest.values()].slice(0, 150).join('; ') || 'none'}
-${levels.some((l) => l.avg !== undefined) ? `Mistakes found in the weakest topics:\n${promptTopics(focusTopics(levels), lang).map(topicBlock).join('\n')}` : ''}`
+${levels.some((l) => l.avg !== undefined) ? `Mistakes found in the weakest exam topics:\n${mistakes(levels)}\n` : ''}${basics.some((l) => l.avg !== undefined) ? `Mistakes found in the weakest topics of the basic exercises:\n${mistakes(basics)}` : ''}`
   }
 
   return `# STUDENT'S RECORDS

@@ -37,6 +37,8 @@
   --eq-filter: none;
   --ma: #0a66d8;
   --fy: #00a383;
+  /* the basic physics exercises */
+  --harj: #e0479e;
   --cal-0: #ebedf0;
   --ma-1: #bcd9fb;
   --ma-2: #6fadf3;
@@ -82,6 +84,7 @@
     --eq-filter: invert(1);
     --ma: #3b8cf2;
     --fy: #00a888;
+    --harj: #f472b6;
     --cal-0: #2b2b2f;
     --ma-1: #12365f;
     --ma-2: #1c5ba6;
@@ -126,6 +129,7 @@
   --eq-filter: invert(1);
   --ma: #3b8cf2;
   --fy: #00a888;
+  --harj: #f472b6;
   --cal-0: #2b2b2f;
   --ma-1: #12365f;
   --ma-2: #1c5ba6;
@@ -934,8 +938,8 @@ select:focus-visible {
 .go-icon.amber {
   --tint: var(--ok-ink);
 }
-.go-icon.teal {
-  --tint: var(--fy);
+.go-icon.pink {
+  --tint: var(--harj);
 }
 .empty {
   text-align: center;
@@ -3032,6 +3036,9 @@ a.mastery-row,
 .sub-dot.fy {
   background: var(--fy);
 }
+.sub-dot.harj {
+  background: var(--harj);
+}
 .sub-dot {
   flex: none;
   display: inline-block;
@@ -4168,6 +4175,23 @@ input.blank:read-only {
 .weakness.fy {
   --sub: var(--fy);
 }
+.weakness.harj {
+  --sub: var(--harj);
+}
+.weakness + .weakness {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.weakness h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.weak-help {
+  margin: 0 0 14px;
+}
 .weakness > p {
   margin: 0;
 }
@@ -4256,6 +4280,8 @@ input.blank:read-only {
 }
 .radar-key.weak {
   background: var(--weak);
+  border-radius: 1.5px;
+  transform: rotate(45deg) scale(0.92);
 }
 .radar-key.few {
   background: none;
@@ -4475,6 +4501,9 @@ input.blank:read-only {
 }
 .progress-card.fy {
   --sub: var(--fy);
+}
+.progress-card.harj {
+  --sub: var(--harj);
 }
 .progress-top {
   display: flex;

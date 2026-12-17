@@ -5,7 +5,7 @@ import { makePracticePrompt, type PromptLevel } from '../lib/deepseek'
 import { renderMd } from '../lib/markdown'
 import { focusTopics, loadPrompt, promptTopics, savePrompt, topicLevels, type SavedPrompt, type TopicLevel } from '../lib/weakness'
 import { getSettings, useSettings } from '../store'
-import { SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
+import { pickGroup, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { Segmented } from './ui'
 
 const COUNTS = ['5', '10', '15'] as const
@@ -16,8 +16,15 @@ export default function PracticePrompt() {
   const subject = useSubject()
   const db = useSubjectDb()
   const { data: index } = useSubjectIndex()
-  const levels = useMemo(() => (index ? topicLevels(index, db) : []), [index, db])
+  const exams = useMemo(() => (index ? topicLevels(pickGroup(index, false), db) : []), [index, db])
+  const basics = useMemo(() => (index ? topicLevels(pickGroup(index, true), db) : []), [index, db])
+  const [picked, setPicked] = useState<'yo' | 'harj'>()
   if (!index) return null
+  // the same two groups as the radar charts; starts with one that has results
+  const graded = (ls: TopicLevel[]) => ls.some((l) => l.avg !== undefined)
+  const group = !basics.length ? 'yo' : (picked ?? (graded(basics) && !graded(exams) ? 'harj' : 'yo'))
+  const levels = group === 'harj' ? basics : exams
+  const id = group === 'harj' ? `${subject}-harj` : subject
   return (
     <>
       <h2 className="group-title">
@@ -28,15 +35,25 @@ export default function PracticePrompt() {
           <p className="muted small">
             {t('wpHelp')} <Link to="/history">{t('wpSeeChart')}</Link>
           </p>
-          {/* a fresh form for each subject: the generated prompt belongs to one of them */}
-          {levels.some((l) => l.avg !== undefined) ? <PromptForm key={subject} levels={levels} /> : <p className="small">{t('wpNone')}</p>}
+          {basics.length > 0 && (
+            <Segmented
+              value={group}
+              onChange={setPicked}
+              options={[
+                { value: 'yo', label: t('groupYo') },
+                { value: 'harj', label: t('groupHarj') },
+              ]}
+            />
+          )}
+          {/* a fresh form for each group: the generated prompt belongs to one of them */}
+          {graded(levels) ? <PromptForm key={id} id={id} levels={levels} /> : <p className="small">{t('wpNone')}</p>}
         </div>
       </section>
     </>
   )
 }
 
-function PromptForm({ levels }: { levels: TopicLevel[] }) {
+function PromptForm({ id, levels }: { id: string; levels: TopicLevel[] }) {
   const { t, lang } = useT()
   const subject = useSubject()
   const [s] = useSettings()
@@ -45,13 +62,13 @@ function PromptForm({ levels }: { levels: TopicLevel[] }) {
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const [copied, setCopied] = useState<'' | 'ok' | 'fail'>('')
-  const [saved, setSaved] = useState<SavedPrompt | undefined>(() => loadPrompt(subject))
+  const [saved, setSaved] = useState<SavedPrompt | undefined>(() => loadPrompt(id))
   const area = useRef<HTMLTextAreaElement>(null)
   const analysis = useMemo(() => (saved?.analysis ? renderMd(saved.analysis) : ''), [saved?.analysis])
   const focus = focusTopics(levels)
 
   const keep = (p: SavedPrompt) => {
-    savePrompt(subject, p) // kept even if the page was left meanwhile
+    savePrompt(id, p) // kept even if the page was left meanwhile
     setSaved(p)
     setCopied('')
   }

@@ -5,7 +5,7 @@ import { useT, type TKey } from '../i18n'
 import { coach, useCoach } from '../lib/coach'
 import { renderMd } from '../lib/markdown'
 import { questionStatus, useDb, useSettings } from '../store'
-import { subjectOf, SUBJECT_NAME } from '../subjects'
+import { isPractice, subjectOf, SUBJECT_NAME } from '../subjects'
 import Icon, { Chev } from './Icon'
 import { examTitle, partLabel, StatusBadge, TopicChips } from './ui'
 
@@ -214,12 +214,13 @@ function QuestionCard({ q, why, exam }: { q: QuestionMeta; why: string; exam: st
   const { t, lang } = useT()
   const db = useDb()
   const subject = subjectOf(q.id)
+  const colour = isPractice(q.id) ? 'harj' : subject
   const status = questionStatus(db, q.id, q.points)
   return (
-    <Link to={`/practice/${q.examId}/${q.number}`} className="coach-card" style={{ '--sub': `var(--${subject})` } as CSSProperties}>
+    <Link to={`/practice/${q.examId}/${q.number}`} className="coach-card" style={{ '--sub': `var(--${colour})` } as CSSProperties}>
       <span className="coach-card-text">
         <span className="muted small">
-          <i className={`sub-dot ${subject}`} /> {SUBJECT_NAME[subject][lang]} · {exam} · {partLabel(q.part, t)}
+          <i className={`sub-dot ${colour}`} /> {SUBJECT_NAME[subject][lang]} · {exam} · {partLabel(q.part, t)}
         </span>
         <strong>
           {q.number}. <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
