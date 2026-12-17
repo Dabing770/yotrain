@@ -1,15 +1,14 @@
-import { useMemo, type CSSProperties } from 'react'
+import { useMemo, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
 import { useT } from '../i18n'
 import Coach from '../components/Coach'
 import ProgressChart from '../components/ProgressChart'
 import { ErrorBox, Loading, useNow } from '../components/ui'
-import { studySummaries } from '../lib/activity'
 import { fmtDuration, pct } from '../lib/format'
-import { doneOf, subjectProgress, type Share, type SubjectProgress } from '../lib/progress'
+import { doneOf, subjectProgress, type GroupProgress, type Share, type SubjectProgress } from '../lib/progress'
 import { useDb } from '../store'
-import { SUBJECTS, SUBJECT_NAME } from '../subjects'
+import { SUBJECTS, SUBJECT_NAME, type Subject } from '../subjects'
 
 /** How far both subjects are, side by side whatever the switch says, and a coach to ask what comes next. */
 export default function Progress() {
@@ -20,7 +19,6 @@ export default function Progress() {
   // recompute once a minute at most
   const minute = Math.floor(now / 60000) * 60000
   const subjects = useMemo(() => (index ? SUBJECTS.map((s) => subjectProgress(index, db, s, minute)) : []), [index, db, minute])
-  const sums = useMemo(() => studySummaries(db, minute), [db, minute])
 
   if (error) return <ErrorBox error={error} />
   if (!index) return <Loading />
@@ -46,7 +44,10 @@ export default function Progress() {
           <ProgressChart subjects={subjects} now={minute} />
           <div className="progress-subjects">
             {subjects.map((p) => (
-              <SubjectCard key={p.subject} p={p} weekSec={sums[p.subject].weekSec} />
+              <div key={p.subject} className="progress-stack">
+                <SubjectCard p={p} />
+                {p.practice && <BasicsCard g={p.practice} subject={p.subject} />}
+              </div>
             ))}
           </div>
         </div>
@@ -56,23 +57,61 @@ export default function Progress() {
   )
 }
 
-function SubjectCard({ p, weekSec }: { p: SubjectProgress; weekSec: number }) {
+function SubjectCard({ p }: { p: SubjectProgress }) {
   const { t, lang } = useT()
-  const done = doneOf(p.exams)
-  const harj = p.practice.total > 0
   return (
-    <section className={`card progress-card ${p.subject}`}>
+    <GroupCard
+      className={p.subject}
+      name={SUBJECT_NAME[p.subject][lang]}
+      g={p.exams}
+      done={t('progDone', { n: doneOf(p.exams.share), m: p.exams.share.total })}
+      noPace={t('progNoPace')}
+      library="/library?view=question"
+    >
+      <dt>{t('progMocks')}</dt>
+      <dd>
+        {p.mocks}
+        {p.lastMock && (
+          <Link className="small" to={`/mock/${p.lastMock.mock.id}`}>
+            {p.lastMock.grade ? `${p.lastMock.grade} · ` : ''}
+            {p.lastMock.total}/120
+          </Link>
+        )}
+      </dd>
+    </GroupCard>
+  )
+}
+
+/** The basic exercises have figures of their own and count towards nothing else here. */
+function BasicsCard({ g, subject }: { g: GroupProgress; subject: Subject }) {
+  const { t } = useT()
+  return (
+    <GroupCard
+      className={subject}
+      name={t('groupHarj')}
+      g={g}
+      done={t('progBasicsDone', { n: doneOf(g.share), m: g.share.total })}
+      noPace={t('progBasicsNoPace')}
+      library="/library?group=harj&view=question"
+    >
+      <dt>{t('progSolid')}</dt>
+      <dd>{g.share.solid}</dd>
+    </GroupCard>
+  )
+}
+
+/** `children` is the third figure. */
+function GroupCard({ className, name, g, done, noPace, library, children }: { className: string; name: string; g: GroupProgress; done: string; noPace: string; library: string; children: ReactNode }) {
+  const { t, lang } = useT()
+  return (
+    <section className={`card progress-card ${className}`}>
       <div className="progress-top">
-        <Ring share={p.exams} label={`${SUBJECT_NAME[p.subject][lang]}: ${t('progDone', { n: done, m: p.exams.total })}`} />
+        <Ring share={g.share} label={`${name}: ${done}`} />
         <div>
-          <h2>{SUBJECT_NAME[p.subject][lang]}</h2>
-          <p>{t('progDone', { n: done, m: p.exams.total })}</p>
+          <h2>{name}</h2>
+          <p>{done}</p>
           <p className="muted small">
-            {p.recentNew === 0
-              ? t('progNoPace')
-              : p.weeksLeft
-                ? `${t('progPace', { n: p.recentNew })} ${t('progWeeks', { n: p.weeksLeft })}`
-                : t('progPace', { n: p.recentNew })}
+            {g.recentNew === 0 ? noPace : `${t('progPace', { n: g.recentNew })}${g.weeksLeft ? ` ${t('progWeeks', { n: g.weeksLeft })}` : ''}`}
           </p>
         </div>
       </div>
@@ -80,24 +119,13 @@ function SubjectCard({ p, weekSec }: { p: SubjectProgress; weekSec: number }) {
       <dl className="progress-facts">
         <div>
           <dt>{t('progAvg')}</dt>
-          <dd>{p.avg !== undefined ? pct(p.avg) : '–'}</dd>
+          <dd>{g.avg !== undefined ? pct(g.avg) : '–'}</dd>
         </div>
         <div>
           <dt>{t('studyWeek')}</dt>
-          <dd>{fmtDuration(weekSec, lang)}</dd>
+          <dd>{fmtDuration(g.weekSec, lang)}</dd>
         </div>
-        <div>
-          <dt>{t('progMocks')}</dt>
-          <dd>
-            {p.mocks}
-            {p.lastMock && (
-              <Link className="small" to={`/mock/${p.lastMock.mock.id}`}>
-                {p.lastMock.grade ? `${p.lastMock.grade} · ` : ''}
-                {p.lastMock.total}/120
-              </Link>
-            )}
-          </dd>
-        </div>
+        <div>{children}</div>
       </dl>
 
       <div className="chart-legend small">
@@ -116,15 +144,10 @@ function SubjectCard({ p, weekSec }: { p: SubjectProgress; weekSec: number }) {
       </div>
 
       <div className="share-list">
-        {p.topics.map(({ topic, share }) => (
-          <ShareRow key={topic.id} to={`/library?view=question&topic=${topic.id}`} name={topic.name[lang]} share={share} />
+        {g.topics.map(({ topic, share }) => (
+          <ShareRow key={topic.id} to={`${library}&topic=${topic.id}`} name={topic.name[lang]} share={share} />
         ))}
       </div>
-      {harj && (
-        <div className="share-list basics">
-          <ShareRow to="/library?group=harj" name={t('groupHarj')} share={p.practice} />
-        </div>
-      )}
     </section>
   )
 }

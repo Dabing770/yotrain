@@ -6,6 +6,7 @@ import { pickGroup, subjectDb, subjectOf, SUBJECTS, type Subject } from '../subj
 import { TOPICS } from '../topics'
 import { dayKey, streakOf, studySummaries } from './activity'
 import { PROMPT_LANG, streamChat, topicBlock } from './deepseek'
+import { pct } from './format'
 import { doneOf, subjectProgress } from './progress'
 import { reservedExams } from './recommend'
 import { focusTopics, promptTopics, topicLevels } from './weakness'
@@ -178,7 +179,7 @@ function status(index: Index, db: Db, now: number, lang: Lang) {
     const sdb = subjectDb(db, s)
     const p = subjectProgress(index, db, s, now)
     const levels = topicLevels(own, sdb)
-    const share = new Map(p.topics.map((x) => [x.topic.id, x.share]))
+    const share = new Map(p.exams.topics.map((x) => [x.topic.id, x.share]))
     const latest = new Map<string, string>()
     for (const a of [...sdb.attempts].sort((x, y) => y.submittedAt - x.submittedAt)) {
       if (latest.has(a.questionId) || !known.has(a.questionId) || a.examId === mock?.examId) continue
@@ -186,9 +187,9 @@ function status(index: Index, db: Db, now: number, lang: Lang) {
       latest.set(a.questionId, `${a.questionId} ${score === undefined ? 'not graded' : `${score}/${a.maxPoints}`} ${dayKey(a.submittedAt)}${a.hintsUsed ? ` ${a.hintsUsed} hints` : ''}`)
     }
     return `## ${LABEL[s]}
-Past exam questions answered: ${doneOf(p.exams)}/${p.exams.total}${p.practice.total ? `; basic exercises answered: ${doneOf(p.practice)}/${p.practice.total}` : ''}. Mock exams finished: ${p.mocks}${p.lastMock ? `, the last one ${p.lastMock.total}/120${p.lastMock.grade ? ` (grade ${p.lastMock.grade})` : ''}` : ''}.
+Past exam questions answered: ${doneOf(p.exams.share)}/${p.exams.share.total}. Mock exams finished: ${p.mocks}${p.lastMock ? `, the last one ${p.lastMock.total}/120${p.lastMock.grade ? ` (grade ${p.lastMock.grade})` : ''}` : ''}.
 Study time: today ${min(sums[s].todaySec)}, this week ${min(sums[s].weekSec)}.
-RESERVED for mock exams: ${[...reservedExams(pickGroup(own, false), sdb)].join(', ') || 'none'}
+${p.practice ? `Basic exercises, counted apart from the exam questions: answered ${doneOf(p.practice.share)}/${p.practice.share.total}, average ${p.practice.avg === undefined ? 'none' : pct(p.practice.avg)}, this week ${min(p.practice.weekSec)} of the study time above.\n` : ''}RESERVED for mock exams: ${[...reservedExams(pickGroup(own, false), sdb)].join(', ') || 'none'}
 Topics (exam questions answered; average of the latest graded answers):
 ${levels
   .map((l) => {

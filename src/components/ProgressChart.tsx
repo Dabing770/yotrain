@@ -62,7 +62,7 @@ export default function ProgressChart({ subjects, now }: { subjects: SubjectProg
   const [range, setRange] = useState<Range>('12w')
   const [hover, setHover] = useState<number | null>(null)
   const today = dayStart(now)
-  const start = Math.min(...subjects.flatMap((p) => p.firstAt.slice(0, 1)))
+  const start = Math.min(...subjects.flatMap((p) => p.exams.firstAt.slice(0, 1)))
   const age = Number.isFinite(start) ? Math.round((today - dayStart(start)) / 86400000) + 1 : 0
   const days = range === 'all' ? Math.max(age, N) : DAYS[range]
 
@@ -74,8 +74,8 @@ export default function ProgressChart({ subjects, now }: { subjects: SubjectProg
     const lines = subjects.map((p) => {
       const count = (i: number) => {
         const end = dayStart(day(i), 1)
-        const n = p.firstAt.findIndex((x) => x >= end)
-        return n < 0 ? p.firstAt.length : n
+        const n = p.exams.firstAt.findIndex((x) => x >= end)
+        return n < 0 ? p.exams.firstAt.length : n
       }
       return at.map((_, i) => {
         const a = Math.floor(i / stride) * stride
@@ -86,7 +86,7 @@ export default function ProgressChart({ subjects, now }: { subjects: SubjectProg
     return { lines, at, stride }
   }, [subjects, today, days])
 
-  const ratio = (s: number, i: number) => lines[s][i] / subjects[s].exams.total
+  const ratio = (s: number, i: number) => lines[s][i] / subjects[s].exams.share.total
   const most = Math.max(...subjects.map((_, s) => ratio(s, N)))
   const top = TOPS.find((x) => most <= x) ?? 1
   const flat = useGlide(subjects.flatMap((_, s) => lines[s].map((_, i) => ratio(s, i) / top)))
@@ -118,7 +118,7 @@ export default function ProgressChart({ subjects, now }: { subjects: SubjectProg
     setHover(Math.min(Math.max(to, 0), N))
   }
   const words = (i: number) =>
-    `${fmtDay(at[i], lang)}: ${subjects.map((p, s) => `${SUBJECT_NAME[p.subject][lang]} ${pct(ratio(s, i))} (${lines[s][i]}/${p.exams.total})`).join(', ')}`
+    `${fmtDay(at[i], lang)}: ${subjects.map((p, s) => `${SUBJECT_NAME[p.subject][lang]} ${pct(ratio(s, i))} (${lines[s][i]}/${p.exams.share.total})`).join(', ')}`
 
   const ranges: Range[] = age > N ? ['4w', '12w', 'all'] : ['4w', '12w']
   const label = { '4w': t('range4w'), '12w': t('range12w'), all: t('rangeAll') }
@@ -195,7 +195,7 @@ export default function ProgressChart({ subjects, now }: { subjects: SubjectProg
                         <i className={`sub-dot ${p.subject}`} />
                         <span className="muted">{SUBJECT_NAME[p.subject][lang]}</span>
                         <b>
-                          {pct(ratio(s, hover))} · {lines[s][hover]}/{p.exams.total}
+                          {pct(ratio(s, hover))} · {lines[s][hover]}/{p.exams.share.total}
                         </b>
                       </span>
                     ))}
@@ -229,7 +229,7 @@ export default function ProgressChart({ subjects, now }: { subjects: SubjectProg
                       <td>{fmtDay(at[i], lang)}</td>
                       {subjects.map((p, s) => (
                         <td key={p.subject} className="num">
-                          {pct(ratio(s, i))} · {lines[s][i]}/{p.exams.total}
+                          {pct(ratio(s, i))} · {lines[s][i]}/{p.exams.share.total}
                         </td>
                       ))}
                     </tr>

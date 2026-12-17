@@ -4359,6 +4359,12 @@ input.blank:read-only {
   gap: 20px;
   align-items: start;
 }
+/* the basic exercises are a card of their own below the subject */
+.progress-stack {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
 .progress-jump {
   display: none;
 }
@@ -4560,11 +4566,6 @@ input.blank:read-only {
 .share-key.ungraded,
 .share-bar .ungraded {
   background: var(--text-2);
-}
-.share-list.basics {
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
 }
 .share-row {
   display: grid;
