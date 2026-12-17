@@ -305,6 +305,73 @@ ${input.previous.map((h, i) => `${i + 1}. ${h}`).join('\n') || '(none)'}`
   }
 }
 
+const PROMPT_LANG: Record<Lang, string> = { zh: 'Simplified Chinese', fi: 'Finnish', en: 'English' }
+const PROMPT_MARK = '=====PROMPT====='
+
+const PROMPT_SYSTEM = `You are an experienced teacher preparing a Finnish upper-secondary student for the matriculation examination (ylioppilastutkinto) in {SUBJECT}. From the student's results you (1) name their weak points and (2) write a prompt that the student will paste into ANOTHER AI assistant, which will then make practice questions for them.
+
+Part 1, the analysis, for the student: 3–6 Markdown bullets. Name the concrete skill that is missing (not just the topic) and the evidence for it. Use only the data given: if a topic has few answers or no recorded mistakes, say that the conclusion is tentative. Invent nothing.
+
+Part 2, the prompt. The other AI knows nothing about this student or this conversation, so the prompt must stand on its own. Address that AI directly. It must contain:
+- its role, the exam and syllabus (Finnish LOPS 2021, the matriculation exam in this subject) and the student's level;
+- the weak points: each topic with its Finnish name, the score rate, and the typical mistakes in general terms;
+- the task: exactly {COUNT} new questions, how they are divided over the weak points (more for the weakest), and the difficulty: {LEVEL};
+- what each question looks like: written in Finnish in the style of the exam, with its points, solvable with upper-secondary methods, mathematics in LaTeX between $ signs, and no figure needed unless the text fully describes it;
+- each question should target one named mistake; do not copy past exam questions;
+- the procedure: solve every question privately first and check that the numbers work out; show only the questions; wait for the student's answers; when asked, give a hint before a solution; then grade each answer with points, explain the mistakes in {LANG}, keeping the Finnish terms in parentheses, and offer follow-up questions on what is still wrong.
+Write the prompt itself in {LANG} (Finnish terms kept), as plain Markdown without a surrounding code block. Do not write the practice questions yourself.
+
+Write both parts in {LANG}. Output exactly: the analysis, then a line with only ${PROMPT_MARK}, then the prompt. Nothing else, no headings for the two parts.`
+
+export type PromptLevel = 'basic' | 'mixed' | 'exam'
+const PROMPT_LEVEL: Record<PromptLevel, string> = {
+  basic: 'basic exercises, clearly easier than the exam, one skill at a time',
+  mixed: 'rising from basic exercises to exam level',
+  exam: 'the level of the real exam, including its harder parts',
+}
+
+export type PromptTopic = {
+  name: string
+  nameFi: string
+  /** 0–1 */
+  avg: number
+  few: boolean
+  answers: { title: string; part: string; practice: boolean; score: number; max: number; hints: number; mistakes: string[] }[]
+}
+
+function topicBlock(tp: PromptTopic) {
+  const name = tp.name === tp.nameFi ? tp.nameFi : `${tp.nameFi} (${tp.name})`
+  const lines = tp.answers.flatMap((a) => [
+    `- ${a.title} [${a.practice ? 'basic exercise' : `exam part ${a.part}`}]: ${a.score}/${a.max} p.${a.hints ? `, ${a.hints} hint(s) used` : ''}`,
+    ...a.mistakes.map((m) => `  - ${m}`),
+  ])
+  return `## ${name}: average score ${Math.round(tp.avg * 100)} %, ${tp.answers.length} question(s)${tp.few ? ', too few for a firm judgement' : ''}\n${lines.join('\n')}`
+}
+
+/** Weak points in words, and a prompt with which another AI can make questions on them. */
+export async function makePracticePrompt(
+  settings: Settings,
+  input: { subject: Subject; topics: PromptTopic[]; count: number; level: PromptLevel },
+  signal?: AbortSignal,
+): Promise<{ analysis: string; prompt: string }> {
+  if (!settings.apiKey.trim()) throw new Error('Missing API key')
+  const lang: Lang = settings.feedbackLang === 'ui' ? settings.lang : settings.feedbackLang
+  const fill: Record<string, string> = {
+    SUBJECT: SUBJECT_EN[input.subject],
+    COUNT: String(input.count),
+    LEVEL: PROMPT_LEVEL[input.level],
+    LANG: PROMPT_LANG[lang],
+  }
+  const system = PROMPT_SYSTEM.replace(/\{([A-Z]+)\}/g, (m, k) => fill[k] ?? m)
+  const user = `THE STUDENT'S WEAKEST TOPICS, worst first (latest answer to each of the most recent questions, with the mistakes found in grading):\n\n${input.topics.map(topicBlock).join('\n\n')}`
+  // plain text, not JSON: a long text full of LaTeX backslashes breaks JSON too easily
+  const text = await chat(settings, [{ role: 'system', content: system }, { role: 'user', content: user }], false, signal)
+  const at = text.indexOf(PROMPT_MARK)
+  const prompt = (at < 0 ? text : text.slice(at + PROMPT_MARK.length)).trim()
+  if (!prompt) throw new Error('Empty response')
+  return { analysis: at < 0 ? '' : text.slice(0, at).trim(), prompt }
+}
+
 export async function testConnection(settings: Settings) {
   const reply = await chat(settings, [{ role: 'user', content: 'Reply with the single word: ok' }], false)
   return reply.trim()

@@ -5,6 +5,8 @@ import { Segmented } from '../components/ui'
 import { testConnection, testVision } from '../lib/deepseek'
 import { getSyncState, gistUrl, mergeDb, onSyncState, syncNow } from '../lib/sync'
 import { fmtDate } from '../lib/format'
+import { clearPrompts } from '../lib/weakness'
+import Weakness from '../components/Weakness'
 
 const MODELS = ['deepseek-chat', 'deepseek-reasoner']
 
@@ -183,6 +185,8 @@ export default function Settings() {
         </div>
       </section>
 
+      <Weakness />
+
       <h2 className="group-title">{t('setSync')}</h2>
       <section className="card settings-group">
         <p className="muted small">{t('syncHelp')}</p>
@@ -284,6 +288,7 @@ export default function Settings() {
             onClick={async () => {
               if (confirm(t('clearDataConfirm'))) {
                 await actions.clearAll()
+                clearPrompts()
                 setDataMsg(t('cleared'))
               }
             }}

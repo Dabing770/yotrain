@@ -1,13 +1,8 @@
 import type { Index, QuestionMeta } from '../data'
 import { TOPICS } from '../topics'
-import { activeMock, attemptScore, type Db } from '../store'
+import { activeMock, type Db } from '../store'
+import { latestGraded, mean, MIN_GRADED, RECENT, WEAK_BELOW } from './weakness'
 
-/** A topic is judged only from this many graded questions on … */
-const MIN_GRADED = 3
-/** … by its most recent ones, so that old results fade out. */
-const RECENT = 5
-/** Below this the topic counts as weak (same limit as the "good" colour). */
-const WEAK_BELOW = 0.75
 /** This many of the newest exams not yet taken as a mock are kept unseen for mocks. */
 const RESERVED_EXAMS = 3
 const MAX_CANDIDATES = 12
@@ -19,7 +14,6 @@ export type Recommendation = {
 }
 
 const TIER: Record<string, number> = { A: 0, B1: 1, B2: 2, '1': 0, '2': 1, '3': 2 }
-const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
 /** Part of the exam that suits a score level: A / part 1 basics, B1 / part 2 middle, B2 / part 3 hardest. */
 const tierFor = (avg: number | undefined) => (avg === undefined || avg < 0.5 ? 0 : avg < 0.75 ? 1 : 2)
 
@@ -29,21 +23,11 @@ const tierFor = (avg: number | undefined) => (avg === undefined || avg < 0.5 ? 0
  * least practised ones; within a topic the difficulty follows the recent scores.
  */
 export function recommendations(index: Index, db: Db): Recommendation[] {
-  const qById = new Map(index.questions.map((q) => [q.id, q]))
   const attempted = new Set(db.attempts.map((a) => a.questionId))
   const drafted = new Set(Object.entries(db.drafts).filter(([, d]) => d.text.trim()).map(([id]) => id))
   const running = activeMock(db)?.examId
 
-  // latest graded answer of each question, newest first
-  const seen = new Set<string>()
-  const latest: { q: QuestionMeta; ratio: number }[] = []
-  for (const a of [...db.attempts].sort((x, y) => y.submittedAt - x.submittedAt)) {
-    const score = attemptScore(a)
-    const q = qById.get(a.questionId)
-    if (score === undefined || !q || seen.has(q.id)) continue
-    seen.add(q.id)
-    latest.push({ q, ratio: score / a.maxPoints })
-  }
+  const latest = latestGraded(index, db)
   const overall = latest.length >= MIN_GRADED ? mean(latest.slice(0, 10).map((x) => x.ratio)) : undefined
 
   const stats = TOPICS.map((tp) => {
