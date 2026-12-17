@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { pickGroup, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { attemptScore, mockDuration, useDb } from '../store'
+import { Chev } from '../components/Icon'
 import { ErrorBox, Loading, examTitle, useNow } from '../components/ui'
 import { topicStats } from '../lib/stats'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
@@ -84,7 +85,7 @@ export default function History() {
                   </span>
                   {m.submittedAt && graded > 0 && e?.boundaries && <GradeBadge grade={gradeFor(total, e.boundaries)} />}
                   <span className="badge">{m.submittedAt && graded ? `${total}/120` : '–'}</span>
-                  <span className="chev">›</span>
+                  <Chev />
                 </Link>
               )
             })}

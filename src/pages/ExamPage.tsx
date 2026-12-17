@@ -1,9 +1,9 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useExam } from '../data'
 import { useT } from '../i18n'
-import { fmtClock } from '../lib/format'
 import { actions, activeMock, questionStatus, useDb } from '../store'
-import { Collapsible, ErrorBox, ExamHtml, Loading, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
+import Icon, { Chev } from '../components/Icon'
+import { Clock, Collapsible, Crumb, ErrorBox, ExamHtml, Loading, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
 import { fmtDate } from '../lib/format'
 import { SUBJECT_EXAM } from '../subjects'
 import { GradeBadge } from '../components/GradeBadge'
@@ -30,9 +30,7 @@ export default function ExamPage() {
 
   return (
     <div className="exam-page">
-      <Link to={set ? '/library?group=harj' : '/library'} className="crumb">
-        ‹ {t(set ? 'groupHarj' : 'navLibrary')}
-      </Link>
+      <Crumb to={set ? '/library?group=harj' : '/library'}>{t(set ? 'groupHarj' : 'navLibrary')}</Crumb>
       <header className="page-head">
         <div>
           <div className="eyebrow">{set ? set.moduleTitle : SUBJECT_EXAM[exam.subject]}</div>
@@ -54,7 +52,7 @@ export default function ExamPage() {
         <div className="head-actions">
           {set ? null : running && running.examId !== exam.id ? (
             <Link className="btn" to={`/mock/${running.id}`}>
-              {t('mockActive')} ›
+              {t('mockActive')} <Chev />
             </Link>
           ) : (
             <button className="btn primary" onClick={startMock}>
@@ -94,14 +92,12 @@ export default function ExamPage() {
                   <span className="qrow-num">{q.number}</span>
                   <span className="qrow-title">
                     <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
-                    {db.favorites.includes(q.id) && <span className="star"> ★</span>}
+                    {db.favorites.includes(q.id) && <Icon name="star" fill />}
                   </span>
                   <TopicChips topics={q.topics} small />
-                  {st.timeSec > 0 && <span className="qrow-time muted small" title={t('totalTime')}>⏱ {fmtClock(st.timeSec)}</span>}
+                  {st.timeSec > 0 && <Clock sec={st.timeSec} className="qrow-time muted small" title={t('totalTime')} />}
                   <StatusBadge status={st} />
-                  <span className="chev" aria-hidden>
-                    ›
-                  </span>
+                  <Chev />
                 </Link>
               )
             })}
@@ -121,7 +117,7 @@ export default function ExamPage() {
                   <span className="muted">{t('mockSubmitted')}</span>
                   {graded > 0 && exam.boundaries && <GradeBadge grade={gradeFor(total, exam.boundaries)} />}
                   <span className="badge">{graded ? `${total}/120` : '–'}</span>
-                  <span className="chev">›</span>
+                  <Chev />
                 </Link>
               )
             })}

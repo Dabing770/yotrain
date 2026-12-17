@@ -8,7 +8,8 @@ import GradeCard, { PartsTable } from '../components/GradeCard'
 import HvpPanel from '../components/HvpPanel'
 import HintPanel from '../components/HintPanel'
 import { getQueue, reviewUrl, wrongItem } from '../lib/review'
-import { ErrorBox, ExamHtml, Loading, TopicChips, examTitle, partLabel } from '../components/ui'
+import Icon, { Chev } from '../components/Icon'
+import { Clock, Crumb, ErrorBox, ExamHtml, Loading, TopicChips, examTitle, partLabel } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
 import { RestButton, RestOverlay } from '../components/Rest'
 import { applyKey, composeAnswer, isKeyed, keyResult, scoreChoices } from '../lib/compose'
@@ -217,15 +218,13 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
     <div className="practice">
       <div className="practice-bar">
         {inReview ? (
-          <Link to="/review" className="crumb">
-            ‹ {t('reviewTitle')}
-          </Link>
+          <Crumb to="/review">{t('reviewTitle')}</Crumb>
         ) : library !== undefined ? (
           <span>
-            <Link to={`/library${library}`} state={{ returning: true } satisfies Returning} className="crumb">
-              ‹ {t(inHarj && !picked.length ? 'groupHarj' : 'navLibrary')}
+            <Crumb to={`/library${library}`} state={{ returning: true } satisfies Returning}>
+              {t(inHarj && !picked.length ? 'groupHarj' : 'navLibrary')}
               {picked.length > 0 && ` · ${topicName(picked[0], lang)}${picked.length > 1 ? ` +${picked.length - 1}` : ''}`}
-            </Link>
+            </Crumb>
             {listed && (
               <span className="muted small">
                 {' '}
@@ -234,26 +233,24 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             )}
           </span>
         ) : (
-          <Link to={`/exam/${exam.id}`} className="crumb">
-            ‹ {exam.practice ? exam.label : examTitle(exam, t, lang)}
-          </Link>
+          <Crumb to={`/exam/${exam.id}`}>{exam.practice ? exam.label : examTitle(exam, t, lang)}</Crumb>
         )}
         <div className="practice-bar-right">
           {inReview && <span className="pill pill-review">{t('reviewQueuePos', { i: qpos + 1, n: queue.length })}</span>}
-          <span className="timer" title={t('elapsed')}>
-            ⏱ {fmtClock(elapsed)}
-          </span>
+          <Clock sec={elapsed} className="timer" title={t('elapsed')} />
           <RestButton buttonRef={restBtn} onClick={rest} />
           <RestOverlay since={restSince} source={restBtn} clock={t('restPractice', { c: fmtClock(elapsed) })} onResume={() => setRestSince(undefined)} />
           <button className={`icon-btn ${fav ? 'on' : ''}`} onClick={() => actions.toggleFavorite(q.id)} title={fav ? t('unfavorite') : t('favorite')} aria-pressed={fav}>
-            {fav ? '★' : '☆'}
+            <Icon name="star" fill={fav} />
           </button>
-          <button className="btn ghost small" disabled={!prevId} onClick={() => go(prevId)}>
-            ‹ {t('prev')}
-          </button>
-          <button className="btn ghost small" disabled={!nextId} onClick={() => go(nextId)}>
-            {t('next')} ›
-          </button>
+          <span className="btn-pair">
+            <button disabled={!prevId} onClick={() => go(prevId)}>
+              <Icon name="left" /> {t('prev')}
+            </button>
+            <button disabled={!nextId} onClick={() => go(nextId)}>
+              {t('next')} <Icon name="right" />
+            </button>
+          </span>
         </div>
       </div>
 
@@ -381,13 +378,19 @@ export function AttemptItem({
       <button className="attempt-head" onClick={onToggle} aria-expanded={open}>
         <span className="attempt-n">{label ?? t('attemptN', { n })}</span>
         <span className="muted small">
-          {fmtDate(a.submittedAt, lang)} · ⏱ {fmtClock(a.durationSec)}
-          {a.hintsUsed ? ` · 💡${a.hintsUsed}` : ''}
+          {fmtDate(a.submittedAt, lang)} · <Clock sec={a.durationSec} />
+          {!!a.hintsUsed && (
+            <>
+              {' '}
+              · <Icon name="bulb" /> {a.hintsUsed}
+            </>
+          )}
           {a.mode === 'mock' && !label ? ` · ${t('modeMock')}` : ''}
         </span>
         <span className="attempt-score">
           {grading ? <span className="spinner" aria-label={t('grading')} /> : score !== undefined ? `${score}/${a.maxPoints}` : t('notGraded')}
         </span>
+        <Chev />
       </button>
       {open && (
         <div className="attempt-body">

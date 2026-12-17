@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
 import { pickGroup, subjectOf, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
@@ -9,6 +9,7 @@ import { overallStats, topicStats } from '../lib/stats'
 import { getSkipped, recommendations, saveSkipped } from '../lib/recommend'
 import { topicName } from '../topics'
 import { fmtClock, fmtDate, fmtDuration, pct } from '../lib/format'
+import Icon, { Chev, type IconName } from '../components/Icon'
 import TopicStatsList from '../components/TopicStatsList'
 import { wrongItems } from '../lib/review'
 
@@ -48,7 +49,7 @@ export default function Home() {
   const drafts = Object.entries(db.drafts)
     .filter(([, d]) => d.text.trim())
     .sort((a, b) => b[1].updatedAt - a[1].updatedAt)
-  const lastDraft = drafts[0]
+  const draftQ = drafts.length ? qById[drafts[0][0]] : undefined
   const recent = [...db.attempts].sort((a, b) => b.submittedAt - a.submittedAt).slice(0, 6)
 
   return (
@@ -57,31 +58,6 @@ export default function Home() {
         <h1>{t('homeTitle')}</h1>
         <p className="muted">{t(subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
       </header>
-
-      <div className="stat-grid">
-        <div className="card stat">
-          <span className="stat-label">{t('statDone')}</span>
-          <span className="stat-value">
-            {stats.done}
-            <small> / {stats.total}</small>
-          </span>
-          <div className="bar">
-            <span style={{ width: pct(stats.done / stats.total) }} />
-          </div>
-        </div>
-        <div className="card stat">
-          <span className="stat-label">{t('statAvg')}</span>
-          <span className="stat-value">{stats.avg !== undefined ? pct(stats.avg) : '–'}</span>
-        </div>
-        <div className="card stat">
-          <span className="stat-label">{t('statTime')}</span>
-          <span className="stat-value">{fmtDuration(stats.timeSec, lang)}</span>
-        </div>
-        <div className="card stat">
-          <span className="stat-label">{t('statMocks')}</span>
-          <span className="stat-value">{stats.mocks}</span>
-        </div>
-      </div>
 
       <div className="home-grid">
         <div className="home-main">
@@ -96,77 +72,72 @@ export default function Home() {
               <span className="countdown-value">{fmtClock(mockLeft(mock, now))}</span>
             </Link>
           )}
-          {wrong.length > 0 && (
-            <Link to="/review" className="card action-card accent-soft">
-              <div>
-                <div className="eyebrow">{t('navReview')}</div>
-                <strong>{t('reviewHomeCard', { n: wrong.length })}</strong>
-              </div>
-              <span className="chev">›</span>
-            </Link>
-          )}
-          {lastDraft && qById[lastDraft[0]] && (
-            <Link to={`/practice/${qById[lastDraft[0]].examId}/${qById[lastDraft[0]].number}`} className="card action-card">
-              <div>
-                <div className="eyebrow">{t('continueDraft')}</div>
-                <strong>
-                  {examTitle(examById[qById[lastDraft[0]].examId], t, lang)} · {qById[lastDraft[0]].number}. {qById[lastDraft[0]].title}
-                </strong>
-              </div>
-              <span className="chev">›</span>
-            </Link>
-          )}
           {rec && (
-            <div className="card action-card rec-card">
+            <section className="card rec-card">
               <Link to={`/practice/${rec.q.examId}/${rec.q.number}`} className="rec-link">
-                <div className="eyebrow">{t('recommend')}</div>
-                <strong>
-                  {examTitle(examById[rec.q.examId], t, lang)} · {rec.q.number}. {rec.q.title}
-                </strong>
-                <div className="rec-why small">
+                <div className="eyebrow">
+                  {t('recommend')} · {examTitle(examById[rec.q.examId], t, lang)}
+                </div>
+                <h2>
+                  {rec.q.number}. {rec.q.title}
+                </h2>
+                <p className="rec-why">
                   {rec.reason.kind === 'weak'
                     ? t('recWeak', { topic: topicName(rec.topic, lang), n: rec.reason.n, p: pct(rec.reason.avg) })
                     : rec.reason.done
                       ? t('recFew', { topic: topicName(rec.topic, lang), n: rec.reason.done, m: rec.reason.total })
                       : t('recNone', { topic: topicName(rec.topic, lang) })}
-                </div>
+                </p>
                 <TopicChips topics={rec.q.topics} small />
               </Link>
-              {recs.length > 1 && (
-                <button className="btn ghost small" onClick={anotherOne}>
-                  {t('recAnother')}
-                </button>
-              )}
-            </div>
+              <div className="rec-actions">
+                <Link to={`/practice/${rec.q.examId}/${rec.q.number}`} className="btn primary">
+                  {t('recStart')}
+                </Link>
+                {recs.length > 1 && (
+                  <button className="btn" onClick={anotherOne}>
+                    <Icon name="shuffle" /> {t('recAnother')}
+                  </button>
+                )}
+              </div>
+            </section>
           )}
 
-          {!!harj?.total && (
-            <Link to="/library?group=harj" className="card action-card">
-              <div>
-                <div className="eyebrow">{t('groupHarj')}</div>
-                <strong>{t('harjCard')}</strong>
-                <span className="muted small">
-                  {harj.done}/{harj.total} {t('questions')}
-                </span>
-              </div>
-              <span className="chev">›</span>
-            </Link>
+          {(wrong.length > 0 || !!draftQ || !!harj?.total) && (
+            <div className="card go-list">
+              {draftQ && (
+                <GoRow to={`/practice/${draftQ.examId}/${draftQ.number}`} icon="pencil" tint="amber" title={`${draftQ.number}. ${draftQ.title}`}>
+                  {t('continueDraft')} · {examTitle(examById[draftQ.examId], t, lang)}
+                </GoRow>
+              )}
+              {wrong.length > 0 && (
+                <GoRow to="/review" icon="wrong" tint="red" title={t('reviewHomeCard', { n: wrong.length })}>
+                  {t('navReview')}
+                </GoRow>
+              )}
+              {!!harj?.total && (
+                <GoRow to="/library?group=harj" icon="layers" tint="teal" title={t('harjCard')}>
+                  {t('groupHarj')} · {harj.done}/{harj.total} {t('questions')}
+                </GoRow>
+              )}
+            </div>
           )}
 
           <section className="card">
             <div className="section-head">
               <h2>{t('recent')}</h2>
-              {recent.length > 0 && <Link to="/history">{t('seeAll')} ›</Link>}
+              {recent.length > 0 && <Link to="/history">{t('seeAll')}</Link>}
             </div>
             {recent.length === 0 ? (
               <div className="empty">
+                <Icon name="library" />
                 <p className="muted">{t('noAttemptsYet')}</p>
                 <Link to="/library" className="btn primary">
                   {t('openLibrary')}
                 </Link>
               </div>
             ) : (
-              <div className="qlist">
+              <div className="qlist recent">
                 {recent.map((a) => {
                   const q = qById[a.questionId]
                   const s = attemptScore(a)
@@ -186,11 +157,53 @@ export default function Home() {
           </section>
         </div>
 
-        <section className="card mastery">
-          <h2>{t('topicMastery')}</h2>
-          <TopicStatsList stats={topics} linked />
-        </section>
+        <div className="home-side">
+          <div className="card stat-grid">
+            <div className="stat">
+              <span className="stat-label">{t('statDone')}</span>
+              <span className="stat-value">
+                {stats.done}
+                <small> / {stats.total}</small>
+              </span>
+              <div className="bar">
+                <span style={{ width: pct(stats.done / stats.total) }} />
+              </div>
+            </div>
+            <div className="stat">
+              <span className="stat-label">{t('statAvg')}</span>
+              <span className="stat-value">{stats.avg !== undefined ? pct(stats.avg) : '–'}</span>
+            </div>
+            <div className="stat">
+              <span className="stat-label">{t('statTime')}</span>
+              <span className="stat-value">{fmtDuration(stats.timeSec, lang)}</span>
+            </div>
+            <div className="stat">
+              <span className="stat-label">{t('statMocks')}</span>
+              <span className="stat-value">{stats.mocks}</span>
+            </div>
+          </div>
+          <section className="card mastery">
+            <h2>{t('topicMastery')}</h2>
+            <TopicStatsList stats={topics} linked />
+          </section>
+        </div>
       </div>
     </div>
+  )
+}
+
+/** One way to go on; the whole row is the link. */
+function GoRow({ to, icon, tint, title, children }: { to: string; icon: IconName; tint: string; title: string; children: ReactNode }) {
+  return (
+    <Link to={to} className="go-row">
+      <span className={`go-icon ${tint}`}>
+        <Icon name={icon} />
+      </span>
+      <span className="go-text">
+        <strong>{title}</strong>
+        <span className="muted small">{children}</span>
+      </span>
+      <Chev />
+    </Link>
   )
 }

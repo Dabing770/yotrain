@@ -3,11 +3,11 @@ import { Link, useLocation, useNavigationType, useSearchParams } from 'react-rou
 import type { ExamMeta, QuestionMeta } from '../data'
 import { LEVELS, PARTS, pickGroup, useSubject, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
-import { fmtClock } from '../lib/format'
 import { placeIn, rememberPlace, type FromLibrary, type Returning } from '../lib/libraryReturn'
 import { topicsOf } from '../topics'
 import { questionStatus, statusTone, useDb } from '../store'
-import { ErrorBox, Loading, Segmented, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
+import Icon, { Chev } from '../components/Icon'
+import { Clock, ErrorBox, Loading, Segmented, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
 
 type Status = 'all' | 'new' | 'done' | 'weak' | 'fav'
 
@@ -169,13 +169,10 @@ export default function Library() {
               <option value="fav">{t('statusFav')}</option>
             </select>
           </label>
-          <input
-            className="search"
-            type="search"
-            placeholder={t('search')}
-            value={q}
-            onChange={(e) => setParam('q', e.target.value)}
-          />
+          <span className="search">
+            <Icon name="search" />
+            <input type="search" placeholder={t('search')} aria-label={t('search')} value={q} onChange={(e) => setParam('q', e.target.value)} />
+          </span>
           {filtered && (
             <button className="btn ghost small" onClick={() => setParams({ ...(harj ? { group: 'harj' } : {}), ...(view === 'question' ? { view } : {}) }, { replace: true })}>
               {t('clearFilters')}
@@ -290,14 +287,12 @@ function QuestionRow({ x, ids, examLabel, fav }: { x: QuestionMeta; ids: string[
       <span className="qrow-num">{x.number}</span>
       <span className="qrow-title">
         <span dangerouslySetInnerHTML={{ __html: x.titleHtml }} />
-        {fav && <span className="star"> ★</span>}
+        {fav && <Icon name="star" fill />}
       </span>
       <TopicChips topics={x.topics} small />
-      {st.timeSec > 0 && <span className="qrow-time muted small" title={t('totalTime')}>⏱ {fmtClock(st.timeSec)}</span>}
-                  <StatusBadge status={st} />
-      <span className="chev" aria-hidden>
-        ›
-      </span>
+      {st.timeSec > 0 && <Clock sec={st.timeSec} className="qrow-time muted small" title={t('totalTime')} />}
+      <StatusBadge status={st} />
+      <Chev />
     </Link>
   )
 }

@@ -7,6 +7,7 @@ import { answerHtmlToText } from '../lib/answer'
 import { gatherPictures } from '../lib/images'
 import { actions, getSettings, useDb } from '../store'
 import { subjectOf } from '../subjects'
+import Icon from './Icon'
 
 function Md({ src }: { src: string }) {
   const html = useMemo(() => renderMd(src), [src])
@@ -49,14 +50,14 @@ export default function HintPanel({ q, answerHtml, hasKey }: { q: Question; answ
     <div className="hint-panel">
       {hints.map((h, i) => (
         <div key={h.at} className="hint-card">
-          <span className="hint-n">💡 {i + 1}</span>
+          <span className="hint-n"><Icon name="bulb" /> {i + 1}</span>
           <Md src={h.text} />
         </div>
       ))}
       {err && <p className="warn small">{err}</p>}
       {hasKey && (
         <button className="btn ghost small" onClick={ask} disabled={busy}>
-          {busy ? <span className="spinner" /> : '💡'} {hints.length ? t('hintMore') : t('hintAsk')}
+          {busy ? <span className="spinner" /> : <Icon name="bulb" />} {hints.length ? t('hintMore') : t('hintAsk')}
         </button>
       )}
       {hints.length > 0 && <span className="muted small"> {t('hintNote')}</span>}

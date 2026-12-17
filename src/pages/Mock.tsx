@@ -4,7 +4,7 @@ import { allQuestions, useExam, type Exam, type Question } from '../data'
 import { useT } from '../i18n'
 import { actions, attemptScore, getDb, mockDuration, mockLeft, uid, useDb, useSettings, type Attempt, type Mock as MockT } from '../store'
 import AnswerEditor from '../components/AnswerEditor'
-import { ErrorBox, ExamHtml, Loading, ScoreRing, examTitle, partLabel, useNow } from '../components/ui'
+import { Clock, Crumb, ErrorBox, ExamHtml, Loading, ScoreRing, examTitle, partLabel, useNow } from '../components/ui'
 import { answerHtmlToText } from '../lib/answer'
 import { composeAnswer, isKeyed, keyResult } from '../lib/compose'
 import { countBlanks, countChoices, countFilled, type FieldValues } from '../lib/fields'
@@ -248,9 +248,7 @@ function MockQuestion({ mock, q, locked, seconds }: { mock: MockT; q: Question; 
         <div className="q-meta">
           <span className="pill">{partLabel(q.part, t)}</span>
           <span className="muted">{t('maxPoints', { n: q.points })}</span>
-          <span className="timer q-timer" title={t('questionTime')}>
-            ⏱ {fmtClock(seconds)}
-          </span>
+          <Clock sec={seconds} className="timer q-timer" title={t('questionTime')} />
         </div>
         <h1 className="q-title">
           <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
@@ -323,9 +321,7 @@ function MockResult({ mock, exam }: { mock: MockT; exam: Exam }) {
 
   return (
     <div className="mock-result">
-      <Link to={`/exam/${exam.id}`} className="crumb">
-        ‹ {examTitle(exam, t, lang)}
-      </Link>
+      <Crumb to={`/exam/${exam.id}`}>{examTitle(exam, t, lang)}</Crumb>
       <section className="card result-hero">
         <ScoreRing score={total} max={max} size={120} />
         <div>

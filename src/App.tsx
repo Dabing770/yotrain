@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { HashRouter, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useT } from './i18n'
 import { useMemo } from 'react'
@@ -6,6 +6,8 @@ import { getDb, updateSettings, useDbLoaded, useSettings } from './store'
 import { SUBJECTS, SUBJECT_NAME, subjectOf, useSubject, useSubjectDb } from './subjects'
 import { wrongItems } from './lib/review'
 import { Loading, Segmented } from './components/ui'
+import Icon, { type IconName } from './components/Icon'
+import { useThumb } from './lib/useThumb'
 import Home from './pages/Home'
 import Library from './pages/Library'
 import ExamPage from './pages/ExamPage'
@@ -31,7 +33,7 @@ class ErrorBoundary extends Component<{ children: ReactNode; resetKey: string },
         <div className="card error-box">
           <strong>Error</strong>
           <pre className="small muted">{String(this.state.error.message)}</pre>
-          <button className="btn" onClick={() => location.reload()}>
+          <button className="btn" aria-label="Reload" onClick={() => location.reload()}>
             ↻
           </button>
         </div>
@@ -96,16 +98,20 @@ function SubjectSwitch() {
 }
 
 function Nav() {
-  const { t } = useT()
+  const { t, lang } = useT()
+  const { pathname } = useLocation()
   const db = useSubjectDb()
   const wrongCount = useMemo(() => wrongItems(db).length, [db])
-  const items = [
-    { to: '/', label: t('navHome'), end: true },
-    { to: '/library', label: t('navLibrary') },
-    { to: '/review', label: t('navReview'), badge: wrongCount },
-    { to: '/history', label: t('navHistory') },
-    { to: '/settings', label: t('navSettings') },
+  const items: { to: string; icon: IconName; label: string; end?: boolean; badge?: number }[] = [
+    { to: '/', icon: 'home', label: t('navHome'), end: true },
+    { to: '/library', icon: 'library', label: t('navLibrary') },
+    { to: '/review', icon: 'wrong', label: t('navReview'), badge: wrongCount },
+    { to: '/history', icon: 'chart', label: t('navHistory') },
+    { to: '/settings', icon: 'settings', label: t('navSettings') },
   ]
+  const nav = useRef<HTMLElement>(null)
+  const thumb = useRef<HTMLSpanElement>(null)
+  useThumb(nav, thumb, 'a.active', `${pathname} ${lang} ${wrongCount}`)
   return (
     <header className="topbar">
       <div className="topbar-inner">
@@ -115,11 +121,13 @@ function Nav() {
           </span>
           <span className="brand-name">Yotrain</span>
         </NavLink>
-        <nav className="nav">
+        <nav className="nav" ref={nav}>
+          <span className="nav-thumb" ref={thumb} aria-hidden />
           {items.map((i) => (
             <NavLink key={i.to} to={i.to} end={i.end} className={({ isActive }) => (isActive ? 'active' : '')}>
+              <Icon name={i.icon} />
               {i.label}
-              {'badge' in i && !!i.badge && <span className="nav-badge">{i.badge}</span>}
+              {!!i.badge && <span className="nav-badge">{i.badge}</span>}
             </NavLink>
           ))}
         </nav>

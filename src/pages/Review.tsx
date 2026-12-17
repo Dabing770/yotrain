@@ -4,6 +4,7 @@ import { useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { actions } from '../store'
 import { getLevel, reviewUrl, saveLevel, setQueue, wrongItems, WRONG_LEVELS, type WrongItem, type WrongLevel } from '../lib/review'
+import Icon from '../components/Icon'
 import { ErrorBox, Loading, Segmented, TopicChips, examTitle } from '../components/ui'
 import { topicName, TOPICS } from '../topics'
 import { fmtDate } from '../lib/format'
@@ -108,6 +109,7 @@ function WrongBook() {
 
       {counts.all === 0 ? (
         <div className="card empty-card">
+          <Icon name="wrong" />
           <p>{t('reviewEmpty')}</p>
           <Link className="btn" to="/library">
             {t('openLibrary')}

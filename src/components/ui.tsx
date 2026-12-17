@@ -1,9 +1,13 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { Link } from 'react-router-dom'
 import { blankLabels, withInputs, type FieldValues } from '../lib/fields'
 import type { ExamMeta } from '../data'
 import { Spring } from '../lib/spring'
+import { useThumb } from '../lib/useThumb'
+import Icon, { Chev } from './Icon'
 import { useT } from '../i18n'
+import { fmtClock } from '../lib/format'
 import { topicName } from '../topics'
 import { TOPIC_BY_ID, type TopicId } from '../topics'
 import type { QStatus } from '../store'
@@ -238,58 +242,7 @@ export function Segmented<T extends string>({
 }) {
   const box = useRef<HTMLDivElement>(null)
   const thumb = useRef<HTMLSpanElement>(null)
-  const springs = useRef<{ x: Spring; w: Spring } | null>(null)
-
-  const place = (animate: boolean) => {
-    const b = box.current
-    const th = thumb.current
-    if (!b || !th) return
-    if (!springs.current) {
-      springs.current = {
-        x: new Spring(0, (v) => (th.style.transform = `translateX(${v}px)`), { response: 0.32 }),
-        w: new Spring(0, (v) => (th.style.width = `${v}px`), { response: 0.32 }),
-      }
-    }
-    const on = b.querySelector<HTMLElement>('button[aria-selected="true"]')
-    if (!on) return
-    const { x, w } = springs.current
-    th.style.opacity = '1'
-    if (animate) {
-      x.to(on.offsetLeft)
-      w.to(on.offsetWidth)
-    } else {
-      x.jump(on.offsetLeft)
-      w.jump(on.offsetWidth)
-    }
-  }
-
-  // The selection thumb slides from wherever it is now to the chosen option.
-  const placed = useRef(false)
-  useLayoutEffect(() => {
-    place(placed.current)
-    placed.current = true
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value, options.length])
-
-  // Only a real change of the control's size (window, language) snaps the thumb into place.
-  useEffect(() => {
-    const b = box.current
-    if (!b) return
-    let last = b.offsetWidth
-    const ro = new ResizeObserver(() => {
-      if (b.offsetWidth === last) return
-      last = b.offsetWidth
-      // mid-slide (the bold label changed width): retarget, don't snap
-      place(!!springs.current?.x.moving)
-    })
-    ro.observe(b)
-    return () => {
-      ro.disconnect()
-      springs.current?.x.stop()
-      springs.current?.w.stop()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  useThumb(box, thumb, 'button[aria-selected="true"]', `${value} ${options.length}`)
 
   return (
     <div className="segmented" role="tablist" ref={box}>
@@ -306,6 +259,25 @@ export function Segmented<T extends string>({
         </button>
       ))}
     </div>
+  )
+}
+
+/** "Back to …": the label is where the link leads. */
+export function Crumb({ to, state, children }: { to: string; state?: unknown; children: ReactNode }) {
+  return (
+    <Link to={to} state={state} className="crumb">
+      <Icon name="left" />
+      {children}
+    </Link>
+  )
+}
+
+/** Time spent, with the clock mark. */
+export function Clock({ sec, className = '', title }: { sec: number; className?: string; title?: string }) {
+  return (
+    <span className={`clock ${className}`} title={title}>
+      <Icon name="clock" /> {fmtClock(sec)}
+    </span>
   )
 }
 
@@ -389,9 +361,7 @@ export function Collapsible({ title, children, defaultOpen = false }: { title: R
   return (
     <div className={`collapsible ${open ? 'open' : ''}`}>
       <button className="collapsible-head" onClick={toggle} aria-expanded={open}>
-        <span className="chev" aria-hidden>
-          ›
-        </span>
+        <Chev />
         {title}
       </button>
       {mounted && (

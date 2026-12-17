@@ -1,0 +1,35 @@
+/** One line-icon family for the whole site: 24-unit grid, round caps, drawn in the text colour. */
+const PATHS = {
+  home: 'M4 10.8 12 4l8 6.8V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.2H9v5.2H5.5A1.5 1.5 0 0 1 4 19z',
+  library: 'M5 4.5h3.5v15H5zM8.5 4.5H12v15H8.5zM14 5.6l3.3-.9 3.7 14.3-3.3.9z',
+  wrong: 'M6.5 3.5h11A1.5 1.5 0 0 1 19 5v15.5l-7-4-7 4V5a1.5 1.5 0 0 1 1.5-1.5zM9.8 7.8l4.4 4.4M14.2 7.8l-4.4 4.4',
+  chart: 'M4 20h16M6.5 20v-6M12 20V5M17.5 20V10',
+  settings: 'M4 7h9M18 7h2M4 17h2M11 17h9M15.5 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8.5 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  clock: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2',
+  star: 'm12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z',
+  bulb: 'M9 17.5h6M10 20.5h4M8.8 14.8A6 6 0 1 1 15.2 14.8c-.5.4-.8.9-.8 1.5v1.2H9.6v-1.2c0-.6-.3-1.1-.8-1.5z',
+  pencil: 'm4.5 19.5.9-3.9L16 5a1.8 1.8 0 0 1 2.5 0l.5.5a1.8 1.8 0 0 1 0 2.5L8.4 18.6zM14 7l3 3',
+  layers: 'm12 4 8.5 4.3L12 12.6 3.5 8.3zM3.5 12.3 12 16.6l8.5-4.3M3.5 16.2 12 20.5l8.5-4.3',
+  shuffle: 'M4 7h3.2c1.5 0 2.8.7 3.7 1.9l2.7 4.2A4.5 4.5 0 0 0 17.3 15H20M4 17h3.2c1.2 0 2.3-.5 3.1-1.3M13.6 8.6A4.5 4.5 0 0 1 17 7h3M17.5 4.5 20 7l-2.5 2.5M17.5 12.5 20 15l-2.5 2.5',
+  search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20 20',
+  right: 'm9.5 5.5 6.5 6.5-6.5 6.5',
+  left: 'M14.5 5.5 8 12l6.5 6.5',
+} as const
+
+export type IconName = keyof typeof PATHS
+
+export default function Icon({ name, size, fill }: { name: IconName; /** default: follows the text size */ size?: number; fill?: boolean }) {
+  return (
+    <svg className={`icon${fill ? ' filled' : ''}`} viewBox="0 0 24 24" style={size ? { width: size, height: size } : undefined} aria-hidden focusable="false">
+      <path d={PATHS[name]} />
+    </svg>
+  )
+}
+
+export function Chev() {
+  return (
+    <span className="chev" aria-hidden>
+      <Icon name="right" />
+    </span>
+  )
+}
