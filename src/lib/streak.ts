@@ -1,51 +1,60 @@
 import { useMemo } from 'react'
 import { actions, getDb, onDbChange, useDb } from '../store'
 import { useNow } from '../components/ui'
-import { dayKey, streakOf, studiedDays, STUDIED, type Streak } from './activity'
+import { dayKey, FLAME_GOAL, flameDays, recordedSec, streakOf, type Streak } from './activity'
 
 /**
  * The streak keeps itself: every second counted on an answer page or in a mock goes through
- * `studyTick`, and the day is lit once it has a minute. Days found in the records (work done
+ * `studyTick`, and the day is lit once it has an hour. Days found in the records (work done
  * before this existed, imported backups, other devices) are lit as well.
  */
 
 const KEY = 'yotrain.today.v1'
 
+/** Seconds counted on this device on that day. */
+function countedSec(day: string) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}')
+    return saved.day === day ? Number(saved.sec) || 0 : 0
+  } catch {
+    return 0
+  }
+}
+/**
+ * Study time of that day so far. The records hold what other devices did, the counter what has no
+ * record yet; most of the time is in both, so the larger one counts, not the sum.
+ */
+const soFar = (day: string) => Math.max(countedSec(day), recordedSec(getDb(), day))
+
 /** One second of study. */
 export function studyTick() {
   const now = Date.now()
   const day = dayKey(now)
-  if (getDb().lit[day]) return
-  let sec = 0
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || '{}')
-    if (saved.day === day) sec = saved.sec
-  } catch {
-    /* start over */
-  }
-  sec++
-  if (sec >= STUDIED) {
+  if ((getDb().lit[day]?.goal ?? 0) >= FLAME_GOAL) return
+  const sec = soFar(day) + 1
+  if (sec >= FLAME_GOAL) {
     localStorage.removeItem(KEY)
-    actions.lightDays({ [day]: now })
+    actions.lightDays({ [day]: now }, FLAME_GOAL)
   } else localStorage.setItem(KEY, JSON.stringify({ day, sec }))
 }
 
 /** Light the days in the records: at start and whenever answers or mocks come in. */
 export function startStreak() {
   let { attempts, mocks } = getDb()
-  actions.lightDays(studiedDays(getDb()))
+  actions.lightDays(flameDays(getDb()), FLAME_GOAL)
   onDbChange(() => {
     const db = getDb()
     if (db.attempts === attempts && db.mocks === mocks) return
     ;({ attempts, mocks } = db)
-    actions.lightDays(studiedDays(db))
+    actions.lightDays(flameDays(db), FLAME_GOAL)
   })
 }
 
-/** Both subjects together; follows the clock past midnight. */
-export function useStreak(): Streak {
+/** Both subjects together, with today's whole minutes; follows the clock. */
+export function useStreak(): Streak & { minutes: number } {
   const { lit } = useDb()
   const day = dayKey(useNow(20000))
+  const minutes = Math.floor(soFar(day) / 60)
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  return useMemo(() => streakOf(lit, Date.now()), [lit, day])
+  return useMemo(() => ({ ...streakOf(lit, Date.now()), minutes }), [lit, day, minutes])
 }

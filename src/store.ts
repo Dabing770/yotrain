@@ -152,8 +152,12 @@ export type Db = {
   deleted: Record<string, number>
   /** questions taken out of the wrong-answer book by hand; `at` = the answer it was taken out at */
   dismissed: Record<string, { at: number; updatedAt: number }>
-  /** days with study (local date "2026-12-17"), kept on their own so that moving or deleting a record never breaks the streak */
-  lit: Record<string, { updatedAt: number }>
+  /**
+   * days with enough study for the flame (local date "2026-12-17"), kept on their own so that moving or
+   * deleting a record never breaks the streak; `goal` = the seconds it took. Entries without it are from
+   * the time when a minute was enough and no longer count.
+   */
+  lit: Record<string, { updatedAt: number; goal?: number }>
 }
 
 const DB_KEY = 'yotrain.db.v1'
@@ -258,10 +262,10 @@ export const actions = {
     commit({ ...db, dismissed, deleted: tomb([`dismiss:${qid}`]) }, true)
   },
   /** Mark days as studied: day key -> when. Days already marked stay as they are. */
-  lightDays(days: Record<string, number>) {
-    const fresh = Object.entries(days).filter(([k]) => !db.lit[k])
+  lightDays(days: Record<string, number>, goal: number) {
+    const fresh = Object.entries(days).filter(([k]) => !((db.lit[k]?.goal ?? 0) >= goal))
     if (!fresh.length) return
-    commit({ ...db, lit: { ...db.lit, ...Object.fromEntries(fresh.map(([k, at]) => [k, { updatedAt: at }])) } }, true)
+    commit({ ...db, lit: { ...db.lit, ...Object.fromEntries(fresh.map(([k, at]) => [k, { updatedAt: Math.max(at, (db.lit[k]?.updatedAt ?? 0) + 1), goal }])) } }, true)
   },
   startMock(examId: string): Mock {
     const now = Date.now()

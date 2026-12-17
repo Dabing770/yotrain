@@ -100,6 +100,8 @@ export function calendarDays(db: Db, weeks: number, now: number) {
 
 /** A day counts as studied from one minute. */
 export const STUDIED = 60
+/** The flame needs an hour a day, both subjects together. */
+export const FLAME_GOAL = 3600
 
 /**
  * Shade of a day, the way GitHub shades contributions: not by fixed limits but against your own
@@ -117,8 +119,8 @@ export function dayKey(ts: number) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-/** Days with at least a minute in the records: day key -> the last record of that day. */
-export function studiedDays(db: Db): Record<string, number> {
+/** Days with an hour in the records: day key -> the last record of that day. */
+export function flameDays(db: Db): Record<string, number> {
   const sec: Record<string, number> = {}
   const at: Record<string, number> = {}
   for (const s of sessions(db)) {
@@ -126,15 +128,19 @@ export function studiedDays(db: Db): Record<string, number> {
     sec[k] = (sec[k] ?? 0) + s.sec
     at[k] = Math.max(at[k] ?? 0, s.at)
   }
-  return Object.fromEntries(Object.entries(at).filter(([k]) => sec[k] >= STUDIED))
+  return Object.fromEntries(Object.entries(at).filter(([k]) => sec[k] >= FLAME_GOAL))
 }
 
 export type WeekDay = { start: number; lit: boolean; when: 'past' | 'today' | 'future' }
-export type Streak = { n: number; /** studied today already */ today: boolean; best: number; /** Monday first */ week: WeekDay[] }
+export type Streak = { n: number; /** today is lit already */ today: boolean; best: number; /** Monday first */ week: WeekDay[] }
 
-/** Days in a row up to today. Today not studied yet does not break the streak. */
+/** Seconds in the records of one day. */
+export const recordedSec = (db: Db, day: string) => sessions(db).reduce((n, s) => (dayKey(s.at) === day ? n + s.sec : n), 0)
+
+/** Days in a row up to today. Today not lit yet does not break the streak. */
 export function streakOf(lit: Db['lit'], now: number): Streak {
-  const on = (ts: number) => !!lit[dayKey(ts)]
+  const counts = (k: string) => (lit[k]?.goal ?? 0) >= FLAME_GOAL
+  const on = (ts: number) => counts(dayKey(ts))
   const start = dayStart(now)
   const today = on(start)
   let n = 0
@@ -142,7 +148,7 @@ export function streakOf(lit: Db['lit'], now: number): Streak {
   let best = 0
   let run = 0
   let next = ''
-  for (const k of Object.keys(lit).sort()) {
+  for (const k of Object.keys(lit).filter(counts).sort()) {
     run = k === next ? run + 1 : 1
     best = Math.max(best, run)
     const [y, m, d] = k.split('-').map(Number)
@@ -178,8 +184,8 @@ function studySummary(db: Db, now: number) {
     else if (s.at >= lastWeek) lastWeekSec += s.sec
     if (s.at >= month) monthSec += s.sec
   }
-  // today not studied yet does not break the streak
-  const on = (day: number) => (perDay.get(day) ?? 0) >= STUDIED
+  // same rule as the flame; today not finished yet does not break the streak
+  const on = (day: number) => (perDay.get(day) ?? 0) >= FLAME_GOAL
   let streak = 0
   for (let i = on(today) ? 0 : -1; on(dayStart(now, i)); i--) streak++
   return { todaySec, weekSec, lastWeekSec, avgSec: monthSec / 30, streak }

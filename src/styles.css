@@ -3869,6 +3869,22 @@ input.blank:read-only {
 .streak-text p {
   margin: 4px 0 0;
 }
+/* today's minutes on the way to the hour */
+.streak-goal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.streak-goal .bar {
+  flex: 1;
+  max-width: 120px;
+  margin: 0;
+}
+.streak-goal .bar > span {
+  background: var(--lit);
+}
 .streak-n {
   display: block;
   font-size: 2rem;

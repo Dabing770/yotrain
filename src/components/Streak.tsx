@@ -1,13 +1,13 @@
 import { memo, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { useT, type TKey } from '../i18n'
-import { dayKey, type WeekDay } from '../lib/activity'
+import { dayKey, FLAME_GOAL, type WeekDay } from '../lib/activity'
 import { fmtWeekday } from '../lib/format'
 import { useStreak } from '../lib/streak'
 
 /**
  * The flame's heat follows the streak: ash, dark red, orange, gold, white, and blue from day 7.
- * Everything is derived in CSS from --t (days, up to 7) and --on (1 = studied today).
+ * Everything is derived in CSS from --t (days, up to 7) and --on (1 = lit today).
  */
 const heat = (n: number, today: boolean) => ({ '--t': Math.min(n, 7), '--on': today ? 1 : n ? 0.4 : 0 }) as CSSProperties
 
@@ -32,9 +32,9 @@ function useIgnited(today: boolean) {
 /** Always in the top bar, so the day lighting up is seen while answering. */
 export function StreakChip() {
   const { t } = useT()
-  const { n, today } = useStreak()
+  const { n, today, minutes } = useStreak()
   const ignited = useIgnited(today)
-  const label = `${n ? t('streakNow', { n }) : t('streakCold')}${today ? '' : ` · ${t(n ? 'streakWait' : 'streakStart')}`}`
+  const label = `${n ? t('streakNow', { n }) : t('streakCold')}${today ? '' : ` · ${t(n ? 'streakWait' : 'streakStart')} (${t('streakMinutes', { n: minutes, m: GOAL })})`}`
   return (
     <>
       <Link to="/" className={`streak-chip heat${ignited ? ' ignited' : ''}`} style={heat(n, today)} aria-label={label} title={label}>
@@ -108,6 +108,7 @@ const Flame = memo(function Flame() {
   )
 })
 
+const GOAL = FLAME_GOAL / 60
 const SEEN = 'yotrain.streak.seen'
 const dayLabel = (d: WeekDay): TKey => (d.lit ? 'streakLit' : d.when === 'past' ? 'streakMissed' : d.when === 'today' ? 'streakOpen' : 'streakAhead')
 
@@ -142,6 +143,14 @@ export const StreakCard = memo(function StreakCard() {
             {n ? t('studyDays', { n }) : t('streakCold')}
           </strong>
           <p className="muted small">{t(text)}</p>
+          {!s.today && (
+            <p className="streak-goal small">
+              <span className="bar" aria-hidden>
+                <span style={{ width: `${Math.min(100, (s.minutes / GOAL) * 100)}%` }} />
+              </span>
+              {t('streakMinutes', { n: s.minutes, m: GOAL })}
+            </p>
+          )}
           {s.best > s.n && <p className="muted small">{t('streakBest', { n: s.best })}</p>}
         </div>
       </div>
