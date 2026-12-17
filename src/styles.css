@@ -4362,6 +4362,106 @@ input.blank:read-only {
 .progress-jump {
   display: none;
 }
+.progress-main {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.progress-chart h2 {
+  margin: 0;
+}
+.progress-chart > .chart-legend {
+  margin: 12px 0 0;
+}
+.line-chart {
+  display: flex;
+  gap: 8px;
+  /* HEIGHT in ProgressChart.tsx */
+  height: 200px;
+  margin: 18px 0 36px;
+}
+.line-plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  /* room for the figures at the ends of the lines */
+  margin-right: 3.2em;
+  outline: none;
+  cursor: crosshair;
+  /* sideways reads the chart, up and down still scrolls the page */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.line-plot:focus-visible {
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.line-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.line-plot polyline {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.line-plot polyline.ma {
+  stroke: var(--ma);
+}
+.line-plot polyline.fy {
+  stroke: var(--fy);
+}
+.line-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: 0 0 -4.5px -4.5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.line-dot.ma {
+  background: var(--ma);
+}
+.line-dot.fy {
+  background: var(--fy);
+}
+.line-cross {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--line-strong);
+}
+.line-end {
+  position: absolute;
+  left: calc(100% + 11px);
+  transform: translateY(50%);
+  line-height: 1;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+/* above the plot, so that neither it nor the finger hides the lines */
+.line-plot .chart-tip {
+  top: 6px;
+  width: max-content;
+}
+.line-x {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
 .progress-card {
   --sub: var(--ma);
   /* one hue: the fuller the colour, the safer the topic */

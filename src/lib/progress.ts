@@ -29,6 +29,8 @@ export type SubjectProgress = {
   avg?: number
   /** exam questions answered for the first time in the last 28 days */
   recentNew: number
+  /** when each exam question done was first answered, oldest first */
+  firstAt: number[]
   /** weeks until every exam question is done at the pace of those 28 days */
   weeksLeft?: number
   mocks: number
@@ -60,8 +62,9 @@ export function subjectProgress(index: Index, fullDb: Db, subject: Subject, now:
   const exam = pickGroup(own, false)
   const exams = share(exam.questions)
   const graded = exam.questions.flatMap((q) => ratio.get(q.id) ?? [])
+  const firstAt = exam.questions.flatMap((q) => first.get(q.id) ?? []).sort((a, b) => a - b)
   const since = dayStart(now, -27)
-  const recentNew = exam.questions.filter((q) => (first.get(q.id) ?? 0) >= since).length
+  const recentNew = firstAt.filter((at) => at >= since).length
   const left = exams.total - doneOf(exams)
 
   const mocks = db.mocks.filter((m) => m.submittedAt).sort((a, b) => b.submittedAt! - a.submittedAt!)
@@ -76,6 +79,7 @@ export function subjectProgress(index: Index, fullDb: Db, subject: Subject, now:
     topics: TOPICS.map((topic) => ({ topic, share: share(exam.questions.filter((q) => q.topics.includes(topic.id))) })).filter((x) => x.share.total > 0),
     avg: graded.length ? mean(graded) : undefined,
     recentNew,
+    firstAt,
     weeksLeft: left && recentNew ? Math.ceil(left / (recentNew / 4)) : undefined,
     mocks: mocks.length,
     lastMock: last && { mock: last.mock, total: last.total, grade: limits ? gradeFor(last.total, limits) : undefined },

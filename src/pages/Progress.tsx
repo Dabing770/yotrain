@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
 import { useT } from '../i18n'
 import Coach from '../components/Coach'
+import ProgressChart from '../components/ProgressChart'
 import { ErrorBox, Loading, useNow } from '../components/ui'
 import { studySummaries } from '../lib/activity'
 import { fmtDuration, pct } from '../lib/format'
@@ -41,10 +42,13 @@ export default function Progress() {
         </button>
       </header>
       <div className="progress-grid">
-        <div className="progress-subjects">
-          {subjects.map((p) => (
-            <SubjectCard key={p.subject} p={p} weekSec={sums[p.subject].weekSec} />
-          ))}
+        <div className="progress-main">
+          <ProgressChart subjects={subjects} now={minute} />
+          <div className="progress-subjects">
+            {subjects.map((p) => (
+              <SubjectCard key={p.subject} p={p} weekSec={sums[p.subject].weekSec} />
+            ))}
+          </div>
         </div>
         <Coach index={index} />
       </div>
