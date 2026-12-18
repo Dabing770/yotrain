@@ -412,6 +412,7 @@ const zh = {
   cleared: '已清除',
   about: '关于',
   aboutText: '题目来自芬兰 YTL 的 YO 考试长数学和物理考卷（官方文件不受著作权保护），转录自 Yle Abitreenit。答题编辑器使用 YTL 开源的 rich-text-editor。本站与 YTL、Abitti、Yle 无关。',
+  starGithub: '在 GitHub 上点星',
 
   // parts / misc
   partA: 'A 部分',
@@ -832,6 +833,7 @@ const fi: Dict = {
   cleared: 'Poistettu',
   about: 'Tietoja',
   aboutText: 'Tehtävät ovat YTL:n pitkän matematiikan ja fysiikan ylioppilaskokeista (viranomaisasiakirjoina tekijänoikeudettomia), Ylen Abitreenien katseluversioista. Vastauseditori on YTL:n avoimen lähdekoodin rich-text-editor. Sivusto ei liity YTL:ään, Abittiin eikä Yleen.',
+  starGithub: 'Tähti GitHubissa',
 
   partA: 'A-osa',
   partB1: 'B1-osa',
@@ -1249,6 +1251,7 @@ const en: Dict = {
   cleared: 'Deleted',
   about: 'About',
   aboutText: 'Questions are from YTL’s Finnish matriculation exams in advanced mathematics and physics (official documents, not protected by copyright), transcribed from Yle Abitreenit. The answer editor is YTL’s open-source rich-text-editor. This site is not affiliated with YTL, Abitti or Yle.',
+  starGithub: 'Star on GitHub',
 
   partA: 'Part A',
   partB1: 'Part B1',

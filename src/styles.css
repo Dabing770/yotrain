@@ -4901,3 +4901,71 @@ input.blank:read-only {
     letter-spacing: 0;
   }
 }
+
+/* From Uiverse.io by vaibhavchandranv - https://uiverse.io/vaibhavchandranv/serious-mule-45
+   MIT License, Copyright (c) vaibhavchandranv (vaibhav chandra) */
+.gh-star {
+  font-family: Inter, sans-serif;
+  cursor: pointer;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 100px;
+  transition: all 0.5s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 18px;
+  text-decoration: none;
+}
+.gh-star:hover {
+  scale: 1.1;
+}
+.gh-star:active {
+  scale: 1;
+}
+.gh-star:hover .gh-star-icon {
+  fill: #ffff00;
+  scale: 1.1;
+  rotate: 360deg;
+  filter: drop-shadow(0 0 5px rgba(255, 208, 0, 0.8))
+    drop-shadow(0 0 10px rgba(255, 208, 0, 0.6));
+}
+.gh-star:hover .gh-star-text {
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2))
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
+}
+.gh-star-text {
+  transition: all 1s ease;
+}
+.gh-star-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-top: -3px;
+  transition: all 1s ease;
+}
+/* a black pill would vanish into the dark page: give it an edge there */
+:root[data-theme='dark'] .gh-star {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .gh-star {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gh-star,
+  .gh-star-text,
+  .gh-star-icon {
+    transition: none;
+  }
+  .gh-star:hover,
+  .gh-star:hover .gh-star-icon {
+    scale: none;
+    rotate: none;
+  }
+}
