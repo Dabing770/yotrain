@@ -4474,10 +4474,8 @@ input.blank:read-only {
 .line-plot polyline.fy {
   stroke: var(--fy);
 }
-/* dashed as well as pink: to some eyes this pink and the green are the same */
 .line-plot polyline.harj {
   stroke: var(--harj);
-  stroke-dasharray: 6 5;
 }
 .line-key {
   flex: none;
@@ -4488,7 +4486,7 @@ input.blank:read-only {
   border-color: var(--fy);
 }
 .line-key.harj {
-  border-top: 2.5px dashed var(--harj);
+  border-color: var(--harj);
 }
 .line-dot {
   position: absolute;
