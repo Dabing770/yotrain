@@ -1,13 +1,16 @@
 import { useRef, useState, useSyncExternalStore } from 'react'
+import { Link } from 'react-router-dom'
 import { LANG_NAMES, useT, type Lang } from '../i18n'
 import { actions, getDb, useSettings, type Db } from '../store'
 import { Segmented } from '../components/ui'
 import { testConnection, testVision } from '../lib/deepseek'
 import { getSyncState, gistUrl, mergeDb, onSyncState, syncNow } from '../lib/sync'
-import { fmtDate } from '../lib/format'
+import { fmtDate, fmtDay } from '../lib/format'
 import { coach } from '../lib/coach'
 import { clearPrompts } from '../lib/weakness'
 import PracticePrompt from '../components/PracticePrompt'
+import { useExamSchedule } from '../components/ExamCountdown'
+import { localDate } from '../lib/calendar'
 
 const MODELS = ['deepseek-chat', 'deepseek-reasoner']
 
@@ -21,6 +24,9 @@ export default function Settings() {
   const [dataMsg, setDataMsg] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
   const customModel = !MODELS.includes(s.model)
+  const { upcoming } = useExamSchedule()
+  // a chosen exam that has passed or was deleted shows as the automatic choice, which it falls back to
+  const homeExam = s.homeExam === 'none' || upcoming.some((e) => e.id === s.homeExam) ? s.homeExam : ''
 
   const [vtest, setVtest] = useState<{ state: 'idle' | 'busy' | 'ok' | 'fail'; msg?: string }>({ state: 'idle' })
   const runTest = async () => {
@@ -94,6 +100,23 @@ export default function Settings() {
               { value: 'dark', label: t('themeDark') },
             ]}
           />
+        </div>
+        <div className="setting col">
+          <label className="setting-label" htmlFor="home-exam">
+            {t('setHomeExam')}
+          </label>
+          <select id="home-exam" value={homeExam} onChange={(e) => update({ homeExam: e.target.value })}>
+            <option value="">{t('homeExamNext')}</option>
+            {upcoming.map((e) => (
+              <option key={e.id} value={e.id}>
+                {e.name} · {fmtDay(+localDate(e.date), lang)}
+              </option>
+            ))}
+            <option value="none">{t('homeExamNone')}</option>
+          </select>
+          <p className="muted small">
+            {upcoming.length ? t('homeExamHelp') : t('homeExamEmpty')} <Link to="/calendar">{t('homeExamCalendar')} →</Link>
+          </p>
         </div>
       </section>
 

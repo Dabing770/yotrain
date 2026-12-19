@@ -19,6 +19,8 @@ export type Settings = {
   syncGistId: string
   syncAuto: boolean
   lastSyncAt: number
+  /** exam on the overview: '' = the next one, 'none' = no countdown, else an exam event id */
+  homeExam: string
 }
 
 const SETTINGS_KEY = 'yotrain.settings.v1'
@@ -39,6 +41,7 @@ const DEFAULT_SETTINGS: Settings = {
   syncGistId: '',
   syncAuto: true,
   lastSyncAt: 0,
+  homeExam: '',
 }
 
 function loadSettings(): Settings {

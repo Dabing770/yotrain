@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useT } from '../i18n'
 import { dayKey, dayStart } from '../lib/activity'
-import { examSchedule, examTone } from '../lib/calendar'
-import { useDb } from '../store'
+import { daysUntil, examSchedule, examTone } from '../lib/calendar'
+import { useDb, useSettings } from '../store'
 import Icon from './Icon'
 
 export function useExamSchedule() {
@@ -30,9 +30,18 @@ export function useExamSchedule() {
   return useMemo(() => examSchedule(examEvents, today), [examEvents, today])
 }
 
+/** The exam chosen in the settings while it is still ahead; otherwise the next one. */
 export function ExamCountdown() {
   const { t } = useT()
-  const { next, remaining, extra, past } = useExamSchedule()
+  const [{ homeExam }] = useSettings()
+  const schedule = useExamSchedule()
+  const { past, today } = schedule
+  const pinned = homeExam ? schedule.upcoming.find((e) => e.id === homeExam) : undefined
+  const next = pinned ?? schedule.next
+  const remaining = pinned ? daysUntil(pinned.date, today) : schedule.remaining
+  // "+n more that day" belongs to the automatic choice; a chosen exam stands alone
+  const extra = pinned ? 0 : schedule.extra
+  if (homeExam === 'none') return null
   return (
     <Link className={`exam-countdown glass ${examTone(remaining)}`} to="/calendar">
       <Icon name="calendar" size={18} />
