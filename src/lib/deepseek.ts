@@ -134,26 +134,72 @@ function extractJson(text: string) {
 type Block = { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } }
 type Message = { role: string; content: string | Block[] }
 
-async function post(settings: Settings, body: Record<string, unknown>, signal?: AbortSignal) {
-  const res = await fetch(settings.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${settings.apiKey.trim()}` },
-    body: JSON.stringify(body),
-    signal,
-  })
-  if (!res.ok) {
-    let detail = ''
-    try {
-      const j = await res.json()
-      detail = j?.error?.message || JSON.stringify(j)
-    } catch {
-      detail = await res.text().catch(() => '')
+/** Busy or briefly failing server: worth another try. */
+const TRANSIENT = new Set([429, 500, 502, 503])
+const RETRIES = 2
+
+// older browsers leave `reason` empty
+const aborted = (signal: AbortSignal) => signal.reason ?? new DOMException('Aborted', 'AbortError')
+
+/** Wait, but stop at once (with the AbortError) when the request is cancelled. */
+function wait(ms: number, signal?: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    if (signal?.aborted) return reject(aborted(signal))
+    const stop = () => {
+      clearTimeout(timer)
+      reject(aborted(signal!))
     }
-    const err = new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`)
-    ;(err as Error & { status?: number }).status = res.status
-    throw err
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', stop)
+      resolve()
+    }, ms)
+    signal?.addEventListener('abort', stop, { once: true })
+  })
+}
+
+/** 1 s, then 3 s, a little spread out; the server's Retry-After (at most 20 s) when it gives one. */
+function delay(attempt: number, res?: Response) {
+  const after = Number(res?.headers.get('retry-after'))
+  if (after > 0) return Math.min(after, 20) * 1000
+  return (attempt ? 3000 : 1000) + Math.random() * 500
+}
+
+async function httpError(res: Response) {
+  // read the body once: as JSON if it is JSON, else as text (e.g. a proxy's HTML page)
+  const raw = await res.text().catch(() => '')
+  let detail = raw.trim().slice(0, 300)
+  try {
+    const j = JSON.parse(raw)
+    detail = j?.error?.message || JSON.stringify(j)
+  } catch {
+    /* not JSON */
   }
-  return res
+  const err = new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`)
+  ;(err as Error & { status?: number }).status = res.status
+  return err
+}
+
+async function post(settings: Settings, body: Record<string, unknown>, signal?: AbortSignal) {
+  for (let attempt = 0; ; attempt++) {
+    let res: Response
+    try {
+      res = await fetch(settings.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${settings.apiKey.trim()}` },
+        body: JSON.stringify(body),
+        signal,
+      })
+    } catch (e) {
+      // the connection dropped before an answer came: try again, unless cancelled
+      if (signal?.aborted || attempt >= RETRIES) throw e
+      await wait(delay(attempt), signal)
+      continue
+    }
+    if (res.ok) return res
+    if (!TRANSIENT.has(res.status) || attempt >= RETRIES) throw await httpError(res)
+    await res.body?.cancel().catch(() => {})
+    await wait(delay(attempt, res), signal)
+  }
 }
 
 async function chat(settings: Settings, messages: Message[], json: boolean, signal?: AbortSignal, model = settings.model) {

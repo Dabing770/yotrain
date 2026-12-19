@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { Index } from '../data'
 import { useT } from '../i18n'
@@ -18,25 +18,37 @@ function axis(maxMin: number) {
 
 const edge = (f: number) => (f > 0.75 ? ' left' : f < 0.25 ? ' right' : '')
 
-/** One value per subject, each with its colour. */
-function BySubject({ value }: { value: (s: Subject) => string }) {
-  const { lang } = useT()
+/** Maths, physics as a whole, and the basic physics exercises (a part of physics). */
+type Row = Subject | 'harj'
+const ROWS: Row[] = ['ma', 'fy', 'harj']
+
+function useRowName() {
+  const { t, lang } = useT()
+  return (r: Row) => (r === 'ma' ? SUBJECT_NAME.ma[lang] : r === 'fy' ? t('fyAll') : t('groupHarj'))
+}
+
+/** One value per row, each with its colour; the exercises sit indented under physics. */
+function BySubject({ value }: { value: (r: Row) => string }) {
+  const name = useRowName()
   return (
     <span className="by-subject small">
-      {SUBJECTS.map((s) => (
-        <span key={s}>
-          <i className={`sub-dot ${s}`} />
-          <span className="muted">{SUBJECT_NAME[s][lang]}</span>
-          <b>{value(s)}</b>
+      {ROWS.map((r) => (
+        <span key={r} className={r === 'harj' ? 'part' : undefined}>
+          <i className={`sub-dot ${r === 'fy' ? 'fy-all' : r}`} />
+          <span className="muted">{name(r)}</span>
+          <b>{value(r)}</b>
         </span>
       ))}
     </span>
   )
 }
 
+const rowSec = (b: Bucket, r: Row) => (r === 'harj' ? b.harj : b.by[r])
+
 /** Today / this week / streak / average, then bars for the chosen period, split by subject. */
 export function StudyTime({ db, now }: { db: Db; now: number }) {
   const { t, lang } = useT()
+  const name = useRowName()
   const [range, setRange] = useState<Range>('7d')
   const [hover, setHover] = useState<number | null>(null)
   // recompute once a minute at most, not on every clock tick
@@ -97,12 +109,18 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
           options={RANGES.map((r) => ({ value: r, label: t(`range${r}` as 'range7d') }))}
         />
         <div className="chart-legend small">
-          {SUBJECTS.map((s) => (
-            <span key={s}>
-              <i className={`sub-dot ${s}`} />
-              {SUBJECT_NAME[s][lang]}
-            </span>
-          ))}
+          <span>
+            <i className="sub-dot ma" />
+            {SUBJECT_NAME.ma[lang]}
+          </span>
+          <span>
+            <i className="sub-dot fy" />
+            {t('fyExams')}
+          </span>
+          <span>
+            <i className="sub-dot harj" />
+            {t('groupHarj')}
+          </span>
         </div>
       </div>
 
@@ -119,23 +137,27 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
           {ticks.map((m) => (
             <i key={m} className="bars-grid" style={{ bottom: `${(m / top) * 100}%` }} />
           ))}
-          <div className={`bars-cols n${data.length}`}>
+          {/* a new range grows its bars again, left to right */}
+          <div key={range} className={`bars-cols n${data.length}`}>
             {data.map((b, i) => (
               <div
                 key={b.start}
                 className={`bars-col${hover === i ? ' on' : ''}`}
                 tabIndex={0}
                 role="img"
-                aria-label={`${period(b)}: ${b.sec ? `${dur(b.sec)} (${SUBJECTS.map((s) => `${SUBJECT_NAME[s][lang]} ${dur(b.by[s])}`).join(', ')})` : t('studyNone')}, ${t('studyAnswers', { n: b.answers })}`}
+                aria-label={`${period(b)}: ${b.sec ? `${dur(b.sec)} (${ROWS.map((r) => `${name(r)} ${dur(rowSec(b, r))}`).join(', ')})` : t('studyNone')}, ${t('studyAnswers', { n: b.answers })}`}
                 onPointerEnter={() => setHover(i)}
                 onPointerLeave={() => setHover((h) => (h === i ? null : h))}
                 onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
               >
                 {b.sec >= 30 && (
-                  <div className="bars-bar" style={{ height: `${(b.sec / 60 / top) * 100}%` }}>
+                  <div className="bars-bar" style={{ height: `${(b.sec / 60 / top) * 100}%`, '--i': Math.min(i, 14) } as CSSProperties}>
                     {i === maxI && hover === null && <span className="bars-val">{dur(b.sec)}</span>}
-                    {SUBJECTS.map((s) => b.by[s] >= 30 && <i key={s} className={`bars-seg ${s}`} style={{ flexGrow: b.by[s] }} />)}
+                    {/* bottom up: maths, physics exams, basic exercises (green and pink together are physics) */}
+                    {b.by.ma >= 30 && <i className="bars-seg ma" style={{ flexGrow: b.by.ma }} />}
+                    {b.by.fy - b.harj >= 30 && <i className="bars-seg fy" style={{ flexGrow: b.by.fy - b.harj }} />}
+                    {b.harj >= 30 && <i className="bars-seg harj" style={{ flexGrow: b.harj }} />}
                   </div>
                 )}
               </div>
@@ -148,7 +170,7 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
             >
               <strong>{hb.sec ? dur(hb.sec) : t('studyNone')}</strong>
               <span className="muted">{period(hb)}</span>
-              {hb.sec > 0 && <BySubject value={(s) => dur(hb.by[s])} />}
+              {hb.sec > 0 && <BySubject value={(r) => dur(rowSec(hb, r))} />}
               {hb.mockSec > 0 && <span className="muted">{t('studyMock', { d: dur(hb.mockSec) })}</span>}
               {hb.answers > 0 && (
                 <span className="muted">
@@ -175,9 +197,9 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
             <thead>
               <tr>
                 <th>{t('studyPeriod')}</th>
-                {SUBJECTS.map((s) => (
-                  <th key={s} className="num">
-                    {SUBJECT_NAME[s][lang]}
+                {ROWS.map((r) => (
+                  <th key={r} className="num">
+                    {name(r)}
                   </th>
                 ))}
                 <th className="num">{t('studyTotal')}</th>
@@ -189,9 +211,9 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
               {[...data].reverse().map((b) => (
                 <tr key={b.start}>
                   <td>{period(b)}</td>
-                  {SUBJECTS.map((s) => (
-                    <td key={s} className="num">
-                      {b.by[s] ? dur(b.by[s]) : '–'}
+                  {ROWS.map((r) => (
+                    <td key={r} className="num">
+                      {rowSec(b, r) ? dur(rowSec(b, r)) : '–'}
                     </td>
                   ))}
                   <td className="num">{b.sec ? dur(b.sec) : '–'}</td>

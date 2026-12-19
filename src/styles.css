@@ -3216,6 +3216,23 @@ a.mastery-row,
   flex-direction: column-reverse;
   gap: 2px;
   transition: height 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+  /* grow up from the baseline, one column after another */
+  animation: bars-grow 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 28ms);
+}
+@keyframes bars-grow {
+  from {
+    height: 0;
+  }
+}
+.bars-bar .bars-val {
+  animation: bars-val-in 0.3s ease both;
+  animation-delay: calc(var(--i, 0) * 28ms + 0.45s);
+}
+@keyframes bars-val-in {
+  from {
+    opacity: 0;
+  }
 }
 .bars-seg {
   flex: 1 1 0;
@@ -3232,8 +3249,17 @@ a.mastery-row,
 .sub-dot.fy {
   background: var(--fy);
 }
+.bars-seg.harj,
 .sub-dot.harj {
   background: var(--harj);
+}
+/* physics as a whole: its exam green and its exercise pink */
+.sub-dot.fy-all {
+  background: linear-gradient(135deg, var(--fy) 50%, var(--harj) 50%);
+}
+/* the exercises are a part of physics: one step in */
+.by-subject > span.part {
+  padding-left: 15px;
 }
 .sub-dot {
   flex: none;
@@ -3486,8 +3512,10 @@ a.mastery-row,
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bars-bar {
+  .bars-bar,
+  .bars-bar .bars-val {
     transition: none;
+    animation: none;
   }
 }
 

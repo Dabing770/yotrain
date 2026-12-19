@@ -97,6 +97,9 @@ async function gh(path: string, init: RequestInit = {}) {
   const token = getSettings().syncToken.trim()
   const res = await fetch(API + path, {
     ...init,
+    // GitHub lets browsers keep API answers for 60 s: a cached copy of the Gist would miss what
+    // another device just uploaded, and the next upload would overwrite it.
+    cache: 'no-store',
     headers: {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${token}`,

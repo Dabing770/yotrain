@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { get, set, del } from 'idb-keyval'
+import { del, get, getMany, keys, setMany } from 'idb-keyval'
 import type { Lang } from './i18n'
 
 // ---------------------------------------------------------------- settings
@@ -170,37 +170,91 @@ export type Db = {
   examEvents: Record<string, ExamEvent>
 }
 
-const DB_KEY = 'yotrain.db.v1'
+/** Until 2026-12 everything was one value under this key. */
+const V1_KEY = 'yotrain.db.v1'
+/**
+ * Now every field of Db has its own key ("yotrain.db.v2.attempts", …), and a save writes only the
+ * fields that changed: typing in a draft no longer rewrites every answer and photo.
+ */
+const PREFIX = 'yotrain.db.v2.'
 const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {} }
 
 let db: Db = EMPTY
 let loaded = false
+/** Only after the stored records were read: a failed read must never overwrite them with empty lists. */
+let canSave = false
 const dbSubs = new Set<() => void>()
 let saveTimer: number | undefined
 
+/** What IndexedDB holds, by reference: a field is saved again only when its object changed. */
+const saved: Record<string, unknown> = {}
+/** Marks a field whose save failed, so that the next save writes it again. */
+const UNSAVED = Symbol('unsaved')
+
+function remember(value: Db) {
+  for (const k of Object.keys(saved)) delete saved[k]
+  Object.assign(saved, value)
+}
+
 export async function initDb() {
+  canSave = false
   try {
-    const stored = (await get(DB_KEY)) as Db | undefined
-    if (stored) db = { ...EMPTY, ...stored }
+    const parts = (await keys()).filter((k): k is string => typeof k === 'string' && k.startsWith(PREFIX))
+    if (parts.length) {
+      const values = await getMany(parts)
+      const stored: Record<string, unknown> = {}
+      parts.forEach((k, i) => values[i] !== undefined && (stored[k.slice(PREFIX.length)] = values[i]))
+      db = { ...EMPTY, ...stored }
+      remember(db)
+    } else {
+      const old = (await get(V1_KEY)) as Db | undefined
+      if (old) {
+        db = { ...EMPTY, ...old }
+        // One transaction: either every field is written, or the old value is read again next time.
+        await setMany(Object.entries(db).map(([k, v]) => [PREFIX + k, v]))
+        remember(db)
+        await del(V1_KEY).catch(() => {})
+      } else remember(EMPTY) // nothing stored yet: write only what changes
+    }
+    canSave = true
   } catch (e) {
     console.error('IndexedDB load failed', e)
   }
   loaded = true
   dbSubs.forEach((f) => f())
+  // records added before loading on a first visit
+  void flush()
+}
+
+/** Write the fields that changed since the last save. Nothing is written before the stored records are loaded. */
+function flush(): Promise<void> {
+  window.clearTimeout(saveTimer)
+  saveTimer = undefined
+  if (!canSave) return Promise.resolve()
+  const changed = [...new Set([...Object.keys(db), ...Object.keys(saved)])].filter((k) => db[k as keyof Db] !== saved[k])
+  if (!changed.length) return Promise.resolve()
+  const values = changed.map((k) => db[k as keyof Db])
+  changed.forEach((k, i) => (saved[k] = values[i]))
+  // undefined is stored as it is (e.g. favoritesAt); loading skips it
+  return setMany(changed.map((k, i) => [PREFIX + k, values[i]])).catch((e) => {
+    console.error('IndexedDB save failed', e)
+    changed.forEach((k, i) => saved[k] === values[i] && (saved[k] = UNSAVED))
+  })
 }
 
 function commit(next: Db, immediate = false) {
   db = next
   dbSubs.forEach((f) => f())
   window.clearTimeout(saveTimer)
-  const save = () => set(DB_KEY, db).catch((e) => console.error('IndexedDB save failed', e))
-  if (immediate) save()
-  else saveTimer = window.setTimeout(save, 400)
+  if (immediate) return flush()
+  saveTimer = window.setTimeout(flush, 400)
 }
 
-window.addEventListener('beforeunload', () => {
-  if (loaded) set(DB_KEY, db)
-})
+// Mobile browsers often skip beforeunload: also save when the tab is hidden or closed.
+window.addEventListener('beforeunload', flush)
+window.addEventListener('pagehide', flush)
+if (typeof document !== 'undefined')
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && flush())
 
 export function useDb(): Db {
   return useSyncExternalStore((f) => (dbSubs.add(f), () => dbSubs.delete(f)), () => db)
@@ -351,8 +405,7 @@ export const actions = {
     ]
     const deleted = tomb(keys)
     for (const event of Object.values(db.examEvents)) deleted[`examEvent:${event.id}`] = Math.max(Date.now(), event.updatedAt)
-    await del(DB_KEY)
-    commit({ ...EMPTY, favoritesAt: Date.now(), deleted }, true)
+    await commit({ ...EMPTY, favoritesAt: Date.now(), deleted }, true)
   },
 }
 
@@ -363,8 +416,25 @@ export function attemptScore(a: Attempt): number | undefined {
 
 export type QStatus = { attempts: number; best?: number; last?: number; max: number; timeSec: number }
 
+/** Attempts grouped by question, built once per version of the attempts list (lists show hundreds of questions). */
+const byQuestion = new WeakMap<Attempt[], Map<string, Attempt[]>>()
+/** The attempts at one question; do not change the returned array. */
+export function attemptsAt(dbv: Db, qid: string): readonly Attempt[] {
+  let index = byQuestion.get(dbv.attempts)
+  if (!index) {
+    index = new Map()
+    for (const a of dbv.attempts) {
+      const list = index.get(a.questionId)
+      if (list) list.push(a)
+      else index.set(a.questionId, [a])
+    }
+    byQuestion.set(dbv.attempts, index)
+  }
+  return index.get(qid) ?? []
+}
+
 export function questionStatus(dbv: Db, qid: string, max: number): QStatus {
-  const list = dbv.attempts.filter((a) => a.questionId === qid)
+  const list = attemptsAt(dbv, qid)
   const scores = list.map(attemptScore).filter((s): s is number => s !== undefined)
   const sorted = [...list].sort((a, b) => b.submittedAt - a.submittedAt)
   return {

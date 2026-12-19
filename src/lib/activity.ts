@@ -1,15 +1,18 @@
 import { attemptScore, mockDuration, type Db } from '../store'
-import { subjectDb, subjectOf, type Subject } from '../subjects'
+import { groupDb, isPractice, subjectDb, subjectOf, type Subject } from '../subjects'
 
 /** Study time, derived from the records (so it also covers everything done before this existed). */
 
-type Session = { at: number; sec: number; mock: boolean; subject: Subject }
+/** harj: a basic physics exercise (its seconds are physics seconds too) */
+type Session = { at: number; sec: number; mock: boolean; subject: Subject; harj: boolean }
 export type Bucket = {
   start: number
   end: number
   sec: number
   /** the same seconds, split by subject */
   by: Record<Subject, number>
+  /** the basic physics exercises, already inside by.fy */
+  harj: number
   mockSec: number
   answers: number
   /** average score ratio of the graded answers handed in, if any */
@@ -40,14 +43,14 @@ export function sessions(db: Db): Session[] {
   const out: Session[] = []
   for (const a of db.attempts) {
     if (a.mode === 'mock' && a.mockId && mockIds.has(a.mockId)) continue
-    out.push({ at: a.submittedAt, sec: a.durationSec || 0, mock: a.mode === 'mock', subject: subjectOf(a.questionId) })
+    out.push({ at: a.submittedAt, sec: a.durationSec || 0, mock: a.mode === 'mock', subject: subjectOf(a.questionId), harj: isPractice(a.questionId) })
   }
   for (const m of db.mocks) {
     const active = Object.values(m.times ?? {}).reduce((s, x) => s + x, 0)
     const wall = Math.min(MOCK_MAX, mockDuration(m))
-    out.push({ at: m.startedAt, sec: active || wall, mock: true, subject: subjectOf(m.examId) })
+    out.push({ at: m.startedAt, sec: active || wall, mock: true, subject: subjectOf(m.examId), harj: false })
   }
-  for (const [id, d] of Object.entries(db.drafts)) out.push({ at: d.updatedAt, sec: d.elapsedSec || 0, mock: false, subject: subjectOf(id) })
+  for (const [id, d] of Object.entries(db.drafts)) out.push({ at: d.updatedAt, sec: d.elapsedSec || 0, mock: false, subject: subjectOf(id), harj: isPractice(id) })
   return out.filter((s) => s.sec > 0)
 }
 
@@ -59,6 +62,7 @@ function fill(db: Db, starts: number[], end: number): Bucket[] {
     end: starts[i + 1] ?? end,
     sec: 0,
     by: { ma: 0, fy: 0 },
+    harj: 0,
     mockSec: 0,
     answers: 0,
     ratios: [],
@@ -69,6 +73,7 @@ function fill(db: Db, starts: number[], end: number): Bucket[] {
     if (!b) continue
     b.sec += s.sec
     b.by[s.subject] += s.sec
+    if (s.harj) b.harj += s.sec
     if (s.mock) b.mockSec += s.sec
   }
   for (const a of db.attempts) {
@@ -161,9 +166,15 @@ export function streakOf(lit: Db['lit'], now: number): Streak {
   return { n, today, best, week }
 }
 
-/** The numbers for both subjects together and for each one. */
+/** The numbers for both subjects together, for each one, and for the basic physics exercises. */
 export function studySummaries(db: Db, now: number) {
-  return { all: { ...studySummary(db, now), streak: streakOf(db.lit, now).n }, ma: studySummary(subjectDb(db, 'ma'), now), fy: studySummary(subjectDb(db, 'fy'), now) }
+  const fy = subjectDb(db, 'fy')
+  return {
+    all: { ...studySummary(db, now), streak: streakOf(db.lit, now).n },
+    ma: studySummary(subjectDb(db, 'ma'), now),
+    fy: studySummary(fy, now),
+    harj: studySummary(groupDb(fy, true), now),
+  }
 }
 
 function studySummary(db: Db, now: number) {

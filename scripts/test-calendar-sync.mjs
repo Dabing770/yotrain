@@ -6,10 +6,12 @@ import test from 'node:test'
 
 const storeUrl = new URL('../src/store.ts', import.meta.url).href
 const idb = `
-  let saved
-  export async function get() { return structuredClone(saved) }
-  export async function set(_, v) { saved = structuredClone(v) }
-  export async function del() { saved = undefined }
+  const saved = new Map()
+  export async function get(k) { return structuredClone(saved.get(k)) }
+  export async function del(k) { saved.delete(k) }
+  export async function keys() { return [...saved.keys()] }
+  export async function getMany(ks) { return ks.map((k) => structuredClone(saved.get(k))) }
+  export async function setMany(entries) { for (const [k, v] of entries) saved.set(k, structuredClone(v)) }
 `
 registerHooks({
   resolve(specifier, context, next) {
@@ -28,6 +30,7 @@ const main = 'yotrain-data.json'
 const side = 'yotrain-calendar.json'
 
 test('calendar persists, supports multiple exams per day and rejects invalid input', async () => {
+  await initDb() // nothing is saved before the stored records are loaded
   actions.replaceAll(old)
   for (const date of ['2027-02-29', '2027-04-31', '2027-13-01', '2027-1-01', '0999-01-01', '10000-01-01']) {
     assert.equal(validExamDate(date), false)
