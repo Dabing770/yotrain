@@ -42,6 +42,61 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   })
 }
 
+async function decode(file: File): Promise<{ source: CanvasImageSource; w: number; h: number; done: () => void }> {
+  // EXIF orientation: phone photos come out the right way up
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const b = await createImageBitmap(file, { imageOrientation: 'from-image' })
+      return { source: b, w: b.width, h: b.height, done: () => b.close() }
+    } catch {
+      // some browsers cannot decode every format this way: try an <img>
+    }
+  }
+  const url = URL.createObjectURL(file)
+  try {
+    const img = await loadImage(url)
+    return { source: img, w: img.naturalWidth, h: img.naturalHeight, done: () => URL.revokeObjectURL(url) }
+  } catch (e) {
+    URL.revokeObjectURL(url)
+    throw e
+  }
+}
+
+const readAsDataUrl = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const r = new FileReader()
+    r.onload = () => resolve(String(r.result))
+    r.onerror = () => reject(r.error)
+    r.readAsDataURL(file)
+  })
+
+/**
+ * A picture for the answer, as a data URL. Photos (megapixels, several MB) are shrunk to
+ * MAX_SIDE and stored as JPEG, so drafts and sync stay small; a small PNG or JPEG screenshot
+ * is kept exactly as it is. Throws if the browser cannot read the file (e.g. HEIC on Windows).
+ */
+export async function answerImage(file: File, keepSmall = true): Promise<string> {
+  const pic = await decode(file)
+  try {
+    const { w, h } = pic
+    if (!w || !h) throw new Error('empty image')
+    if (keepSmall && /^image\/(png|jpeg)$/.test(file.type) && Math.max(w, h) <= MAX_SIDE && file.size < 1_200_000) return await readAsDataUrl(file)
+    const k = Math.min(1, MAX_SIDE / Math.max(w, h))
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.max(1, Math.round(w * k))
+    canvas.height = Math.max(1, Math.round(h * k))
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw new Error('no canvas')
+    ctx.fillStyle = '#fff'
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    ctx.imageSmoothingQuality = 'high'
+    ctx.drawImage(pic.source, 0, 0, canvas.width, canvas.height)
+    return canvas.toDataURL('image/jpeg', 0.86)
+  } finally {
+    pic.done()
+  }
+}
+
 /** Re-encode as a data URL the API accepts; null if the picture cannot be loaded. */
 export async function toApiImage(src: string): Promise<string | null> {
   try {

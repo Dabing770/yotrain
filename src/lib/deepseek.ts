@@ -39,10 +39,11 @@ Grading rules:
 - Unanswered sub-questions get 0. An empty answer gets 0 in total.
 - Be fair and consistent, neither lenient nor harsh. Do not give points for text that is merely copied from the question.
 - ＿＿＿ in the question is an answer field. What the student typed into the fields comes first in the answer, one line per field in the order of the question, starting with the sub-question number; "–" means the field was left empty. A field asks for the final result only, so do not deduct for missing working there unless the question asks for it, and accept equivalent plain-text notation (e.g. 14(2x-1)^6, 0,5 or 1/2) unless the question demands a certain form.
-- Pictures are marked in the text: [kuva Q1], [kuva Q2], … are figures of the question; [kuva A1], [kuva A2], … are screenshots the student pasted into the answer (e.g. CAS or GeoGebra output, a graph, a table, handwritten work). The pictures that could be sent follow the text, each labelled with its marker.
+- Pictures are marked in the text: [kuva Q1], [kuva Q2], … are figures of the question; [kuva A1], [kuva A2], … are pictures in the student's answer: screenshots (e.g. CAS or GeoGebra output, a graph, a table) or photos of work the student wrote by hand on paper. The pictures that could be sent follow the text, each labelled with its marker.
   - A screenshot is a legitimate part of a YO answer: read it carefully and grade its content as the student's work, exactly as if it were typed (judge whether it shows the needed steps and results, and whether it is explained in the text).
-  - The student does not see the marker names: in your feedback refer to pictures in words ("the figure", "your CAS screenshot"), never as [kuva …].
-  - If a marker has no picture attached, you cannot see it. For a question figure, say what you assumed. For a student's screenshot, do NOT treat it as missing work and do not invent its content: grade the rest, and say in "summary" that the screenshot could not be checked.
+  - A photo of handwritten work may be the whole answer, or part of it. Read it line by line and grade it exactly like a typed answer, with the same rules for steps, units and justification. Ignore what is crossed out. Do not mark the student down for handwriting or for the photo itself. If part of it cannot be read (blurred, cut off, too small, too dark), say in "summary" which part could not be read and grade only what can be read; never guess what an unreadable part says.
+  - The student does not see the marker names: in your feedback refer to pictures in words ("the figure", "your CAS screenshot", "your photo"), never as [kuva …].
+  - If a marker has no picture attached, you cannot see it. For a question figure, say what you assumed. For a student's screenshot or photo, do NOT treat it as missing work and do not invent its content: grade the rest, and say in "summary" that the picture could not be checked.
 - Choice items are shown in the question as a list of "- [ ]" lines, as a list after "Vaihtoehdot:" or as ［a ／ b］. What the student picked stands in the answer after the item's number, in the order of the question; "–" means no choice, and "kuva 2" means the second picture among the options.
 - If CHOICE ITEMS SCORED WITH THE OFFICIAL KEY are given, their points are final: list them in "parts" under the same labels with the same points, count them in the total, and use each "comment" to explain in one sentence why the right option is right and, if the student was wrong, what the misconception was.
 - [video, jota et näe] marks a video in the question that you cannot see; rely on the text and the grading instructions.
@@ -222,7 +223,7 @@ function imageBlocks(p: Pictures): Block[] {
   })
   p.answer.forEach((url, i) => {
     if (!url) return
-    out.push({ type: 'text', text: `[kuva A${i + 1}] – screenshot in the student's answer:` }, { type: 'image_url', image_url: { url } })
+    out.push({ type: 'text', text: `[kuva A${i + 1}] – picture in the student's answer (a screenshot, or a photo of handwritten work):` }, { type: 'image_url', image_url: { url } })
   })
   return out
 }
@@ -305,7 +306,7 @@ Rules:
 - Look at the student's work so far: if it contains a mistake, point to where (not how to fix it completely); if they are on a good path, encourage the next step.
 - If the student has not started and the problem can be approached in several ways, briefly name 2–3 possible approaches in one line each (e.g. "by hand: …", "with CAS: …", "geometrically: …") and let them choose.
 - Each new hint should go a little further than the previous hints, without repeating them.
-- Pictures: [kuva Qn] are figures of the question, [kuva An] are screenshots in the student's work (CAS, GeoGebra, graphs, handwriting). Those that could be sent follow the text, labelled; read them as part of the student's work. If one is not attached, do not guess its content. Refer to pictures in words ("the figure", "your screenshot"), never by the marker name.
+- Pictures: [kuva Qn] are figures of the question, [kuva An] are pictures in the student's work: screenshots (CAS, GeoGebra, graphs) or photos of work written by hand on paper. Those that could be sent follow the text, labelled; read them as part of the student's work, ignoring what is crossed out, and say so if a part cannot be read. If one is not attached, do not guess its content. Refer to pictures in words ("the figure", "your screenshot"), never by the marker name.
 - Write mathematics in LaTeX between $ signs.
 Respond with a JSON object: {"hint": "<the hint in Markdown>"}`
 

@@ -1,0 +1,97 @@
+/* ================================================================== photos of work on paper */
+.photo-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 10px;
+}
+.photo-bar .btn {
+  flex: none;
+}
+.photo-bar > span {
+  flex: 1 1 220px;
+  line-height: 1.45;
+}
+.photo-error {
+  margin: 8px 0 0;
+}
+.photo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.photo-strip li {
+  position: relative;
+  animation: photo-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.photo-strip img {
+  display: block;
+  height: 76px;
+  max-width: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+/* the target is larger than the mark */
+.photo-remove {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #fff;
+}
+.photo-remove::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);
+  box-shadow: 0 0 0 2px var(--surface);
+  transition: transform 0.1s ease-out, background-color 0.15s ease;
+}
+.photo-remove .icon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.6;
+}
+.photo-remove:active::before {
+  transform: scale(0.88);
+  background: var(--weak);
+}
+@media (hover: hover) {
+  .photo-remove:hover::before {
+    background: var(--weak);
+  }
+}
+/* a photo of a page is tall: keep the editor scrollable around it */
+.answer-editor .answer-area img[src^='data:image/jpeg'] {
+  max-height: 520px;
+  border-radius: 6px;
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-strip li {
+    animation: none;
+  }
+  .photo-remove:active::before {
+    transform: none;
+  }
+}
