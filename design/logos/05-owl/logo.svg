@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="100" viewBox="0 0 424 100" role="img" aria-label="Yotrain">
+<path fill="#073D40" fill-rule="evenodd" d="M8 11Q9 7 14 10L32 20Q50 14 68 20L86 10Q91 7 92 11L92 51Q92 82 50 94Q8 82 8 51Z"/><path fill="#ffffff" fill-rule="evenodd" d="M50 39C40 22 17 28 17 46C17 61 33 63 50 74C67 63 83 61 83 46C83 28 60 22 50 39Z"/><circle fill="#073D40" cx="33" cy="45" r="6.6"/><circle fill="#073D40" cx="67" cy="45" r="6.6"/><path fill="#FFAD20" fill-rule="evenodd" d="M44 54L50 51L56 54L50 62Z"/><path fill="#55DFB2" fill-rule="evenodd" d="M19 64Q30 66 46 76V84Q25 76 19 64ZM81 64Q70 66 54 76V84Q75 76 81 64Z"/><g transform="translate(115 20) scale(0.96)">
+<path fill="none" stroke="#073D40" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" d="M8 6L30 36L52 6M30 36V59M79 22A18.5 18.5 0 1 1 78.9 22M122 10V47Q122 60 135 59M112 23H135M155 23V59M155 43Q155 22 174 22M225 23V59M207 22A18.5 18.5 0 1 1 206.9 22M250 23V59M275 23V59M275 41C275 17 308 15 308 38V59"/><circle fill="#00A583" cx="250" cy="2" r="7.7"/>
+</g>
+</svg>

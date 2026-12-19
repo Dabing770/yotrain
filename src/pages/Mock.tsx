@@ -70,7 +70,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
     const root = document.documentElement
     const el = bar.current
     if (!el) return
-    const ro = new ResizeObserver(() => root.style.setProperty('--chrome-h', `${53 + el.getBoundingClientRect().height}px`))
+    const ro = new ResizeObserver(() => root.style.setProperty('--chrome-h', `calc(var(--topbar-height) + ${el.getBoundingClientRect().height}px)`))
     ro.observe(el)
     return () => {
       ro.disconnect()

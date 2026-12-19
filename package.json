@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "node --test scripts/test-*.mjs",
     "data": "node scripts/build-data.mjs && node scripts/build-practice.mjs && node scripts/check-data.mjs",
     "check": "node scripts/check-render.mjs",
     "build": "node scripts/check-data.mjs && tsc --noEmit && vite build",

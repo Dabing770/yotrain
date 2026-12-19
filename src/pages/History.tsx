@@ -12,6 +12,7 @@ import Weakness from '../components/Weakness'
 import TimeAnalysis from '../components/TimeAnalysis'
 import { ScoreTrend, StudyCalendars, StudyTime } from '../components/StudyCharts'
 import { StreakCard } from '../components/Streak'
+import Icon from '../components/Icon'
 import { totalStudySec } from '../lib/activity'
 import { GradeBadge } from '../components/GradeBadge'
 import { gradeFor, mockTotal } from '../lib/grades'
@@ -42,6 +43,7 @@ export default function History() {
     <div className="history">
       <header className="page-head">
         <h1>{t('histTitle')}</h1>
+        <Link to="/calendar" className="btn glass"><Icon name="calendar" /> {t('examCalendar')}</Link>
       </header>
 
       <StreakCard />

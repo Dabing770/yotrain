@@ -40,14 +40,11 @@ export function useThumb(box: RefObject<HTMLElement>, thumb: RefObject<HTMLEleme
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])
 
-  // Only a real change of the control's size (window, language) snaps the thumb into place.
+  // Measure the content box. The mobile bar can change padding without changing outer width.
   useEffect(() => {
     const b = box.current
     if (!b) return
-    let last = b.offsetWidth
     const ro = new ResizeObserver(() => {
-      if (b.offsetWidth === last) return
-      last = b.offsetWidth
       // mid-slide (the bold label changed width): retarget, don't snap
       place(!!springs.current?.x.moving)
     })

@@ -11,6 +11,8 @@ import { topicName } from '../topics'
 import { fmtClock, fmtDate, fmtDuration, pct } from '../lib/format'
 import Icon, { Chev, type IconName } from '../components/Icon'
 import { StreakCard } from '../components/Streak'
+import { ExamCountdown } from '../components/ExamCountdown'
+import studyOwl from '../assets/study-owl.svg'
 import TopicStatsList from '../components/TopicStatsList'
 import { wrongItems } from '../lib/review'
 
@@ -56,8 +58,11 @@ export default function Home() {
   return (
     <div className="home">
       <header className="hero">
-        <h1>{t('homeTitle')}</h1>
-        <p className="muted">{t(subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
+        <div>
+          <h1>{t('homeTitle')}</h1>
+          <p className="muted">{t(subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
+        </div>
+        <ExamCountdown />
       </header>
 
       <div className="home-grid">
@@ -74,10 +79,12 @@ export default function Home() {
             </Link>
           )}
           {rec && (
-            <section className="card rec-card">
+            <section className="card glass rec-card">
+              <img src={studyOwl} className="rec-owl" alt="" />
               <Link to={`/practice/${rec.q.examId}/${rec.q.number}`} className="rec-link">
                 <div className="eyebrow">
-                  {t('recommend')} · {examTitle(examById[rec.q.examId], t, lang)}
+                  <span><Icon name="star" fill /> {t('recommend')}</span>
+                  {examTitle(examById[rec.q.examId], t, lang)}
                 </div>
                 <h2>
                   {rec.q.number}. {rec.q.title}
@@ -93,7 +100,7 @@ export default function Home() {
               </Link>
               <div className="rec-actions">
                 <Link to={`/practice/${rec.q.examId}/${rec.q.number}`} className="btn primary">
-                  {t('recStart')}
+                  {t('recStart')} <Icon name="right" />
                 </Link>
                 {recs.length > 1 && (
                   <button className="btn" onClick={anotherOne}>
@@ -124,17 +131,17 @@ export default function Home() {
             </div>
           )}
 
-          <section className="card">
+          <section className="card recent-card">
             <div className="section-head">
               <h2>{t('recent')}</h2>
               {recent.length > 0 && <Link to="/history">{t('seeAll')}</Link>}
             </div>
             {recent.length === 0 ? (
               <div className="empty">
-                <Icon name="library" />
+                <span className="books"><Icon name="library" /></span>
                 <p className="muted">{t('noAttemptsYet')}</p>
-                <Link to="/library" className="btn primary">
-                  {t('openLibrary')}
+                <Link to="/library" className="btn">
+                  {t('openLibrary')} <Icon name="right" />
                 </Link>
               </div>
             ) : (
@@ -162,7 +169,7 @@ export default function Home() {
           <StreakCard />
           <div className="card stat-grid">
             <div className="stat">
-              <span className="stat-label">{t('statDone')}</span>
+              <span className="stat-label"><Icon name="layers" />{t('statDone')}</span>
               <span className="stat-value">
                 {stats.done}
                 <small> / {stats.total}</small>
@@ -172,15 +179,15 @@ export default function Home() {
               </div>
             </div>
             <div className="stat">
-              <span className="stat-label">{t('statAvg')}</span>
+              <span className="stat-label"><Icon name="chart" />{t('statAvg')}</span>
               <span className="stat-value">{stats.avg !== undefined ? pct(stats.avg) : '–'}</span>
             </div>
             <div className="stat">
-              <span className="stat-label">{t('statTime')}</span>
+              <span className="stat-label"><Icon name="clock" />{t('statTime')}</span>
               <span className="stat-value">{fmtDuration(stats.timeSec, lang)}</span>
             </div>
             <div className="stat">
-              <span className="stat-label">{t('statMocks')}</span>
+              <span className="stat-label"><Icon name="pencil" />{t('statMocks')}</span>
               <span className="stat-value">{stats.mocks}</span>
             </div>
           </div>

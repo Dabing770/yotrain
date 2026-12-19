@@ -139,6 +139,15 @@ export type Draft = { html: string; text: string; updatedAt: number; elapsedSec:
 
 export type Hint = { text: string; at: number }
 
+/** A calendar date on the user's clock, never a timestamp with an offset. */
+export type ExamEvent = { id: string; name: string; date: string; updatedAt: number }
+
+export function validExamDate(date: string): boolean {
+  if (!/^[1-9]\d{3}-\d{2}-\d{2}$/.test(date)) return false
+  const [y, m, d] = date.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10) === date
+}
+
 export type Db = {
   attempts: Attempt[]
   mocks: Mock[]
@@ -158,10 +167,11 @@ export type Db = {
    * the time when a minute was enough and no longer count.
    */
   lit: Record<string, { updatedAt: number; goal?: number }>
+  examEvents: Record<string, ExamEvent>
 }
 
 const DB_KEY = 'yotrain.db.v1'
-const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {} }
+const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {} }
 
 let db: Db = EMPTY
 let loaded = false
@@ -215,6 +225,24 @@ const tomb = (keys: string[]) => {
 }
 
 export const actions = {
+  saveExamEvent(input: { id?: string; name: string; date: string }) {
+    const name = input.name.trim()
+    if (!name || name.length > 80 || !validExamDate(input.date)) return
+    // A second device may have deleted the event while the form was open.
+    if (input.id !== undefined && !Object.hasOwn(db.examEvents, input.id)) return
+    const id = input.id ?? uid()
+    const updatedAt = Math.max(Date.now(), (db.examEvents[id]?.updatedAt ?? 0) + 1)
+    const event = { id, name, date: input.date, updatedAt }
+    commit({ ...db, examEvents: { ...db.examEvents, [id]: event } }, true)
+    return event
+  },
+  deleteExamEvent(id: string) {
+    if (!Object.hasOwn(db.examEvents, id)) return
+    const examEvents = { ...db.examEvents }
+    const at = Math.max(Date.now(), examEvents[id].updatedAt)
+    delete examEvents[id]
+    commit({ ...db, examEvents, deleted: { ...db.deleted, [`examEvent:${id}`]: at } }, true)
+  },
   saveDraft(qid: string, draft: Draft) {
     commit({ ...db, drafts: { ...db.drafts, [qid]: draft } })
   },
@@ -321,8 +349,10 @@ export const actions = {
       ...Object.keys(db.dismissed ?? {}).map((q) => `dismiss:${q}`),
       ...Object.keys(db.lit).map((k) => `lit:${k}`),
     ]
+    const deleted = tomb(keys)
+    for (const event of Object.values(db.examEvents)) deleted[`examEvent:${event.id}`] = Math.max(Date.now(), event.updatedAt)
     await del(DB_KEY)
-    commit({ ...EMPTY, favoritesAt: Date.now(), deleted: tomb(keys) }, true)
+    commit({ ...EMPTY, favoritesAt: Date.now(), deleted }, true)
   },
 }
 

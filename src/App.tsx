@@ -10,6 +10,7 @@ import Icon, { type IconName } from './components/Icon'
 import { StreakChip } from './components/Streak'
 import { useThumb } from './lib/useThumb'
 import Home from './pages/Home'
+import Calendar from './pages/Calendar'
 import Library from './pages/Library'
 import ExamPage from './pages/ExamPage'
 import History from './pages/History'
@@ -54,8 +55,9 @@ function useTheme() {
   useEffect(() => {
     const root = document.documentElement
     root.dataset.theme = s.theme
+    root.dataset.subject = s.subject
     root.lang = s.lang
-  }, [s.theme, s.lang])
+  }, [s.theme, s.lang, s.subject])
 }
 
 function ScrollToTop() {
@@ -119,18 +121,13 @@ function Nav() {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <NavLink to="/" className="brand">
-          <span className="brand-mark" aria-hidden>
-            ∫
-          </span>
-          <span className="brand-name">Yotrain</span>
-        </NavLink>
+        <NavLink to="/" end className="brand" aria-label="Yotrain" />
         <nav className="nav" ref={nav}>
           <span className="nav-thumb" ref={thumb} aria-hidden />
           {items.map((i) => (
             <NavLink key={i.to} to={i.to} end={i.end} className={({ isActive }) => (isActive ? 'active' : '')}>
               <Icon name={i.icon} />
-              {i.label}
+              <span className="nav-label">{i.label}</span>
               {!!i.badge && <span className="nav-badge">{i.badge}</span>}
             </NavLink>
           ))}
@@ -158,6 +155,7 @@ export default function App() {
           <Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/calendar" element={<Calendar />} />
               <Route path="/library" element={<Library />} />
               <Route path="/exam/:examId" element={<ExamPage />} />
               <Route path="/practice/:examId/:num" element={<Practice />} />

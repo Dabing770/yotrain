@@ -2,14 +2,9 @@ import { memo, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { useT, type TKey } from '../i18n'
 import { dayKey, FLAME_GOAL, type WeekDay } from '../lib/activity'
+import { flameFor } from '../lib/flame'
 import { fmtWeekday } from '../lib/format'
 import { useStreak } from '../lib/streak'
-
-/**
- * The flame's heat follows the streak: ash, dark red, orange, gold, white, and blue from day 7.
- * Everything is derived in CSS from --t (days, up to 7) and --on (1 = lit today).
- */
-const heat = (n: number, today: boolean) => ({ '--t': Math.min(n, 7), '--on': today ? 1 : n ? 0.4 : 0 }) as CSSProperties
 
 const GLYPH = 'M12.6 1.6c.5 3.6-1.3 5.4-3 7.3C7.9 10.8 6 12.8 6 15.9 6 19.6 8.7 22.4 12 22.4s6-2.8 6-6.3c0-2.5-1.2-4.6-2.4-6.2-.3 1.4-.9 2.3-1.8 2.9.5-4-.1-8.3-1.2-11.2Z'
 const Glyph = () => (
@@ -34,15 +29,16 @@ export function StreakChip() {
   const { t } = useT()
   const { n, today, minutes } = useStreak()
   const ignited = useIgnited(today)
-  const label = `${n ? t('streakNow', { n }) : t('streakCold')}${today ? '' : ` · ${t(n ? 'streakWait' : 'streakStart')} (${t('streakMinutes', { n: minutes, m: GOAL })})`}`
+  const { hint, style } = flameFor(n, today)
+  const label = `${n ? t('streakNow', { n }) : t('streakCold')} · ${t(hint)}${today ? '' : ` (${t('streakMinutes', { n: minutes, m: GOAL })})`}`
   return (
     <>
-      <Link to="/" className={`streak-chip heat${ignited ? ' ignited' : ''}`} style={heat(n, today)} aria-label={label} title={label}>
+      <Link to="/" className={`streak-chip heat${ignited ? ' ignited' : ''}`} style={style as CSSProperties} aria-label={label} title={label}>
         <Glyph />
         <span>{n}</span>
       </Link>
       <span className="sr-only" role="status">
-        {ignited ? t('streakNow', { n }) : ''}
+        {ignited ? label : ''}
       </span>
     </>
   )
@@ -131,10 +127,10 @@ export const StreakCard = memo(function StreakCard() {
     return () => cancelAnimationFrame(id)
   }, [s.today, replay])
   const ignited = useIgnited(today)
-  const text: TKey = today ? (`streak${Math.min(n, 8)}` as TKey) : n ? 'streakWait' : 'streakStart'
+  const { hint, milestone, style } = flameFor(n, today)
 
   return (
-    <section className={`card streak heat${ignited ? ' ignited' : ''}`} style={heat(n, today)}>
+    <section className={`card streak heat${ignited ? ' ignited' : ''}`} style={style as CSSProperties} data-milestone={milestone || undefined}>
       <div className="streak-top">
         <Flame />
         <div className="streak-text">
@@ -142,7 +138,7 @@ export const StreakCard = memo(function StreakCard() {
           <strong key={n} className={n ? 'streak-n' : 'streak-n cold'}>
             {n ? t('studyDays', { n }) : t('streakCold')}
           </strong>
-          <p className="muted small">{t(text)}</p>
+          <p className="muted small">{t(hint)}</p>
           {!s.today && (
             <p className="streak-goal small">
               <span className="bar" aria-hidden>

@@ -1,0 +1,383 @@
+/* Keep the date legible even when a long exam name needs truncating. */
+.exam-countdown,
+.exam-calendar {
+  --exam-tint: var(--accent);
+}
+.exam-near {
+  --exam-tint: var(--ok-ink);
+}
+.exam-soon {
+  --exam-tint: var(--weak-ink);
+}
+.exam-countdown.glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--exam-tint);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: transform 0.1s ease-out, box-shadow 0.2s ease;
+}
+.exam-countdown strong,
+.exam-countdown .small {
+  white-space: nowrap;
+}
+.exam-count-name {
+  overflow: hidden;
+  max-width: 15em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+.exam-countdown .small {
+  color: var(--text-2);
+}
+
+.exam-calendar .page-head {
+  align-items: center;
+}
+.exam-feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.exam-feature::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  color: var(--exam-tint);
+  background:
+    radial-gradient(ellipse at 50% 140%, currentColor, transparent 70%),
+    repeating-radial-gradient(circle at center, currentColor 0 1px, transparent 1.5px 48px);
+  opacity: 0.12;
+  mask-image: linear-gradient(90deg, transparent, #000 32%, transparent 46% 54%, #000 68%, transparent);
+}
+.exam-feature h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.exam-feature-number {
+  margin-block: 4px;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--exam-tint);
+}
+.exam-feature-number span {
+  margin-inline-start: 0.4em;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.exam-feature .btn {
+  color: var(--text-2);
+}
+.exam-calendar-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.exam-month-head,
+.exam-month-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.exam-month-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.exam-month-head h2::first-letter {
+  text-transform: uppercase;
+}
+.exam-month-buttons {
+  margin-left: auto;
+  gap: 2px;
+}
+.exam-month-buttons .icon-btn {
+  color: var(--accent);
+  width: 38px;
+  height: 38px;
+}
+.exam-month-buttons .icon-btn:disabled {
+  opacity: .35;
+  cursor: default;
+}
+.exam-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.exam-month-grid > span {
+  padding-bottom: 10px;
+  font-size: .82rem;
+  font-weight: 550;
+  color: var(--text-2);
+}
+.exam-month-grid > i {
+  border-top: 1px solid var(--line);
+}
+.exam-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-top: 1px solid var(--line);
+  padding: 5px 0 13px;
+  background: none;
+  color: var(--text);
+  font-weight: 500;
+  cursor: pointer;
+}
+.exam-day > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition: transform .12s ease-out, background-color .12s ease;
+}
+.exam-day[aria-current] > span:first-child {
+  color: var(--accent-ink);
+  background: var(--accent-fill);
+  font-weight: 650;
+}
+.exam-dots {
+  position: absolute;
+  bottom: 5px;
+  display: flex;
+  gap: 3px;
+}
+.exam-dot {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.exam-agenda-empty {
+  text-align: center;
+  max-width: 23rem;
+  margin: 30px auto 16px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+.exam-agenda-empty .icon {
+  color: var(--accent);
+}
+.exam-agenda details {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.exam-agenda summary {
+  padding-top: 16px;
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: 550;
+}
+.exam-event-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+.exam-event-list li + li {
+  border-top: 1px solid var(--line);
+}
+.exam-event-list button {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 4px;
+  text-align: left;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+.exam-event-list .exam-dot {
+  width: 9px;
+  height: 9px;
+}
+.exam-event-info {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.exam-event-info strong {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+}
+.exam-event-info time {
+  font-size: .85rem;
+}
+.exam-event-in {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--exam-tint);
+  font-size: .9rem;
+}
+.exam-dialog.card {
+  width: min(420px, 100% - 28px);
+  max-width: none;
+  max-height: 90dvh;
+  padding: 24px;
+  margin: auto;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+  .exam-dialog.card {
+    background: var(--panel);
+  }
+}
+.exam-dialog::backdrop {
+  background: rgba(8, 25, 30, .38);
+}
+.exam-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.exam-form label {
+  font-weight: 550;
+  font-size: .9rem;
+}
+.exam-form label > input:not([type='file']) {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  font-size: 1rem;
+  min-height: 44px;
+  font-weight: 400;
+}
+.exam-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+.exam-dialog-actions .btn {
+  min-height: 42px;
+  padding-inline: 14px;
+}
+.exam-dialog-actions .ghost.danger {
+  margin-right: auto;
+  padding-inline: 4px;
+}
+@media (hover: hover) {
+  .exam-countdown.glass:hover {
+    box-shadow: var(--elev-up);
+  }
+  .exam-day:not([aria-current]):hover > span:first-child,
+  .exam-event-list button:hover {
+    background: var(--fill);
+  }
+}
+.exam-event-list button:active {
+  background: var(--fill-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exam-countdown:active,
+  .exam-day:active > span:first-child {
+    transform: scale(.96);
+  }
+  .exam-dialog[open] {
+    animation: exam-open .24s cubic-bezier(.2,.8,.25,1);
+  }
+  @keyframes exam-open {
+    from { opacity: 0; transform: scale(.96); }
+  }
+}
+@media (max-width: 800px) {
+  .exam-calendar-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .exam-countdown.glass {
+    gap: 5px;
+    padding: 9px 10px;
+    font-size: .85rem;
+  }
+  .exam-calendar .page-head h1 {
+    font-size: 1.5rem;
+  }
+  .exam-calendar .page-head .btn {
+    padding-inline: 12px;
+  }
+  .exam-month-head h2 {
+    font-size: 1.05rem;
+  }
+  .exam-month-head {
+    margin-bottom: 10px;
+  }
+  .exam-month-buttons .btn {
+    padding-inline: 10px;
+  }
+  .exam-month-grid > span {
+    font-size: .74rem;
+  }
+  .exam-month.card {
+    padding-inline: 10px;
+  }
+  .exam-day > span:first-child {
+    width: min(2em, 100%);
+  }
+  .exam-day {
+    padding-block: 4px 11px;
+  }
+  .exam-dots {
+    bottom: 3px;
+  }
+  .exam-dialog.card {
+    padding: 20px 16px;
+  }
+  .exam-dialog-actions .btn {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .exam-calendar .page-head .btn {
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+  }
+  .exam-calendar .page-head .btn span {
+    display: none;
+  }
+  .exam-month-head h2 {
+    font-size: .95rem;
+  }
+  .exam-month-buttons .icon-btn {
+    width: 32px;
+  }
+  .exam-month-buttons .btn {
+    padding-inline: 7px;
+  }
+  .exam-dialog-actions .btn {
+    padding-inline: 7px;
+    font-size: .9rem;
+  }
+}

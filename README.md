@@ -10,7 +10,9 @@ Practise Finnish matriculation exam (YO) questions in advanced mathematics (pitk
 - Optional grading with DeepSeek: the API key is stored only in the browser and sent only to the DeepSeek API.
 - Weak points: a radar chart of the recent score rate by topic on the history page, and in Settings a prompt written by DeepSeek with which another AI can make practice questions on them.
 - Progress page: how far both subjects are, over time and by topic, and an AI coach (DeepSeek) that knows the question bank and your results and recommends what to do next.
-- Interface in Chinese, Finnish and English. All records live in the browser (IndexedDB); export/import a JSON backup in Settings.
+- The owl in the navigation links to the overview. Open the exam calendar from the countdown beside the overview title or from History. Add your own exam names and dates, including multiple exams on one day. The countdown uses local calendar days and keeps today's exams visible until midnight.
+- The study flame lights after 60 minutes across subjects. It changes colour every day, reaching blue on day 7 and pink on day 20. After day 90 the colours continue on a 70-day cycle.
+- Interface in Chinese, Finnish and English. Records and exam dates live in IndexedDB and are included in Settings' JSON backup. Optional GitHub Gist sync keeps dates and deletion markers in `yotrain-calendar.json` alongside the study records. Older backups can be merged without clearing the calendar.
 
 The questions are YTL exam papers (official documents, not protected by copyright), transcribed from Yle Abitreenit. This project is not affiliated with YTL, Abitti or Yle.
 
@@ -20,6 +22,7 @@ The questions are YTL exam papers (official documents, not protected by copyrigh
 npm install
 npm run data   # parse exam Markdown -> public/data, download attachments -> public/assets
 npm run dev
+npm test       # Node 24, including calendar, simulated sync and streak tests
 npm run build
 ```
 

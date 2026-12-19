@@ -58,7 +58,7 @@ export default function Settings() {
   const importData = async (file: File) => {
     try {
       const j = JSON.parse(await file.text())
-      const db = (j.app === 'yotrain' ? j.db : j) as Db
+      const db = (j.app === 'yotrain' ? j.db : j) as Partial<Db>
       if (!Array.isArray(db.attempts) || !Array.isArray(db.mocks)) throw new Error()
       // Merge rather than replace, so that synced devices agree afterwards.
       actions.replaceAll(mergeDb(getDb(), db))

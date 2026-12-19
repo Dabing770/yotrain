@@ -1,9 +1,10 @@
 // Sync records between devices through one secret GitHub Gist owned by the user.
 // The token (Gists: read & write) stays in this browser's localStorage; the DeepSeek key is never uploaded.
-import { actions, getDb, getSettings, onDbChange, updateSettings, type Attempt, type Db, type Mock } from '../store'
+import { actions, getDb, getSettings, onDbChange, updateSettings, validExamDate, type Attempt, type Db, type Mock } from '../store'
 
 const API = 'https://api.github.com'
 const FILE = 'yotrain-data.json'
+const CALENDAR_FILE = 'yotrain-calendar.json'
 const DESC = 'Yotrain sync (YO practice records)'
 
 type SyncState = { status: 'idle' | 'syncing' | 'ok' | 'error'; error?: string; at?: number }
@@ -50,8 +51,26 @@ function stable(v: unknown): string {
       .join(',')}}`
   return JSON.stringify(v)
 }
-const BLANK: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {} }
+const BLANK: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {} }
 const canon = (x: Partial<Db>) => stable(mergeDb({ ...BLANK, ...x } as Db, {}))
+
+/** Old backups omit the calendar. Reject malformed entries before changing local data. */
+function readExamEvents(events: Db['examEvents'] = {}) {
+  if (!events || typeof events !== 'object' || Array.isArray(events)) throw new Error('Invalid exam calendar')
+  const out: Db['examEvents'] = {}
+  for (const [id, event] of Object.entries(events)) {
+    if (
+      !/^[a-zA-Z0-9_-]+$/.test(id) || id in Object.prototype || event?.id !== id ||
+      typeof event.name !== 'string' || !event.name.trim() || event.name.length > 80 ||
+      typeof event.date !== 'string' || !validExamDate(event.date) ||
+      !Number.isSafeInteger(event.updatedAt) || event.updatedAt < 0
+    ) {
+      throw new Error('Invalid exam calendar entry')
+    }
+    out[id] = { id, name: event.name.trim(), date: event.date, updatedAt: event.updatedAt }
+  }
+  return out
+}
 
 /** Merge two copies of the records: newer item wins, deletions win over older items. */
 export function mergeDb(local: Db, remote: Partial<Db>): Db {
@@ -66,6 +85,7 @@ export function mergeDb(local: Db, remote: Partial<Db>): Db {
     hints: mergeRecord(local.hints ?? {}, remote.hints ?? {}, 'hints', deleted, (h) => h.updatedAt),
     dismissed: mergeRecord(local.dismissed ?? {}, remote.dismissed ?? {}, 'dismiss', deleted, (d) => d.updatedAt),
     lit: mergeRecord(local.lit ?? {}, remote.lit ?? {}, 'lit', deleted, (d) => d.updatedAt),
+    examEvents: mergeRecord(local.examEvents ?? {}, readExamEvents(remote.examEvents), 'examEvent', deleted, (d) => d.updatedAt),
     favorites: favRemote > favLocal ? (remote.favorites ?? []) : local.favorites,
     favoritesAt: Math.max(favLocal, favRemote) || undefined,
     deleted,
@@ -101,10 +121,35 @@ type Gist = { id: string; description: string; html_url: string; files: Record<s
 
 async function readFile(f: GistFile | undefined): Promise<Partial<Db> | null> {
   if (!f) return null
-  const text = f.truncated && f.raw_url ? await (await fetch(f.raw_url)).text() : (f.content ?? '')
-  if (!text.trim()) return null
+  let text = f.content
+  if (f.truncated) {
+    if (!f.raw_url) throw new Error('Missing Gist file URL')
+    const res = await fetch(f.raw_url)
+    if (!res.ok) throw new Error(`GitHub ${res.status}: ${res.statusText}`)
+    text = await res.text()
+  }
+  if (!text?.trim()) throw new Error('Empty Gist file')
   const j = JSON.parse(text)
   return j.db ?? j
+}
+
+// Older clients rewrite the main file with only the fields they know. Keep calendar
+// entries AND their deletion markers together in a sibling file in the same Gist.
+function splitDb({ examEvents, deleted, ...rest }: Db) {
+  const studyDeleted: Db['deleted'] = {}
+  const calendarDeleted: Db['deleted'] = {}
+  for (const [k, t] of Object.entries(deleted)) {
+    if (k.startsWith('examEvent:')) calendarDeleted[k] = t
+    else studyDeleted[k] = t
+  }
+  return {
+    records: { ...rest, deleted: studyDeleted },
+    calendar: { examEvents, deleted: calendarDeleted },
+  }
+}
+
+function packed(db: Partial<Db>) {
+  return { content: JSON.stringify({ app: 'yotrain', version: 1, savedAt: Date.now(), db }) }
 }
 
 async function findGist(): Promise<Gist | null> {
@@ -132,24 +177,39 @@ let running: Promise<void> | null = null
 /** Pull, merge and push. Safe to call often; concurrent calls share one run. */
 export function syncNow(): Promise<void> {
   if (running) return running
+  if (!getSettings().syncToken.trim()) return Promise.resolve()
   running = (async () => {
-    if (!getSettings().syncToken.trim()) return
     setState({ status: 'syncing' })
     try {
       let gist = await findGist()
-      const remote = gist ? await readFile(gist.files[FILE]) : null
-      const merged = mergeDb(getDb(), remote ?? {})
+      const [remote, dates] = await Promise.all([readFile(gist?.files[FILE]), readFile(gist?.files[CALENDAR_FILE])])
+      if (dates && (
+        !dates.examEvents || !dates.deleted || typeof dates.deleted !== 'object' || Array.isArray(dates.deleted) ||
+        Object.entries(dates.deleted).some(([k, t]) => !k.startsWith('examEvent:') || !Number.isSafeInteger(t) || t < 0)
+      )) {
+        throw new Error('Invalid exam calendar')
+      }
+      const merged = mergeDb(getDb(), {
+        ...remote,
+        examEvents: dates?.examEvents,
+        deleted: { ...remote?.deleted, ...dates?.deleted },
+      })
       if (canon(merged) !== canon(getDb())) actions.replaceAll(merged)
-      const body = JSON.stringify({ app: 'yotrain', version: 1, savedAt: Date.now(), db: merged })
+      const { records, calendar } = splitDb(merged)
+      const files: Record<string, GistFile> = {}
+      if (!remote || canon(remote) !== canon(records)) files[FILE] = packed(records)
+      const hasDates = Object.keys(calendar.examEvents).length || Object.keys(calendar.deleted).length
+      if (dates ? stable(dates) !== stable(calendar) : hasDates) files[CALENDAR_FILE] = packed(calendar)
       if (!gist) {
         gist = (await gh('/gists', {
           method: 'POST',
-          body: JSON.stringify({ description: DESC, public: false, files: { [FILE]: { content: body } } }),
+          body: JSON.stringify({ description: DESC, public: false, files }),
         })) as Gist
-      } else if (!remote || canon(remote) !== canon(merged)) {
-        await gh(`/gists/${gist.id}`, { method: 'PATCH', body: JSON.stringify({ files: { [FILE]: { content: body } } }) })
+      } else if (Object.keys(files).length) {
+        await gh(`/gists/${gist.id}`, { method: 'PATCH', body: JSON.stringify({ files }) })
       }
-      lastSynced = canon(getDb())
+      // Local edits during the request still need to be sent.
+      lastSynced = canon(merged)
       updateSettings({ syncGistId: gist.id, lastSyncAt: Date.now() })
       setState({ status: 'ok', at: Date.now() })
     } catch (e) {
@@ -175,8 +235,10 @@ export function startAutoSync() {
   onDbChange(() => {
     if (!enabled()) return
     window.clearTimeout(timer)
-    timer = window.setTimeout(() => {
-      if (canon(getDb()) !== lastSynced) quiet()
+    timer = window.setTimeout(async () => {
+      // Recheck after a slow in-flight upload rather than losing edits made during it.
+      if (running) await running.catch(() => {})
+      if (enabled() && canon(getDb()) !== lastSynced) quiet()
     }, 8000)
   })
   document.addEventListener('visibilitychange', () => {
