@@ -7,8 +7,16 @@ import App from './App'
 import { actions, getDb, initDb } from './store'
 import { mergeDb, startAutoSync, syncNow } from './lib/sync'
 import { startStreak } from './lib/streak'
+import { startStudyLog } from './lib/studylog'
+import { startAway } from './lib/away'
 
-initDb().then(startStreak).then(startAutoSync)
+initDb()
+  .then(() => {
+    startStudyLog()
+    startAway()
+  })
+  .then(startStreak)
+  .then(startAutoSync)
 // Increase the material's opacity once content scrolls underneath.
 const markScrolled = () => document.documentElement.toggleAttribute('data-scrolled', window.scrollY > 2)
 window.addEventListener('scroll', markScrolled, { passive: true })

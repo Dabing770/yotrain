@@ -18,8 +18,10 @@ import { gatherPictures } from '../lib/images'
 import { gradeAnswer } from '../lib/deepseek'
 import { fmtClock, fmtDate } from '../lib/format'
 import { studyTick } from '../lib/streak'
+import { cut, logSecond } from '../lib/studylog'
 import type { FromLibrary, Returning } from '../lib/libraryReturn'
 import { topicName } from '../topics'
+import { subjectOf } from '../subjects'
 
 export default function Practice() {
   const { examId, num } = useParams()
@@ -68,6 +70,8 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   const [elapsed, setElapsed] = useState(draft?.elapsedSec ?? 0)
   const elapsedRef = useRef(elapsed)
   const startedAt = useRef(Date.now() - (draft?.elapsedSec ?? 0) * 1000)
+  // Seconds of the clock that are not in the study log: a draft from before the log has all of them.
+  const unlogged = useRef(draft ? (draft.unloggedSec ?? draft.elapsedSec ?? 0) : 0)
 
   // Break: the clock stands still and the question is covered.
   const [restSince, setRestSince] = useState<number>()
@@ -76,27 +80,32 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   resting.current = restSince !== undefined
   const rest = () => {
     const d = getDb().drafts[q.id]
-    if (d) actions.saveDraft(q.id, { ...d, elapsedSec: elapsedRef.current })
+    if (d) actions.saveDraft(q.id, { ...d, elapsedSec: elapsedRef.current, unloggedSec: unlogged.current })
+    cut()
     setRestSince(Date.now())
   }
 
-  // Count time only while the tab is visible.
+  // Count time only while the tab is visible; every second also goes into the study log.
   useEffect(() => {
     const id = window.setInterval(() => {
       if (document.visibilityState === 'visible' && !resting.current) {
         elapsedRef.current += 1
         studyTick()
+        logSecond({ kind: 'q', ref: q.id, subject: subjectOf(q.id) })
         setElapsed(elapsedRef.current)
       }
     }, 1000)
-    return () => window.clearInterval(id)
-  }, [])
+    return () => {
+      window.clearInterval(id)
+      cut()
+    }
+  }, [q.id])
 
   // Persist the elapsed time with the draft when leaving.
   useEffect(
     () => () => {
       const d = getDb().drafts[q.id]
-      if (d) actions.saveDraft(q.id, { ...d, elapsedSec: elapsedRef.current })
+      if (d) actions.saveDraft(q.id, { ...d, elapsedSec: elapsedRef.current, unloggedSec: unlogged.current })
     },
     [q.id],
   )
@@ -123,6 +132,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
       text,
       updatedAt: Date.now(),
       elapsedSec: elapsedRef.current,
+      unloggedSec: unlogged.current,
       ...(nBlanks ? { blanks: f.blanks } : {}),
       ...(nChoices ? { choices: f.choices } : {}),
     })
@@ -174,6 +184,8 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
       return
     }
     setEmptyWarn(false)
+    // the seconds so far belong to this answer: the next ones start a new span
+    cut()
     const a: Attempt = {
       id: uid(),
       questionId: q.id,
@@ -182,6 +194,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
       startedAt: startedAt.current,
       submittedAt: Date.now(),
       durationSec: elapsedRef.current,
+      unloggedSec: unlogged.current,
       answerHtml: full,
       answerText: text,
       maxPoints: q.points,
@@ -192,6 +205,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
     actions.clearHints(q.id)
     reset()
     elapsedRef.current = 0
+    unlogged.current = 0
     setElapsed(0)
     startedAt.current = Date.now()
     setOpenId(a.id)

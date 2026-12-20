@@ -1,19 +1,43 @@
-import { attemptScore, mockDuration, type Db } from '../store'
-import { groupDb, isPractice, subjectDb, subjectOf, type Subject } from '../subjects'
+import { attemptScore, mockDuration, type Db, type StudyKind, type StudySeg, type StudySubject } from '../store'
+import { groupDb, isPractice, otherDb, subjectDb, subjectOf } from '../subjects'
 
-/** Study time, derived from the records (so it also covers everything done before this existed). */
+/**
+ * Study time comes from the study log (spans on the clock: answer pages, mocks, time away) and, for
+ * what the log does not have (work before it existed, or from a device without it), from the records:
+ * that part is booked on the day the answer was handed in.
+ */
 
-/** harj: a basic physics exercise (its seconds are physics seconds too) */
-type Session = { at: number; sec: number; mock: boolean; subject: Subject; harj: boolean }
+/** A piece of study time, counted on the day of `at`. */
+export type Session = {
+  at: number
+  sec: number
+  kind: StudyKind
+  subject: StudySubject
+  mock: boolean
+  /** a basic physics exercise (its seconds are physics seconds too) */
+  harj: boolean
+  /** from the study log: when the span began and ended (that day's part of it) */
+  start?: number
+  end?: number
+  /** question id ('q') or mock id ('mock') */
+  ref?: string
+  note?: string
+  /** id of the span in the study log */
+  seg?: string
+  /** not from the log but from a record: a handed-in answer, an unfinished one, or a mock */
+  old?: 'answer' | 'draft' | 'mock'
+}
 export type Bucket = {
   start: number
   end: number
   sec: number
   /** the same seconds, split by subject */
-  by: Record<Subject, number>
+  by: Record<StudySubject, number>
   /** the basic physics exercises, already inside by.fy */
   harj: number
   mockSec: number
+  /** time away from the site (videos, books), already inside `by` */
+  away: number
   answers: number
   /** average score ratio of the graded answers handed in, if any */
   avg?: number
@@ -33,25 +57,76 @@ export function weekStart(ts: number, weeks = 0) {
   return dayStart(ts, -((new Date(ts).getDay() + 6) % 7) + weeks * 7)
 }
 
+const SUBJECT_OF_SPAN: Record<string, StudySubject> = { ma: 'ma', fy: 'fy', other: 'other' }
+
+/** A span of the log, cut at midnight: each day gets the seconds of its part. */
+function spanSessions(g: StudySeg): Session[] {
+  const subject = SUBJECT_OF_SPAN[g.subject] ?? (g.ref ? subjectOf(g.ref) : 'other')
+  const base = { kind: g.kind, subject, mock: g.kind === 'mock', harj: g.kind === 'q' && !!g.ref && isPractice(g.ref), ref: g.ref, note: g.note, seg: g.id }
+  if (!(g.sec > 0)) return []
+  if (g.end <= dayStart(g.start, 1)) return [{ ...base, at: g.start, sec: g.sec, start: g.start, end: g.end }]
+  const out: Session[] = []
+  let given = 0
+  for (let from = g.start; from < g.end; ) {
+    const to = Math.min(dayStart(from, 1), g.end)
+    const sec = to === g.end ? g.sec - given : Math.round((g.sec * (to - from)) / (g.end - g.start))
+    given += sec
+    out.push({ ...base, at: from, sec, start: from, end: to })
+    from = to
+  }
+  return out
+}
+
 /**
- * One entry per practice answer (on the day it was handed in), per mock exam (active time on its
- * questions, on the day it started) and per unfinished draft (the day it was last edited).
- * A mock's answers are not counted again.
+ * Every piece of study time: the spans of the study log, and what the records hold beyond it: per
+ * practice answer (on the day it was handed in), per mock exam (on the day it started) and per unfinished
+ * draft (the day it was last saved). A mock's answers are not counted again.
  */
 export function sessions(db: Db): Session[] {
   const mockIds = new Set(db.mocks.map((m) => m.id))
   const out: Session[] = []
   for (const a of db.attempts) {
     if (a.mode === 'mock' && a.mockId && mockIds.has(a.mockId)) continue
-    out.push({ at: a.submittedAt, sec: a.durationSec || 0, mock: a.mode === 'mock', subject: subjectOf(a.questionId), harj: isPractice(a.questionId) })
+    const mock = a.mode === 'mock'
+    out.push({ at: a.submittedAt, sec: a.unloggedSec ?? a.durationSec ?? 0, kind: mock ? 'mock' : 'q', mock, subject: subjectOf(a.questionId), harj: isPractice(a.questionId), ref: a.questionId, old: 'answer' })
   }
   for (const m of db.mocks) {
-    const active = Object.values(m.times ?? {}).reduce((s, x) => s + x, 0)
-    const wall = Math.min(MOCK_MAX, mockDuration(m))
-    out.push({ at: m.startedAt, sec: active || wall, mock: true, subject: subjectOf(m.examId), harj: false })
+    let sec = m.unloggedSec
+    if (sec === undefined) {
+      const active = Object.values(m.times ?? {}).reduce((s, x) => s + x, 0)
+      sec = active || Math.min(MOCK_MAX, mockDuration(m))
+    }
+    out.push({ at: m.startedAt, sec, kind: 'mock', mock: true, subject: subjectOf(m.examId), harj: false, ref: m.id, old: 'mock' })
   }
-  for (const [id, d] of Object.entries(db.drafts)) out.push({ at: d.updatedAt, sec: d.elapsedSec || 0, mock: false, subject: subjectOf(id), harj: isPractice(id) })
+  for (const [id, d] of Object.entries(db.drafts))
+    out.push({ at: d.updatedAt, sec: d.unloggedSec ?? d.elapsedSec ?? 0, kind: 'q', mock: false, subject: subjectOf(id), harj: isPractice(id), ref: id, old: 'draft' })
+  for (const g of Object.values(db.study ?? {})) out.push(...spanSessions(g))
   return out.filter((s) => s.sec > 0)
+}
+
+/** Study time by day (local midnight -> its pieces, in time order). */
+export function sessionsByDay(db: Db): Map<number, Session[]> {
+  const out = new Map<number, Session[]>()
+  for (const s of sessions(db)) {
+    const day = dayStart(s.at)
+    const list = out.get(day)
+    if (list) list.push(s)
+    else out.set(day, [s])
+  }
+  for (const list of out.values()) list.sort((a, b) => (a.start ?? a.at) - (b.start ?? b.at))
+  return out
+}
+
+export type DayTotals = { sec: number; by: Record<StudySubject, number>; q: number; mock: number; away: number }
+/** The seconds of some pieces, by subject and by what they were spent on. */
+export function totals(list: Session[]): DayTotals {
+  const t: DayTotals = { sec: 0, by: { ma: 0, fy: 0, other: 0 }, q: 0, mock: 0, away: 0 }
+  for (const s of list) {
+    t.sec += s.sec
+    t.by[s.subject] += s.sec
+    t[s.kind] += s.sec
+  }
+  return t
 }
 
 export const totalStudySec = (db: Db) => sessions(db).reduce((s, x) => s + x.sec, 0)
@@ -61,9 +136,10 @@ function fill(db: Db, starts: number[], end: number): Bucket[] {
     start,
     end: starts[i + 1] ?? end,
     sec: 0,
-    by: { ma: 0, fy: 0 },
+    by: { ma: 0, fy: 0, other: 0 },
     harj: 0,
     mockSec: 0,
+    away: 0,
     answers: 0,
     ratios: [],
   }))
@@ -75,6 +151,7 @@ function fill(db: Db, starts: number[], end: number): Bucket[] {
     b.by[s.subject] += s.sec
     if (s.harj) b.harj += s.sec
     if (s.mock) b.mockSec += s.sec
+    if (s.kind === 'away') b.away += s.sec
   }
   for (const a of db.attempts) {
     const b = find(a.submittedAt)
@@ -166,7 +243,7 @@ export function streakOf(lit: Db['lit'], now: number): Streak {
   return { n, today, best, week }
 }
 
-/** The numbers for both subjects together, for each one, and for the basic physics exercises. */
+/** The numbers for all subjects together, for each one, for the basic physics exercises and for other subjects. */
 export function studySummaries(db: Db, now: number) {
   const fy = subjectDb(db, 'fy')
   return {
@@ -174,6 +251,7 @@ export function studySummaries(db: Db, now: number) {
     ma: studySummary(subjectDb(db, 'ma'), now),
     fy: studySummary(fy, now),
     harj: studySummary(groupDb(fy, true), now),
+    other: studySummary(otherDb(db), now),
   }
 }
 

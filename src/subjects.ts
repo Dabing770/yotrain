@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useIndex, type Index } from './data'
 import type { Lang } from './i18n'
-import { useDb, useSettings, type Db } from './store'
+import { useDb, useSettings, type Db, type StudySeg } from './store'
 
 export type Subject = 'ma' | 'fy'
 export const SUBJECTS: Subject[] = ['ma', 'fy']
@@ -31,6 +31,12 @@ export const PARTS: Record<Subject, string[]> = { ma: ['A', 'B1', 'B2'], fy: ['1
 /** Difficulty levels of the practice sets. */
 export const LEVELS = ['h1', 'h2', 'h3']
 
+/** The spans of the study log that pass `keep`. */
+const pickStudy = (db: Db, keep: (g: StudySeg) => boolean) => Object.fromEntries(Object.entries(db.study ?? {}).filter(([, g]) => keep(g)))
+
+/** A span of an answer page on a basic exercise. */
+const onPractice = (g: StudySeg) => g.kind === 'q' && !!g.ref && isPractice(g.ref)
+
 export function subjectDb(db: Db, s: Subject): Db {
   const own = (id: string) => subjectOf(id) === s
   const pick = <T,>(r: Record<string, T> | undefined) => Object.fromEntries(Object.entries(r ?? {}).filter(([id]) => own(id)))
@@ -42,16 +48,26 @@ export function subjectDb(db: Db, s: Subject): Db {
     drafts: pick(db.drafts),
     hints: pick(db.hints),
     dismissed: pick(db.dismissed),
+    study: pickStudy(db, (g) => g.subject === s),
   }
 }
 
-/** Only the work on past exams (mocks included), or only that on the practice sets. */
+/** Only the time away spent on other subjects (S2, …): the site's own records are all maths or physics. */
+export function otherDb(db: Db): Db {
+  return { ...db, attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, dismissed: {}, study: pickStudy(db, (g) => g.subject === 'other') }
+}
+
+/**
+ * Only the work on the practice sets, or everything else: past exams, mocks, and time away (a video on
+ * the subject is not one of the basic exercises).
+ */
 export function groupDb(db: Db, practice: boolean): Db {
   return {
     ...db,
     attempts: db.attempts.filter((a) => isPractice(a.questionId) === practice),
     drafts: Object.fromEntries(Object.entries(db.drafts).filter(([id]) => isPractice(id) === practice)),
     mocks: practice ? [] : db.mocks,
+    study: pickStudy(db, (g) => onPractice(g) === practice),
   }
 }
 

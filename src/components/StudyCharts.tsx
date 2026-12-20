@@ -5,7 +5,7 @@ import { useT } from '../i18n'
 import type { Db } from '../store'
 import { RANGES, buckets, calendarDays, dayLevels, dayStart, scoreTrend, studySummaries, weekStart, STUDIED, type Bucket, type Range, type TrendPoint } from '../lib/activity'
 import { fmtDate, fmtDay, fmtDuration, fmtShortDay, fmtWeekday, pct } from '../lib/format'
-import { SUBJECTS, SUBJECT_NAME, groupDb, subjectDb, type Subject } from '../subjects'
+import { SUBJECTS, SUBJECT_NAME, groupDb, otherDb, subjectDb, type Subject } from '../subjects'
 import { Segmented } from './ui'
 
 /** Upper end of the axis and its step, in minutes: round numbers, 2–4 steps. */
@@ -18,21 +18,23 @@ function axis(maxMin: number) {
 
 const edge = (f: number) => (f > 0.75 ? ' left' : f < 0.25 ? ' right' : '')
 
-/** Maths, physics as a whole, and the basic physics exercises (a part of physics). */
-type Row = Subject | 'harj'
+/** Maths, physics as a whole, the basic physics exercises (a part of physics), and other subjects (time away). */
+type Row = Subject | 'harj' | 'other'
 const ROWS: Row[] = ['ma', 'fy', 'harj']
+/** The rows: other subjects only once there is time on them. */
+const rowsOf = (db: Db): Row[] => (Object.values(db.study ?? {}).some((g) => g.subject === 'other') ? [...ROWS, 'other'] : ROWS)
 
 function useRowName() {
   const { t, lang } = useT()
-  return (r: Row) => (r === 'ma' ? SUBJECT_NAME.ma[lang] : r === 'fy' ? t('fyAll') : t('groupHarj'))
+  return (r: Row) => (r === 'ma' ? SUBJECT_NAME.ma[lang] : r === 'fy' ? t('fyAll') : r === 'harj' ? t('groupHarj') : t('otherSubjects'))
 }
 
 /** One value per row, each with its colour; the exercises sit indented under physics. */
-function BySubject({ value }: { value: (r: Row) => string }) {
+function BySubject({ value, rows = ROWS }: { value: (r: Row) => string; rows?: Row[] }) {
   const name = useRowName()
   return (
     <span className="by-subject small">
-      {ROWS.map((r) => (
+      {rows.map((r) => (
         <span key={r} className={r === 'harj' ? 'part' : undefined}>
           <i className={`sub-dot ${r === 'fy' ? 'fy-all' : r}`} />
           <span className="muted">{name(r)}</span>
@@ -56,6 +58,7 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
   const sums = useMemo(() => studySummaries(db, minute), [db, minute])
   const sum = sums.all
   const data = useMemo(() => buckets(db, range, minute), [db, range, minute])
+  const rows = useMemo(() => rowsOf(db), [db])
 
   const dur = (sec: number) => fmtDuration(sec, lang)
   const { top, ticks } = axis(Math.max(...data.map((b) => b.sec / 60), 0))
@@ -77,12 +80,12 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
         <div>
           <span className="stat-label">{t('studyToday')}</span>
           <strong>{dur(sum.todaySec)}</strong>
-          <BySubject value={(s) => dur(sums[s].todaySec)} />
+          <BySubject rows={rows} value={(s) => dur(sums[s].todaySec)} />
         </div>
         <div>
           <span className="stat-label">{t('studyWeek')}</span>
           <strong>{dur(sum.weekSec)}</strong>
-          <BySubject value={(s) => dur(sums[s].weekSec)} />
+          <BySubject rows={rows} value={(s) => dur(sums[s].weekSec)} />
           <span className="muted small">
             {Math.abs(diff) < 60 ? t('studySame') : diff > 0 ? t('studyMore', { d: dur(diff) }) : t('studyLess', { d: dur(-diff) })}
           </span>
@@ -90,12 +93,12 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
         <div>
           <span className="stat-label">{t('studyStreak')}</span>
           <strong>{t('studyDays', { n: sum.streak })}</strong>
-          <BySubject value={(s) => t('studyDays', { n: sums[s].streak })} />
+          <BySubject rows={rows} value={(s) => t('studyDays', { n: sums[s].streak })} />
         </div>
         <div>
           <span className="stat-label">{t('studyAvg')}</span>
           <strong>{dur(sum.avgSec)}</strong>
-          <BySubject value={(s) => dur(sums[s].avgSec)} />
+          <BySubject rows={rows} value={(s) => dur(sums[s].avgSec)} />
         </div>
       </div>
 
@@ -121,6 +124,12 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
             <i className="sub-dot harj" />
             {t('groupHarj')}
           </span>
+          {rows.includes('other') && (
+            <span>
+              <i className="sub-dot other" />
+              {t('otherSubjects')}
+            </span>
+          )}
         </div>
       </div>
 
@@ -145,7 +154,7 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
                 className={`bars-col${hover === i ? ' on' : ''}`}
                 tabIndex={0}
                 role="img"
-                aria-label={`${period(b)}: ${b.sec ? `${dur(b.sec)} (${ROWS.map((r) => `${name(r)} ${dur(rowSec(b, r))}`).join(', ')})` : t('studyNone')}, ${t('studyAnswers', { n: b.answers })}`}
+                aria-label={`${period(b)}: ${b.sec ? `${dur(b.sec)} (${rows.map((r) => `${name(r)} ${dur(rowSec(b, r))}`).join(', ')})` : t('studyNone')}, ${t('studyAnswers', { n: b.answers })}`}
                 onPointerEnter={() => setHover(i)}
                 onPointerLeave={() => setHover((h) => (h === i ? null : h))}
                 onFocus={() => setHover(i)}
@@ -158,6 +167,7 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
                     {b.by.ma >= 30 && <i className="bars-seg ma" style={{ flexGrow: b.by.ma }} />}
                     {b.by.fy - b.harj >= 30 && <i className="bars-seg fy" style={{ flexGrow: b.by.fy - b.harj }} />}
                     {b.harj >= 30 && <i className="bars-seg harj" style={{ flexGrow: b.harj }} />}
+                    {b.by.other >= 30 && <i className="bars-seg other" style={{ flexGrow: b.by.other }} />}
                   </div>
                 )}
               </div>
@@ -170,8 +180,9 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
             >
               <strong>{hb.sec ? dur(hb.sec) : t('studyNone')}</strong>
               <span className="muted">{period(hb)}</span>
-              {hb.sec > 0 && <BySubject value={(r) => dur(rowSec(hb, r))} />}
+              {hb.sec > 0 && <BySubject rows={rows} value={(r) => dur(rowSec(hb, r))} />}
               {hb.mockSec > 0 && <span className="muted">{t('studyMock', { d: dur(hb.mockSec) })}</span>}
+              {hb.away > 0 && <span className="muted">{t('studyAway', { d: dur(hb.away) })}</span>}
               {hb.answers > 0 && (
                 <span className="muted">
                   {t('studyAnswers', { n: hb.answers })}
@@ -197,7 +208,7 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
             <thead>
               <tr>
                 <th>{t('studyPeriod')}</th>
-                {ROWS.map((r) => (
+                {rows.map((r) => (
                   <th key={r} className="num">
                     {name(r)}
                   </th>
@@ -211,7 +222,7 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
               {[...data].reverse().map((b) => (
                 <tr key={b.start}>
                   <td>{period(b)}</td>
-                  {ROWS.map((r) => (
+                  {rows.map((r) => (
                     <td key={r} className="num">
                       {rowSec(b, r) ? dur(rowSec(b, r)) : '–'}
                     </td>
@@ -236,7 +247,7 @@ export function StudyCalendars({ db, now }: { db: Db; now: number }) {
   const { t, lang } = useT()
   const cals = useMemo(() => {
     const [ma, fy] = [subjectDb(db, 'ma'), subjectDb(db, 'fy')]
-    return { ma, fy: groupDb(fy, false), harj: groupDb(fy, true) }
+    return { ma, fy: groupDb(fy, false), harj: groupDb(fy, true), other: rowsOf(db).includes('other') ? otherDb(db) : undefined }
   }, [db])
   return (
     <>
@@ -244,6 +255,7 @@ export function StudyCalendars({ db, now }: { db: Db; now: number }) {
         <StudyCalendar colour="ma" name={SUBJECT_NAME.ma[lang]} db={cals.ma} now={now} />
         <StudyCalendar colour="fy" name={SUBJECT_NAME.fy[lang]} db={cals.fy} now={now} />
         <StudyCalendar colour="harj" name={t('groupHarj')} db={cals.harj} now={now} />
+        {cals.other && <StudyCalendar colour="other" name={t('otherSubjects')} db={cals.other} now={now} />}
       </div>
       <p className="muted small cal-note">{t('calNote')}</p>
     </>
@@ -251,7 +263,7 @@ export function StudyCalendars({ db, now }: { db: Db; now: number }) {
 }
 
 /** One square per day, a column per week (Monday on top). */
-function StudyCalendar({ colour, name, db, now }: { colour: Subject | 'harj'; name: string; db: Db; now: number }) {
+function StudyCalendar({ colour, name, db, now }: { colour: Subject | 'harj' | 'other'; name: string; db: Db; now: number }) {
   const { t, lang } = useT()
   const today = dayStart(now)
   const days = useMemo(() => calendarDays(db, WEEKS, today), [db, today])

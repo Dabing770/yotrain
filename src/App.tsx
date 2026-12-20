@@ -8,6 +8,8 @@ import { wrongItems } from './lib/review'
 import { Loading, Segmented } from './components/ui'
 import Icon, { type IconName } from './components/Icon'
 import { StreakChip } from './components/Streak'
+import { TodayChip } from './components/TodayChip'
+import AwayDialog from './components/AwayDialog'
 import { useThumb } from './lib/useThumb'
 import Home from './pages/Home'
 import Calendar from './pages/Calendar'
@@ -132,7 +134,12 @@ function Nav() {
             </NavLink>
           ))}
         </nav>
-        {loaded && <StreakChip />}
+        {loaded && (
+          <div className="top-chips">
+            <TodayChip />
+            <StreakChip />
+          </div>
+        )}
         <SubjectSwitch />
       </div>
     </header>
@@ -170,6 +177,7 @@ export default function App() {
           </Guard>
         )}
       </main>
+      {loaded && <AwayDialog />}
     </HashRouter>
   )
 }

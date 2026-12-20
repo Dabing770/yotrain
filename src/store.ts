@@ -21,6 +21,8 @@ export type Settings = {
   lastSyncAt: number
   /** exam on the overview: '' = the next one, 'none' = no countdown, else an exam event id */
   homeExam: string
+  /** back after 5 minutes or more away: ask whether that time was study (a video, a book, …) */
+  askAway: boolean
 }
 
 const SETTINGS_KEY = 'yotrain.settings.v1'
@@ -42,6 +44,7 @@ const DEFAULT_SETTINGS: Settings = {
   syncAuto: true,
   lastSyncAt: 0,
   homeExam: '',
+  askAway: true,
 }
 
 function loadSettings(): Settings {
@@ -114,6 +117,11 @@ export type Attempt = {
   choices?: Choices
   /** choice items scored with the official key; the rest of the question still needs grading */
   keyed?: PartScore[]
+  /**
+   * the part of durationSec that is not in the study log (counted before the log existed, or on a
+   * device without it); booked on the day the answer was handed in. Absent: all of it.
+   */
+  unloggedSec?: number
   updatedAt?: number
 }
 
@@ -135,10 +143,36 @@ export type Mock = {
   times?: Record<string, number>
   /** attempt ids created at submit, by question id */
   attemptIds?: Record<string, string>
+  /** seconds on its questions that are not in the study log, booked on the day it started; absent: all of them */
+  unloggedSec?: number
   updatedAt?: number
 }
 
-export type Draft = { html: string; text: string; updatedAt: number; elapsedSec: number; blanks?: string[]; choices?: Choices }
+/** `unloggedSec`: as in Attempt, booked on the day the draft was last saved */
+export type Draft = { html: string; text: string; updatedAt: number; elapsedSec: number; unloggedSec?: number; blanks?: string[]; choices?: Choices }
+
+/** What study time was spent on: a question, a mock exam, or something away from the site (a video, a book). */
+export type StudyKind = 'q' | 'mock' | 'away'
+/** The two subjects of the site, and 'other' for time away on anything else (S2, …). */
+export type StudySubject = 'ma' | 'fy' | 'other'
+export const STUDY_SUBJECTS: StudySubject[] = ['ma', 'fy', 'other']
+/**
+ * One span of study, on the clock: the study log. Answer pages and mocks write a span for every stretch
+ * of counted seconds; time away is added when the user says it was study.
+ */
+export type StudySeg = {
+  id: string
+  kind: StudyKind
+  /** question id ('q') or mock id ('mock') */
+  ref?: string
+  subject: StudySubject
+  start: number
+  end: number
+  /** seconds that count: on a page only those with it in view; away, the whole span */
+  sec: number
+  note?: string
+  updatedAt: number
+}
 
 export type Hint = { text: string; at: number }
 
@@ -171,6 +205,8 @@ export type Db = {
    */
   lit: Record<string, { updatedAt: number; goal?: number }>
   examEvents: Record<string, ExamEvent>
+  /** the study log, by id */
+  study: Record<string, StudySeg>
 }
 
 /** Until 2026-12 everything was one value under this key. */
@@ -180,7 +216,7 @@ const V1_KEY = 'yotrain.db.v1'
  * fields that changed: typing in a draft no longer rewrites every answer and photo.
  */
 const PREFIX = 'yotrain.db.v2.'
-const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {} }
+const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {} }
 
 let db: Db = EMPTY
 let loaded = false
@@ -352,9 +388,20 @@ export const actions = {
     if (!fresh.length) return
     commit({ ...db, lit: { ...db.lit, ...Object.fromEntries(fresh.map(([k, at]) => [k, { updatedAt: Math.max(at, (db.lit[k]?.updatedAt ?? 0) + 1), goal }])) } }, true)
   },
+  /** Write a span of the study log (a new one, or a longer version of one). */
+  saveStudy(seg: StudySeg, immediate = false) {
+    return commit({ ...db, study: { ...db.study, [seg.id]: seg } }, immediate)
+  },
+  deleteStudy(id: string) {
+    if (!Object.hasOwn(db.study, id)) return
+    const study = { ...db.study }
+    const at = Math.max(Date.now(), study[id].updatedAt)
+    delete study[id]
+    commit({ ...db, study, deleted: { ...db.deleted, [`study:${id}`]: at } }, true)
+  },
   startMock(examId: string): Mock {
     const now = Date.now()
-    const m: Mock = { id: uid(), examId, startedAt: now, endsAt: now + 6 * 3600 * 1000, answers: {}, updatedAt: now }
+    const m: Mock = { id: uid(), examId, startedAt: now, endsAt: now + 6 * 3600 * 1000, answers: {}, unloggedSec: 0, updatedAt: now }
     commit({ ...db, mocks: [...db.mocks, m] }, true)
     return m
   },
@@ -406,6 +453,7 @@ export const actions = {
       ...Object.keys(db.dismissed ?? {}).map((q) => `dismiss:${q}`),
       ...Object.keys(db.lit).map((k) => `lit:${k}`),
     ]
+    for (const seg of Object.values(db.study)) keys.push(`study:${seg.id}`)
     const deleted = tomb(keys)
     for (const event of Object.values(db.examEvents)) deleted[`examEvent:${event.id}`] = Math.max(Date.now(), event.updatedAt)
     await commit({ ...EMPTY, favoritesAt: Date.now(), deleted }, true)

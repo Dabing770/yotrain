@@ -63,6 +63,12 @@
   --harj-2: #f48ec1;
   --harj-3: #e0479e;
   --harj-4: #8f1f60;
+  /* other subjects (time away: S2, …) */
+  --other: #d97706;
+  --other-1: #fde4b8;
+  --other-2: #f6b44f;
+  --other-3: #d97706;
+  --other-4: #8a4b05;
   --radius: 22px;
   --radius-s: 12px;
   color-scheme: light;
@@ -121,6 +127,11 @@
     --harj-2: #97356d;
     --harj-3: #f472b6;
     --harj-4: #ffcfe8;
+    --other: #f59e0b;
+    --other-1: #4a3208;
+    --other-2: #8a5a0c;
+    --other-3: #f59e0b;
+    --other-4: #ffe1a8;
     --chip-a: 0.2;
     --chip-ink-l: 80%;
     color-scheme: dark;
@@ -178,6 +189,11 @@
   --harj-2: #97356d;
   --harj-3: #f472b6;
   --harj-4: #ffcfe8;
+  --other: #f59e0b;
+  --other-1: #4a3208;
+  --other-2: #8a5a0c;
+  --other-3: #f59e0b;
+  --other-4: #ffe1a8;
   --chip-a: 0.2;
   --chip-ink-l: 80%;
   color-scheme: dark;
@@ -3253,6 +3269,10 @@ a.mastery-row,
 .sub-dot.harj {
   background: var(--harj);
 }
+.bars-seg.other,
+.sub-dot.other {
+  background: var(--other);
+}
 /* physics as a whole: its exam green and its exercise pink */
 .sub-dot.fy-all {
   background: linear-gradient(135deg, var(--fy) 50%, var(--harj) 50%);
@@ -3440,6 +3460,9 @@ a.mastery-row,
 .harj .cal-day.l1::before {
   background: var(--harj-1);
 }
+.other .cal-day.l1::before {
+  background: var(--other-1);
+}
 .ma .cal-day.l2::before {
   background: var(--ma-2);
 }
@@ -3448,6 +3471,9 @@ a.mastery-row,
 }
 .harj .cal-day.l2::before {
   background: var(--harj-2);
+}
+.other .cal-day.l2::before {
+  background: var(--other-2);
 }
 .ma .cal-day.l3::before {
   background: var(--ma-3);
@@ -3458,6 +3484,9 @@ a.mastery-row,
 .harj .cal-day.l3::before {
   background: var(--harj-3);
 }
+.other .cal-day.l3::before {
+  background: var(--other-3);
+}
 .ma .cal-day.l4::before {
   background: var(--ma-4);
 }
@@ -3466,6 +3495,9 @@ a.mastery-row,
 }
 .harj .cal-day.l4::before {
   background: var(--harj-4);
+}
+.other .cal-day.l4::before {
+  background: var(--other-4);
 }
 .cal-legend {
   display: flex;
@@ -4091,8 +4123,53 @@ input.blank:read-only {
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
-.streak-chip + .sr-only + .subject-switch {
+.streak-chip + .sr-only + .subject-switch,
+.top-chips + .subject-switch {
   margin-left: 0;
+}
+/* today's study time beside the flame */
+.top-chips {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  margin-left: auto;
+}
+.top-chips .streak-chip {
+  margin-left: 0;
+}
+.today-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.today-chip .icon {
+  width: 17px;
+  height: 17px;
+}
+.today-chip:active {
+  background: var(--fill);
+}
+@media (hover: hover) {
+  .today-chip:hover {
+    background: var(--fill);
+    color: var(--text);
+    text-decoration: none;
+  }
+}
+@media (max-width: 400px) {
+  .today-chip {
+    padding-inline: 6px;
+  }
+  .today-chip .icon {
+    display: none;
+  }
 }
 .streak-chip .flame-glyph {
   height: 20px;
@@ -5234,4 +5311,169 @@ input.blank:read-only {
     scale: none;
     rotate: none;
   }
+}
+
+/* ---------------------------------------------------------------- study time by day */
+.daily-days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.daily-day + .daily-day {
+  border-top: 1px solid var(--line);
+}
+.daily-sum {
+  display: grid;
+  grid-template-columns: minmax(7.5em, auto) minmax(0, 1fr) auto;
+  grid-template-areas: 'date bar total' '. parts parts';
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 2px;
+  padding: 10px 4px;
+}
+summary.daily-sum {
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-s);
+}
+summary.daily-sum::-webkit-details-marker {
+  display: none;
+}
+@media (hover: hover) {
+  summary.daily-sum:hover {
+    background: var(--fill);
+  }
+}
+.daily-day.empty .daily-sum {
+  grid-template-areas: 'date bar total';
+  padding-block: 6px;
+}
+.daily-day.empty .daily-date {
+  color: var(--text-2);
+  font-weight: 500;
+}
+.daily-date {
+  grid-area: date;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.daily-bar {
+  grid-area: bar;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.daily-bar > span {
+  display: flex;
+  height: 100%;
+  min-width: 3px;
+}
+.daily-bar .bars-seg {
+  border-radius: 0;
+}
+.daily-total {
+  grid-area: total;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.daily-parts {
+  grid-area: parts;
+}
+.daily-items {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0 4px;
+}
+.daily-items li {
+  display: grid;
+  grid-template-columns: 7.5em auto minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  column-gap: 10px;
+  padding: 5px 0;
+}
+.daily-items .sub-dot {
+  align-self: center;
+}
+.daily-time,
+.daily-sec {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+.daily-what {
+  overflow-wrap: anywhere;
+}
+.daily-del {
+  width: 26px;
+  height: 26px;
+  align-self: center;
+  color: var(--text-2);
+}
+.daily-more {
+  margin-top: 6px;
+}
+.daily > p {
+  margin: 10px 4px 0;
+}
+@media (max-width: 520px) {
+  .daily-sum {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'date total' 'bar bar' 'parts parts';
+    row-gap: 6px;
+  }
+  .daily-day.empty .daily-sum {
+    grid-template-areas: 'date total';
+  }
+  .daily-day.empty .daily-bar {
+    display: none;
+  }
+  .daily-items li {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: 'time time time time' 'dot what sec del';
+  }
+  .daily-time {
+    grid-area: time;
+  }
+}
+
+/* the answer list, a row for each day */
+.table .day-row th {
+  padding-top: 16px;
+  font-size: 0.92rem;
+  color: var(--text);
+  background: color-mix(in srgb, var(--fill) 45%, transparent);
+}
+.table .day-row th > span {
+  margin-left: 10px;
+  font-weight: 500;
+}
+
+/* back after a while away */
+.away-form h2 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+.away-form p {
+  margin: 0;
+}
+.away-form .segmented {
+  justify-self: start;
+}
+.away-times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 14px;
+}
+.away-times label {
+  display: grid;
+  gap: 4px;
+}
+.away-times input {
+  min-width: 7.5em;
+}
+.away-total {
+  padding-bottom: 10px;
+  font-variant-numeric: tabular-nums;
 }

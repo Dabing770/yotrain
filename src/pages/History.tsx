@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { Fragment, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { pickGroup, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
@@ -6,14 +6,15 @@ import { attemptScore, mockDuration, useDb } from '../store'
 import { Chev } from '../components/Icon'
 import { ErrorBox, Loading, examTitle, useNow } from '../components/ui'
 import { topicStats } from '../lib/stats'
-import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
+import { fmtClock, fmtDate, fmtDuration, fmtTime } from '../lib/format'
 import TopicStatsList from '../components/TopicStatsList'
 import Weakness from '../components/Weakness'
 import TimeAnalysis from '../components/TimeAnalysis'
 import { ScoreTrend, StudyCalendars, StudyTime } from '../components/StudyCharts'
 import { StreakCard } from '../components/Streak'
 import Icon from '../components/Icon'
-import { totalStudySec } from '../lib/activity'
+import { dayStart, sessionsByDay, totalStudySec } from '../lib/activity'
+import { DailyLog, useDayName } from '../components/DailyLog'
 import { GradeBadge } from '../components/GradeBadge'
 import { gradeFor, mockTotal } from '../lib/grades'
 
@@ -24,6 +25,10 @@ export default function History() {
   const fullDb = useDb() // study time and calendar: both subjects
   const now = useNow(60000)
   const subject = useSubject()
+  const dayName = useDayName()
+  // study time per day, for the day rows of the answer list: this subject, and all together
+  const mine = useMemo(() => sessionsByDay(db), [db])
+  const all = useMemo(() => sessionsByDay(fullDb), [fullDb])
   // basic exercises are easier and worth less: they get a list of their own and stay out of the exam charts
   const exams = useMemo(() => index && pickGroup(index, false), [index])
   const topics = useMemo(() => (exams ? topicStats(exams, db) : []), [exams, db])
@@ -54,6 +59,15 @@ export default function History() {
           {totalStudySec(fullDb) > 0 ? <StudyTime db={fullDb} now={now} /> : <p className="muted small">{t('studyEmpty')}</p>}
         </div>
       </section>
+
+      {totalStudySec(fullDb) > 0 && (
+        <section className="part-section" id="daily">
+          <h2>{t('dailyTitle')}</h2>
+          <div className="card">
+            <DailyLog db={fullDb} now={now} />
+          </div>
+        </section>
+      )}
 
       {totalStudySec(fullDb) > 0 && (
         <section className="part-section">
@@ -146,7 +160,7 @@ export default function History() {
             <table className="table">
               <thead>
                 <tr>
-                  <th>{t('colDate')}</th>
+                  <th>{t('colClock')}</th>
                   <th>{t('colQuestion')}</th>
                   <th>{t('colMode')}</th>
                   <th className="num">{t('colTime')}</th>
@@ -154,13 +168,31 @@ export default function History() {
                 </tr>
               </thead>
               <tbody>
-                {attempts.map((a) => {
+                {attempts.map((a, i) => {
                   const q = qById[a.questionId]
                   const s = attemptScore(a)
                   const e = examById[a.examId]
+                  // a row for each day: how long was studied that day, and how many answers went in
+                  const day = dayStart(a.submittedAt)
+                  const newDay = i === 0 || dayStart(attempts[i - 1].submittedAt) !== day
+                  const sec = (m: typeof mine) => (m.get(day) ?? []).reduce((n, x) => n + x.sec, 0)
+                  const answers = newDay ? attempts.filter((x) => dayStart(x.submittedAt) === day).length : 0
                   return (
-                    <tr key={a.id}>
-                      <td className="muted">{fmtDate(a.submittedAt, lang)}</td>
+                    <Fragment key={a.id}>
+                    {newDay && (
+                      <tr className="day-row">
+                        <th colSpan={5} scope="rowgroup">
+                          <strong>{dayName(day, now)}</strong>
+                          <span className="muted small">
+                            {t('histDay', { d: fmtDuration(sec(mine), lang) })}
+                            {sec(all) - sec(mine) >= 60 && ` · ${t('studyTotal')} ${fmtDuration(sec(all), lang)}`}
+                            {` · ${t('dailyAnswers', { n: answers })}`}
+                          </span>
+                        </th>
+                      </tr>
+                    )}
+                    <tr>
+                      <td className="muted" title={fmtDate(a.submittedAt, lang)}>{fmtTime(a.submittedAt, lang)}</td>
                       <td>
                         <Link to={`/practice/${a.examId}/${q?.number}`}>
                           {e ? examTitle(e, t, lang) : a.examId} · {q?.number}. {q?.title}
@@ -172,6 +204,7 @@ export default function History() {
                         <strong>{s !== undefined ? `${s}/${a.maxPoints}` : '–'}</strong>
                       </td>
                     </tr>
+                    </Fragment>
                   )
                 })}
               </tbody>

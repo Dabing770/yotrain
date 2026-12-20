@@ -118,6 +118,12 @@ export default function Settings() {
             {upcoming.length ? t('homeExamHelp') : t('homeExamEmpty')} <Link to="/calendar">{t('homeExamCalendar')} →</Link>
           </p>
         </div>
+        <div className="setting col">
+          <label className="check">
+            <input type="checkbox" checked={s.askAway} onChange={(e) => update({ askAway: e.target.checked })} /> {t('setAskAway')}
+          </label>
+          <p className="muted small">{t('setAskAwayHelp')}</p>
+        </div>
       </section>
 
       <h2 className="group-title">{t('setAI')}</h2>

@@ -8,9 +8,10 @@ import { Clock, Crumb, ErrorBox, ExamHtml, Loading, ScoreRing, examTitle, partLa
 import { answerHtmlToText } from '../lib/answer'
 import { composeAnswer, isKeyed, keyResult } from '../lib/compose'
 import { countBlanks, countChoices, countFilled, type FieldValues } from '../lib/fields'
-import { SUBJECT_NAME } from '../subjects'
+import { SUBJECT_NAME, subjectOf } from '../subjects'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
 import { studyTick } from '../lib/streak'
+import { cut, logSecond } from '../lib/studylog'
 import { runGrading, AttemptItem, FieldNote } from './Practice'
 import { RestButton, RestOverlay } from '../components/Rest'
 import HvpPanel from '../components/HvpPanel'
@@ -49,16 +50,20 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
   currentRef.current = current
   const flushTimes = () => actions.updateMock(mock.id, { times: { ...times.current } })
   useEffect(() => {
+    // a mock begun before the study log: the seconds it has so far are not in the log
+    if (mock.unloggedSec === undefined) actions.updateMock(mock.id, { unloggedSec: Object.values(times.current).reduce((s, x) => s + x, 0) })
     let ticks = 0
     const id = window.setInterval(() => {
       if (document.visibilityState !== 'visible' || submitting.current || paused.current) return
       const q = currentRef.current
       times.current[q] = (times.current[q] ?? 0) + 1
       studyTick()
+      logSecond({ kind: 'mock', ref: mock.id, subject: subjectOf(mock.examId) })
       if (++ticks % 5 === 0) flushTimes()
     }, 1000)
     return () => {
       window.clearInterval(id)
+      cut()
       if (!submitting.current) flushTimes()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -91,6 +96,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
       if (!confirm(t('submitMockConfirm'))) return
     }
     submitting.current = true
+    cut()
     actions.updateMock(mock.id, { times: { ...times.current } })
     const m = getDb().mocks.find((x) => x.id === mock.id)!
     const submittedAt = Date.now()
@@ -143,6 +149,7 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
             buttonRef={restBtn}
             onClick={() => {
               flushTimes()
+              cut()
               actions.pauseMock(mock.id)
             }}
           />

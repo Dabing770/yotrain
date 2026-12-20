@@ -6,7 +6,7 @@ import { dayKey, FLAME_GOAL, flameDays, recordedSec, streakOf, type Streak } fro
 /**
  * The streak keeps itself: every second counted on an answer page or in a mock goes through
  * `studyTick`, and the day is lit once it has an hour. Days found in the records (work done
- * before this existed, imported backups, other devices) are lit as well.
+ * before this existed, imported backups, other devices, time away the user counted) are lit as well.
  */
 
 const KEY = 'yotrain.today.v1'
@@ -38,14 +38,14 @@ export function studyTick() {
   } else localStorage.setItem(KEY, JSON.stringify({ day, sec }))
 }
 
-/** Light the days in the records: at start and whenever answers or mocks come in. */
+/** Light the days in the records: at start and whenever answers, mocks or study spans (time away too) come in. */
 export function startStreak() {
-  let { attempts, mocks } = getDb()
+  let { attempts, mocks, study } = getDb()
   actions.lightDays(flameDays(getDb()), FLAME_GOAL)
   onDbChange(() => {
     const db = getDb()
-    if (db.attempts === attempts && db.mocks === mocks) return
-    ;({ attempts, mocks } = db)
+    if (db.attempts === attempts && db.mocks === mocks && db.study === study) return
+    ;({ attempts, mocks, study } = db)
     actions.lightDays(flameDays(db), FLAME_GOAL)
   })
 }

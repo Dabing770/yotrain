@@ -36,7 +36,7 @@ const attempt = (id, questionId, score, submittedAt) => ({
 })
 const old = {
   attempts: [attempt('a1', '2026-kevat-1', 4, 1000), attempt('a2', '2026-kevat-1', 9, 2000), attempt('a3', '2026-kevat-2', 2, 3000)],
-  mocks: [], drafts: {}, favorites: ['2026-kevat-3'], favoritesAt: 5, hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {},
+  mocks: [], drafts: {}, favorites: ['2026-kevat-3'], favoritesAt: 5, hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {},
 }
 store.map.set('yotrain.db.v1', structuredClone(old))
 const { actions, attemptsAt, getDb, initDb, questionStatus } = await import('../src/store.ts')

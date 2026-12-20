@@ -38,6 +38,22 @@ export function fmtDuration(sec: number, lang: Lang) {
   return `${m}${mu}`
 }
 
+/** "14:05", on the user's clock */
+export function fmtTime(ts: number, lang: Lang) {
+  return new Date(ts).toLocaleTimeString(LOCALE[lang], { hour: '2-digit', minute: '2-digit' })
+}
+
+/** 5400 -> "1:30" (hours:minutes), for the top bar */
+export function fmtHm(sec: number) {
+  const total = Math.floor(Math.max(0, sec) / 60)
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
+}
+
+/** Like fmtDuration, but under a minute in seconds: "40 s" / "40 秒" */
+export function fmtSpan(sec: number, lang: Lang) {
+  return sec < 60 ? `${Math.max(0, Math.round(sec))}${lang === 'zh' ? ' 秒' : ' s'}` : fmtDuration(sec, lang)
+}
+
 export function pct(x: number) {
   return `${Math.round(x * 100)}%`
 }
