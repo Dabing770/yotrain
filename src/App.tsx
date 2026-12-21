@@ -19,6 +19,7 @@ import History from './pages/History'
 import Progress from './pages/Progress'
 import Review from './pages/Review'
 import Settings from './pages/Settings'
+import Quiz, { QuizSetPage } from './pages/Quiz'
 
 // The editor (MathQuill + MathJax) is heavy: load it only on answer pages.
 const Practice = lazy(() => import('./pages/Practice'))
@@ -77,7 +78,8 @@ function FollowSubject() {
   useEffect(() => {
     const [, page, id] = pathname.split('/')
     const examId = page === 'mock' ? getDb().mocks.find((m) => m.id === id)?.examId : page === 'exam' || page === 'practice' ? id : undefined
-    if (examId) updateSettings({ subject: subjectOf(examId) })
+    if (page === 'quiz') updateSettings({ subject: 'fy' })
+    else if (examId) updateSettings({ subject: subjectOf(examId) })
   }, [pathname, loaded])
   return null
 }
@@ -96,7 +98,7 @@ function SubjectSwitch() {
           if (s === subject) return
           updateSettings({ subject: s })
           // these pages belong to one subject (and the library's filters too): start from the other one's library
-          if (/^\/(exam|practice|mock|library)/.test(pathname)) navigate('/library')
+          if (/^\/(exam|practice|mock|library|quiz)/.test(pathname)) navigate('/library')
         }}
       />
     </div>
@@ -107,10 +109,13 @@ function Nav() {
   const { t, lang } = useT()
   const { pathname } = useLocation()
   const db = useSubjectDb()
+  const subject = useSubject()
   const wrongCount = useMemo(() => wrongItems(db).length, [db])
   const items: { to: string; icon: IconName; label: string; end?: boolean; badge?: number }[] = [
     { to: '/', icon: 'home', label: t('navHome'), end: true },
     { to: '/library', icon: 'library', label: t('navLibrary') },
+    // like question 1 of the physics exam; maths has none
+    ...(subject === 'fy' ? [{ to: '/quiz', icon: 'choice' as const, label: t('navQuiz') }] : []),
     { to: '/review', icon: 'wrong', label: t('navReview'), badge: wrongCount },
     { to: '/progress', icon: 'trend', label: t('navProgress') },
     { to: '/history', icon: 'chart', label: t('navHistory') },
@@ -119,7 +124,7 @@ function Nav() {
   const loaded = useDbLoaded()
   const nav = useRef<HTMLElement>(null)
   const thumb = useRef<HTMLSpanElement>(null)
-  useThumb(nav, thumb, 'a.active', `${pathname} ${lang} ${wrongCount}`)
+  useThumb(nav, thumb, 'a.active', `${pathname} ${lang} ${wrongCount} ${subject}`)
   return (
     <header className="topbar">
       <div className="topbar-inner">
@@ -127,7 +132,7 @@ function Nav() {
         <nav className="nav" ref={nav}>
           <span className="nav-thumb" ref={thumb} aria-hidden />
           {items.map((i) => (
-            <NavLink key={i.to} to={i.to} end={i.end} className={({ isActive }) => (isActive ? 'active' : '')}>
+            <NavLink key={i.to} to={i.to} end={i.end} title={i.label} className={({ isActive }) => (isActive ? 'active' : '')}>
               <Icon name={i.icon} />
               <span className="nav-label">{i.label}</span>
               {!!i.badge && <span className="nav-badge">{i.badge}</span>}
@@ -167,6 +172,8 @@ export default function App() {
               <Route path="/exam/:examId" element={<ExamPage />} />
               <Route path="/practice/:examId/:num" element={<Practice />} />
               <Route path="/mock/:mockId" element={<Mock />} />
+              <Route path="/quiz" element={<Quiz />} />
+              <Route path="/quiz/:id" element={<QuizSetPage />} />
               <Route path="/review" element={<Review />} />
               <Route path="/progress" element={<Progress />} />
               <Route path="/history" element={<History />} />

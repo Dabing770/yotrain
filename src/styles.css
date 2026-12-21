@@ -50,6 +50,10 @@
   --fy: #00a383;
   /* the basic physics exercises */
   --harj: #e0479e;
+  /* the multiple-choice sets */
+  --quiz: #7c3aed;
+  --quiz-ink: #6d28d9;
+  --quiz-soft: #7c3aed17;
   --cal-0: #ebedf0;
   --ma-1: #bcd9fb;
   --ma-2: #6fadf3;
@@ -114,6 +118,9 @@
     --ma: #3b8cf2;
     --fy: #00a888;
     --harj: #f472b6;
+    --quiz: #a78bfa;
+    --quiz-ink: #c4b5fd;
+    --quiz-soft: #a78bfa29;
     --cal-0: #2b2b2f;
     --ma-1: #12365f;
     --ma-2: #1c5ba6;
@@ -176,6 +183,9 @@
   --ma: #3b8cf2;
   --fy: #00a888;
   --harj: #f472b6;
+  --quiz: #a78bfa;
+  --quiz-ink: #c4b5fd;
+  --quiz-soft: #a78bfa29;
   --cal-0: #2b2b2f;
   --ma-1: #12365f;
   --ma-2: #1c5ba6;
@@ -1098,6 +1108,9 @@ body:has(.home, .exam-calendar) {
 }
 .go-icon.pink {
   --tint: var(--harj);
+}
+.go-icon.violet {
+  --tint: var(--quiz);
 }
 .empty {
   text-align: center;
@@ -2415,6 +2428,36 @@ body:has(.home, .exam-calendar) {
     overflow: hidden;
   }
   :root:not(:lang(zh)) .nav a { min-height: 44px; justify-content: center; }
+}
+/* Physics has a seventh item, for which the Finnish and English names are too long: tighter on
+   small desktops, and only the icons where even that does not fit. */
+@media (min-width: 961px) and (max-width: 1400px) {
+  :root:not(:lang(zh)) .topbar-inner:has([href='#/quiz']) { gap: 12px; }
+  :root:not(:lang(zh)) .topbar-inner:has([href='#/quiz']) .brand { width: 28px; }
+  :root:not(:lang(zh)) .nav:has([href='#/quiz']) a { padding-inline: 8px; font-size: 0.88rem; }
+  :root:not(:lang(zh)) .nav:has([href='#/quiz']) a .icon { display: none; }
+}
+/* the bar grows no wider than 1320 px, and in Finnish the icons do not fit in that either */
+@media (min-width: 1401px) {
+  :root:lang(fi) .nav:has([href='#/quiz']) a { padding-inline: 10px; }
+  :root:lang(fi) .nav:has([href='#/quiz']) a .icon { display: none; }
+}
+@media (max-width: 440px) {
+  :root:not(:lang(zh)) .nav:has([href='#/quiz']) a { min-height: 44px; justify-content: center; }
+}
+@media (max-width: 440px), (min-width: 961px) and (max-width: 1100px) {
+  :root:lang(fi) .nav:has([href='#/quiz']) .nav-label,
+  :root:lang(en) .nav:has([href='#/quiz']) .nav-label {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  :root:not(:lang(zh)) .nav:has([href='#/quiz']) a .icon { display: block; }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  :root:not(:lang(zh)) .nav:has([href='#/quiz']) a { padding: 9px 13px; }
 }
 @media (max-width: 700px) {
   .main {
@@ -4546,6 +4589,9 @@ input.blank:read-only {
 .weakness.harj {
   --sub: var(--harj);
 }
+.weakness.quiz {
+  --sub: var(--quiz);
+}
 .weakness + .weakness {
   margin-top: 22px;
   padding-top: 20px;
@@ -4668,7 +4714,8 @@ input.blank:read-only {
   margin: 4px 0;
   padding: 0;
 }
-.weak-list a {
+.weak-list a,
+.weak-row {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -5476,4 +5523,299 @@ summary.daily-sum::-webkit-details-marker {
 .away-total {
   padding-bottom: 10px;
   font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ multiple choice */
+/* a page in violet: buttons, chosen options and the radar chart take it from here */
+.quiz {
+  --accent: var(--quiz-ink);
+  --accent-fill: var(--quiz);
+  --accent-soft: var(--quiz-soft);
+  --accent-ink: #fff;
+  max-width: 860px;
+  margin: 0 auto;
+}
+:root[data-theme='dark'] .quiz {
+  --accent-ink: #1e1038;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .quiz {
+    --accent-ink: #1e1038;
+  }
+}
+.quiz .btn.primary {
+  box-shadow: inset 0 1px #ffffff38, 0 3px 8px color-mix(in srgb, var(--quiz) 22%, transparent);
+}
+.quiz-make {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 28px 24px;
+  text-align: center;
+  background: linear-gradient(160deg, var(--quiz-soft), transparent 70%), var(--surface);
+}
+.quiz-make p {
+  margin: 0;
+  max-width: 56ch;
+}
+.quiz-make-state {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.btn.big {
+  padding: 12px 26px;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+/* one mark per question: empty, written, checked */
+.quiz-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.quiz-slots span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  color: var(--accent-ink);
+  font-size: 0.95rem;
+  transition: background-color 0.25s ease-out, box-shadow 0.25s ease-out;
+}
+.quiz-slots .written {
+  background: var(--quiz-soft);
+  box-shadow: inset 0 0 0 1.5px var(--quiz);
+}
+.quiz-slots .ok {
+  background: var(--quiz);
+  box-shadow: none;
+}
+.quiz-row {
+  display: flex;
+  align-items: center;
+}
+.quiz-row .qrow {
+  flex: 1;
+  min-width: 0;
+}
+.quiz-row + .quiz-row {
+  border-top: 1px solid var(--line);
+}
+.quiz-wrong-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 8px;
+}
+.quiz-wrong-head p {
+  flex: 1 1 260px;
+  margin: 0;
+}
+.quiz-items {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.quiz-item {
+  min-width: 0;
+  padding: 18px 22px;
+}
+/* inside a card already */
+.quiz-items.plain {
+  gap: 0;
+  margin: 0;
+}
+.quiz-items.plain .quiz-item {
+  padding: 16px 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.quiz-items.plain .quiz-item + .quiz-item {
+  border-top: 1px solid var(--line);
+}
+.quiz-item-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.quiz-item-head .chips {
+  min-width: 0;
+}
+.quiz-item-head .chip {
+  white-space: normal;
+}
+.quiz-item-head .badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.quiz-num {
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.quiz .exam-html ul.options {
+  margin-bottom: 0;
+}
+.quiz-item.bad .exam-html {
+  opacity: 0.6;
+}
+/* handed in: the right option in green, a wrong choice in red, both with a mark and a word */
+.quiz .opt.is-right,
+.quiz .opt.is-wrong {
+  --tone: var(--good);
+  background: var(--good-soft);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+/* an option that was not chosen is dimmed, but never the right one */
+.quiz .opt.is-right:has(input:disabled):not(:has(input:checked)) {
+  opacity: 1;
+}
+.quiz .opt.is-wrong {
+  --tone: var(--weak);
+  background: var(--weak-soft);
+}
+.quiz .opt.is-right .opt-mark,
+.quiz .opt.is-wrong .opt-mark {
+  background: var(--tone);
+  box-shadow: none;
+  color: var(--surface);
+  font-size: 0.75rem;
+}
+.quiz .opt.is-right .opt-mark::after,
+.quiz .opt.is-wrong .opt-mark::after {
+  content: none;
+}
+.opt-mark .icon {
+  stroke-width: 3;
+}
+.opt-tag {
+  flex: none;
+  margin-left: auto;
+  padding-top: 0.15em;
+  font-weight: 600;
+  color: var(--good-ink);
+}
+.is-wrong .opt-tag {
+  color: var(--weak-ink);
+}
+.quiz-why {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--quiz);
+}
+.quiz-why .md > :first-child {
+  margin-top: 0;
+}
+.quiz-why .md > :last-child {
+  margin-bottom: 0;
+}
+.quiz-why > p {
+  margin: 0 0 6px;
+}
+.quiz-why > .quiz-topic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 14px;
+  margin: 8px 0 0;
+}
+.quiz-topic .btn {
+  margin-inline: -12px;
+  color: var(--text-2);
+}
+.quiz-result {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 14px;
+}
+.quiz-result .ring {
+  flex: none;
+}
+.quiz-result h1 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+}
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* always at hand: how many are answered, and the button to hand them in */
+.quiz-bar {
+  position: sticky;
+  bottom: 14px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  padding: 10px 10px 10px 20px;
+  border-radius: 999px;
+  background: var(--bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: inset 0 1px 2px var(--shine), 0 0 0 1px var(--edge), 0 5px 22px #102e3829;
+}
+.quiz-count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.quiz-dots {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+}
+.quiz-dots i {
+  flex: 1;
+  max-width: 34px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--fill-2);
+  transition: background-color 0.2s ease-out;
+}
+.quiz-dots .on {
+  background: var(--quiz);
+}
+@media (max-width: 960px) {
+  /* above the navigation at the bottom of the screen */
+  .quiz-bar {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 540px) {
+  .quiz-item {
+    padding: 16px;
+  }
+  .quiz-result {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .quiz-result h1 {
+    font-size: 1.25rem;
+  }
+  .quiz-time {
+    display: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .quiz-bar {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

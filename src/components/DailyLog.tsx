@@ -5,6 +5,7 @@ import { useT, type TKey } from '../i18n'
 import { actions, type Db, type StudySubject } from '../store'
 import { dayStart, sessionsByDay, totals, type Session } from '../lib/activity'
 import { fmtDuration, fmtShortDay, fmtSpan, fmtTime, fmtWeekday } from '../lib/format'
+import { quizIdOf } from '../lib/quiz'
 import { SUBJECT_NAME } from '../subjects'
 import { examTitle } from './ui'
 import Icon from './Icon'
@@ -61,6 +62,8 @@ export function DailyLog({ db, now }: { db: Db; now: number }) {
       const e = m && examById.get(m.examId)
       return { text: `${t('dailyMock')} · ${e ? examTitle(e, t, lang) : (m?.examId ?? '')}`, to: m ? `/mock/${m.id}` : undefined }
     }
+    const quiz = quizIdOf(s.ref)
+    if (quiz) return { text: t('quizTitle'), to: db.quizzes[quiz] ? `/quiz/${quiz}` : '/quiz' }
     const q = s.ref ? qById.get(s.ref) : undefined
     const e = q && examById.get(q.examId)
     if (!q) return { text: s.ref ?? '' }

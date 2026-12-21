@@ -20,6 +20,8 @@ const PATHS = {
   trend: 'm3.5 17 5.7-5.7 3.8 3.8L20.5 7.5M14.5 7.5h6v6',
   up: 'M12 19.5v-15M5.5 11 12 4.5l6.5 6.5',
   left: 'M14.5 5.5 8 12l6.5 6.5',
+  check: 'm5 12.8 4.6 4.6L19 7.6',
+  choice: 'M11 6.5h9M11 12h9M11 17.5h9M3.8 6.4l1.5 1.6 2.9-3.2M6 10.4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM6 15.9a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z',
 } as const
 
 export type IconName = keyof typeof PATHS

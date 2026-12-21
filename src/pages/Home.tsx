@@ -15,6 +15,7 @@ import { ExamCountdown } from '../components/ExamCountdown'
 import studyOwl from '../assets/study-owl.svg'
 import TopicStatsList from '../components/TopicStatsList'
 import { wrongItems } from '../lib/review'
+import { quizList, quizScore } from '../lib/quiz'
 
 export default function Home() {
   const { data: index, error } = useSubjectIndex()
@@ -53,6 +54,8 @@ export default function Home() {
     .filter(([, d]) => d.text.trim())
     .sort((a, b) => b[1].updatedAt - a[1].updatedAt)
   const draftQ = drafts.length ? qById[drafts[0][0]] : undefined
+  const lastQuiz = quizList(fullDb).find((z) => z.submittedAt)
+  const quiz = lastQuiz && quizScore(lastQuiz)
   const recent = [...db.attempts].sort((a, b) => b.submittedAt - a.submittedAt).slice(0, 6)
 
   return (
@@ -121,6 +124,12 @@ export default function Home() {
               {wrong.length > 0 && (
                 <GoRow to="/review" icon="wrong" tint="red" title={t('reviewHomeCard', { n: wrong.length })}>
                   {t('navReview')}
+                </GoRow>
+              )}
+              {subject === 'fy' && (
+                <GoRow to="/quiz" icon="choice" tint="violet" title={t('quizHome')}>
+                  {t('quizHomeSub')}
+                  {quiz && ` · ${t('quizLast', { s: `${quiz.score}/${quiz.max}` })}`}
                 </GoRow>
               )}
               {!!harj?.total && (

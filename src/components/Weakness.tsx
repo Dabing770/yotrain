@@ -7,7 +7,10 @@ import { MIN_GRADED, RECENT, topicLevels, WEAK_BELOW, type TopicLevel } from '..
 import type { Db } from '../store'
 import { pickGroup, type Subject } from '../subjects'
 
-const stateOf = (l: TopicLevel) => (l.few ? 'few' : l.weak ? 'weak' : 'fine')
+/** What the chart needs to know about a topic; the multiple-choice sets have levels of their own. */
+export type Level = Pick<TopicLevel, 'topic' | 'avg' | 'few' | 'weak'> & { recent: readonly unknown[] }
+
+const stateOf = (l: Level) => (l.few ? 'few' : l.weak ? 'weak' : 'fine')
 
 /** The weak topics of one subject; past exams and basic exercises are judged apart. */
 export default function Weakness({ index, db, subject }: { index: Index; db: Db; subject: Subject }) {
@@ -19,14 +22,31 @@ export default function Weakness({ index, db, subject }: { index: Index; db: Db;
   return (
     <>
       <p className="muted small weak-help">{t('weakHelp', { n: RECENT, m: MIN_GRADED })}</p>
-      <Group key={subject} levels={exams} colour={subject} title={basics.length ? t('groupYo') : undefined} />
-      {basics.length > 0 && <Group levels={basics} colour="harj" title={t('groupHarj')} practice />}
+      <LevelGroup key={subject} levels={exams} colour={subject} title={basics.length ? t('groupYo') : undefined} link={(id) => `/library?view=question&topic=${id}`} />
+      {basics.length > 0 && <LevelGroup levels={basics} colour="harj" title={t('groupHarj')} link={(id) => `/library?group=harj&view=question&topic=${id}`} />}
     </>
   )
 }
 
 /** Radar chart and the same numbers as a list, in the colour of the group. */
-function Group({ levels, colour, title, practice }: { levels: TopicLevel[]; colour: Subject | 'harj'; title?: string; practice?: boolean }) {
+export function LevelGroup({
+  levels,
+  colour,
+  title,
+  label = title,
+  link,
+  none,
+}: {
+  levels: Level[]
+  colour: Subject | 'harj' | 'quiz'
+  title?: string
+  /** name of the chart, for screen readers */
+  label?: string
+  /** where the row of a topic leads */
+  link?: (topic: string) => string
+  /** instead of the chart while there are no results */
+  none?: string
+}) {
   const { t, lang } = useT()
   const tested = levels.filter((l) => l.avg !== undefined)
   const untested = levels.filter((l) => l.avg === undefined)
@@ -43,18 +63,18 @@ function Group({ levels, colour, title, practice }: { levels: TopicLevel[]; colo
     return (
       <div className={`weakness ${colour}`}>
         {head}
-        <p className="muted small">{t('weakNone')}</p>
+        <p className="muted small">{none ?? t('weakNone')}</p>
       </div>
     )
   return (
     <div className={`weakness ${colour}`}>
       {head}
       <div className="weak-cols">
-        {tested.length >= 3 ? <Radar levels={tested} label={title ? `${title}: ${t('weakChart')}` : t('weakChart')} /> : <p className="small">{t('weakNeed3', { n: tested.length })}</p>}
+        {tested.length >= 3 ? <Radar levels={tested} label={label ? `${label}: ${t('weakChart')}` : t('weakChart')} /> : <p className="small">{t('weakNeed3', { n: tested.length })}</p>}
         <ul className="weak-list">
-          {ranked.map((l) => (
-            <li key={l.topic.id}>
-              <Link to={`/library?${practice ? 'group=harj&' : ''}view=question&topic=${l.topic.id}`}>
+          {ranked.map((l) => {
+            const row = (
+              <>
                 <i className={`radar-key ${stateOf(l)}`} />
                 <span className="weak-name">{l.topic.name[lang]}</span>
                 <span className="muted small">
@@ -62,9 +82,10 @@ function Group({ levels, colour, title, practice }: { levels: TopicLevel[]; colo
                   {t('weakN', { n: l.recent.length })}
                 </span>
                 <strong>{pct(l.avg!)}</strong>
-              </Link>
-            </li>
-          ))}
+              </>
+            )
+            return <li key={l.topic.id}>{link ? <Link to={link(l.topic.id)}>{row}</Link> : <span className="weak-row">{row}</span>}</li>
+          })}
         </ul>
       </div>
       {untested.length > 0 && (
@@ -167,7 +188,7 @@ function useOpening(box: React.RefObject<HTMLElement>) {
 }
 
 /** One axis per topic with results, always in the same order; the centre is 0 %, the rim 100 %. */
-function Radar({ levels, label }: { levels: TopicLevel[]; label: string }) {
+function Radar({ levels, label }: { levels: Level[]; label: string }) {
   const { t, lang } = useT()
   const box = useRef<HTMLDivElement>(null)
   const [w, setW] = useState(0)

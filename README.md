@@ -8,6 +8,7 @@ Practise Finnish matriculation exam (YO) questions in advanced mathematics (pitk
 - Multiple-choice items are picked and answer fields filled in directly in the question. Questions made of choice items only are scored instantly with the official answer key, without AI.
 - Single-question practice, 6-hour mock exams with the rules of each subject, history and per-topic statistics.
 - Optional grading with DeepSeek: the API key is stored only in the browser and sent only to the DeepSeek API.
+- Random physics multiple choice (`#/quiz`): DeepSeek writes ten new questions in Finnish, across FY1–FY8, at the level of question 1 of the physics exam, in the browser with the user's own key. It then solves them again without seeing the answers, and questions where the two answers differ are replaced. All ten are handed in together. The sets, wrong answers and a radar chart by module are kept apart from the exam statistics. The questions are written by AI and can still contain errors, so one can be marked as faulty and then does not count.
 - Weak points: a radar chart of the recent score rate by topic on the history page, and in Settings a prompt written by DeepSeek with which another AI can make practice questions on them.
 - Progress page: how far both subjects are, over time and by topic, and an AI coach (DeepSeek) that knows the question bank and your results and recommends what to do next.
 - The owl in the navigation links to the overview. Open the exam calendar from the countdown beside the overview title or from History. Add your own exam names and dates, including multiple exams on one day. The countdown uses local calendar days and keeps today's exams visible until midnight.
@@ -15,7 +16,7 @@ Practise Finnish matriculation exam (YO) questions in advanced mathematics (pitk
 - Time away: coming back after 5 minutes or more (from any page, also after closing the site, up to 12 hours), the site asks whether that time was study, a video or a book say, and for which subject (maths, physics or other). The times can be cut to the part actually studied. It counts towards the day and the flame, never towards a question. It can be turned off in Settings.
 - The records page lists study time day by day with every span, groups the answers by day, and the top bar shows today's total.
 - The study flame lights after 60 minutes across subjects. It changes colour every day, reaching blue on day 7 and pink on day 20. After day 90 the colours continue on a 70-day cycle.
-- Interface in Chinese, Finnish and English. Records and exam dates live in IndexedDB and are included in Settings' JSON backup. Optional GitHub Gist sync keeps dates and deletion markers in `yotrain-calendar.json`, and the study log in `yotrain-study.json`, alongside the study records. Older backups can be merged without clearing the calendar.
+- Interface in Chinese, Finnish and English. Records and exam dates live in IndexedDB and are included in Settings' JSON backup. Optional GitHub Gist sync keeps dates and deletion markers in `yotrain-calendar.json`, the study log in `yotrain-study.json` and the multiple-choice sets in `yotrain-quiz.json`, alongside the study records. Older backups can be merged without clearing the calendar.
 
 The questions are YTL exam papers (official documents, not protected by copyright), transcribed from Yle Abitreenit. This project is not affiliated with YTL, Abitti or Yle.
 
@@ -25,7 +26,7 @@ The questions are YTL exam papers (official documents, not protected by copyrigh
 npm install
 npm run data   # parse exam Markdown -> public/data, download attachments -> public/assets
 npm run dev
-npm test       # Node 24, including calendar, simulated sync, streak and study log tests
+npm test       # Node 24, including calendar, simulated sync, streak, study log and multiple-choice tests
 npm run build
 ```
 

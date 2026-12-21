@@ -211,10 +211,10 @@ async function chat(settings: Settings, messages: Message[], json: boolean, sign
 }
 
 /** Send a conversation; `onText` gets the answer piece by piece as it is written. */
-export async function streamChat(settings: Settings, messages: { role: string; content: string }[], onText: (chunk: string) => void, signal?: AbortSignal) {
+export async function streamChat(settings: Settings, messages: { role: string; content: string }[], onText: (chunk: string) => void, signal?: AbortSignal, temperature = 0.4) {
   if (!settings.apiKey.trim()) throw new Error('Missing API key')
   const body: Record<string, unknown> = { model: settings.model, messages, stream: true }
-  if (!/reasoner/.test(settings.model)) body.temperature = 0.4
+  if (!/reasoner/.test(settings.model)) body.temperature = temperature
   const res = await post(settings, body, signal)
   // a server that does not stream answers in one piece
   if (!res.body || /application\/json/.test(res.headers.get('content-type') ?? '')) {

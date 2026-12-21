@@ -176,6 +176,39 @@ export type StudySeg = {
 
 export type Hint = { text: string; at: number }
 
+/** One multiple-choice question written by the AI. `id` stays the same when the question is done again. */
+export type QuizItem = {
+  id: string
+  /** module: 'fy1' … 'fy8' */
+  topic: string
+  /** course topic, e.g. "4.2", and its name */
+  code: string
+  title: string
+  /** Markdown with LaTeX, in Finnish */
+  q: string
+  options: string[]
+  /** index of the right option */
+  answer: number
+  /** explanation, in the language chosen for feedback */
+  why: string
+  /** marked by the user as faulty: it counts nowhere */
+  bad?: boolean
+}
+/** A set of multiple-choice questions (question 1 of the physics exam), kept apart from the exam answers. */
+export type Quiz = {
+  id: string
+  createdAt: number
+  model: string
+  items: QuizItem[]
+  /** chosen option of every item, null = not answered */
+  picks: Choices
+  elapsedSec: number
+  submittedAt?: number
+  /** wrong questions of earlier sets done again */
+  redo?: boolean
+  updatedAt: number
+}
+
 /** A calendar date on the user's clock, never a timestamp with an offset. */
 export type ExamEvent = { id: string; name: string; date: string; updatedAt: number }
 
@@ -207,6 +240,8 @@ export type Db = {
   examEvents: Record<string, ExamEvent>
   /** the study log, by id */
   study: Record<string, StudySeg>
+  /** multiple-choice sets, by id */
+  quizzes: Record<string, Quiz>
 }
 
 /** Until 2026-12 everything was one value under this key. */
@@ -216,7 +251,7 @@ const V1_KEY = 'yotrain.db.v1'
  * fields that changed: typing in a draft no longer rewrites every answer and photo.
  */
 const PREFIX = 'yotrain.db.v2.'
-const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {} }
+const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {} }
 
 let db: Db = EMPTY
 let loaded = false
@@ -399,6 +434,30 @@ export const actions = {
     delete study[id]
     commit({ ...db, study, deleted: { ...db.deleted, [`study:${id}`]: at } }, true)
   },
+  addQuiz(quiz: Quiz) {
+    commit({ ...db, quizzes: { ...db.quizzes, [quiz.id]: quiz } }, true)
+  },
+  updateQuiz(id: string, patch: Partial<Quiz>, immediate = false) {
+    const cur = db.quizzes[id]
+    if (!cur) return
+    commit({ ...db, quizzes: { ...db.quizzes, [id]: { ...cur, ...patch, updatedAt: Math.max(Date.now(), cur.updatedAt + 1) } } }, immediate)
+  },
+  deleteQuiz(id: string) {
+    if (!Object.hasOwn(db.quizzes, id)) return
+    const quizzes = { ...db.quizzes }
+    const at = Math.max(Date.now(), quizzes[id].updatedAt)
+    delete quizzes[id]
+    commit({ ...db, quizzes, deleted: { ...db.deleted, [`quiz:${id}`]: at } }, true)
+  },
+  /** Mark a question as faulty (or not), in every set it is in. */
+  markQuizItem(itemId: string, bad: boolean) {
+    const now = Date.now()
+    const quizzes = { ...db.quizzes }
+    for (const z of Object.values(quizzes))
+      if (z.items.some((x) => x.id === itemId && !!x.bad !== bad))
+        quizzes[z.id] = { ...z, items: z.items.map((x) => (x.id === itemId ? { ...x, bad: bad || undefined } : x)), updatedAt: Math.max(now, z.updatedAt + 1) }
+    commit({ ...db, quizzes }, true)
+  },
   startMock(examId: string): Mock {
     const now = Date.now()
     const m: Mock = { id: uid(), examId, startedAt: now, endsAt: now + 6 * 3600 * 1000, answers: {}, unloggedSec: 0, updatedAt: now }
@@ -455,6 +514,7 @@ export const actions = {
     ]
     for (const seg of Object.values(db.study)) keys.push(`study:${seg.id}`)
     const deleted = tomb(keys)
+    for (const z of Object.values(db.quizzes)) deleted[`quiz:${z.id}`] = Math.max(Date.now(), z.updatedAt)
     for (const event of Object.values(db.examEvents)) deleted[`examEvent:${event.id}`] = Math.max(Date.now(), event.updatedAt)
     await commit({ ...EMPTY, favoritesAt: Date.now(), deleted }, true)
   },
