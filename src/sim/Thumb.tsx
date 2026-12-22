@@ -1,5 +1,32 @@
 /** A small picture of what a lesson is about, for the lists. */
 const ART: Record<string, JSX.Element> = {
+  'fy1-mittakaava': (
+    <>
+      <circle className="ring" cx="60" cy="38" r="30" />
+      <circle className="ring in" cx="60" cy="38" r="17" />
+      <circle className="spot" cx="60" cy="38" r="4.5" />
+      <path className="axis" d="M14 72h92M14 68v8M37 69v6M60 69v6M83 69v6M106 68v8" />
+    </>
+  ),
+  'fy1-mittaus': (
+    <>
+      <path className="line" d="M34 10h40M54 10v44" />
+      <path className="dash dark" d="M22 47A46 46 0 0 0 86 47" />
+      <path className="line" d="M54 10L30 46" />
+      <circle className="spot" cx="30" cy="47" r="6.5" />
+      <path className="axis" d="M12 70h96M20 66v8M36 66v8M52 66v8M68 66v8M84 66v8M100 66v8" />
+    </>
+  ),
+  'fy1-malli': (
+    <>
+      <path className="axis" d="M22 12v50h82" />
+      <path className="graph i" d="M22 62L98 18" />
+      <circle className="spot b" cx="36" cy="56" r="4.5" />
+      <circle className="spot b" cx="51" cy="42" r="4.5" />
+      <circle className="spot b" cx="66" cy="39" r="4.5" />
+      <circle className="spot b" cx="81" cy="25" r="4.5" />
+    </>
+  ),
   'fy4-auto': (
     <>
       <path className="axis" d="M22 14v46h80" />

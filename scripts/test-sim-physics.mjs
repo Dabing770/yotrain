@@ -11,6 +11,9 @@ const push = await server.ssrLoadModule('/src/sim/physics/push.ts')
 const pull = await server.ssrLoadModule('/src/sim/physics/pull.ts')
 const { resistance, current } = await server.ssrLoadModule('/src/sim/physics/component.ts')
 const heat = await server.ssrLoadModule('/src/sim/physics/heat.ts')
+const swing = await server.ssrLoadModule('/src/sim/physics/swing.ts')
+const fit = await server.ssrLoadModule('/src/sim/physics/fit.ts')
+const noise = await server.ssrLoadModule('/src/sim/physics/noise.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -301,4 +304,44 @@ test('circuits: three lamps, one alone and two after each other; one taken out',
   near(out.U('A'), 12)
   assert.equal(out.I('C'), 0)
   near(out.I('P'), 2)
+})
+
+test('a pendulum: the small-angle formula, wide swings, four times the length twice the time', () => {
+  near(swing.period(1), 2.00607, 1e-4)
+  near(swing.period(1.2) / swing.period(0.3), 2)
+  // tables of the exact pendulum: 1.0174 at 30°, 1.18034 at 90°
+  near(swing.period(1, 30) / swing.period(1), 1.01741, 1e-4)
+  near(swing.period(1, 90) / swing.period(1), 1.18034, 1e-4)
+  near(swing.angleAt(1, 10, 0), 10)
+  near(swing.angleAt(1, 10, swing.period(1, 10) / 2), -10)
+})
+
+test('falling from rest: 2 m in 0.64 s, and back', () => {
+  near(swing.fallTime(2), 0.63855, 1e-4)
+  near(swing.fallen(swing.fallTime(7)), 7)
+  assert.equal(swing.fallen(0), 0)
+})
+
+test('lines through measurements: exact ones are found again, and the mean distance is what it says', () => {
+  const f = fit.lineOf([[1, 5], [2, 7], [4, 11]])
+  near(f.k, 2)
+  near(f.b, 3)
+  near(fit.slopeOf([[2, 5], [4, 10], [10, 25]]), 2.5)
+  // y = kx with one value off: sum(xy) / sum(xx)
+  near(fit.slopeOf([[1, 1], [2, 3]]), 1.4)
+  near(fit.miss([[1, 1], [2, 5]], (x) => 2 * x), 1)
+})
+
+test('random errors: the same again for the same seed, around nothing, never far', () => {
+  assert.equal(noise.error(6, 3), noise.error(6, 3))
+  assert.notEqual(noise.error(6, 3), noise.error(6, 4))
+  assert.notEqual(noise.error(6, 3), noise.error(7, 3))
+  const many = Array.from({ length: 4000 }, (_, i) => noise.error(5, i))
+  assert.ok(Math.abs(noise.mean(many)) < 0.05)
+  const wide = Math.sqrt(noise.mean(many.map((x) => x * x)))
+  assert.ok(wide > 0.85 && wide < 1.05, `spread ${wide}`)
+  assert.ok(many.every((x) => Math.abs(x) <= 2))
+  assert.equal(noise.shown(1.24649, 2), 1.25)
+  near(noise.half([0.62, 0.65, 0.63, 0.66, 0.64]), 0.02)
+  near(noise.mean([0.62, 0.65, 0.63, 0.66, 0.64]), 0.64)
 })

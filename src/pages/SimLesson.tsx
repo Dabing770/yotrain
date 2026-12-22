@@ -4,7 +4,7 @@ import '../sim/sim.css'
 import Icon, { Chev } from '../components/Icon'
 import { Crumb, ErrorBox, Loading } from '../components/ui'
 import { useAnswerClock } from '../lib/answerClock'
-import { END, isStop, LESSONS, lessonAt, lessonUrl, type LessonMeta } from '../sim/catalogue'
+import { END, isStop, LESSONS, lessonAt, lessonUrl, nextOf, type LessonMeta } from '../sim/catalogue'
 import { linksAfter, type SimLink } from '../sim/links'
 import { loadLesson } from '../sim/load'
 import { isDone, Tasks } from '../sim/player/Tasks'
@@ -478,7 +478,7 @@ function PracticeLink({ x, back }: { x: SimLink; back: string }) {
 function Ending({ meta, lesson, saved, go, back }: { meta: LessonMeta; lesson: Lesson; saved?: Sim; go: (id: string) => void; back: string }) {
   const { n, of, all } = doneIn(meta, saved)
   const others = LESSONS.filter((l) => l.id !== meta.id && !doneIn(l, getDb().sims[l.id]).all)
-  const next = others.find((l) => LESSONS.indexOf(l) > LESSONS.indexOf(meta)) ?? others[0]
+  const next = nextOf(others, meta)
   return (
     <div className="sim-ending">
       <h2>{all ? 'Oppitunti on valmis' : `Tehty ${n} / ${of} vaihetta`}</h2>

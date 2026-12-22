@@ -22,6 +22,12 @@ export function num(text: string, unit = ''): number {
   return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN
 }
 
+/** -10 -> "⁻¹⁰", for pictures and buttons; in the texts it is a formula */
+export const sup = (n: number) => [...String(n)].map((c) => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)])).join('')
+
+/** How many significant figures were typed: "0,0320" -> 3 */
+export const figures = (text: string) => text.replace(/[^\d]/g, '').replace(/^0+/, '').length
+
 /** Within `tol` of the right value */
 export const near = (x: number, right: number, tol: number) => Math.abs(x - right) <= tol + 1e-9
 /** Within a share of the right value (0.02 = 2 %) */

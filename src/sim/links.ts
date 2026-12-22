@@ -23,6 +23,16 @@ const q = (lesson: string, step: string, code: string, number: number, title: st
 }
 
 export const LINKS: SimLink[] = [
+  q('fy1-mittakaava', 'neliot', '1.1', 2, 'Yksikkömuunnoksia', 'neliot'),
+  q('fy1-mittakaava', 'tiheys', '1.1', 6, 'Kiven tiheys', 'tiheys'),
+  q('fy1-mittakaava', 'kuu', '1.1', 7, 'Pienoismalli avaruudesta'),
+  q('fy1-mittaus', 'viivain', '1.2', 1, 'Viivaimen lukeminen', 'viivain'),
+  q('fy1-mittaus', 'vaaka', '1.2', 4, 'Millainen virhe?', 'vaaka'),
+  q('fy1-mittaus', 'kymmenen', '1.2', 5, 'Heilurin jaksonaika'),
+  q('fy1-mittaus', 'koe', '1.2', 8, 'Suunnittele tutkimus'),
+  q('fy1-malli', 'suora', '1.3', 3, 'Tiheys kuvaajasta', 'suora'),
+  q('fy1-malli', 'ennuste', '1.3', 5, 'Kynttilän palaminen'),
+  q('fy1-malli', 'kayra', '1.3', 8, 'Putoava kuula'),
   q('fy4-auto', 'kolme', '4.1', 4, 'Nopeuden kuvaaja'),
   q('fy4-tyonto', 'voimat', '4.2', 5, 'Luistelijat'),
   q('fy4-kelkka', 'vaaka', '4.3', 7, 'Kelkan veto'),

@@ -2,6 +2,9 @@ import type { Lesson } from './types'
 
 /** Every lesson is a file of its own, loaded when it is opened. */
 export const LOAD: Record<string, () => Promise<{ default: Lesson }>> = {
+  'fy1-mittakaava': () => import('./lessons/fy1/mittakaava'),
+  'fy1-mittaus': () => import('./lessons/fy1/mittaus'),
+  'fy1-malli': () => import('./lessons/fy1/malli'),
   'fy4-auto': () => import('./lessons/fy4/auto'),
   'fy4-tyonto': () => import('./lessons/fy4/tyonto'),
   'fy4-kelkka': () => import('./lessons/fy4/kelkka'),

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import Icon from '../../components/Icon'
 import { clamp, fi, num } from '../format'
+import type { SceneProps } from '../types'
 import type { Run } from './useRun'
 
 const tidy = (x: number, step: number) => Number((Math.round(x / step) * step).toFixed(6))
@@ -95,6 +96,25 @@ export function Slider({ label, sym, unit, value, min, max, step = 1, nudge = st
         </button>
       </div>
     </div>
+  )
+}
+
+/** Both ends of a slider for one value of the experiment: while it moves, and once it is let go. */
+export const moves = <S,>(set: SceneProps<S>['set'], key: keyof S & string) => ({
+  onLive: (x: number) => set({ [key]: x } as unknown as Partial<S>, true),
+  onDone: (x: number) => set({ [key]: x } as unknown as Partial<S>),
+})
+
+/** A few settings of the experiment beside each other; one of them is on. */
+export function Toggle<T extends string>({ label, value, options, onPick, disabled }: { label: string; value: T; options: readonly (readonly [T, ReactNode])[]; onPick: (value: T) => void; disabled?: boolean }) {
+  return (
+    <span className="sim-toggle" role="group" aria-label={label}>
+      {options.map(([v, text]) => (
+        <button key={v} type="button" aria-pressed={v === value} disabled={disabled} onClick={() => onPick(v)}>
+          {text}
+        </button>
+      ))}
+    </span>
   )
 }
 

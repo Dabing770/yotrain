@@ -2,6 +2,37 @@ import type { Term } from './types'
 
 /** The words of every lesson: explained in the lesson, and found by the search on the simulations page. */
 export const TERMS: Record<string, Record<string, Term>> = {
+  'fy1-mittakaava': {
+    suuruusluokka: { fi: 'suuruusluokka', en: 'order of magnitude', say: 'Lähin kymmenen potenssi. Esimerkiksi ihmisen pituuden suuruusluokka on 1 metri.' },
+    etuliite: { fi: 'etuliite', en: 'prefix', say: 'Sana tai kirjain yksikön edessä. Se tarkoittaa kymmenen potenssia: kilo on tuhat.' },
+    yksikkötarkastelu: { fi: 'yksikkötarkastelu', en: 'unit check', say: 'Tarkistat, onko kaavan molemmilla puolilla sama yksikkö.' },
+    tiheys: { fi: 'tiheys', en: 'density', say: 'Massa jaettuna tilavuudella. Yksikkö on kg/m³ tai g/cm³.' },
+    pienoismalli: { fi: 'pienoismalli', en: 'scale model', say: 'Pieni kopio, jossa kaikki pituudet on pienennetty samassa suhteessa.' },
+    mittakaava: { fi: 'mittakaava', en: 'scale', say: 'Kertoo, kuinka monta kertaa malli on pienempi kuin oikea kohde.' },
+  },
+  'fy1-mittaus': {
+    epävarmuus: { fi: 'epävarmuus', en: 'uncertainty', say: 'Kertoo, kuinka paljon tulos voi olla pielessä.' },
+    keskiarvo: { fi: 'keskiarvo', en: 'mean', say: 'Tulosten summa jaettuna tulosten määrällä.' },
+    'satunnainen virhe': { fi: 'satunnainen virhe', en: 'random error', say: 'Virhe, jonka suunta vaihtelee mittauksesta toiseen.' },
+    'systemaattinen virhe': { fi: 'systemaattinen virhe', en: 'systematic error', say: 'Virhe, joka on aina samaan suuntaan.' },
+    mittaustarkkuus: { fi: 'mittaustarkkuus', en: 'precision', say: 'Kertoo, kuinka pienen eron väline näyttää.' },
+    'merkitsevät numerot': { fi: 'merkitsevät numerot', en: 'significant figures', say: 'Numerot, jotka kertovat luvun tarkkuuden. Alussa olevia nollia ei lasketa.' },
+    jaksonaika: { fi: 'jaksonaika', en: 'period', say: 'Yhden edestakaisen heilahduksen aika. Tunnus on T.' },
+    muuttuja: { fi: 'muuttuja', en: 'variable', say: 'Asia, jota muutat kokeessa.' },
+    vakio: { fi: 'vakio', en: 'constant', say: 'Asia, joka pidetään samana koko kokeen ajan.' },
+    hypoteesi: { fi: 'hypoteesi', en: 'hypothesis', say: 'Arvaus, jonka voi testata kokeella.' },
+  },
+  'fy1-malli': {
+    kuvaaja: { fi: 'kuvaaja', en: 'graph', say: 'Kuva, joka näyttää kahden suureen yhteyden.' },
+    sovite: { fi: 'sovite', en: 'fit', say: 'Suora tai käyrä, joka kulkee mahdollisimman läheltä kaikkia pisteitä.' },
+    kulmakerroin: { fi: 'kulmakerroin', en: 'slope', say: 'Kertoo, kuinka jyrkkä suora on: pystysuora muutos jaettuna vaakasuoralla muutoksella.' },
+    'suoraan verrannollinen': { fi: 'suoraan verrannollinen', en: 'directly proportional', say: 'Kun toinen suure kaksinkertaistuu, toinenkin kaksinkertaistuu. Kuvaaja on suora origon kautta.' },
+    vakiotermi: { fi: 'vakiotermi', en: 'intercept', say: 'Kohta, jossa suora leikkaa pystyakselin.' },
+    lineaarinen: { fi: 'lineaarinen', en: 'linear', say: 'Malli, jonka kuvaaja on suora.' },
+    interpolointi: { fi: 'interpolointi', en: 'interpolation', say: 'Arvo luetaan mittausten välistä.' },
+    ekstrapolointi: { fi: 'ekstrapolointi', en: 'extrapolation', say: 'Suoraa jatketaan mittausten ulkopuolelle.' },
+    linearisointi: { fi: 'linearisointi', en: 'linearization', say: 'Akselille valitaan sellainen suure, että käyrästä tulee suora.' },
+  },
   'fy4-auto': {
     nopeus: { fi: 'nopeus', en: 'velocity', say: 'Kertoo, kuinka nopeasti ja mihin suuntaan auto liikkuu.' },
     'tasainen liike': { fi: 'tasainen liike', en: 'uniform motion', say: 'Liike, jossa nopeus on vakio.' },

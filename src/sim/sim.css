@@ -2450,3 +2450,242 @@
     transition: none;
   }
 }
+
+/* ================================================================== FY1: measuring */
+.sim-row.center {
+  justify-content: center;
+}
+.sim-big {
+  display: grid;
+  gap: 4px;
+  padding: 22px 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  text-align: center;
+}
+.sim-big p {
+  margin: 0;
+}
+.sim-big .number {
+  font-size: clamp(1.45rem, 7cqw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.sim-big sup {
+  font-size: 0.58em;
+}
+.sim-prefixes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sim-prefixes li {
+  display: grid;
+  justify-items: center;
+  padding: 7px 4px;
+  border-radius: 12px;
+  background: var(--fill);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--text-2);
+  transition: background-color 0.15s ease;
+}
+.sim-prefixes b {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.sim-prefixes .on {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.sim-lab-glass {
+  fill: var(--surface);
+  stroke: var(--text-2);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.sim-ruler rect {
+  fill: #f6d98b;
+  stroke: #b08a2e;
+  stroke-width: 1;
+}
+.sim-ruler path {
+  stroke: #3b2f12;
+  stroke-width: 1;
+}
+.sim-view .sim-ruler text {
+  fill: #3b2f12;
+}
+.sim-nail path {
+  fill: #8d98a3;
+  stroke: #4c565f;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.sim-lens {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 3.5;
+}
+.sim-reach.ew {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.sim-reach.ns {
+  cursor: ns-resize;
+}
+.sim-watch .case {
+  fill: var(--surface);
+  stroke: var(--text-2);
+  stroke-width: 4;
+}
+.sim-watch .knob {
+  fill: var(--text-2);
+}
+.sim-watch path {
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+}
+.sim-watch .hand {
+  stroke: var(--c-mu);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sim-view .sim-watch text {
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sim-view .sim-watch text.stopped {
+  fill: var(--c-mu);
+}
+/* the results one by one, beside their picture */
+.sim-list-of {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.sim-list-of span {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--fill);
+}
+.sim-gate path {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 3;
+}
+.sim-screen rect {
+  fill: #13261f;
+}
+.sim-view .sim-screen text,
+.sim-view .sim-weigh .digits {
+  font-size: 20px;
+  font-weight: 600;
+  fill: #7ff2b0;
+  font-variant-numeric: tabular-nums;
+}
+.sim-weigh .pan,
+.sim-weigh .stem {
+  fill: var(--sim-coil);
+}
+.sim-weigh .base {
+  fill: var(--fill-2);
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+.sim-weigh .screen {
+  fill: #13261f;
+}
+.sim-weight path {
+  fill: #c79a3a;
+  stroke: #7d5c14;
+  stroke-width: 1.5;
+}
+.sim-view .sim-weight text {
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: #3b2a05;
+}
+.sim-swing .bar {
+  stroke: var(--text-2);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sim-swing .string {
+  stroke: var(--sim-ink);
+  stroke-width: 1.6;
+}
+.sim-swing .rest,
+.sim-swing .arc {
+  stroke: var(--text-2);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+  fill: none;
+}
+.sim-swing .nail {
+  fill: var(--sim-ink);
+}
+.sim-swing .bob {
+  fill: var(--c-mu);
+}
+.sim-plot .line.gap {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+.sim-plot .line.dashed {
+  stroke-dasharray: 9 6;
+}
+.sim-data {
+  display: grid;
+  gap: 8px;
+}
+.sim-data-box {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.sim-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.sim-table th,
+.sim-table td {
+  padding: 6px 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+.sim-table th {
+  font-weight: 600;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line);
+}
+.sim-table tr + tr td {
+  border-top: 1px solid var(--line);
+}
+@container (min-width: 620px) {
+  .sim-two.candle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+  }
+}
+.sim-thumb .ring {
+  fill: color-mix(in srgb, var(--c-v) 14%, transparent);
+  stroke: var(--c-v);
+  stroke-width: 1.8;
+}
+.sim-thumb .ring.in {
+  fill: color-mix(in srgb, var(--c-v) 24%, transparent);
+  stroke: none;
+}
+.sim-thumb .spot.b {
+  fill: var(--c-a);
+}

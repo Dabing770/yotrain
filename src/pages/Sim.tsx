@@ -5,7 +5,7 @@ import Icon, { Chev } from '../components/Icon'
 import { Segmented } from '../components/ui'
 import { useIndex } from '../data'
 import { useT } from '../i18n'
-import { END, LESSONS, lessonById, lessonUrl, type LessonMeta } from '../sim/catalogue'
+import { END, FIRST, LESSONS, lessonById, lessonUrl, nextOf, type LessonMeta } from '../sim/catalogue'
 import { doneIn } from '../sim/player/work'
 import { TERMS } from '../sim/terms'
 import Thumb from '../sim/Thumb'
@@ -43,8 +43,10 @@ export default function Sim() {
     return (index?.exams ?? []).flatMap((e) => (e.practice?.module === module && !have.has(e.practice.code) ? [e.practice.title] : []))
   }
 
-  const open = LESSONS.filter((l) => db.sims[l.id] && !doneIn(l, db.sims[l.id]).all).sort((a, b) => db.sims[b.id].updatedAt - db.sims[a.id].updatedAt)
-  const goOn = open[0] ?? LESSONS.find((l) => !doneIn(l, db.sims[l.id]).all)
+  const seen = LESSONS.filter((l) => db.sims[l.id]).sort((a, b) => db.sims[b.id].updatedAt - db.sims[a.id].updatedAt)
+  const open = LESSONS.filter((l) => !doneIn(l, db.sims[l.id]).all)
+  // the one left last; when it is done, the next one
+  const goOn = seen.find((l) => open.includes(l)) ?? (seen.length ? nextOf(open, seen[0]) : lessonById(FIRST))
 
   return (
     <div className="sim-home">

@@ -29,6 +29,60 @@ export type LessonMeta = {
 
 export const LESSONS: LessonMeta[] = [
   {
+    id: 'fy1-mittakaava',
+    module: 'fy1',
+    slug: 'mittakaava',
+    code: '1.1',
+    title: 'Kuinka suuri on atomi?',
+    about: 'Zoomaa atomin ytimestä Linnunrataan. Muunna yksiköitä, tunnista aine tiheydestä ja rakenna Kuun pienoismalli.',
+    steps: [
+      { id: 'koot', title: 'Kuinka monta kertaa suurempi?' },
+      { id: 'pilkku', title: 'Miten pieni luku kirjoitetaan helpommin?' },
+      { id: 'nopeus', title: 'Kuinka pitkälle auto pääsee sekunnissa?' },
+      { id: 'neliot', title: 'Kuinka monta pientä neliötä mahtuu isoon?' },
+      { id: 'tiheys', title: 'Mitä ainetta pala on?' },
+      { id: 'kuu', title: 'Kuinka kaukana Kuu on pienoismallissa?' },
+    ],
+    version: 1,
+    needs: [],
+  },
+  {
+    id: 'fy1-mittaus',
+    module: 'fy1',
+    slug: 'mittaus',
+    code: '1.2',
+    title: 'Kuinka tarkasti voi mitata?',
+    about: 'Lue viivainta, toista mittauksia ja etsi virheen syy. Suunnittele lopuksi oma heilurikoe.',
+    steps: [
+      { id: 'viivain', title: 'Kuinka tarkasti viivain näyttää?' },
+      { id: 'toisto', title: 'Miksi sama mittaus antaa eri tuloksen?' },
+      { id: 'numerot', title: 'Kuinka monta numeroa vastaukseen tulee?' },
+      { id: 'vaaka', title: 'Auttaako keskiarvo aina?' },
+      { id: 'kymmenen', title: 'Miksi mitataan kymmenen heilahdusta?' },
+      { id: 'koe', title: 'Mikä vaikuttaa heilurin jaksonaikaan?' },
+    ],
+    version: 1,
+    needs: [],
+  },
+  {
+    id: 'fy1-malli',
+    module: 'fy1',
+    slug: 'malli',
+    code: '1.3',
+    title: 'Mitä suora kertoo?',
+    about: 'Punnitse alumiinipaloja, sovita suora mittauksiin ja ennusta sen avulla. Tee lopuksi käyrästä suora.',
+    steps: [
+      { id: 'pisteet', title: 'Miten mittauksista tulee kuvaaja?' },
+      { id: 'suora', title: 'Mikä suora sopii pisteisiin?' },
+      { id: 'uusi', title: 'Sopiiko uusi mittaus malliin?' },
+      { id: 'vakio', title: 'Mitä jos suora ei ala nollasta?' },
+      { id: 'ennuste', title: 'Voiko suoralla ennustaa?' },
+      { id: 'kayra', title: 'Miten käyrästä saa suoran?' },
+    ],
+    version: 1,
+    needs: ['fy1-mittaus'],
+  },
+  {
     id: 'fy4-auto',
     module: 'fy4',
     slug: 'auto',
@@ -188,6 +242,11 @@ export const LESSONS: LessonMeta[] = [
     needs: ['fy6-virran-jako'],
   },
 ]
+
+/** What the first visit is offered: it shows best what the lessons are like, and it needs nothing before it. */
+export const FIRST = 'fy4-auto'
+/** Of the lessons still `open`, the one that comes after another; from the start again after the last one. */
+export const nextOf = (open: LessonMeta[], after: LessonMeta) => open.find((l) => LESSONS.indexOf(l) > LESSONS.indexOf(after)) ?? open[0]
 
 /** The last stop of every lesson: a free experiment and what to remember. */
 export const END = 'lopuksi'

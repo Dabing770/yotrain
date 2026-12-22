@@ -216,6 +216,46 @@ export function AimArrow({ x, y, deg, len = 90, kind, label, name, snap = 1, fix
   )
 }
 
+export type Spot = { x: number; y: number }
+/**
+ * A place in the picture that can be dragged: `onMove` gets where the pointer is, where it was put down and the
+ * `value` from then. Keyboards and screen readers use the slider that every such value has, too.
+ */
+export function Grab<T>({ x, y, w, h, r, way = '', value, onMove, onEnd }: {
+  x: number
+  y: number
+  w?: number
+  h?: number
+  /** round, with its middle at (x, y) */
+  r?: number
+  /** the pointer shows which ways it goes */
+  way?: '' | 'ew' | 'ns'
+  value: T
+  onMove: (now: Spot, from: Spot, value: T) => void
+  onEnd: () => void
+}) {
+  const start = useRef<{ from: Spot; value: T }>()
+  const at = (e: PointerEvent<SVGElement>): Spot => {
+    const m = e.currentTarget.ownerSVGElement!.getScreenCTM()!
+    return { x: (e.clientX - m.e) / m.a, y: (e.clientY - m.f) / m.d }
+  }
+  const on = {
+    className: `sim-reach ${way}`,
+    onPointerDown: (e: PointerEvent<SVGElement>) => {
+      if (e.button) return
+      e.currentTarget.setPointerCapture(e.pointerId)
+      start.current = { from: at(e), value }
+    },
+    onPointerMove: (e: PointerEvent<SVGElement>) => start.current && e.currentTarget.hasPointerCapture(e.pointerId) && onMove(at(e), start.current.from, start.current.value),
+    onLostPointerCapture: () => {
+      if (!start.current) return
+      start.current = undefined
+      onEnd()
+    },
+  }
+  return r ? <circle cx={x} cy={y} r={r} {...on} /> : <rect x={x} y={y} width={w} height={h} {...on} />
+}
+
 export type Axis = { min?: number; max: number; /** "v", "v²" */ sym: string; unit: string; ticks?: number[]; digits?: number }
 
 /** 0, 2, 4, … : about `n` round steps */
@@ -250,7 +290,8 @@ export function Plot({ w, h, x, y, pad = {}, children }: {
   return (
     <g className="sim-plot">
       <clipPath id={id}>
-        <rect x={box.left} y={box.top - 6} width={box.right - box.left + 6} height={box.bottom - box.top + 7} />
+        {/* a dot on an axis is whole */}
+        <rect x={box.left - 7} y={box.top - 6} width={box.right - box.left + 13} height={box.bottom - box.top + 13} />
       </clipPath>
       {xs.map((v) => (
         <g key={`x${v}`}>

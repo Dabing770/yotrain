@@ -20,5 +20,10 @@ export function wrongNumber(text: string, right: number, tol: number, o: {
   const known = o.usual?.find(([value, , t]) => near(x, value, t ?? tol) && !near(value, right, tol))
   return { ok: false, at: o.at, say: known ? known[1] : o.far }
 }
+/** One of several answers against the right one; every wrong one has something to think about. Nothing when it is right. */
+export function wrongChoice(value: string, right: string, o: { at: string; /** nothing chosen yet */ empty: string; wrong: Record<string, string> }): Verdict | undefined {
+  if (value === right) return
+  return { ok: false, at: o.at, say: o.wrong[value] ?? o.empty }
+}
 /** The first thing that is wrong. */
 export const first = (...list: (Verdict | undefined | false)[]) => list.find((v): v is Verdict => !!v)
