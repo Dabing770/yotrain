@@ -311,10 +311,10 @@ export function Plot({ w, h, x, y, pad = {}, children }: {
       ))}
       <path className="axis" d={`M${box.left} ${box.top - 8}V${box.bottom}M${box.left} ${zero}H${box.right + 8}`} />
       <Sym x={Math.max(2, box.left - 34)} y={box.top - 14} s={y.sym} size={15}>
-        ({y.unit})
+        {y.unit && `(${y.unit})`}
       </Sym>
       <Sym x={box.right + 8} y={box.bottom + 32} s={x.sym} size={15} anchor="end">
-        ({x.unit})
+        {x.unit && `(${x.unit})`}
       </Sym>
       <g clipPath={`url(#${id})`}>{children(X, Y, box)}</g>
     </g>

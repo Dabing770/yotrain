@@ -235,6 +235,33 @@ const ART: Record<string, JSX.Element> = {
       <rect className="crate" x="10" y="44" width="20" height="18" rx="2" />
     </>
   ),
+  'fy5-aallot': (
+    <>
+      <path className="axis" d="M10 40h100" />
+      <path className="line thick" d="M8 40C16 14 26 14 34 40S52 66 60 40S78 14 86 40S104 66 112 40" />
+      <circle className="spot" cx="47" cy="59" r="5" />
+      <path className="force" d="M60 12h26M86 12l-6-4M86 12l-6 4" />
+    </>
+  ),
+  'fy5-interferenssi': (
+    <>
+      <path className="line thick" d="M12 40C24 8 34 8 46 40S68 72 80 40S102 8 112 40" />
+      <path className="wire" d="M12 40C24 72 34 72 46 40S68 8 80 40S102 72 112 40" />
+      <circle className="spot b" cx="12" cy="40" r="4" />
+      <circle className="spot b" cx="46" cy="40" r="4" />
+      <circle className="spot b" cx="80" cy="40" r="4" />
+      <circle className="spot b" cx="112" cy="40" r="4" />
+    </>
+  ),
+  'fy5-aani': (
+    <>
+      <path className="part" d="M14 32h12l16-12v40l-16-12h-12z" />
+      <path className="line thick" d="M54 30q8 10 0 20" />
+      <path className="line thick" d="M68 22q14 18 0 36" />
+      <path className="line thick" d="M82 14q20 26 0 52" />
+      <path className="wire" d="M97 8q26 32 0 64" />
+    </>
+  ),
   'fy6-mittarit': (
     <>
       <path className="wire" d="M24 58V24h22M74 24h22v34H72M48 58H24" />

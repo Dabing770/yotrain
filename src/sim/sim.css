@@ -4939,3 +4939,448 @@
 .sim-view .sim-small.strong.of-mark {
   fill: var(--c-a);
 }
+
+/* ================================================================== FY5: travelling waves */
+.sim-rope .rope {
+  fill: none;
+  stroke: #b7791f;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sim-rope .coils {
+  stroke: #6f8b99;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.sim-rope .bead {
+  fill: #e11d48;
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+.sim-rope .swing {
+  stroke: #e11d48;
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+  fill: none;
+}
+.sim-rope .wall {
+  fill: #7a868d;
+}
+.sim-rope .pole {
+  stroke: #7a868d;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sim-rope .eye {
+  fill: none;
+  stroke: #37474f;
+  stroke-width: 4;
+}
+:root[data-theme='dark'] .sim-rope .eye {
+  stroke: #cfd8dc;
+}
+.sim-rope .sleeve {
+  fill: #2f6fb5;
+}
+.sim-rope .fist {
+  fill: #f1c9a5;
+  stroke: #b98a63;
+  stroke-width: 1;
+}
+.sim-rope .line {
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+.sim-rope .mark .line.gap {
+  stroke: var(--c-a);
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+.sim-sonar .sky {
+  fill: #cfe8f5;
+}
+.sim-sonar .water {
+  fill: #2f7fb3;
+}
+.sim-sonar .bed {
+  fill: #8a6a45;
+  stroke: #5f4629;
+  stroke-width: 2;
+}
+.sim-sonar .hull {
+  fill: #c53b2f;
+}
+.sim-sonar .cabin {
+  fill: #fff;
+  stroke: #7b8794;
+}
+.sim-sonar .mast {
+  stroke: #37474f;
+  stroke-width: 2.4;
+}
+.sim-sonar .ping {
+  fill: none;
+  stroke: #fff36b;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sim-sonar .ping.back {
+  stroke: #9dffb0;
+}
+.sim-sonar .line.part {
+  stroke: #eaf6ff;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 5;
+}
+.sim-view.sim-sonar .sim-small {
+  fill: #17394d;
+}
+.sim-pond .deep {
+  fill: #1f6ea5;
+}
+.sim-pond .shallow {
+  fill: #58a9cf;
+}
+.sim-pond .front {
+  stroke: #eaf7ff;
+  stroke-width: 3;
+  opacity: 0.85;
+}
+.sim-pond .rim {
+  stroke: #0d2f45;
+  stroke-width: 2.4;
+}
+.sim-pond .line.zero {
+  stroke: #0d2f45;
+  stroke-width: 2;
+}
+.sim-view.sim-pond .sim-small.strong {
+  fill: #fff;
+  paint-order: stroke;
+  stroke: #123b56;
+  stroke-width: 4px;
+}
+.sim-pond {
+  --c-pull: #ffd23f;
+}
+.sim-rope .dot.read {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.6;
+}
+.sim-sonar .dot {
+  fill: #ffd23f;
+  stroke: #17394d;
+  stroke-width: 1.6;
+}
+
+/* ================================================================== FY5: waves that meet */
+.sim-field {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.sim-field canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sim-field .sim-view {
+  background: none;
+}
+.sim-field .tag {
+  font-size: 13px;
+  font-weight: 600;
+  fill: #fff;
+  paint-order: stroke;
+  stroke: #0a1a2b;
+  stroke-width: 4px;
+}
+.sim-field .way {
+  stroke: #ffd23f;
+  stroke-width: 2.4;
+  fill: none;
+}
+.sim-field .way.w1 {
+  stroke: #ff9ec4;
+}
+.sim-field .walk {
+  stroke: #ffffff66;
+  stroke-width: 1.6;
+  stroke-dasharray: 5 6;
+}
+.sim-field .box rect,
+.sim-field .box path {
+  fill: #e7edf4;
+  stroke: #0a1a2b;
+  stroke-width: 1.4;
+}
+.sim-field .head circle {
+  fill: #f1c9a5;
+  stroke: #0a1a2b;
+  stroke-width: 1.4;
+}
+.sim-field .shoulders {
+  fill: #d2513a;
+  stroke: #0a1a2b;
+  stroke-width: 1.4;
+}
+.sim-field .barrier {
+  fill: #d9dee3;
+  stroke: #26333b;
+  stroke-width: 1.4;
+}
+.sim-field .tip {
+  fill: #f1c9a5;
+  stroke: #0a1a2b;
+  stroke-width: 2;
+}
+.sim-loud {
+  display: grid;
+  grid-template-columns: auto 1fr 4.2em;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.94rem;
+}
+.sim-loud .track {
+  height: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text-2) 22%, transparent);
+}
+.sim-loud .track i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #3fa7d6, #7cc36a 60%, #f2a541);
+}
+.sim-meet .grid {
+  stroke: var(--text-2);
+  stroke-width: 1;
+  opacity: 0.28;
+}
+.sim-meet .rope {
+  fill: none;
+  stroke: #b7791f;
+  stroke-width: 4.5;
+  stroke-linejoin: round;
+}
+.sim-meet .one {
+  fill: none;
+  stroke: var(--c-v);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 5;
+}
+.sim-meet .one.b {
+  stroke: var(--c-s);
+}
+.sim-string .table {
+  fill: color-mix(in srgb, #7f8c86 32%, var(--surface));
+}
+.sim-string .post,
+.sim-string .motor {
+  fill: #66757d;
+}
+.sim-string .shaker {
+  fill: #37474f;
+}
+.sim-string .ghost {
+  fill: none;
+  stroke: #c9743a;
+  stroke-width: 1.6;
+  opacity: 0.4;
+}
+.sim-string .cord {
+  fill: none;
+  stroke: #c9743a;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.sim-string .node {
+  fill: var(--surface);
+  stroke: var(--c-a);
+  stroke-width: 3;
+}
+.sim-tube .water {
+  fill: #6fb7dd;
+  opacity: 0.75;
+}
+.sim-tube .surface {
+  stroke: #1f6ea5;
+  stroke-width: 2.4;
+}
+.sim-tube .glass {
+  fill: none;
+  stroke: #7c8a93;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.sim-tube .stand {
+  fill: none;
+  stroke: var(--c-a);
+  stroke-width: 2.4;
+}
+.sim-tube .line {
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+.sim-tube .line.hit {
+  stroke: var(--c-mu);
+  stroke-width: 2.4;
+}
+.sim-tube .fork path {
+  fill: none;
+  stroke: #7c8a93;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sim-tube .sounds path {
+  fill: none;
+  stroke: var(--c-mu);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.sim-view .sim-string .sim-small.on,
+.sim-view.sim-string .sim-small.on {
+  paint-order: stroke;
+  stroke: color-mix(in srgb, #7f8c86 32%, var(--surface));
+  stroke-width: 9px;
+}
+
+/* ================================================================== FY5: sound */
+.sim-air-tube .dots {
+  fill: none;
+  stroke: var(--c-v);
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.sim-air-tube .case,
+.sim-concert .case {
+  fill: #46525a;
+}
+.sim-air-tube .cone {
+  fill: #9aa7ae;
+  stroke: #37434b;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.sim-concert .cone {
+  fill: #9aa7ae;
+  stroke: #2c363d;
+  stroke-width: 3;
+}
+.sim-mics .floor,
+.sim-cleaners .floor,
+.sim-concert .floor {
+  fill: color-mix(in srgb, #7f8c86 32%, var(--surface));
+}
+.sim-mics .front {
+  fill: none;
+  stroke: var(--c-mu);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sim-mics .clap path {
+  fill: #f1c9a5;
+  stroke: #7c4f2c;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.sim-mics .stand {
+  fill: none;
+  stroke: #7c8a93;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sim-mics .body {
+  fill: #46525a;
+}
+.sim-mics .mic.on .body {
+  fill: var(--c-mu);
+}
+.sim-level .track {
+  fill: color-mix(in srgb, var(--text-2) 20%, transparent);
+}
+.sim-level .danger {
+  fill: color-mix(in srgb, var(--weak-ink) 28%, transparent);
+}
+.sim-level .now {
+  fill: var(--accent);
+}
+.sim-level .line {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+}
+.sim-level .reading {
+  font-size: 19px;
+  font-weight: 700;
+  fill: var(--text);
+}
+.sim-cleaners .tank {
+  fill: #d2513a;
+  stroke: #7d2a1b;
+  stroke-width: 1.4;
+}
+.sim-cleaners .wheel {
+  fill: #37434b;
+}
+.sim-cleaners .hose {
+  fill: none;
+  stroke: #7c8a93;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sim-cleaners .nozzle {
+  fill: #37434b;
+}
+.sim-concert .front {
+  fill: none;
+  stroke: var(--c-mu);
+  stroke-width: 2.2;
+}
+.sim-concert .zone {
+  fill: color-mix(in srgb, var(--weak-ink) 16%, transparent);
+}
+.sim-peak {
+  fill: var(--accent);
+}
+.sim-peak-goal {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.7;
+  stroke-dasharray: 4 4;
+}
+.sim-doppler .ring {
+  fill: none;
+  stroke: var(--c-v);
+  stroke-width: 2.4;
+}
+.sim-doppler .van {
+  fill: #f4f6f8;
+  stroke: #37434b;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.sim-doppler .cross {
+  fill: #d2513a;
+}
+.sim-doppler .wheel {
+  fill: #37434b;
+}
+.sim-doppler .lamp {
+  fill: #2f7de1;
+}
+.sim-mics .clap .sleeve {
+  fill: #2f6fbf;
+  stroke: #1c4a86;
+}
+.sim-mics .clap .snap {
+  fill: none;
+  stroke: var(--c-mu);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}

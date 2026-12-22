@@ -146,7 +146,9 @@ export function RunBar({ run, step = 0.1, digits = 1, scale = 1, unit = 's', spe
   disabled?: boolean
   children?: ReactNode
 }) {
-  const { t, end, playing, rate } = run
+  const { t, end, playing } = run
+  // a scaled clock may give 0.9999999
+  const rate = RATES.find((r) => Math.abs(r - run.rate) < 1e-6) ?? run.rate
   return (
     <div className="sim-run" role="group" aria-label="Kokeen ohjaus">
       <button type="button" className="sim-play" disabled={disabled} aria-label={playing ? 'Tauko' : t >= end ? 'Aja uudelleen' : 'Käynnistä'} onClick={playing ? run.pause : run.play}>

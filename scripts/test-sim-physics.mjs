@@ -28,6 +28,9 @@ const crash = await server.ssrLoadModule('/src/sim/physics/crash.ts')
 const lever = await server.ssrLoadModule('/src/sim/physics/lever.ts')
 const orbit = await server.ssrLoadModule('/src/sim/physics/orbit.ts')
 const vibration = await server.ssrLoadModule('/src/sim/physics/vibration.ts')
+const wave = await server.ssrLoadModule('/src/sim/physics/wave.ts')
+const interfere = await server.ssrLoadModule('/src/sim/physics/interfere.ts')
+const sound = await server.ssrLoadModule('/src/sim/physics/sound.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -774,4 +777,86 @@ test('vibrations: periods, energy that stays, damping, and the peak of resonance
   const at = [0.2, 0.25, 0.3, 0.315, 0.33, 0.4, 0.5].map((f) => v.driven(f0, f, 0.1, 15.8))
   assert.equal(at.indexOf(Math.max(...at)), 3)
   near(at[3], 40, 0.03)
+})
+
+test('waves: what the ends of a rope do, echoes, a boundary, and the lake', () => {
+  const rope = { L: 9, v: 6, A: 1, w: 0.6, back: -1 }
+  for (let t = 0; t <= 3; t += 0.05) {
+    // tied: the end never moves; free: it moves twice as far as the pulse alone
+    assert.ok(Math.abs(wave.ropeAt(rope, 9, t)) < 1e-12)
+    near(wave.ropeAt({ ...rope, back: 1 }, 9, t), 2 * wave.ropeAt({ ...rope, back: 0 }, 9, t), 1e-9)
+    assert.ok(Math.abs(wave.shaken(9, 6, 1.3, -1, 9, t)) < 1e-12)
+  }
+  near(wave.ropeAt(rope, 3, 0.5), 1, 1e-6)
+  near(wave.ropeAt(rope, 3, 2.5), -1, 1e-6)
+  near(wave.passes(rope, 0, true), 3, 1e-9)
+  assert.equal(wave.shaken(9, 6, 2, 0, 5, 0.5), 0)
+  near(wave.lengthOf(340, 440), 0.7727, 0.001)
+  near(wave.depthFrom(340, 1.8), 306, 1e-9)
+  near(wave.depthFrom(1540, 52e-6), 0.04004, 1e-6)
+  near(wave.refracted(0.4, 0.25, 40), 23.7, 0.003)
+  assert.ok(Number.isNaN(wave.refracted(0.25, 0.4, 50)))
+  near(wave.lag(201.6e3, 6000, 3500), 24, 0.001)
+  const all = Array.from({ length: 401 }, (_, x) => wave.lakeAt(x))
+  assert.ok(Math.min(...all) > 8 && Math.max(...all) < 62)
+  assert.ok(Math.abs(all.indexOf(Math.max(...all)) - 290) < 8)
+})
+
+test('waves that meet: sums, two ways, an opening, a string and a tube', () => {
+  const i = interfere
+  // where both tops are in one place the heights add up, and later each goes on alone
+  near(i.meeting(2.4, -1.5, 2.4, 2, 0.5, 0, 1.2), 0.9, 1e-9)
+  near(i.meeting(2.4, -1.5, 2.4, 2, 0.5, 2.4, 2.4), 2.4, 1e-6)
+  for (let x = -4; x <= 4; x += 0.1) assert.ok(Math.abs(i.meeting(2, -2, 2.4, 2, 0.5, x, 1.2)) < 1e-9)
+  near(i.together(0, 1.7), 1, 1e-9)
+  assert.ok(i.together(0.85, 1.7) < 1e-9)
+  near(i.together(3.4, 1.7), 1, 1e-9)
+  const x = i.placeFor(2, 3, 0.4)
+  const [a, b] = i.ways(2, 3, x)
+  near(a - b, 0.4, 1e-6)
+  assert.deepEqual(i.ways(2, 3, 0)[0], i.ways(2, 3, 0)[1])
+  // two sources: still water where the ways differ by half a wave, in the picture, too
+  const pic = i.round([{ x: -1, y: 0, a: 0.75 }, { x: 1, y: 0, a: 0.75 }], 0.8, 520, 400, -2.6, -0.6, 5.2, 4)
+  const size = (px, py) => {
+    const at = Math.floor(((py + 0.6) / 4) * 400) * 520 + Math.floor(((px + 2.6) / 5.2) * 520)
+    return Math.hypot(pic.C[at], pic.S[at])
+  }
+  assert.ok(size(x, 3) < 0.12 * size(0.005, 3), `${size(x, 3)} ${size(0.005, 3)}`)
+  // the narrower the opening, the wider the wave behind it
+  const wide = [8, 4, 2, 1.3].map((w) => i.halfWidth(w, 1))
+  assert.ok(wide.every((d, k) => !k || d > wide[k - 1]), wide.join())
+  assert.equal(i.halfWidth(0.5, 1), 90)
+  const slim = i.opening(2, 2, 60, 44, 24, 4.5, 12)
+  assert.ok(slim.C.every(Number.isFinite) && Math.max(...slim.C) < 2)
+  // a string: large swings at its own tones only, nodes half a wave apart
+  near(i.tone(3, 126, 0.9), 210, 1e-9)
+  const big = (f) => Math.max(...Array.from({ length: 91 }, (_, k) => Math.abs(i.swingOf(k / 100, 0.9, 126, f))))
+  assert.ok(big(70) > 15 && big(140) > 15 && big(210) > 15 && big(105) < 2 && big(180) < 3)
+  for (const n of [0.3, 0.6]) assert.ok(Math.abs(i.swingOf(n, 0.9, 126, 210)) < 1e-6)
+  // a tube: the exercise with 512 Hz, and what is loudest there
+  near(i.tubeAt(2, 512, 340, 0.006) - i.tubeAt(1, 512, 340, 0.006), 0.332, 0.001)
+  near(i.tubeLoud(i.tubeAt(1, 480, 343, 0.009), 480, 343, 0.009), 1, 1e-9)
+  assert.ok(i.tubeLoud(0.35, 480, 343, 0.009) < 0.12)
+})
+
+test('sound: decibels of one and of many, near and far, and a source that moves', () => {
+  const s = sound
+  near(s.levelOf(1e-5), 70, 1e-9)
+  near(s.levelOf(1e-12), 0, 1e-9)
+  near(s.strengthOf(30), 1e-9, 1e-9)
+  near(s.together(80, 2), 83, 0.0002)
+  near(s.together(80, 10), 90, 1e-9)
+  // the exercises: 100 dB at 2.0 m is 80 dB at 20 m; 105 dB at 5.0 m needs 9.9 W and leaves 85 dB at 50 m
+  near(s.levelAt(100, 2, 20), 80, 1e-9)
+  near(s.powerOf(105, 5), 9.93, 0.002)
+  near(s.levelAt(105, 5, 50), 85, 1e-9)
+  near(s.levelAt(90, 3, s.placeOf(90, 3, 71)), 71, 1e-9)
+  // the same from the power: I = P/4πr²
+  near(s.strengthOf(s.levelAt(105, 5, 12)), s.powerOf(105, 5) / (4 * Math.PI * 144), 1e-9)
+  near(s.safeFor(85), 8, 1e-9)
+  near(s.safeFor(94), 1, 1e-9)
+  near(s.mixed([1, 0, 0.5], 0.25), 0.5, 1e-9)
+  assert.ok(Math.abs(s.mixed([1, 0.3, 0.6], 1)) < 1e-9)
+  assert.equal(s.heard(600, 343, 0), 600)
+  assert.ok(s.heard(600, 343, 28) > 600 && s.heard(600, 343, -28) < 600)
 })
