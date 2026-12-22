@@ -1,6 +1,7 @@
 /**
- * A browser that keeps no site data at all throws as soon as localStorage is touched, and the site would not
- * even open. It gets one that lasts as long as the page. IndexedDB has its own way around this: see store.ts.
+ * A browser that keeps no site data at all throws as soon as localStorage is touched, which left the answer
+ * pages and the simulations blank. It gets one that lasts as long as the page. IndexedDB has its own way around
+ * this: see store.ts.
  */
 for (const name of ['localStorage', 'sessionStorage'] as const) {
   try {
