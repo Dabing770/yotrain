@@ -5384,3 +5384,640 @@
   stroke-width: 2.4;
   stroke-linecap: round;
 }
+
+/* ================================================================== FY6: batteries */
+.sim-frame rect {
+  fill: color-mix(in srgb, var(--accent) 7%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-dasharray: 7 6;
+}
+.sim-front .road {
+  fill: #1b222b;
+}
+.sim-front .tyre {
+  fill: #0c0f13;
+}
+.sim-front .roof,
+.sim-front .paint {
+  fill: #8a2f3c;
+}
+.sim-front .glass {
+  fill: #20303f;
+}
+.sim-front .grille {
+  fill: #14181d;
+}
+.sim-front .bar {
+  fill: none;
+  stroke: #6d7883;
+  stroke-width: 2.4;
+}
+.sim-front .plate {
+  fill: #dfe5ea;
+}
+.sim-front .lens {
+  fill: #47505a;
+  stroke: #9aa5ae;
+  stroke-width: 2.4;
+}
+.sim-bike {
+  background: color-mix(in srgb, #bfe3f5 55%, var(--surface));
+}
+.sim-bike .road {
+  fill: color-mix(in srgb, #7f8c86 48%, var(--surface));
+}
+.sim-bike .mark {
+  stroke: #ffffffb0;
+  stroke-width: 3;
+  stroke-dasharray: 30 30;
+}
+.sim-bike .trunk {
+  fill: #7c5a3a;
+}
+.sim-bike .leaves {
+  fill: #4f9a5b;
+  opacity: 0.8;
+}
+.sim-bike .tyre {
+  fill: none;
+  stroke: #20262b;
+  stroke-width: 3.4;
+}
+.sim-bike .spoke {
+  stroke: #7c8a93;
+  stroke-width: 1;
+}
+.sim-bike .tube {
+  fill: none;
+  stroke: #2f7a6d;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sim-bike .pack {
+  fill: #20262b;
+}
+.sim-bike .saddle {
+  stroke: #20262b;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sim-bike .leg,
+.sim-bike .coat,
+.sim-bike .arm {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sim-bike .leg {
+  stroke: #33485e;
+  stroke-width: 6.5;
+}
+.sim-bike .leg.far {
+  stroke: #22313f;
+}
+.sim-bike .coat {
+  stroke: #d2513a;
+  stroke-width: 13;
+}
+.sim-bike .arm {
+  stroke: #b5402b;
+  stroke-width: 5.5;
+}
+.sim-bike .face {
+  fill: #f1c9a5;
+}
+.sim-bike .helmet {
+  fill: #f2c230;
+}
+.sim-bike .gauge .shell {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+}
+.sim-bike .gauge .cap {
+  fill: var(--sim-ink);
+}
+.sim-bike .gauge .cell {
+  fill: #3fa35b;
+}
+.sim-bike .gauge.low .cell {
+  fill: #d2513a;
+}
+.sim-cells .lead {
+  fill: none;
+  stroke: var(--sim-ink);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.sim-cells .can {
+  fill: #3a444c;
+}
+.sim-cells .gold {
+  fill: #d59a2b;
+}
+.sim-cells .knob {
+  fill: #9aa5ae;
+}
+.sim-cells .sign {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #2a1c02;
+}
+.sim-cells .halo {
+  fill: #ffd23f;
+  filter: blur(9px);
+}
+.sim-cells .bulb {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.2;
+}
+.sim-cells .base {
+  fill: #7c8a93;
+}
+
+/* ================================================================== FY6: charges and fields */
+.sim-charge circle {
+  fill: #8b979e;
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.sim-charge.plus circle,
+.sim-sign.plus circle {
+  fill: #d2413a;
+}
+.sim-charge.minus circle,
+.sim-sign.minus circle {
+  fill: #2f6fcf;
+}
+.sim-charge .sign,
+.sim-sign path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.sim-sign path {
+  stroke-width: 1.8;
+}
+.sim-view .sim-charge .sim-small {
+  paint-order: stroke;
+  stroke: var(--surface-2);
+  stroke-width: 4px;
+}
+.sim-view .sim-charge:not(.plus, .minus) .sim-small {
+  fill: #fff;
+  stroke: none;
+}
+.fieldline path {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+.fieldline .tip {
+  fill: var(--text-2);
+  stroke: none;
+}
+.sim-balloons .thread {
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+}
+.sim-balloons .balloon,
+.sim-balloons .knot {
+  fill: #f2b43c;
+  stroke: #a56e0d;
+  stroke-width: 1.6;
+}
+.sim-balloons .wall {
+  fill: color-mix(in srgb, #c9a37c 52%, var(--surface));
+}
+.sim-balloons .grain {
+  fill: color-mix(in srgb, #fff 60%, var(--surface));
+  stroke: #9b7a55;
+  stroke-width: 1.2;
+}
+.sim-balloons .skin {
+  fill: #f1c9a5;
+  stroke: #b98a62;
+  stroke-width: 1.4;
+}
+.sim-balloons .shirt {
+  fill: #2f8f86;
+}
+.sim-balloons .eye {
+  fill: #2b2f33;
+}
+.sim-balloons .mouth {
+  fill: none;
+  stroke: #8c4a3a;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.sim-balloons .hair {
+  fill: none;
+  stroke: #6d4526;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: d 0.3s ease;
+}
+.sim-chargescale .table {
+  fill: color-mix(in srgb, #7f8c86 40%, var(--surface));
+}
+.sim-chargescale .case {
+  fill: #46525a;
+}
+.sim-chargescale .pan {
+  fill: #9aa7ae;
+}
+.sim-chargescale .screen {
+  fill: #cfe8d2;
+}
+.sim-chargescale .digits {
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: #14301b;
+  font-variant-numeric: tabular-nums;
+}
+.sim-chargescale .rod,
+.sim-chargescale .foot {
+  fill: none;
+  stroke: #9fc6d8;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sim-oildrop .plate {
+  fill: #8b979e;
+}
+.sim-condenser .plate.plus,
+.sim-oildrop .plate.plus {
+  fill: #d2413a;
+}
+.sim-condenser .plate.minus,
+.sim-oildrop .plate.minus {
+  fill: #2f6fcf;
+}
+.sim-condenser .mark,
+.sim-oildrop .mark {
+  stroke: #fff;
+  stroke-width: 1.8;
+}
+.sim-oildrop .scale-line {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 7;
+}
+.sim-oildrop .oil {
+  fill: #f0b428;
+  stroke: #8a5f08;
+  stroke-width: 1.6;
+}
+
+/* ================================================================== FY6: potential and capacitors */
+.sim-condenser .equal path {
+  fill: none;
+  stroke: var(--c-n);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 6;
+}
+.sim-condenser .place circle {
+  fill: var(--c-mu);
+}
+.sim-condenser .lead {
+  stroke: var(--sim-ink);
+  stroke-width: 2.6;
+}
+.sim-condenser .probe {
+  fill: var(--sim-ink);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.sim-condenser .meter {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2;
+}
+.sim-condenser .number {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sim-condenser .tube-wall {
+  fill: color-mix(in srgb, #7fb0c4 14%, transparent);
+  stroke: #8fb4c4;
+  stroke-width: 2;
+}
+.sim-condenser .screen {
+  fill: #5f8f6b;
+}
+.sim-condenser .screen.hit {
+  fill: #7ddc92;
+}
+.sim-condenser .flash {
+  fill: #8dffa8;
+  filter: blur(5px);
+}
+.sim-capacitor .wire,
+.sim-emptying .wire {
+  fill: none;
+  stroke: var(--sim-ink);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sim-capacitor .cell {
+  stroke: var(--sim-ink);
+  stroke-width: 2.6;
+}
+.sim-capacitor .cell.minus {
+  stroke-width: 6;
+}
+.sim-capacitor .metal {
+  fill: #b9c4cb;
+  stroke: #5c6a72;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.sim-capacitor .metal.back {
+  fill: #9fabb3;
+}
+.sim-capacitor .metal.hot {
+  fill: #d2413a;
+  stroke: none;
+}
+.sim-capacitor .metal.cold {
+  fill: #2f6fcf;
+  stroke: none;
+}
+.sim-capacitor .sign {
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.sim-capacitor .sign.plus,
+.sim-emptying .plus {
+  stroke: #c22f29;
+}
+.sim-capacitor .sign.minus,
+.sim-emptying .minus {
+  stroke: #1f56ab;
+}
+.sim-emptying .plus,
+.sim-emptying .minus {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.sim-capacitor .slab {
+  fill: #e8c98a;
+  opacity: 0.72;
+}
+.sim-capacitor .slab.glass {
+  fill: #9fd3e6;
+}
+.sim-view .sim-capacitor .name,
+.sim-view.sim-capacitor .name {
+  fill: #23323a;
+}
+.sim-capacitor .bolt {
+  fill: none;
+  stroke: #fffbe0;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.sim-capacitor .bolt.glow {
+  stroke: #8f6bff;
+  stroke-width: 9;
+  opacity: 0.75;
+  filter: blur(3px);
+}
+.sim-emptying .plate-line {
+  stroke: var(--sim-ink);
+  stroke-width: 4.5;
+}
+.sim-emptying .pin {
+  fill: var(--sim-ink);
+}
+.sim-emptying .resistor {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+}
+.sim-camera .case {
+  fill: #39434d;
+}
+.sim-camera .grip {
+  fill: #262e36;
+}
+.sim-camera .ring {
+  fill: #1b2127;
+}
+.sim-camera .lens {
+  fill: #27507a;
+}
+.sim-camera .shine {
+  fill: #7fb2e0;
+}
+.sim-camera .bulb {
+  fill: #cfd6db;
+}
+.sim-camera .tank {
+  fill: none;
+  stroke: #aeb8c0;
+  stroke-width: 2.4;
+}
+.sim-camera .fill {
+  fill: #ffd23f;
+}
+.sim-energy-area path {
+  fill: color-mix(in srgb, #ffd23f 60%, transparent);
+}
+.sim-shares {
+  display: grid;
+  gap: 8px;
+}
+.sim-share {
+  display: grid;
+  grid-template-columns: 7.2em 1fr 5.4em;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+}
+.sim-share b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sim-share .track {
+  height: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text-2) 20%, transparent);
+}
+.sim-share i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: #b7791f;
+}
+.sim-share.k i {
+  background: #2f7de1;
+}
+.sim-share.p i {
+  background: #2f9a55;
+}
+
+/* ================================================================== FY6: diodes, LEDs and a solar panel */
+.sim-junction .side.p {
+  fill: color-mix(in srgb, #d2413a 20%, var(--surface));
+}
+.sim-junction .side.n {
+  fill: color-mix(in srgb, #2f6fcf 20%, var(--surface));
+}
+.sim-junction .empty {
+  fill: var(--surface);
+  opacity: 0.85;
+}
+.sim-junction .edge {
+  stroke: var(--sim-ink);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.sim-junction .hole {
+  fill: var(--surface);
+  stroke: #c2352e;
+  stroke-width: 2.6;
+}
+.sim-junction .electron {
+  fill: #2f6fcf;
+}
+.sim-junction .meet {
+  fill: #ffd23f;
+  opacity: 0.75;
+}
+.sim-junction .pole {
+  fill: none;
+  stroke: var(--sim-ink);
+  stroke-width: 3.4;
+}
+.sim-junction .lamp,
+.sim-junction .dial,
+.sim-junction .resistor {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+}
+.sim-junction .lamp.lit {
+  fill: #ffd23f;
+}
+.sim-junction .cross,
+.sim-junction .lever {
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.sim-junction .shine {
+  fill: #ffd23f;
+  opacity: 0.4;
+}
+.sim-junction .cable.thin {
+  stroke-width: 2;
+}
+.sim-junction .letter {
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--text);
+}
+.sim-junction .halo {
+  fill: currentColor;
+  filter: blur(6px);
+}
+.sim-junction .diode .lead,
+.sim-junction .diode .bar {
+  stroke: var(--sim-ink);
+  stroke-width: 3;
+}
+.sim-junction .diode .body {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.sim-junction .diode .rays {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 2;
+}
+.sim-junction .diode.burnt .body {
+  fill: #5b5f66;
+}
+.sim-junction .diode .crack {
+  fill: none;
+  stroke: #ff8a3c;
+  stroke-width: 2.6;
+}
+.sim-junction .smoke {
+  fill: var(--text-2);
+  opacity: 0.4;
+}
+.sim-solar .heaven {
+  fill: #cfe8f5;
+}
+.sim-solar .meadow {
+  fill: #7fae6a;
+}
+.sim-solar .sun {
+  fill: #ffcb3d;
+}
+.sim-solar .sun-glow {
+  fill: #ffe28a;
+  opacity: 0.6;
+}
+.sim-solar .ray path {
+  stroke: #e0a11a;
+  stroke-width: 2.4;
+}
+.sim-solar .ray .tip {
+  fill: #e0a11a;
+  stroke: none;
+}
+.sim-solar .leg {
+  fill: none;
+  stroke: #6b747c;
+  stroke-width: 5;
+}
+.sim-solar .panel {
+  fill: #1f3f73;
+  stroke: #c3ccd3;
+  stroke-width: 3;
+}
+.sim-solar .grid {
+  fill: none;
+  stroke: #6f93c9;
+  stroke-width: 1.4;
+}
+.sim-solar .cord {
+  fill: none;
+  stroke: #2b333a;
+  stroke-width: 3;
+}
+.sim-solar .case {
+  fill: #eef1f3;
+  stroke: #7a858d;
+  stroke-width: 2;
+}
+.sim-solar .screen {
+  fill: #2b333a;
+}
+.sim-solar .level {
+  fill: #ffd23f;
+}
+.sim-solar .knob {
+  fill: #7a858d;
+}
+.sim-solar .needle {
+  stroke: #fff;
+  stroke-width: 2.4;
+}

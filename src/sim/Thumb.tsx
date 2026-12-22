@@ -309,6 +309,42 @@ const ART: Record<string, JSX.Element> = {
       <circle className="bulb" cx="94" cy="60" r="6" />
     </>
   ),
+  'fy6-akku': (
+    <>
+      <rect className="crate" x="18" y="24" width="78" height="36" rx="6" />
+      <path className="part" d="M96 34h7v16h-7z" />
+      <path className="fill" d="M24 30h16v24h-16z" />
+      <path className="fill" d="M44 30h16v24h-16z" />
+      <path className="line thick" d="M80 32l-8 12h10l-8 12" />
+    </>
+  ),
+  'fy6-kentta': (
+    <>
+      <path className="wire" d="M36 40H84" />
+      <path className="wire" d="M34 34C46 14 74 14 86 34" />
+      <path className="wire" d="M34 46C46 66 74 66 86 46" />
+      <path className="wire" d="M22 34C18 20 14 12 8 6M22 46C18 60 14 68 8 74M98 34C102 20 106 12 112 6M98 46C102 60 106 68 112 74" />
+      <circle className="red" cx="28" cy="40" r="10" />
+      <circle className="spot b" cx="92" cy="40" r="10" />
+    </>
+  ),
+  'fy6-kondensaattori': (
+    <>
+      <path className="wire" d="M10 40H50M70 40H110" />
+      <path className="line thick" d="M50 12V68" />
+      <path className="line thick" d="M70 12V68" />
+      <path className="red" d="M34 20h8v3h-8zM36.500 17.500h3v8h-3zM34 57h8v3h-8zM36.500 54.500h3v8h-3z" />
+      <path className="fill" d="M78 20h8v3h-8zM78 57h8v3h-8z" />
+    </>
+  ),
+  'fy6-diodi': (
+    <>
+      <path className="wire" d="M10 46H44M72 46H110" />
+      <path className="part on" d="M44 28L72 46L44 64z" />
+      <path className="line thick" d="M72 27V65" />
+      <path className="line" d="M66 24L78 10M78 26L90 12" />
+    </>
+  ),
 }
 
 export default function Thumb({ id }: { id: string }) {

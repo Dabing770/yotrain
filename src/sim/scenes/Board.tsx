@@ -83,7 +83,7 @@ const same = (a: Wire, b: Wire) => (a[0] === b[0] && a[1] === b[1]) || (a[0] ===
  * circuit instead: straight wires with corners, nothing to plug in. Dots run the way of the current, the faster the
  * more there is of it.
  */
-export function Board({ parts, wires, solution, onWires, onToggle, onPick, via, pace = 20, label, height = (w) => (w < 420 ? 380 : 400), note, still, most = 14 }: {
+export function Board({ parts, wires, solution, onWires, onToggle, onPick, via, frames = [], pace = 20, label, height = (w) => (w < 420 ? 380 : 400), note, still, most = 14 }: {
   parts: Placed[]
   wires: Wire[]
   solution: Solution
@@ -94,6 +94,8 @@ export function Board({ parts, wires, solution, onWires, onToggle, onPick, via, 
   onPick?: (id: string) => void
   /** the corners of every wire, in shares of the width and the height */
   via?: [number, number][][]
+  /** a line around parts that belong together, in shares: what is inside a battery */
+  frames?: { x: number; y: number; w: number; h: number; name: string }[]
   pace?: number
   label: string
   height?: number | ((w: number) => number)
@@ -194,6 +196,14 @@ export function Board({ parts, wires, solution, onWires, onToggle, onPick, via, 
               setPicked(undefined)
             }}
           >
+            {frames.map((f) => (
+              <g key={f.name} className="sim-frame">
+                <rect x={f.x * w} y={f.y * h} width={f.w * w} height={f.h * h} rx={14} />
+                <text className="sim-small strong" x={f.x * w + 12} y={f.y * h + 18}>
+                  {f.name}
+                </text>
+              </g>
+            ))}
             {parts.map((p) => p.kind !== 'node' && <PartView key={p.id} p={p} w={w} h={h} solution={solution} onToggle={onToggle} onPick={onPick} pace={pace} still={still} />)}
             {wires.map((wire, i) => {
               const [a, b] = [sockets.get(wire[0]), sockets.get(wire[1])]

@@ -31,6 +31,10 @@ const vibration = await server.ssrLoadModule('/src/sim/physics/vibration.ts')
 const wave = await server.ssrLoadModule('/src/sim/physics/wave.ts')
 const interfere = await server.ssrLoadModule('/src/sim/physics/interfere.ts')
 const sound = await server.ssrLoadModule('/src/sim/physics/sound.ts')
+const battery = await server.ssrLoadModule('/src/sim/physics/battery.ts')
+const electro = await server.ssrLoadModule('/src/sim/physics/electro.ts')
+const capacitor = await server.ssrLoadModule('/src/sim/physics/capacitor.ts')
+const diode = await server.ssrLoadModule('/src/sim/physics/diode.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -859,4 +863,112 @@ test('sound: decibels of one and of many, near and far, and a source that moves'
   assert.ok(Math.abs(s.mixed([1, 0.3, 0.6], 1)) < 1e-9)
   assert.equal(s.heard(600, 343, 0), 600)
   assert.ok(s.heard(600, 343, 28) > 600 && s.heard(600, 343, -28) < 600)
+})
+
+test('batteries: inner resistance, charging, packs, and the same from the network', () => {
+  const b = battery
+  // the exercises: 9.0 V, 1.5 Ω and 16.5 Ω give 0.50 A and 8.25 V; 13.0 V charge a 12.0 V battery with 5.0 A
+  near(b.currentOf(9, 1.5, 16.5), 0.5, 1e-9)
+  near(b.terminal(9, 1.5, 0.5), 8.25, 1e-9)
+  near(b.innerOf(9, 8.25, 0.5), 1.5, 1e-9)
+  near(b.chargerFor(5, 12, 0.2), 13, 1e-9)
+  near(b.charging(13, 12, 0.2), 5, 1e-9)
+  assert.ok(b.charging(11, 12, 0.2) < 0)
+  near(b.terminal(12, 0.2, -5), 13, 1e-9)
+  near(b.energyOf(4, 3.7), 14.8, 1e-9)
+  near(b.lasting(2.4, 0.12), 20, 1e-9)
+  // the board with a charger against a battery says the same
+  const c = solve(
+    [{ id: 'C', kind: 'battery', U: 37 }, { id: 'E', kind: 'battery', U: 36 }, { id: 'S', kind: 'resistor', R: 0.25 }],
+    [['C.a', 'E.a'], ['E.b', 'S.a'], ['S.b', 'C.b']],
+  )
+  near(c.wires[0], 4, 0.002)
+  near(c.i.S, 4, 0.002)
+  // two in a row, two side by side
+  const one = { E: 1.5, Rs: 0.4, Ah: 2.5 }
+  assert.deepEqual(b.packOf(2, 'series', one), { E: 3, Rs: 0.8, Ah: 2.5 })
+  assert.deepEqual(b.packOf(2, 'parallel', one), { E: 1.5, Rs: 0.2, Ah: 5 })
+  // lights before, at the start and while the motor turns
+  const at = (t) => b.startUp(t, 12.4, 0.024, 10, 150, 0.8, 2.8)
+  near(at(0.2), 12.16, 1e-9)
+  near(at(2), 8.8, 1e-9)
+  assert.ok(at(0.81) < 8 && at(3.2) > 12)
+  assert.ok(b.shine(8.8, 12.4) < 0.35 && Math.abs(b.shine(12.4, 12.4) - 1) < 1e-9)
+})
+
+test('charges: Coulomb, fields that add up, lines from plus to minus, drops', () => {
+  const e = electro
+  // the exercises: 2.0 and 3.0 µC at 0.30 m: 0.60 N; an electron at 500 V and 2.0 cm: 25 kV/m and 4.4·10¹⁵ m/s²
+  near(-e.coulomb(2e-6, -3e-6, 0.3), 0.6, 0.002)
+  near(e.between(500, 0.02), 25000, 1e-9)
+  near((e.E0 * 25000) / e.ELECTRON, 4.4e15, 0.003)
+  near(e.equalCharge(e.coulomb(45e-9, 45e-9, 0.05), 0.05), 45e-9, 1e-9)
+  // 4.9·10⁻¹⁵ kg at 1.0·10⁵ V/m: three electrons
+  near(e.hover(4.9e-15, 0.01, 3) / 0.01, 1e5, 0.01)
+  assert.equal(e.drift(300, 300, 0.9), 0)
+  assert.ok(e.drift(400, 300, 0.9) > 0 && e.drift(200, 300, 0.9) < 0 && e.drift(-300, 300, 0.9) < -1)
+  // half way between two equal charges there is no field; between unlike ones it is twice that of one
+  const same = [{ x: -1, y: 0, q: 1 }, { x: 1, y: 0, q: 1 }]
+  const unlike = [{ x: -1, y: 0, q: 1 }, { x: 1, y: 0, q: -1 }]
+  assert.ok(Math.hypot(e.fieldAt(same, 0, 0).x, e.fieldAt(same, 0, 0).y) < 1e-9)
+  near(e.fieldAt(unlike, 0, 0).x, 2, 1e-9)
+  near(e.potentialAt(unlike, 0, 1.3), 0, 1e-9)
+  const box = { x0: -3, x1: 3, y0: -2.2, y1: 2.2 }
+  const lines = e.linesOf(unlike, box)
+  // the ten that leave the plus, and those that come to the minus from far away; none starts at the minus
+  assert.ok(lines.length >= 10 && lines.length < 20, String(lines.length))
+  for (const l of lines) {
+    const [a, b] = [l[0], l[l.length - 1]]
+    assert.ok(Math.hypot(a[0] - 1, a[1]) > 0.11, 'starts at the minus')
+    assert.ok(Math.hypot(b[0] + 1, b[1]) > 0.11, 'ends at the plus')
+  }
+  assert.equal(e.linesOf(same, box).length, 20)
+})
+
+test('capacitors: potential, a fast electron, plates, energy and emptying', () => {
+  const c = capacitor
+  near(c.potential(240, 0.08, 0.05), 90, 1e-9)
+  assert.equal(c.potential(240, 0.08, 0), 240)
+  assert.ok(Math.abs(c.potential(240, 0.08, 0.08)) < 1e-9)
+  // the exercises: 200 V give 8.4·10⁶ m/s; 100 cm² and 1.0 mm are 89 pF; 470 µF at 12 V hold 5.6 mC and 34 mJ
+  near(c.speedAfter(200), 8.39e6, 0.002)
+  near(c.speedAfter(800), 2 * c.speedAfter(200), 1e-9)
+  near(c.capacity(0.01, 0.001), 88.5e-12, 0.002)
+  near(c.capacity(0.01, 0.001, 4), 354e-12, 0.002)
+  near(c.chargeOf(470e-6, 12), 5.64e-3, 1e-9)
+  near(c.stored(470e-6, 12), 33.84e-3, 1e-9)
+  near(c.stored(150e-6, 1800), 243, 1e-9)
+  // after one time constant 37 % is left, after three 5 %
+  near(c.emptying(9, 4.95, 4.95) / 9, 0.3679, 0.001)
+  near(c.emptying(9, 3 * 4.95, 4.95) / 9, 0.0498, 0.002)
+  near(c.filling(9, 2, 5) + c.emptying(9, 2, 5), 9, 1e-9)
+  // 1.5 cm of air need 45 kV
+  assert.equal(c.sparks(44000, 0.015, 'air'), false)
+  assert.equal(c.sparks(46000, 0.015, 'air'), true)
+  assert.equal(c.sparks(46000, 0.015, 'paper'), false)
+})
+
+test('diodes: one way, the threshold, a LED with its resistor, a panel and a rectifier', () => {
+  const d = diode
+  assert.equal(d.through(d.SILICON, -5), 0)
+  assert.ok(d.through(d.SILICON, 0.5) < 1e-6)
+  // the exercise: 0.80 V give about 60 mA
+  near(d.through(d.SILICON, 0.8), 0.0667, 0.02)
+  // 12 V, a LED of 3.2 V and 20 mA: 440 Ω, and the loop agrees
+  near(d.resistorFor(12, 3.2, 0.02), 440, 1e-9)
+  near(d.inLoop(d.ledAt(3.2, 0.02), 12, 440).I, 0.02, 0.01)
+  assert.ok(d.inLoop(d.ledAt(3.2, 0.02), 12, 0).I > 0.4)
+  // 2.0 V: 620 nm
+  near(d.wavelength(2), 620e-9, 0.002)
+  const p = { Isc: 3.2, Uoc: 21.6, a: 1.5 }
+  near(d.panelCurrent(p, 0), 3.2, 1e-9)
+  assert.ok(Math.abs(d.panelCurrent(p, 21.6)) < 1e-9)
+  const best = d.bestLoad(p)
+  near(d.onLoad(p, best.R).P, best.P, 0.001)
+  assert.ok(d.onLoad(p, best.R / 2).P < best.P && d.onLoad(p, best.R * 2).P < best.P)
+  // half a wave without a capacitor, always some voltage with one
+  const r = { peak: 12, drop: 0.7, R: 150, C: 0, T: 0.02 }
+  near(Math.max(...d.rectified(r, 0.06, 1200).map(([, u]) => u)), 11.3, 0.001)
+  assert.equal(d.lowest(r), 0)
+  assert.ok(d.lowest({ ...r, C: 1e-3 }) > d.lowest({ ...r, C: 2e-4 }))
 })
