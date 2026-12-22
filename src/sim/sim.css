@@ -127,6 +127,7 @@
 }
 .sim-stage {
   grid-area: stage;
+  scroll-margin-top: calc(var(--chrome-h) + 10px);
   position: sticky;
   top: calc(var(--chrome-h) + 16px);
   display: flex;
@@ -524,6 +525,60 @@
 /* what to do now, above the experiment where the list of tasks is far below it */
 .sim-now {
   display: none;
+}
+/* on every screen: why nothing happens, and the way to what comes first */
+.sim-now.shut {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: start;
+}
+button.sim-now.shut {
+  cursor: pointer;
+  transition: transform 0.1s ease-out;
+}
+button.sim-now.shut:active {
+  transform: scale(0.985);
+}
+.sim-now.shut > .icon {
+  flex: none;
+  color: var(--accent);
+}
+.sim-now.shut > span {
+  flex: 1;
+}
+/* with a button after it: below the words where there is no room beside them */
+div.sim-now.shut {
+  flex-wrap: wrap;
+}
+div.sim-now.shut > .why {
+  flex: 1 1 13rem;
+}
+/* the question itself is beside the experiment */
+.sim-now.shut .what {
+  display: none;
+}
+/* what is off lets a touch through, so that the page can answer it */
+.sim-stage :is(button, input):disabled {
+  pointer-events: none;
+}
+.sim-run-more .icon-btn:disabled {
+  opacity: 0.35;
+}
+.sim-toggle button:disabled {
+  opacity: 0.5;
+}
+.sim-tasks > li {
+  border-radius: 12px;
 }
 .sim-view {
   position: relative;
@@ -1681,6 +1736,26 @@
     flex: none;
     background: var(--accent-fill);
     color: var(--accent-ink);
+  }
+  .sim-now.shut {
+    align-items: flex-start;
+  }
+  .sim-now.shut > .icon {
+    margin-top: 3px;
+  }
+  /* here it is further down */
+  button.sim-now.shut > .icon:last-child {
+    align-self: center;
+    margin: 0;
+    transform: rotate(90deg);
+  }
+  .sim-now.shut .what {
+    display: block;
+    margin-bottom: 3px;
+  }
+  .sim-now.shut .what + .why {
+    color: var(--text-2);
+    font-weight: 500;
   }
 }
 @media (max-width: 600px) {

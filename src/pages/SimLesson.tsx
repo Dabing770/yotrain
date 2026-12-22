@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import '../sim/sim.css'
 import Icon, { Chev } from '../components/Icon'
@@ -7,6 +7,7 @@ import { useAnswerClock } from '../lib/answerClock'
 import { END, isStop, LESSONS, lessonAt, lessonUrl, nextOf, type LessonMeta } from '../sim/catalogue'
 import { linksAfter, type SimLink } from '../sim/links'
 import { loadLesson } from '../sim/load'
+import { reveal, ring, shutIn, waitsAt } from '../sim/player/locks'
 import { isDone, Tasks } from '../sim/player/Tasks'
 import { Text, termsIn, WordsContext } from '../sim/player/Text'
 import { doneIn, fresh, outdated, placeOf, recordOf, revive, stopOf } from '../sim/player/work'
@@ -360,6 +361,53 @@ function StopView({ meta, lesson, id, at, saved, initial, onSave, onDone, go, re
   const before = at < 0 ? meta.steps[meta.steps.length - 1].id : meta.steps[at - 1]?.id
   const say = (x: string | ((s: State) => string)) => (typeof x === 'string' ? x : x(work.s))
 
+  const stage = useRef<HTMLElement>(null)
+  const panel = useRef<HTMLElement>(null)
+  const strip = useRef<HTMLElement | null>(null)
+  /** how much of the experiment cannot be used now */
+  const [shut, setShut] = useState<ReturnType<typeof shutIn>>('')
+  useLayoutEffect(() => setShut(shutIn(stage.current!)))
+  /** something that waits was touched, with the experiment like this: the reason is shown until anything changes */
+  const [touched, setTouched] = useState<{ s: State }>()
+  const told = touched?.s === work.s
+  /** the experiment opens with an answer */
+  const asks = now >= 0 && 'key' in list[now]
+  const why = solved
+    ? told && 'Vaihe on valmis, joten koe on lukossa.'
+    : asks && shut === 'all'
+      ? `Koe on vielä lukossa. Vastaa ensin kohtaan ${now + 1}.`
+      : told && now >= 0 && `Tämä on vielä lukossa. ${asks ? `Vastaa ensin kohtaan ${now + 1}.` : `Tee ensin kohta ${now + 1}.`}`
+  /** the question that the page went down to from the experiment */
+  const from = useRef(-1)
+  const showTask = (byKey = false) => {
+    const li = panel.current?.querySelector<HTMLElement>('.sim-tasks > .now')
+    if (!li) return
+    if (asks && reveal(li, 'center') && 'options' in list[now]) from.current = now
+    ring(li)
+    // on a phone the keyboard would jump up
+    if (byKey) li.querySelector('input')?.focus({ preventScroll: true })
+  }
+  // on a phone the question is far below: back to the experiment once it has been answered
+  useEffect(() => {
+    if (from.current < 0 || from.current === now) return
+    from.current = -1
+    stage.current?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }, [now])
+  // the reason comes up above the experiment; of a question, the question itself is shown
+  useLayoutEffect(() => {
+    if (!touched || !strip.current || asks) return
+    reveal(strip.current, 'nearest')
+    ring(strip.current)
+  }, [touched]) // eslint-disable-line react-hooks/exhaustive-deps
+  const touch = (e: MouseEvent) => {
+    const on = e.target as Element
+    if (on.closest('button, input, a')) return
+    if (waitsAt(stage.current!, e.clientX, e.clientY)) {
+      if (asks) showTask()
+      setTouched({ s: work.s })
+    } else if (asks && shut === 'all' && on.closest('.sim-view') && strip.current) ring(strip.current)
+  }
+
   return (
     <div className="sim-grid">
       <header className="card sim-head">
@@ -370,17 +418,38 @@ function StopView({ meta, lesson, id, at, saved, initial, onSave, onDone, go, re
         <Text md={def ? def.text : lesson.free.text} />
       </header>
 
-      <section className="card sim-stage" aria-label="Koe">
-        {now >= 0 && (
-          <p className="sim-now" aria-hidden>
-            <span className="sim-mark">{now + 1}</span>
-            <Text md={list[now].text} line />
-          </p>
+      <section ref={stage} className="card sim-stage" aria-label="Koe" onClick={touch}>
+        {why && now >= 0 ? (
+          <button ref={(e) => void (strip.current = e)} type="button" className="sim-now shut" onClick={(e) => showTask(e.detail === 0)}>
+            <Icon name="lock" size={17} />
+            <span>
+              <span className="what">
+                <Text md={list[now].text} line />
+              </span>
+              <span className="why">{why}</span>
+            </span>
+            <Icon name="right" size={17} />
+          </button>
+        ) : why ? (
+          <div ref={(e) => void (strip.current = e)} className="sim-now shut" role="status">
+            <Icon name="lock" size={17} />
+            <span className="why">{why}</span>
+            <button type="button" className="btn small" onClick={again}>
+              Tee koe uudelleen
+            </button>
+          </div>
+        ) : (
+          now >= 0 && (
+            <p className="sim-now" aria-hidden>
+              <span className="sim-mark">{now + 1}</span>
+              <Text md={list[now].text} line />
+            </p>
+          )
         )}
         <Scene key={take} s={work.s} set={set} solved={solved} verdict={verdict} check={check} />
       </section>
 
-      <section className="card sim-panel" aria-label={def ? 'Tehtävä' : 'Kertaus'}>
+      <section ref={panel} className="card sim-panel" aria-label={def ? 'Tehtävä' : 'Kertaus'}>
         {def ? (
           <>
             {work.shown && <p className="sim-example">Tämä on esimerkki. Katso, miten tulos syntyy, ja kokeile sitten itse uusilla arvoilla.</p>}
