@@ -35,6 +35,11 @@ const battery = await server.ssrLoadModule('/src/sim/physics/battery.ts')
 const electro = await server.ssrLoadModule('/src/sim/physics/electro.ts')
 const capacitor = await server.ssrLoadModule('/src/sim/physics/capacitor.ts')
 const diode = await server.ssrLoadModule('/src/sim/physics/diode.ts')
+const magnet = await server.ssrLoadModule('/src/sim/physics/magnet.ts')
+const particle = await server.ssrLoadModule('/src/sim/physics/particle.ts')
+const wire = await server.ssrLoadModule('/src/sim/physics/wire.ts')
+const induction = await server.ssrLoadModule('/src/sim/physics/induction.ts')
+const ac = await server.ssrLoadModule('/src/sim/physics/ac.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -959,7 +964,7 @@ test('diodes: one way, the threshold, a LED with its resistor, a panel and a rec
   near(d.inLoop(d.ledAt(3.2, 0.02), 12, 440).I, 0.02, 0.01)
   assert.ok(d.inLoop(d.ledAt(3.2, 0.02), 12, 0).I > 0.4)
   // 2.0 V: 620 nm
-  near(d.wavelength(2), 620e-9, 0.002)
+  near(d.wavelength(2), 621.6e-9, 0.0002)
   const p = { Isc: 3.2, Uoc: 21.6, a: 1.5 }
   near(d.panelCurrent(p, 0), 3.2, 1e-9)
   assert.ok(Math.abs(d.panelCurrent(p, 21.6)) < 1e-9)
@@ -971,4 +976,147 @@ test('diodes: one way, the threshold, a LED with its resistor, a panel and a rec
   near(Math.max(...d.rectified(r, 0.06, 1200).map(([, u]) => u)), 11.3, 0.001)
   assert.equal(d.lowest(r), 0)
   assert.ok(d.lowest({ ...r, C: 1e-3 }) > d.lowest({ ...r, C: 2e-4 }))
+})
+
+test('magnets: a needle points out of N, the place without a field, domains, a compass as a meter', () => {
+  const m = magnet
+  const bar = [{ x: 0, y: 0, a: 0, l: 1.2 }]
+  const way = (list, x, y) => m.needle(m.around(list, x, y))
+  const same = (a, b) => assert.ok(Math.abs(((a - b + 540) % 360) - 180) < 1e-6, `${a} is not ${b}`)
+  // the exercise: away from N, towards S, and from N to S beside the magnet
+  same(way(bar, 2, 0), 0)
+  same(way(bar, -2, 0), 0)
+  same(way(bar, 0, -1), 180)
+  same(way(bar, 0, 1), 180)
+  same(way([{ ...bar[0], a: 180 }], 0, 1), 0)
+  // like poles: nothing in the middle; unlike poles: twice as much as one of them
+  const pair = (a) => [{ x: -1.9, y: 0, a: 0, l: 0.8 }, { x: 1.9, y: 0, a, l: 0.8 }]
+  assert.ok(Math.hypot(...Object.values(m.around(pair(180), 0, 0))) < 1e-12)
+  near(m.around(pair(0), 0, 0).x, 2 * m.around([pair(0)[0]], 0, 0).x, 1e-9)
+  assert.ok(m.magnetLines(bar, { x0: -3, x1: 3, y0: -2.2, y1: 2.2 }).length >= 10)
+  // domains cancel when left alone and all point the same way at best
+  assert.ok(Math.abs(m.together(m.domains(21, 0))) < 1e-9)
+  near(m.together(m.domains(21, 1)), 1, 1e-9)
+  assert.equal(m.reach(20), 0)
+  assert.equal(m.reach(0), 1)
+  assert.ok(m.aligned('steel', 20, 1) > 0.7 && m.aligned('iron', 20, 1) < 0.1 && m.aligned('copper', 0, 1) === 0)
+  // 17 µT to the north and 25 µT to the east: 56°
+  near(m.deflection(25, 17), 55.8, 0.001)
+  near(m.deflection(16, 16), 45, 1e-9)
+  near(m.smallMagnet(80, 20), 10, 1e-9)
+  near(m.between(20.5, 2) / m.between(20.5, 4), 16, 1e-9)
+})
+
+test('charged particles: the right hand, circles, plates, a velocity selector, a cyclotron', () => {
+  const p = particle
+  // to the right in a field away from the viewer: a proton goes up, an electron down
+  assert.deepEqual(p.push(1, [1, 0, 0], [0, 0, -1]).map((x) => x + 0), [0, 1, 0])
+  assert.ok(p.push(-1, [1, 0, 0], [0, 0, -1])[1] < 0)
+  assert.ok(p.push(1, [1, 0, 0], [0, 0, 1])[1] < 0)
+  // the exercises: 1.6·10⁻¹⁴ N, 5.2 cm, 1.3·10⁷ m/s, 2.0·10⁶ m/s, 5.0 ns, 3.5·10¹⁴ m/s², 4.4 mm, 19.2 and 20.1 cm
+  near(Math.abs(p.push(p.E, [2e6, 0, 0], [0, 0, 0.05])[1]), 1.6e-14, 1e-9)
+  near(p.radius(p.MP, 1e6, p.E, 0.2), 0.0522, 0.001)
+  near(p.speedFor(500, p.ME), 1.325e7, 0.001)
+  const a = p.across(0.05, 1e7, 2000)
+  near(a.t, 5e-9, 1e-9)
+  near(a.a, 3.51e14, 0.002)
+  near(a.y, 4.39e-3, 0.002)
+  const ne = (A) => p.radius(A * p.U, p.speedFor(2000, A * p.U), p.E, 0.15)
+  near(ne(20), 0.192, 0.002)
+  near(ne(22), 0.2014, 0.002)
+  near(p.massOf(2 * p.radius(37 * p.U, 1.5e5, p.E, 0.3), 1.5e5, 0.3) / p.U, 37, 1e-9)
+  // the right speed goes straight, a faster one up, a slower one down; charge and mass do not matter
+  const y = (v, q = p.E, m = p.MP) => p.selector(5e-8, v, 3e4, 0.015, q, m).y
+  assert.ok(Math.abs(y(2e6)) < 1e-12 && Math.abs(y(2e6, 2 * p.E, 4 * p.U)) < 1e-12)
+  assert.ok(y(2.4e6) > 0 && y(1.6e6) < 0)
+  // 40 times 50 kV; the turn takes as long at every speed
+  const c = p.cyclotron(40, 5e4, 1)
+  assert.equal(c.eV, 2e6)
+  near(c.r, 0.2043, 0.002)
+  near((2 * Math.PI * c.r) / c.v, p.turnTime(p.MP, p.E, 1), 1e-9)
+  // along the field: a straight line; across it: a circle
+  assert.ok(p.screw(0, 3, 1).every(([, y1, z]) => Math.abs(y1) < 1e-9 && Math.abs(z) < 1e-9))
+  assert.ok(p.screw(90, 3, 1).every(([x]) => Math.abs(x) < 1e-9))
+  const seen = p.look([0, 0, 1], 90, 0)
+  near(seen.x, 1, 1e-9)
+})
+
+test('currents: around a wire, in a coil, the push on a wire, two wires, a motor', () => {
+  const m = wire
+  // the exercises: 40 µT, 3.0 mT, 0.10 N, 40 mN/m
+  near(m.nearWire(10, 0.05), 40e-6, 1e-9)
+  near(m.coil(400, 1.5, 0.25), 3.016e-3, 0.001)
+  near(m.onWire(0.2, 5, 0.1), 0.1, 1e-9)
+  assert.ok(Math.abs(m.onWire(0.2, 5, 0.1, 0)) < 1e-12)
+  near(m.pair(100, 100, 0.05), 0.04, 1e-9)
+  assert.ok(m.pair(100, -100, 0.05) < 0)
+  // a current that comes nearer: to the left above the wire, up on its right side
+  const f = (x, y, I = 10) => m.wireField([{ x: 0, y: 0, I }], x, y)
+  near(f(0, 0.05).x, -40e-6, 1e-9)
+  near(f(0.05, 0).y, 40e-6, 1e-9)
+  assert.ok(f(0.05, 0, -10).y < 0)
+  // equal currents the same way: nothing in the middle; the other way: both add
+  const two = (b) => m.wireField([{ x: -0.03, y: 0, I: 50 }, { x: 0.03, y: 0, I: b }], 0, 0)
+  assert.ok(Math.hypot(two(50).x, two(50).y) < 1e-12)
+  near(Math.abs(two(-50).y), 2 * m.nearWire(50, 0.03), 1e-9)
+  // without a commutator it comes to rest upright, with one it goes on
+  const still = m.motor(false, 12, 600)
+  near(still.at(-1), Math.PI / 2, 0.01)
+  const goes = m.motor(true, 6, 360)
+  assert.ok(goes.at(-1) > 4 * 2 * Math.PI * 0.9)
+  assert.ok(goes.every((a, i) => !i || a > goes[i - 1]))
+})
+
+test('induction: flux, voltage, a rod on rails, a plate that swings, a magnet that falls', () => {
+  const m = induction
+  // the exercises: 1.0 and 0.50 mWb, 4.0 V, 0.30 and 0.60 V, 0.30 V and 0.50 A and 0.050 N, 0.39 V
+  near(m.flux(0.4, 25e-4), 1e-3, 1e-9)
+  near(m.flux(0.4, 25e-4, 60), 0.5e-3, 1e-9)
+  assert.ok(Math.abs(m.flux(0.4, 25e-4, 90)) < 1e-15)
+  near(m.induced(200, 1e-3, 0.05), 4, 1e-9)
+  const graph = [[0, 0], [2, 6], [5, 6], [6, 0]]
+  near(100 * m.slopeAt(graph, 1) * 1e-3, 0.3, 1e-9)
+  assert.equal(m.slopeAt(graph, 3), 0)
+  near(100 * m.slopeAt(graph, 5.5) * 1e-3, -0.6, 1e-9)
+  near(m.fluxAt(graph, 1), 3, 1e-9)
+  const r = m.rails(0.5, 0.2, 3, 0.6)
+  near(r.e, 0.3, 1e-9)
+  near(r.I, 0.5, 1e-9)
+  near(r.F, 0.05, 1e-9)
+  near(r.P, r.F * 3, 1e-9)
+  near(m.rails(45e-6, 35, 250, 1).e, 0.394, 0.001)
+  // the slope belongs to the curve; in and out are opposite; twice as fast, twice as much; still: nothing
+  near((m.magnetFlux(2.001) - m.magnetFlux(1.999)) / 0.002, m.fluxSlope(2), 1e-4)
+  assert.ok(m.pulse(600, 3, -20) > 0 && m.pulse(600, 3, 20) < 0)
+  near(m.pulse(600, 3, -40), 2 * m.pulse(600, 3, -20), 1e-9)
+  assert.ok(Math.abs(m.pulse(600, 0, -20)) < 1e-15 && Math.abs(m.pulse(600, 3, 0)) < 1e-15)
+  // a whole plate stops first, one with slots later, plastic goes on
+  const rest = (k) => m.restsAfter(m.swinging(k, 12, 600), 12)
+  assert.ok(rest('solid') < 2 && rest('slots') > 3 && rest('slots') < 9 && rest('plastic') > 11)
+  // a falling magnet: two peaks of opposite sign, the second one higher; both have the same area
+  const u = Array.from({ length: 3201 }, (_, i) => m.fallPulse(300, 18, (i / 3200) * 0.32))
+  assert.ok(Math.max(...u) > 0 && -Math.min(...u) > Math.max(...u))
+  const area = u.reduce((s, x) => s + x, 0) / u.reduce((s, x) => s + Math.abs(x), 0)
+  assert.ok(Math.abs(area) < 0.02, `${area}`)
+})
+
+test('alternating current: the peak, the effective value, a transformer and a power line', () => {
+  // the exercises: 63 V and 44 V, 325 V, 60 turns, 43 and 51 mA, 72.7 A and 26 kW and 0.33 %
+  near(ac.peakOf(200, 0.1, 0.01, 50), 62.8, 0.001)
+  near(ac.rms(ac.peakOf(200, 0.1, 0.01, 50)), 44.4, 0.002)
+  near(ac.rms(325.27), 230, 1e-4)
+  near(ac.second(230, 1150, 60), 12, 1e-9)
+  assert.equal(ac.second(230, 1150, 60, true), 0)
+  near(ac.firstCurrent(230, 5, 2), 0.0435, 0.001)
+  near(ac.firstCurrent(230, 5, 2, 0.85), 0.05115, 0.001)
+  const l = ac.line(8e6, 110e3, 5)
+  near(l.I, 72.7, 0.001)
+  near(l.lost, 26.4e3, 0.002)
+  near(l.share, 0.0033, 0.003)
+  // twice the voltage: a quarter of the loss
+  near(ac.line(2e6, 1e4, 4).lost / ac.line(2e6, 2e4, 4).lost, 4, 1e-9)
+  // the mean of the power over a period is that of the effective value
+  const n = 2000
+  const mean = Array.from({ length: n }, (_, i) => ac.wave(8.5, 50, (i / n) * 0.02) ** 2 / 6).reduce((a, b) => a + b, 0) / n
+  near(mean, ac.heat(ac.rms(8.5), 6), 1e-6)
 })

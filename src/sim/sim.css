@@ -6021,3 +6021,490 @@
   stroke: #fff;
   stroke-width: 2.4;
 }
+
+/* ================================================================== FY7: magnets and a compass */
+.sim-magnet .bar-magnet .north {
+  fill: #cf3d36;
+}
+.sim-magnet .bar-magnet .south {
+  fill: #e6ebee;
+}
+.sim-magnet .bar-magnet .rim {
+  fill: none;
+  stroke: #39444d;
+  stroke-width: 1.8;
+}
+.sim-magnet .bar-magnet.hidden .north,
+.sim-magnet .bar-magnet.hidden .south {
+  fill: #7c8993;
+}
+.sim-magnet .pole {
+  font-size: 17px;
+  font-weight: 700;
+  fill: #fff;
+}
+.sim-magnet .pole.dark {
+  fill: #25313a;
+}
+.sim-magnet .compass .case {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2;
+}
+.sim-magnet .compass .red {
+  fill: #cf3d36;
+}
+.sim-magnet .compass .grey {
+  fill: #93a0aa;
+}
+.sim-magnet .compass .pin {
+  fill: var(--sim-ink);
+}
+.sim-magnet .compass .loose {
+  animation: sim-loose 2.4s linear infinite;
+}
+@keyframes sim-loose {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sim-magnet .desk {
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+}
+.sim-magnet .stand {
+  fill: #a57b4c;
+}
+.sim-magnet .rolls {
+  transition: transform 0.7s ease;
+}
+.sim-magnet .cart {
+  fill: #5d6b75;
+}
+.sim-magnet .wheel {
+  fill: #2c353c;
+  stroke: #aeb8c0;
+  stroke-width: 2;
+}
+.sim-magnet .crack {
+  fill: none;
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+}
+.sim-magnet .place circle {
+  fill: var(--surface);
+  stroke: var(--c-mu);
+  stroke-width: 2.6;
+}
+.sim-magnet .rod {
+  stroke: #46525b;
+  stroke-width: 2;
+}
+.sim-magnet .rod.iron {
+  fill: #c7ced3;
+}
+.sim-magnet .rod.steel {
+  fill: #b3bfca;
+}
+.sim-magnet .rod.copper {
+  fill: #d9915f;
+}
+.sim-magnet .rod.hot {
+  fill: #ff9a5c;
+}
+.sim-magnet .domain {
+  fill: #cf3d36;
+  stroke: #68757f;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.sim-magnet .way {
+  fill: #1f2a32;
+  stroke: #1f2a32;
+  stroke-width: 2;
+}
+.sim-magnet .clip {
+  fill: none;
+  stroke: var(--sim-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.sim-magnet .tick {
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+}
+.sim-magnet .tick.long {
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+}
+.sim-magnet .help {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 5;
+}
+.sim-magnet .ruler {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.8;
+}
+.sim-magnet .goal {
+  stroke: var(--c-mu);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-magnet .compass .loose {
+    animation: none;
+  }
+  .sim-magnet .rolls {
+    transition: none;
+  }
+}
+
+/* ================================================================== FY7: charged particles in fields */
+.sim-pagefield path {
+  fill: none;
+  stroke: var(--c-n);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+.sim-pagefield circle {
+  fill: var(--c-n);
+  opacity: 0.8;
+}
+.sim-vacuum .region {
+  fill: color-mix(in srgb, var(--c-n) 9%, transparent);
+}
+.sim-vacuum .trail {
+  fill: none;
+  stroke: var(--c-mu);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sim-vacuum .trail.second {
+  stroke: var(--c-a);
+}
+.sim-vacuum .trail.thin {
+  stroke-width: 1.7;
+}
+.sim-vacuum .trail.old {
+  stroke: var(--text-2);
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+}
+.sim-vacuum .page {
+  fill: color-mix(in srgb, var(--text-2) 14%, transparent);
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.sim-vacuum .origin {
+  fill: var(--sim-ink);
+}
+.sim-vacuum .wall {
+  fill: none;
+  stroke: var(--sim-ink);
+  stroke-width: 6;
+}
+.sim-vacuum .aim {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 6;
+}
+.sim-vacuum .ruler {
+  fill: none;
+  stroke: var(--sim-ink);
+  stroke-width: 2;
+}
+.sim-vacuum .paper {
+  fill: var(--surface);
+}
+.sim-vacuum .hit {
+  fill: var(--c-mu);
+}
+.sim-vacuum .dee {
+  fill: color-mix(in srgb, #c38b4a 24%, var(--surface));
+  stroke: #a5703a;
+  stroke-width: 2.4;
+}
+
+/* ================================================================== FY7: currents and the forces on them */
+.sim-current .fieldline circle {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+}
+.sim-current .wire-end .copper {
+  fill: #d98b4f;
+  stroke: #8a4f22;
+  stroke-width: 2;
+}
+.sim-current .wire-end .tip {
+  fill: #2b1a0c;
+}
+.sim-current .wire-end .tail {
+  stroke: #2b1a0c;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+.sim-current .inside {
+  fill: color-mix(in srgb, #d98b4f 16%, transparent);
+}
+.sim-current .winding {
+  fill: none;
+  stroke: #cf7d3e;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sim-current .winding.back {
+  stroke: #9a5f33;
+  opacity: 0.6;
+}
+.sim-current .lead {
+  stroke: #cf7d3e;
+  stroke-width: 4;
+}
+.sim-current .core {
+  fill: #9aa6af;
+  stroke: #525e67;
+  stroke-width: 1.8;
+}
+.sim-current .flowtip {
+  fill: #1c232a;
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.sim-view.sim-current .end-name {
+  font-size: 18px;
+}
+.sim-current .yoke {
+  fill: #5d6b75;
+}
+.sim-current .stick {
+  stroke: #8d99a2;
+  stroke-width: 5;
+}
+.sim-current .copper-line {
+  fill: none;
+  stroke: #d98b4f;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.sim-current .copper-line.thick {
+  stroke-width: 9;
+}
+.sim-current .see {
+  opacity: 0.86;
+}
+.sim-current .coil-side {
+  stroke: #cf7d3e;
+  stroke-width: 7;
+}
+.sim-current .axle {
+  fill: #5d6b75;
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.sim-current .small-needle .red {
+  fill: #cf3d36;
+}
+.sim-current .small-needle .grey {
+  fill: #7f8c96;
+}
+
+/* ================================================================== FY7: induction */
+.sim-induced .centre-meter .case {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+}
+.sim-induced .centre-meter .arc {
+  fill: none;
+  stroke: var(--sim-ink);
+  stroke-width: 2.2;
+}
+.sim-induced .centre-meter .pointer {
+  stroke: #d2413a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sim-induced .pin {
+  fill: var(--sim-ink);
+}
+.sim-induced .hand {
+  fill: #e6b48d;
+  stroke: #a5703a;
+  stroke-width: 1.6;
+}
+.sim-induced .lead.thin {
+  fill: none;
+  stroke: #cf7d3e;
+  stroke-width: 2.6;
+}
+.sim-induced .fieldline.through path {
+  stroke: var(--c-n);
+  stroke-width: 2.6;
+}
+.sim-induced .fieldline.through .tip {
+  fill: var(--c-n);
+  stroke: none;
+}
+.sim-induced .loop {
+  stroke: #cf7d3e;
+  stroke-width: 7;
+}
+.sim-induced .loop-end {
+  fill: #e8a266;
+  stroke: #8a4f22;
+  stroke-width: 2;
+}
+.sim-induced .angle {
+  fill: none;
+  stroke: var(--sim-ink);
+  stroke-width: 2;
+}
+.sim-induced .thread {
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+}
+.sim-induced .ring-back,
+.sim-induced .ring-front {
+  fill: none;
+  stroke: #d98b4f;
+  stroke-width: 9;
+}
+.sim-induced .divide {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 6;
+}
+.sim-induced .resistor,
+.sim-induced .dial {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+}
+.sim-induced .letter {
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--text);
+}
+.sim-induced .rod-bar {
+  fill: #e0b04a;
+  stroke: #7d5c14;
+  stroke-width: 2;
+}
+.sim-induced .pole-face {
+  fill: color-mix(in srgb, #cf3d36 26%, var(--surface));
+  stroke: #cf3d36;
+  stroke-width: 2.4;
+}
+.sim-induced .pole-rod {
+  stroke: #6b7780;
+  stroke-width: 6;
+}
+.sim-induced .plate-metal {
+  stroke: #4c3a26;
+  stroke-width: 1.8;
+  opacity: 0.9;
+}
+.sim-induced .eddy ellipse {
+  fill: none;
+  stroke: #1c232a;
+  stroke-width: 2.8;
+}
+.sim-induced .eddy .tip {
+  fill: #1c232a;
+}
+.sim-induced .cushion {
+  fill: #7b93b8;
+}
+
+/* ================================================================== FY7: alternating current and transformers */
+.sim-bulbs .halo {
+  fill: #ffd76a;
+  filter: blur(7px);
+}
+.sim-bulbs .glass {
+  fill: #2b3a55;
+  stroke: #a9b8cc;
+  stroke-width: 2;
+}
+.sim-bulbs .wire {
+  fill: none;
+  stroke: #6f7f95;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.sim-bulbs .cap {
+  fill: #8693a3;
+}
+.sim-transformer .iron {
+  fill: #97a3ac;
+  stroke: #525e67;
+  stroke-width: 1.8;
+}
+.sim-transformer .flux-tip {
+  fill: var(--c-n);
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+.sim-transformer .lead {
+  fill: none;
+  stroke-width: 3;
+}
+.sim-transformer .dial {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+}
+.sim-transformer .sine {
+  fill: none;
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.sim-transformer .pole {
+  fill: none;
+  stroke: var(--sim-ink);
+  stroke-width: 3;
+}
+.sim-transformer .letter {
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--text);
+}
+.sim-dynamo .ground {
+  fill: #28303b;
+}
+.sim-dynamo .dashes {
+  stroke: #c9c08a;
+  stroke-width: 3;
+  stroke-dasharray: 26 34;
+}
+.sim-dynamo .tyre {
+  fill: none;
+  stroke: #cfd6dc;
+  stroke-width: 2.6;
+}
+.sim-dynamo .spoke {
+  stroke: #7f8b96;
+  stroke-width: 1;
+}
+.sim-dynamo .frame {
+  fill: none;
+  stroke: #e2574c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sim-dynamo .dynamo {
+  fill: #b8c2ca;
+}
+.sim-dynamo .lamp {
+  fill: #8e99a3;
+}

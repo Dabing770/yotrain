@@ -1,5 +1,3 @@
-import { E0 } from './electro'
-
 /** Diodes, LEDs, a solar panel and a rectifier. SI units. No page here: the tests run it too. */
 /** `Ut`: where the current begins, V; `r`: V/A after that; `s`: how round the bend is, V */
 export type Diode = { Ut: number; r: number; s: number }
@@ -8,8 +6,10 @@ export const led = (Ut: number, r = 12): Diode => ({ Ut, r, s: 0.028 })
 /** The LED that shines as it should at U volts and I amperes */
 export const ledAt = (U: number, I: number, r = 14) => led(U - I * r, r)
 
-export const H = 6.626e-34
-export const C0 = 2.998e8
+/** The rounded values that the exam tables use, so that a student gets the same digits: Js, m/s, C */
+export const H = 6.63e-34
+export const C0 = 3e8
+export const E = 1.6e-19
 
 /** A at U volts; nothing the wrong way round */
 export function through(d: Diode, U: number): number {
@@ -32,7 +32,7 @@ export function inLoop(d: Diode, E: number, R: number): { U: number; I: number }
 /** Ω for the resistor before a LED */
 export const resistorFor = (E: number, U: number, I: number) => (E - U) / I
 /** m, when all the energy of one electron goes to one photon */
-export const wavelength = (U: number) => (H * C0) / (E0 * U)
+export const wavelength = (U: number) => (H * C0) / (E * U)
 
 /** A solar panel: `Isc` A at no voltage, `Uoc` V at no current */
 export type Panel = { Isc: number; Uoc: number; a: number }

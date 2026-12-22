@@ -109,7 +109,7 @@ const house = (x: number, y: number, a: number, lit: boolean, key: number) => (
 )
 
 /** A power plant, a transformer at each end of the line, and the town. `share`: how much of the power is lost. */
-export function PowerLine({ kV, share, sent, got, height = 236, label }: { kV: number; share: number; sent: string; got: string; height?: number; label: string }) {
+export function PowerLine({ kV, share, sent, got, town = 'kaupunki', height = 236, label }: { kV: number; share: number; sent: string; got: string; town?: string; height?: number; label: string }) {
   return (
     <Stage height={height} label={label} className="sim-line">
       {(w, h) => {
@@ -159,7 +159,7 @@ export function PowerLine({ kV, share, sent, got, height = 236, label }: { kV: n
               {sent}
             </text>
             <text className="sim-small" x={w - 8} y={floor + 18} textAnchor="end">
-              kaupunki
+              {town}
             </text>
             <text className="sim-small strong" x={w - 8} y={floor + 36} textAnchor="end">
               {got}

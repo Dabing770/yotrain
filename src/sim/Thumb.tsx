@@ -345,6 +345,45 @@ const ART: Record<string, JSX.Element> = {
       <path className="line" d="M66 24L78 10M78 26L90 12" />
     </>
   ),
+  'fy7-magneetit': (
+    <>
+      <path className="line" d="M34 40C20 4 100 4 86 40" />
+      <path className="line" d="M34 40C20 76 100 76 86 40" />
+      <path className="fill" d="M34 31H60V49H34z" />
+      <path className="red" d="M60 31H86V49H60z" />
+    </>
+  ),
+  'fy7-hiukkanen': (
+    <>
+      <path className="line dash" d="M24 20l6 6m0-6l-6 6M57 20l6 6m0-6l-6 6M90 20l6 6m0-6l-6 6M24 54l6 6m0-6l-6 6M90 54l6 6m0-6l-6 6" />
+      <path className="graph" d="M10 66C60 66 84 48 84 12" />
+      <circle className="spot" cx="84" cy="14" r="7" />
+    </>
+  ),
+  'fy7-johdin': (
+    <>
+      <path className="line" d="M60 14A26 26 0 0 1 60 66" />
+      <path className="line" d="M60 66A26 26 0 0 1 60 14" />
+      <path className="fill" d="M57 9l10 5-10 5zM63 61l-10 5 10 5z" />
+      <circle className="coil" cx="60" cy="40" r="11" />
+      <path className="wire" d="M55 35l10 10m0-10l-10 10" />
+    </>
+  ),
+  'fy7-induktio': (
+    <>
+      <path className="coil" d="M62 22a6 18 0 0 0 0 36M74 22a6 18 0 0 0 0 36M86 22a6 18 0 0 0 0 36M98 22a6 18 0 0 0 0 36" />
+      <path className="fill" d="M8 31H28V49H8z" />
+      <path className="red" d="M28 31H48V49H28z" />
+      <path className="force" d="M14 66H46M38 60l9 6-9 6" />
+    </>
+  ),
+  'fy7-generaattori': (
+    <>
+      <path className="axis" d="M12 40H108" />
+      <path className="graph" d="M12 40C20 8 32 8 40 40S60 72 68 40S88 8 96 40" />
+      <path className="line dash" d="M12 16H108M12 64H108" />
+    </>
+  ),
 }
 
 export default function Thumb({ id }: { id: string }) {
