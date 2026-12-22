@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react'
 import { fi } from '../format'
-import { along, drawn, grip, holds, need, trackFor, type Bend, type Place, type Track } from '../physics/bend'
+import { along, drawn, fastest, grip, holds, need, trackFor, type Bend, type Place, type Track } from '../physics/bend'
 import { curve, Plot, Stage, Sym } from '../player/Svg'
 
 /** The bend on the screen. The road is not to scale: small bends are drawn larger, or the car would not fit in. */
@@ -155,18 +155,18 @@ export function BendPlot({ b, runs, limit = true, line = true, square, top, vmax
           {(X, Y, box) => {
             const px = (v: number) => X(square ? (v / 3.6) ** 2 : v)
             const g = grip(b) / 1000
+            // its name keeps clear of the curve: over the level line before the two meet, or else under it after that
+            const early = px(fastest(b) * 3.6) - box.left < 112
             return (
               <>
                 {line && <path className="line need" d={curve((x) => ((b.m / b.r) * (square ? x : (x / 3.6) ** 2)) / 1000, 0, square ? (vmax / 3.6) ** 2 : vmax, X, Y)} />}
-                {limit && (
-                  <>
-                    <path className="line grip" d={`M${box.left} ${Y(g)}H${box.right}`} />
-                    <text className="sim-small grip" x={box.left + 6} y={Y(g) - 6}>
-                      täysi lepokitka
-                    </text>
-                  </>
-                )}
+                {limit && <path className="line grip" d={`M${box.left} ${Y(g)}H${box.right}`} />}
                 {mark !== undefined && <path className="line mark" d={`M${px(mark)} ${box.top}V${box.bottom}`} />}
+                {limit && (
+                  <text className="sim-small grip" x={early ? box.right - 2 : box.left + 6} y={Y(g) + (early ? 16 : -6)} textAnchor={early ? 'end' : 'start'}>
+                    täysi lepokitka
+                  </text>
+                )}
                 {same.map((x) => {
                   const [cx, cy] = [px(x.v), Y(Math.min(need({ ...b, v: x.v / 3.6 }) / 1000, max))]
                   return x.ok ? <circle key={x.v} className="dot" cx={cx} cy={cy} r={5} /> : <path key={x.v} className="cross" d={`M${cx - 4.5} ${cy - 4.5}l9 9m0-9l-9 9`} />
