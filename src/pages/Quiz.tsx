@@ -9,8 +9,7 @@ import { fmtClock, fmtDate } from '../lib/format'
 import { renderLine, renderQuestion } from '../lib/markdown'
 import { isRight, quizAnswered, quizLevels, quizList, quizRef, quizScore, quizWrong, QUIZ_RECENT, QUIZ_SIZE } from '../lib/quiz'
 import { maker, startRedo, useMaker } from '../lib/quizmaker'
-import { studyTick } from '../lib/streak'
-import { cut, logSecond } from '../lib/studylog'
+import { useAnswerClock } from '../lib/answerClock'
 import { MIN_GRADED } from '../lib/weakness'
 
 /** Multiple-choice sets: write a new one, go on with an open one, and how they have gone so far. */
@@ -209,24 +208,26 @@ function SetView({ quiz }: { quiz: QuizSet }) {
   const { id, picks, items } = quiz
   const answered = quizAnswered(quiz)
 
-  // Seconds count while the page is in view and go into the study log, like on the other answer pages.
-  // The time of the set itself stops when it is handed in.
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      if (document.visibilityState !== 'visible') return
-      studyTick()
-      logSecond({ kind: 'q', ref: quizRef(id), subject: 'fy' })
+  const keep = () => {
+    const z = getDb().quizzes[id]
+    if (z && !z.submittedAt && z.elapsedSec !== elapsedRef.current) actions.updateQuiz(id, { elapsedSec: elapsedRef.current }, true)
+  }
+  // The time of the set itself stops when it is handed in; reading the results still goes into the study log.
+  const waiting = useAnswerClock({
+    kind: 'q',
+    ref: quizRef(id),
+    subject: 'fy',
+    count: (sec) => {
       if (getDb().quizzes[id]?.submittedAt) return
-      elapsedRef.current += 1
+      elapsedRef.current = Math.max(0, elapsedRef.current + sec)
       setElapsed(elapsedRef.current)
-    }, 1000)
-    return () => {
-      window.clearInterval(timer)
-      cut()
-      const z = getDb().quizzes[id]
-      if (z && !z.submittedAt && z.elapsedSec !== elapsedRef.current) actions.updateQuiz(id, { elapsedSec: elapsedRef.current }, true)
-    }
-  }, [id])
+      if (sec !== 1) keep()
+    },
+    done: () => !!getDb().quizzes[id]?.submittedAt,
+    keep,
+  })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => keep, [id])
 
   const choose = (i: number, option: number | null) => {
     // two quick answers may come before the next render: build on the stored ones
@@ -249,7 +250,7 @@ function SetView({ quiz }: { quiz: QuizSet }) {
     <div className="quiz">
       <div className="practice-bar">
         <Crumb to="/quiz">{t('quizTitle')}</Crumb>
-        <Clock sec={done ? quiz.elapsedSec : elapsed} className="timer" title={t('elapsed')} />
+        <Clock sec={done ? quiz.elapsedSec : elapsed + waiting} className={waiting && !done ? 'timer waiting' : 'timer'} title={t('elapsed')} />
       </div>
 
       {done && (

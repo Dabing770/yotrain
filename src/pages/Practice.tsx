@@ -17,8 +17,8 @@ import { countBlanks, countChoices, countFilled, NO_FIELDS, type FieldValues } f
 import { gatherPictures } from '../lib/images'
 import { gradeAnswer } from '../lib/deepseek'
 import { fmtClock, fmtDate } from '../lib/format'
-import { studyTick } from '../lib/streak'
-import { cut, logSecond } from '../lib/studylog'
+import { useAnswerClock } from '../lib/answerClock'
+import { cut } from '../lib/studylog'
 import type { FromLibrary, Returning } from '../lib/libraryReturn'
 import { topicName } from '../topics'
 import { subjectOf } from '../subjects'
@@ -78,37 +78,31 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   const restBtn = useRef<HTMLButtonElement>(null)
   const resting = useRef(false)
   resting.current = restSince !== undefined
-  const rest = () => {
+  /** Persist the elapsed time with the draft, if there is one. */
+  const keep = () => {
     const d = getDb().drafts[q.id]
     if (d) actions.saveDraft(q.id, { ...d, elapsedSec: elapsedRef.current, unloggedSec: unlogged.current })
+  }
+  const rest = () => {
+    keep()
     cut()
     setRestSince(Date.now())
   }
 
-  // Count time only while the tab is visible; every second also goes into the study log.
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      if (document.visibilityState === 'visible' && !resting.current) {
-        elapsedRef.current += 1
-        studyTick()
-        logSecond({ kind: 'q', ref: q.id, subject: subjectOf(q.id) })
-        setElapsed(elapsedRef.current)
-      }
-    }, 1000)
-    return () => {
-      window.clearInterval(id)
-      cut()
-    }
-  }, [q.id])
-
-  // Persist the elapsed time with the draft when leaving.
-  useEffect(
-    () => () => {
-      const d = getDb().drafts[q.id]
-      if (d) actions.saveDraft(q.id, { ...d, elapsedSec: elapsedRef.current, unloggedSec: unlogged.current })
+  const waiting = useAnswerClock({
+    kind: 'q',
+    ref: q.id,
+    subject: subjectOf(q.id),
+    count: (sec) => {
+      elapsedRef.current = Math.max(0, elapsedRef.current + sec)
+      setElapsed(elapsedRef.current)
+      if (sec !== 1) keep()
     },
-    [q.id],
-  )
+    paused: () => resting.current,
+    keep,
+  })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => keep, [q.id])
 
   // Answer fields in the question text. The refs keep editor and fields from saving stale halves.
   const nBlanks = useMemo(() => countBlanks(q.html), [q.html])
@@ -253,7 +247,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
         )}
         <div className="practice-bar-right">
           {inReview && <span className="pill pill-review">{t('reviewQueuePos', { i: qpos + 1, n: queue.length })}</span>}
-          <Clock sec={elapsed} className="timer" title={t('elapsed')} />
+          <Clock sec={elapsed + waiting} className={waiting ? 'timer waiting' : 'timer'} title={t('elapsed')} />
           <RestButton buttonRef={restBtn} onClick={rest} />
           <RestOverlay since={restSince} source={restBtn} clock={t('restPractice', { c: fmtClock(elapsed) })} onResume={() => setRestSince(undefined)} />
           <button className={`icon-btn ${fav ? 'on' : ''}`} onClick={() => actions.toggleFavorite(q.id)} title={fav ? t('unfavorite') : t('favorite')} aria-pressed={fav}>

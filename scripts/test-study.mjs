@@ -1,5 +1,5 @@
 // Run with Node 24: node --test scripts/test-study.mjs
-// The study log: time on the day it was studied, time away, and how it syncs.
+// The study log: time on the day it was studied, untouched answer pages, time away, and how it syncs.
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createServer } from 'vite'
@@ -20,9 +20,15 @@ Object.defineProperty(globalThis, 'localStorage', {
 })
 const on = {}
 const listen = (scope) => (type, f) => (on[scope + type] ??= []).push(f)
-const fire = (key) => (on[key] ?? []).forEach((f) => f())
-globalThis.window = { addEventListener: listen('window:'), setTimeout, clearTimeout, setInterval: () => 0 }
-globalThis.document = { visibilityState: 'visible', addEventListener: listen('document:') }
+const unlisten = (scope) => (type, f) => (on[scope + type] = on[scope + type].filter((x) => x !== f))
+const fire = (key, e) => (on[key] ?? []).forEach((f) => f({ type: key.split(':')[1], ...e }))
+const beats = []
+globalThis.window = { addEventListener: listen('window:'), setTimeout, clearTimeout, setInterval: (f) => beats.push(f), clearInterval: (id) => (beats[id - 1] = null) }
+globalThis.document = { visibilityState: 'visible', addEventListener: listen('document:'), removeEventListener: unlisten('document:') }
+const show = (state) => {
+  document.visibilityState = state
+  fire('document:visibilitychange')
+}
 
 // The application's own modules, as the site loads them (IndexedDB is never reached: nothing is loaded, so nothing is saved).
 const server = await createServer({
@@ -37,6 +43,7 @@ const { dayStart, flameDays, sessionsByDay, totals, FLAME_GOAL } = await load('/
 const { subjectDb, groupDb, otherDb } = await load('/src/subjects.ts')
 const studylog = await load('/src/lib/studylog.ts')
 const away = await load('/src/lib/away.ts')
+const { runClock } = await load('/src/lib/answerClock.ts')
 const { mergeDb, syncNow } = await load('/src/lib/sync.ts')
 await server.close()
 
@@ -141,9 +148,9 @@ test('back after a while: asked once, and the answer becomes time away', () => {
   away.startAway()
   const asked = away.getAway()
   assert.equal(asked.subject, 'fy')
-  assert.ok(Math.abs(asked.to - asked.from - 20 * MIN) < 1000)
+  assert.ok(Math.abs(Date.now() - asked.from - 20 * MIN) < 1000)
   assert.ok(saved.has('yotrain.away.v1')) // a reload does not lose the question
-  away.answerAway({ start: asked.from + 5 * MIN, end: asked.to, subject: 'other', note: '  Yle  ' })
+  away.answerAway({ start: asked.from + 5 * MIN, end: asked.from + 20 * MIN, subject: 'other', note: '  Yle  ' })
   assert.equal(away.getAway(), null)
   assert.ok(!saved.has('yotrain.away.v1'))
   const [g] = Object.values(getDb().study)
@@ -167,11 +174,245 @@ test('back after a while: asked once, and the answer becomes time away', () => {
   away.answerAway()
   assert.equal(Object.keys(getDb().study).length, 1)
   // hiding the page remembers when it was left
-  document.visibilityState = 'hidden'
   seen(30 * MIN)
-  fire('document:visibilitychange')
+  show('hidden')
   assert.ok(Date.now() - JSON.parse(saved.get('yotrain.seen.v1')).at < 1000)
-  document.visibilityState = 'visible'
+  show('visible')
+})
+
+// ---- answer pages: the wall clock is the test's (startAway has run above, so its listeners are there)
+const FY3 = { kind: 'q', ref: 'fy-2026-kevat-3', subject: 'fy' }
+/** The second in which the page is touched counts in full, so every question may shift things by one. */
+const near = (a, b, by = 1) => assert.ok(Math.abs(a - b) <= by, `${a}, not ${b}`)
+/** An answer page that counts; `run(sec)` lets that time go by, `sec` is what its own clock shows. */
+function answerPage(t, at, target = FY3, extra = {}) {
+  t.mock.timers.enable({ apis: ['Date'], now: at.getTime() })
+  actions.replaceAll({})
+  updateSettings({ askAway: true, subject: 'fy' })
+  for (const k of [...saved.keys()]) if (k !== 'yotrain.settings.v1') saved.delete(k)
+  const page = { sec: 0 }
+  const close = runClock({ ...target, count: (n) => (page.sec += n), ...extra })
+  const second = beats.at(-1)
+  const wait = (sec) => t.mock.timers.tick(sec * 1000)
+  const run = (sec) => {
+    for (let i = 0; i < sec; i++) {
+      wait(1)
+      second()
+    }
+  }
+  const touch = (type = 'keydown', e) => fire(`window:${type}`, e)
+  return Object.assign(page, { run, wait, touch, close })
+}
+const spans = () => Object.values(getDb().study).sort((a, b) => a.start - b.start)
+const counted = () => JSON.parse(saved.get('yotrain.today.v1')).sec
+
+test('five minutes without a touch: they are taken back and asked about; work on the question counts in full', (t) => {
+  const at = new Date(2027, 0, 12, 16, 0)
+  const page = answerPage(t, at)
+  page.run(60)
+  page.touch()
+  page.run(299)
+  assert.equal(page.sec, 359)
+  assert.equal(away.getAway(), null)
+  page.run(1)
+  const q = away.getAway()
+  near((q.from - at) / 1000, 60)
+  assert.deepEqual({ ...q, from: 0 }, { from: 0, subject: 'fy', ref: FY3.ref, idle: true })
+  near(page.sec, 60)
+  near(daySec(getDb(), at), 60)
+  near(counted(), 60)
+  assert.ok(!saved.has('yotrain.away.v1')) // other tabs do not ask about this page
+  page.run(15 * 60) // on paper: nothing counts until the answer
+  near(page.sec, 60)
+  near(daySec(getDb(), at), 60)
+  away.answerAway({ start: q.from, end: Date.now(), subject: 'here' })
+  assert.equal(away.getAway(), null)
+  assert.equal(page.sec, 60 + 20 * 60)
+  page.run(30)
+  page.close()
+  assert.equal(page.sec, 60 + 20 * 60 + 30) // no second lost or counted twice
+  const [span, ...more] = spans()
+  assert.deepEqual(more, []) // one stretch, not three
+  assert.equal(span.start, at.getTime())
+  assert.equal(span.end, Date.now())
+  assert.equal(span.sec, page.sec)
+})
+
+test('a break counts nowhere; a video counts for the day, not for the question', (t) => {
+  const at = new Date(2027, 0, 12, 16, 0)
+  const page = answerPage(t, at)
+  page.run(60)
+  page.touch('pointerdown')
+  page.run(300)
+  page.wait(20 * 60)
+  away.answerAway()
+  near(page.sec, 60)
+  near(daySec(getDb(), at), 60)
+  page.run(60)
+  near(page.sec, 120)
+  page.touch('wheel')
+  page.run(300)
+  const { from } = away.getAway()
+  page.wait(10 * 60)
+  away.answerAway({ start: from, end: Date.now(), subject: 'ma', note: 'B 站' })
+  near(page.sec, 120, 2)
+  page.close()
+  const [first, second, video] = spans()
+  assert.deepEqual([first.kind, second.kind, video.kind], ['q', 'q', 'away'])
+  assert.equal(first.sec + second.sec, page.sec)
+  assert.deepEqual([video.start, video.end, video.subject, video.note], [from, Date.now(), 'ma', 'B 站'])
+  near(video.sec, 15 * 60)
+  assert.equal(second.end, video.start)
+})
+
+test('untouched over midnight: both days give their seconds back', (t) => {
+  const at = new Date(2027, 0, 12, 23, 57)
+  const page = answerPage(t, at)
+  page.run(60)
+  page.touch()
+  page.run(300)
+  near(daySec(getDb(), at), 60)
+  assert.equal(daySec(getDb(), Date.now()), 0)
+  assert.equal(counted(), 0)
+  away.answerAway({ start: away.getAway().from, end: Date.now(), subject: 'here' })
+  near(daySec(getDb(), at), 180)
+  near(daySec(getDb(), Date.now()), 180)
+  page.close()
+})
+
+test('untouched, then out of view: one question about all of it, from the last touch', (t) => {
+  const at = new Date(2027, 0, 12, 16, 0)
+  const page = answerPage(t, at)
+  page.run(60)
+  page.touch()
+  page.run(400)
+  assert.ok(away.getAway().idle)
+  // the screen goes off, or the tab is closed: the browser sends both events
+  fire('window:pagehide')
+  show('hidden')
+  fire('window:blur')
+  assert.equal(away.getAway(), null)
+  page.wait(40 * 60)
+  show('visible')
+  const q = away.getAway()
+  near((q.from - at) / 1000, 60)
+  assert.deepEqual({ ...q, from: 0 }, { from: 0, subject: 'fy', ref: FY3.ref })
+  page.run(30) // the clock waits for the answer
+  near(page.sec, 60)
+  away.answerAway({ start: q.from, end: Date.now(), subject: 'here' })
+  assert.equal(page.sec, 60 + 400 + 40 * 60 + 30)
+  assert.equal(spans().length, 1)
+  page.close()
+})
+
+test('nothing is asked on a break, with the question turned off, or after a night', (t) => {
+  let paused = true
+  const page = answerPage(t, new Date(2027, 0, 12, 20, 0), FY3, { paused: () => paused })
+  page.run(400)
+  show('hidden')
+  page.wait(20 * 60)
+  show('visible')
+  assert.equal(away.getAway(), null)
+  assert.equal(page.sec, 0)
+  paused = false
+  updateSettings({ askAway: false })
+  page.run(400)
+  assert.equal(away.getAway(), null)
+  assert.equal(page.sec, 400) // as it was before there were questions
+  updateSettings({ askAway: true })
+  page.touch()
+  page.run(10)
+  page.wait(13 * 3600) // asleep with the page in view
+  page.run(60)
+  assert.equal(away.getAway(), null)
+  assert.equal(page.sec, 410)
+  page.touch()
+  page.run(5)
+  assert.equal(page.sec, 415)
+  page.close()
+})
+
+test('a mock gets a break back on its countdown, but not work on it', (t) => {
+  const page = answerPage(t, new Date(2027, 1, 3, 9, 0), { kind: 'mock', ref: 'm1', subject: 'fy' })
+  const start = Date.now()
+  actions.replaceAll({ mocks: [{ id: 'm1', examId: 'fy-2026-kevat', startedAt: start, endsAt: start + 6 * 3600e3, answers: {}, unloggedSec: 0 }] })
+  const mock = () => getDb().mocks[0]
+  assert.equal(away.undecided(), false)
+  page.run(60)
+  page.touch()
+  page.run(300)
+  assert.equal(away.undecided(), true) // it must not run out meanwhile
+  page.wait(20 * 60)
+  away.answerAway()
+  assert.equal(away.undecided(), false)
+  near(mock().restMs / 1000, 25 * 60)
+  assert.equal(mock().endsAt - start, 6 * 3600e3 + mock().restMs)
+  const rest = mock().restMs
+  page.touch()
+  page.run(300)
+  away.answerAway({ start: away.getAway().from, end: Date.now(), subject: 'here' })
+  assert.equal(mock().restMs, rest)
+  // only a part of it was the mock: the rest was a break
+  page.touch()
+  page.run(300)
+  page.wait(5 * 60)
+  const { from } = away.getAway()
+  away.answerAway({ start: from, end: from + 4 * MIN, subject: 'here' })
+  near((mock().restMs - rest) / 1000, 6 * 60)
+  // its own clock and its countdown agree: every second was either spent on it or given back
+  assert.equal(page.sec * 1000 + mock().restMs, Date.now() - start)
+  page.close()
+})
+
+test('a window beside another one: the pointer passing by is no touch, and other pages ask on coming back', (t) => {
+  const at = new Date(2027, 0, 12, 16, 0)
+  const page = answerPage(t, at)
+  page.run(10)
+  page.touch('pointermove', { screenX: 5, screenY: 5 })
+  page.run(100)
+  page.touch('pointermove', { screenX: 5, screenY: 5 }) // the page moved, not the pointer
+  page.run(100)
+  page.touch('blur')
+  for (let i = 0; i < 5; i++) {
+    page.touch('pointermove', { screenX: i, screenY: 9 })
+    page.run(60)
+  }
+  const q = away.getAway()
+  near((q.from - at) / 1000, 210) // from going to the other window
+  away.answerAway()
+  near(page.sec, 210)
+  page.close()
+
+  // a page without a clock (the overview): the 15 s beat does not take it for seen while the user is elsewhere
+  page.touch('focus')
+  page.touch('blur')
+  const beat = beats[0]
+  for (let i = 0; i < 60; i++) {
+    page.wait(15)
+    beat()
+  }
+  assert.equal(away.getAway(), null) // asked on coming back, not meanwhile
+  page.touch('focus')
+  const asked = away.getAway()
+  assert.equal(asked.from, Date.now() - 15 * MIN)
+  assert.ok(!asked.ref && !asked.idle)
+  away.answerAway()
+})
+
+test('answered in another tab: nothing more is asked about that time here', (t) => {
+  const page = answerPage(t, new Date(2027, 0, 12, 16, 0))
+  page.run(10)
+  show('hidden')
+  page.wait(20 * 60)
+  show('visible')
+  assert.ok(away.getAway())
+  page.wait(6 * 60) // this one stays in view while the user answers in the window beside it
+  saved.delete('yotrain.away.v1')
+  fire('window:storage', { key: 'yotrain.away.v1' })
+  page.run(30)
+  assert.equal(away.getAway(), null)
+  assert.equal(page.sec, 40)
+  page.close()
 })
 
 test('merging copies: newer span wins, deletions stay, broken spans are left out', () => {

@@ -10,8 +10,9 @@ import { composeAnswer, isKeyed, keyResult } from '../lib/compose'
 import { countBlanks, countChoices, countFilled, type FieldValues } from '../lib/fields'
 import { SUBJECT_NAME, subjectOf } from '../subjects'
 import { fmtClock, fmtDate, fmtDuration } from '../lib/format'
-import { studyTick } from '../lib/streak'
-import { cut, logSecond } from '../lib/studylog'
+import { useAnswerClock } from '../lib/answerClock'
+import { undecided } from '../lib/away'
+import { cut } from '../lib/studylog'
 import { runGrading, AttemptItem, FieldNote } from './Practice'
 import { RestButton, RestOverlay } from '../components/Rest'
 import HvpPanel from '../components/HvpPanel'
@@ -49,21 +50,23 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
   const currentRef = useRef(current)
   currentRef.current = current
   const flushTimes = () => actions.updateMock(mock.id, { times: { ...times.current } })
+  const ticks = useRef(0)
+  const waiting = useAnswerClock({
+    kind: 'mock',
+    ref: mock.id,
+    subject: subjectOf(mock.examId),
+    count: (sec) => {
+      const q = currentRef.current
+      times.current[q] = Math.max(0, (times.current[q] ?? 0) + sec)
+      if (sec !== 1 || ++ticks.current % 5 === 0) flushTimes()
+    },
+    paused: () => submitting.current || paused.current,
+    keep: flushTimes,
+  })
   useEffect(() => {
     // a mock begun before the study log: the seconds it has so far are not in the log
     if (mock.unloggedSec === undefined) actions.updateMock(mock.id, { unloggedSec: Object.values(times.current).reduce((s, x) => s + x, 0) })
-    let ticks = 0
-    const id = window.setInterval(() => {
-      if (document.visibilityState !== 'visible' || submitting.current || paused.current) return
-      const q = currentRef.current
-      times.current[q] = (times.current[q] ?? 0) + 1
-      studyTick()
-      logSecond({ kind: 'mock', ref: mock.id, subject: subjectOf(mock.examId) })
-      if (++ticks % 5 === 0) flushTimes()
-    }, 1000)
     return () => {
-      window.clearInterval(id)
-      cut()
       if (!submitting.current) flushTimes()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -99,7 +102,8 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
     cut()
     actions.updateMock(mock.id, { times: { ...times.current } })
     const m = getDb().mocks.find((x) => x.id === mock.id)!
-    const submittedAt = Date.now()
+    // time ran out while the user was away: handed in at the deadline, not on coming back
+    const submittedAt = Math.min(Date.now(), m.endsAt)
     const attemptIds: Record<string, string> = {}
     for (const qq of allQuestions(exam)) {
       const ans = m.answers[qq.id]
@@ -125,11 +129,11 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
     actions.updateMock(m.id, { submittedAt, attemptIds }, true)
   }
 
-  // Time is up: submit as is.
+  // Time is up: submit as is, but not while the user may have been on a break (checked again every second).
   useEffect(() => {
-    if (left <= 0) submit(true)
+    if (left <= 0 && !undecided()) submit(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [left <= 0])
+  }, [now])
 
   return (
     <div className="mock">
@@ -223,13 +227,13 @@ function MockRunning({ mock, exam }: { mock: MockT; exam: Exam }) {
           </details>
         </aside>
 
-        <MockQuestion key={q.id} mock={mock} q={q} locked={aLocked && q.part === 'A'} seconds={times.current[q.id] ?? 0} />
+        <MockQuestion key={q.id} mock={mock} q={q} locked={aLocked && q.part === 'A'} seconds={(times.current[q.id] ?? 0) + waiting} waiting={!!waiting} />
       </div>
     </div>
   )
 }
 
-function MockQuestion({ mock, q, locked, seconds }: { mock: MockT; q: Question; locked: boolean; seconds: number }) {
+function MockQuestion({ mock, q, locked, seconds, waiting }: { mock: MockT; q: Question; locked: boolean; seconds: number; waiting: boolean }) {
   const { t } = useT()
   const stored = useRef(getDb().mocks.find((m) => m.id === mock.id)?.answers[q.id]).current
   const initial = stored?.html ?? ''
@@ -257,7 +261,7 @@ function MockQuestion({ mock, q, locked, seconds }: { mock: MockT; q: Question; 
         <div className="q-meta">
           <span className="pill">{partLabel(q.part, t)}</span>
           <span className="muted">{t('maxPoints', { n: q.points })}</span>
-          <Clock sec={seconds} className="timer q-timer" title={t('questionTime')} />
+          <Clock sec={seconds} className={`timer q-timer${waiting ? ' waiting' : ''}`} title={t('questionTime')} />
         </div>
         <h1 className="q-title">
           <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />

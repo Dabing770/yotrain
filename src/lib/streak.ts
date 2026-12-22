@@ -38,6 +38,13 @@ export function studyTick() {
   } else localStorage.setItem(KEY, JSON.stringify({ day, sec }))
 }
 
+/** Take seconds back: they may not have been study (see answerClock.ts). Those from before midnight are not in here. */
+export function untick(sec: number) {
+  const day = dayKey(Date.now())
+  const had = countedSec(day)
+  if (had) localStorage.setItem(KEY, JSON.stringify({ day, sec: Math.max(0, had - sec) }))
+}
+
 /** Light the days in the records: at start and whenever answers, mocks or study spans (time away too) come in. */
 export function startStreak() {
   let { attempts, mocks, study } = getDb()

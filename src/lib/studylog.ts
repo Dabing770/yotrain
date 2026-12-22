@@ -15,7 +15,8 @@ const GAP = 90_000
 const SAVE_EVERY = 120_000
 const KEY = 'yotrain.span.'
 
-type Target = { kind: 'q' | 'mock'; ref: string; subject: StudySubject }
+/** What an answer page counts for: a question or a multiple-choice set ('q'), or a mock. */
+export type Target = { kind: 'q' | 'mock'; ref: string; subject: StudySubject }
 
 let open: StudySeg | null = null
 let savedAt = 0
@@ -62,6 +63,43 @@ export function cut() {
   const seg = open
   open = null
   actions.saveStudy(seg, true)?.then(() => drop(seg.id))
+  notify()
+}
+
+const spansOf = (t: Target) => Object.values(getDb().study).filter((g) => g.kind === t.kind && g.ref === t.ref)
+
+/**
+ * The last `sec` counted seconds may not have been study: nobody had touched the page since `from`. Take
+ * them out again (midnight may have put them into two spans).
+ */
+export function takeBack(t: Target, sec: number, from: number) {
+  cut()
+  const tail = spansOf(t)
+    .filter((g) => g.end > from)
+    .sort((a, b) => b.end - a.end)
+  for (const g of tail) {
+    const n = Math.min(sec, g.sec)
+    if (!n) return
+    sec -= n
+    if (n === g.sec) actions.deleteStudy(g.id)
+    else actions.saveStudy({ ...g, end: Math.max(g.start, Math.min(g.end, from)), sec: g.sec - n, updatedAt: Math.max(Date.now(), g.updatedAt + 1) }, true)
+  }
+}
+
+/** Uncounted time that was spent on the page after all: it goes on the span before it, if that ended there. */
+export function logSpan(t: Target, from: number, to: number) {
+  cut()
+  const now = Date.now()
+  const sec = Math.round((to - from) / 1000)
+  const before = spansOf(t).find((g) => Math.abs(g.end - from) < 1500)
+  const seg: StudySeg = before
+    ? { ...before, end: to, sec: before.sec + sec, updatedAt: Math.max(now, before.updatedAt + 1) }
+    : { id: uid(), kind: t.kind, ref: t.ref, subject: t.subject, start: from, end: to, sec, updatedAt: now }
+  actions.saveStudy(seg, true)
+  if (now - to > GAP) return
+  // the page counts on from here
+  open = seg
+  savedAt = now
   notify()
 }
 

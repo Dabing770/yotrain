@@ -21,7 +21,10 @@ export type Settings = {
   lastSyncAt: number
   /** exam on the overview: '' = the next one, 'none' = no countdown, else an exam event id */
   homeExam: string
-  /** back after 5 minutes or more away: ask whether that time was study (a video, a book, …) */
+  /**
+   * an answer page untouched for 5 minutes, or back after 5 minutes or more away: ask whether that time was
+   * study (on paper, a video, a book, …) or a break
+   */
   askAway: boolean
 }
 
@@ -479,6 +482,12 @@ export const actions = {
     if (!m?.pausedAt) return
     const rest = Math.max(0, Date.now() - m.pausedAt)
     actions.updateMock(id, { pausedAt: undefined, endsAt: m.endsAt + rest, restMs: (m.restMs ?? 0) + rest }, true)
+  },
+  /** A break without the button, told afterwards: the deadline moves back by its length all the same. */
+  restMock(id: string, ms: number) {
+    const m = db.mocks.find((x) => x.id === id)
+    if (!m || m.submittedAt || m.pausedAt || !(ms > 0)) return
+    actions.updateMock(id, { endsAt: m.endsAt + ms, restMs: (m.restMs ?? 0) + ms }, true)
   },
   setMockAnswer(id: string, qid: string, ans: MockAnswer) {
     const now = Date.now()
