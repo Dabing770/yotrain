@@ -25,9 +25,9 @@ export function Marks({ x0, y0, x1, y1, into, step = 34 }: { x0: number; y0: num
 /** Three vectors in space, seen from a side that can be turned. The page is a pale square. */
 export function SpaceView({ v, B, F, turn, tilt = 20, first = 'v', label }: { v: Vec; B: Vec; /** left out: not told yet */ F?: Vec; turn: number; tilt?: number; /** what the thumb shows: v, or I for a wire */ first?: 'v' | 'I'; label: string }) {
   return (
-    <Stage height={196} label={label} className="sim-vacuum">
+    <Stage height={216} label={label} className="sim-vacuum">
       {(w, h) => {
-        const [cx, cy] = [w / 2, h / 2 + 4]
+        const [cx, cy] = [w / 2, h / 2]
         const L = 74
         const at = (p: Vec, k = L) => {
           const q = look(p, turn, tilt)

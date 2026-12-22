@@ -324,7 +324,7 @@ const ART: Record<string, JSX.Element> = {
       <path className="wire" d="M34 34C46 14 74 14 86 34" />
       <path className="wire" d="M34 46C46 66 74 66 86 46" />
       <path className="wire" d="M22 34C18 20 14 12 8 6M22 46C18 60 14 68 8 74M98 34C102 20 106 12 112 6M98 46C102 60 106 68 112 74" />
-      <circle className="red" cx="28" cy="40" r="10" />
+      <circle className="spot" cx="28" cy="40" r="10" />
       <circle className="spot b" cx="92" cy="40" r="10" />
     </>
   ),
@@ -333,8 +333,8 @@ const ART: Record<string, JSX.Element> = {
       <path className="wire" d="M10 40H50M70 40H110" />
       <path className="line thick" d="M50 12V68" />
       <path className="line thick" d="M70 12V68" />
-      <path className="red" d="M34 20h8v3h-8zM36.500 17.500h3v8h-3zM34 57h8v3h-8zM36.500 54.500h3v8h-3z" />
-      <path className="fill" d="M78 20h8v3h-8zM78 57h8v3h-8z" />
+      <path className="bulb" d="M33 20h10v3H33zM36.500 16.500h3v10h-3zM33 57h10v3H33zM36.500 53.500h3v10h-3z" />
+      <path className="minus" d="M77 20h10v3H77zM77 57h10v3H77z" />
     </>
   ),
   'fy6-diodi': (
@@ -347,24 +347,23 @@ const ART: Record<string, JSX.Element> = {
   ),
   'fy7-magneetit': (
     <>
-      <path className="line" d="M34 40C20 4 100 4 86 40" />
-      <path className="line" d="M34 40C20 76 100 76 86 40" />
-      <path className="fill" d="M34 31H60V49H34z" />
-      <path className="red" d="M60 31H86V49H60z" />
+      <path className="axis" d="M88 36C116-2 4-2 32 36M88 44C116 82 4 82 32 44M88 38C104 14 16 14 32 38M88 42C104 66 16 66 32 42M88 40H112M8 40H32" />
+      <path className="south" d="M32 31H60V49H32z" />
+      <path className="north" d="M60 31H88V49H60z" />
     </>
   ),
   'fy7-hiukkanen': (
     <>
-      <path className="line dash" d="M24 20l6 6m0-6l-6 6M57 20l6 6m0-6l-6 6M90 20l6 6m0-6l-6 6M24 54l6 6m0-6l-6 6M90 54l6 6m0-6l-6 6" />
-      <path className="graph" d="M10 66C60 66 84 48 84 12" />
-      <circle className="spot" cx="84" cy="14" r="7" />
+      <path className="axis" d="M16 14l6 6m0-6l-6 6M42 14l6 6m0-6l-6 6M68 14l6 6m0-6l-6 6M94 14l6 6m0-6l-6 6M16 37l6 6m0-6l-6 6M42 37l6 6m0-6l-6 6M68 37l6 6m0-6l-6 6M94 37l6 6m0-6l-6 6M16 60l6 6m0-6l-6 6M42 60l6 6m0-6l-6 6M68 60l6 6m0-6l-6 6M94 60l6 6m0-6l-6 6" />
+      <path className="graph" d="M60 68A27 27 0 1 1 87 41" />
+      <circle className="spot" cx="87" cy="42" r="7" />
     </>
   ),
   'fy7-johdin': (
     <>
       <path className="line" d="M60 14A26 26 0 0 1 60 66" />
       <path className="line" d="M60 66A26 26 0 0 1 60 14" />
-      <path className="fill" d="M57 9l10 5-10 5zM63 61l-10 5 10 5z" />
+      <path className="joint" d="M56 8l11 6-11 6zM64 60l-11 6 11 6z" />
       <circle className="coil" cx="60" cy="40" r="11" />
       <path className="wire" d="M55 35l10 10m0-10l-10 10" />
     </>
@@ -372,16 +371,42 @@ const ART: Record<string, JSX.Element> = {
   'fy7-induktio': (
     <>
       <path className="coil" d="M62 22a6 18 0 0 0 0 36M74 22a6 18 0 0 0 0 36M86 22a6 18 0 0 0 0 36M98 22a6 18 0 0 0 0 36" />
-      <path className="fill" d="M8 31H28V49H8z" />
-      <path className="red" d="M28 31H48V49H28z" />
+      <path className="south" d="M6 31H27V49H6z" />
+      <path className="north" d="M27 31H48V49H27z" />
       <path className="force" d="M14 66H46M38 60l9 6-9 6" />
     </>
   ),
   'fy7-generaattori': (
     <>
       <path className="axis" d="M12 40H108" />
-      <path className="graph" d="M12 40C20 8 32 8 40 40S60 72 68 40S88 8 96 40" />
-      <path className="line dash" d="M12 16H108M12 64H108" />
+      <path className="graph v" d="M12 40C20 8 28 8 36 40S52 72 60 40S76 8 84 40S100 72 108 40" />
+      <path className="dash dark" d="M12 16H108M12 64H108" />
+    </>
+  ),
+  'fy7-sateily': (
+    <>
+      <path className="axis" d="M14 68V12M14 68H110" />
+      <path className="graph" d="M16 66C28 64 32 14 46 14C62 14 66 56 108 62" />
+      <path className="graph v" d="M20 66C40 64 48 40 62 40C76 40 84 60 108 64" />
+    </>
+  ),
+  'fy7-valo': (
+    <>
+      <path className="axis" d="M10 40H110" />
+      <path className="line dash" d="M60 8V72" />
+      <path className="fill" d="M10 40H110V72H10z" />
+      <path className="graph" d="M20 10L60 40L78 72" />
+      <path className="graph b" d="M60 40L100 10" />
+    </>
+  ),
+  'fy7-hila': (
+    <>
+      <path className="graph" d="M8 40H46" />
+      <path className="line thick" d="M46 14V34M46 38V42M46 46V66" />
+      <path className="graph b" d="M50 40L104 14M50 40L104 40M50 40L104 66" />
+      <circle className="spot b" cx="106" cy="14" r="4.500" />
+      <circle className="spot b" cx="106" cy="40" r="4.500" />
+      <circle className="spot b" cx="106" cy="66" r="4.500" />
     </>
   ),
 }

@@ -440,7 +440,7 @@ const earth = step<Earth>({
     )
   },
   solve: (s) => ({ ...s, guess: s.guess || '45', half: true, r: s.mark, ang: fi(angleAt(s, s.mark)), B: fi(s.Be * TAN(Math.round(angleAt(s, s.mark))), 1) }),
-  vary: (n) => [{ Be: 14, Bm: 24, mark: 18 }, { Be: 13, Bm: 18, mark: 22 }, { Be: 15, Bm: 28, mark: 17 }][(n - 1) % 3],
+  vary: (n) => [{ Be: 14, Bm: 24, mark: 21 }, { Be: 13, Bm: 18, mark: 22 }, { Be: 15, Bm: 28, mark: 23 }][(n - 1) % 3],
   after: (s) =>
     `$$\\tan\\alpha=\\frac{B_{\\text{magneetti}}}{B_{\\text{Maa}}}$$\n\n$$B_{\\text{magneetti}}=${tex(s.Be)}\\ \\mathrm{\\mu T}\\cdot\\tan ${tex(angleAt(s, s.mark))}^\\circ\\approx${tex(s.Bm)}\\ \\mathrm{\\mu T}$$\n\nKenttien summa on Pythagoraan lauseen mukaan noin ${fi(Math.hypot(s.Be, s.Bm))} µT.\n\n**Maa on magneetti.** Kompassin N-pää osoittaa pohjoiseen, joten siellä on Maan magneettinen **S-napa**. Suomessa kenttä osoittaa jyrkästi alas, noin 73° vaakatasosta. Koko kenttä on noin 52 µT, mutta sen vaakasuora osa on vain noin 15 µT.`,
   limits: { Be: [10, 20], Bm: [12, 35], mark: [15, 25], r: [16, 40] },

@@ -40,6 +40,9 @@ const particle = await server.ssrLoadModule('/src/sim/physics/particle.ts')
 const wire = await server.ssrLoadModule('/src/sim/physics/wire.ts')
 const induction = await server.ssrLoadModule('/src/sim/physics/induction.ts')
 const ac = await server.ssrLoadModule('/src/sim/physics/ac.ts')
+const radiation = await server.ssrLoadModule('/src/sim/physics/radiation.ts')
+const optics = await server.ssrLoadModule('/src/sim/physics/optics.ts')
+const slits = await server.ssrLoadModule('/src/sim/physics/slits.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -1119,4 +1122,94 @@ test('alternating current: the peak, the effective value, a transformer and a po
   const n = 2000
   const mean = Array.from({ length: n }, (_, i) => ac.wave(8.5, 50, (i / n) * 0.02) ** 2 / 6).reduce((a, b) => a + b, 0) / n
   near(mean, ac.heat(ac.rms(8.5), 6), 1e-6)
+})
+
+test('radiation: bands, the peak of a black body, its power, a planet in balance', () => {
+  const r = radiation
+  // the exercises: 100 MHz is radio, 2.4 GHz a microwave of 12.5 cm
+  assert.equal(r.bandOf(r.C / 100e6).id, 'radio')
+  assert.equal(r.bandOf(r.C / 2.4e9).id, 'micro')
+  assert.equal(r.bandOf(550e-9).id, 'light')
+  assert.equal(r.bandOf(1e-10).id, 'xray')
+  assert.deepEqual(r.BANDS.map((b) => b.to), [...r.BANDS.map((b) => b.to)].sort((a, b) => a - b))
+  near(r.peakAt(5800), 500e-9, 1e-9)
+  near(r.peakAt(306), 9.48e-6, 0.001)
+  // the curve has its top where Wien's law says, and its area grows with the fourth power
+  for (const T of [3000, 5800, 9000]) {
+    const top = r.planck(r.peakAt(T), T)
+    assert.ok(r.planck(r.peakAt(T) * 1.05, T) < top && r.planck(r.peakAt(T) * 0.95, T) < top)
+  }
+  const area = (T) => {
+    let s = 0
+    for (let nm = 50; nm < 60000; nm += 10) s += r.planck(nm * 1e-9, T) * 10e-9
+    return s
+  }
+  near(area(5800), r.radiated(1, 5800), 0.01)
+  near(r.radiated(1, 800) / r.radiated(1, 400), 16, 1e-9)
+  near(r.radiated(0.2e-4, 2800), 69.7, 0.002)
+  near(r.balance(1361, 0.3), 254.6, 0.002)
+  near(r.sunAt(2), 1361 / 4, 1e-9)
+  // red when it is cooler, blue when it is hotter
+  const [cool, hot] = [r.heatColour(3000), r.heatColour(12000)].map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)))
+  assert.ok(cool[0] > cool[2] && hot[2] > hot[0])
+  assert.match(r.lightColour(650), /^#[c-f].0000$/)
+  assert.equal(r.lightColour(1200), '#000000')
+})
+
+test('rays of light: refraction, the critical angle, a prism, a fibre', () => {
+  const o = optics
+  // the exercises: 28.9°, 1.53, 41.8° and 62°, 80.6°, 27.9° and 27.5°, 2.3 m
+  near(o.refract(40, 1, 1.33), 28.9, 0.002)
+  near(Math.sin((50 * Math.PI) / 180) / Math.sin((30 * Math.PI) / 180), 1.532, 0.001)
+  near(o.critical(1.5, 1), 41.8, 0.001)
+  near(o.critical(1.5, 1.33), 62.5, 0.001)
+  near(o.critical(1.48, 1.46), 80.6, 0.001)
+  near(o.refract(45, 1, 1.51), 27.9, 0.002)
+  near(o.refract(45, 1, 1.53), 27.5, 0.002)
+  near(2 * Math.tan((o.critical(1.33, 1) * Math.PI) / 180), 2.28, 0.002)
+  assert.ok(Number.isNaN(o.critical(1, 1.5)))
+  assert.ok(Number.isNaN(o.refract(45, 1.5, 1)))
+  near(o.speedIn(1.5), 2e8, 1e-9)
+  // glass reflects 4 % of light that comes straight on, everything beyond the critical angle
+  near(o.reflected(0, 1, 1.5), 0.04, 1e-6)
+  assert.equal(o.reflected(50, 1.5, 1), 1)
+  // the same law with vectors
+  const d = { x: Math.sin(0.7), y: Math.cos(0.7) }
+  const b = o.bend(d, { x: 0, y: -1 }, 1, 1.5)
+  near((Math.atan2(b.x, b.y) * 180) / Math.PI, o.refract((0.7 * 180) / Math.PI, 1, 1.5), 1e-9)
+  // violet turns more than red; every colour that is drawn gets out of the prism
+  for (const a of [54, 60, 75]) {
+    const turned = [400, 500, 600, 700].map((nm) => o.prism(a, o.heavyGlass(nm)).turned)
+    assert.ok(turned.every((x, i) => Number.isFinite(x) && (!i || x < turned[i - 1])), turned.join())
+  }
+  // a straight fibre keeps what is flat enough; a gentle turn keeps it too, a sharp one does not
+  const L = o.critical(1.5, 1.35)
+  assert.ok(o.bundle(20, 0, L).through && !o.bundle(30, 0, L).through)
+  assert.ok(o.bundle(5, 25, L).through && !o.bundle(5, 120, L).through)
+})
+
+test('light behind slits: one, two, a grating, filters and a soap film', () => {
+  const s = slits
+  const nm = 1e-9
+  // the exercises: 5.9 mm, 18°, 3 orders, 0.30 m at 1.50 m, 13.9° and 24.8°
+  near(s.spacing(589 * nm, 2, 0.2e-3), 5.89e-3, 1e-9)
+  near(s.orderAngle(1, 633 * nm, 2e-6), 18.45, 0.001)
+  assert.equal(s.highest(589 * nm, 2e-6), 3)
+  assert.ok(Number.isNaN(s.orderAngle(4, 589 * nm, 2e-6)))
+  near(s.spotAt(1, 650 * nm, 1e-3 / 300, 1.5), 0.298, 0.002)
+  near(s.orderAngle(1, 400 * nm, 1e-3 / 600), 13.9, 0.002)
+  near(s.orderAngle(1, 700 * nm, 1e-3 / 600), 24.8, 0.002)
+  // the pattern behind one slit is dark where its middle ends, and twice as wide for half the slit
+  const w = s.middle(650 * nm, 2, 1e-4)
+  assert.ok(s.single(w / 2, 650 * nm, 1e-4, 2) < 1e-6)
+  near(w, 2 * s.middle(650 * nm, 2, 2e-4), 1e-9)
+  // two slits: bright at every whole spacing, dark half way between
+  const dx = s.spacing(532 * nm, 1.5, 0.15e-3)
+  const f = (x) => s.double(x, 532 * nm, 0.15e-3, 30e-6, 1.5)
+  assert.ok(f(dx) > 0.8 && f(dx / 2) < 1e-4 && f(0) === 1)
+  near(s.filtered(60), 0.25, 1e-9)
+  assert.ok(s.filtered(90) < 1e-12)
+  // a film much thinner than a wave is dark
+  assert.ok(s.film(5 * nm, 550 * nm) < 0.01)
+  near(s.film((550 * nm) / (4 * 1.33), 550 * nm), 1, 1e-9)
 })

@@ -40,6 +40,9 @@ export const LOAD: Record<string, () => Promise<{ default: Lesson }>> = {
   'fy7-johdin': () => import('./lessons/fy7/johdin'),
   'fy7-induktio': () => import('./lessons/fy7/induktio'),
   'fy7-generaattori': () => import('./lessons/fy7/generaattori'),
+  'fy7-sateily': () => import('./lessons/fy7/sateily'),
+  'fy7-valo': () => import('./lessons/fy7/valo'),
+  'fy7-hila': () => import('./lessons/fy7/hila'),
 }
 
 const loaded = new Map<string, Promise<Lesson>>()

@@ -351,4 +351,26 @@ export const TERMS: Record<string, Record<string, Term>> = {
     ensiö: { fi: 'ensiö', en: 'primary coil', say: 'Muuntajan kela, johon jännite tuodaan.' },
     toisio: { fi: 'toisio', en: 'secondary coil', say: 'Muuntajan kela, josta jännite otetaan.' },
   },
+  'fy7-sateily': {
+    'sähkömagneettinen aalto': { fi: 'sähkömagneettinen aalto', en: 'electromagnetic wave', say: 'Aalto, jossa sähkökenttä ja magneettikenttä värähtelevät.' },
+    spektri: { fi: 'spektri', en: 'spectrum', say: 'Säteily järjestyksessä aallonpituuden mukaan.' },
+    'musta kappale': { fi: 'musta kappale', en: 'black body', say: 'Malli: imee kaiken säteilyn ja säteilee parhaalla mahdollisella tavalla.' },
+    huippuaallonpituus: { fi: 'huippuaallonpituus', en: 'peak wavelength', say: 'Aallonpituus, jolla säteily on voimakkainta.' },
+  },
+  'fy7-valo': {
+    tulokulma: { fi: 'tulokulma', en: 'angle of incidence', say: 'Tulevan säteen ja pinnan normaalin välinen kulma.' },
+    taittuminen: { fi: 'taittuminen', en: 'refraction', say: 'Valon suunta muuttuu kahden aineen rajalla.' },
+    taitekerroin: { fi: 'taitekerroin', en: 'refractive index', say: 'Kertoo, kuinka paljon hitaammin valo kulkee aineessa.' },
+    rajakulma: { fi: 'rajakulma', en: 'critical angle', say: 'Suurin kulma, jossa valo vielä pääsee ulos.' },
+    kokonaisheijastus: { fi: 'kokonaisheijastus', en: 'total internal reflection', say: 'Kaikki valo heijastuu takaisin aineeseen.' },
+    valokuitu: { fi: 'valokuitu', en: 'optical fibre', say: 'Ohut lanka, joka johtaa valoa.' },
+    dispersio: { fi: 'dispersio', en: 'dispersion', say: 'Eri värit taittuvat eri verran.' },
+  },
+  'fy7-hila': {
+    rako: { fi: 'rako', en: 'slit', say: 'Hyvin kapea aukko.' },
+    hila: { fi: 'hila', en: 'diffraction grating', say: 'Levy, jossa on hyvin monta rakoa vierekkäin.' },
+    hilavakio: { fi: 'hilavakio', en: 'grating constant', say: 'Kahden vierekkäisen raon väli.' },
+    kertaluku: { fi: 'kertaluku', en: 'order', say: 'Monesko kirkas piste keskeltä laskettuna.' },
+    polarisaatiosuodatin: { fi: 'polarisaatiosuodatin', en: 'polarising filter', say: 'Päästää läpi vain yhden värähtelysuunnan.' },
+  },
 }
