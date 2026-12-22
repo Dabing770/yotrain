@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { fi, tex } from '../../format'
 import { age, constant, count, left, moments, pulses, together } from '../../physics/decay'
 import { first, wrongChoice, wrongNumber } from '../../player/checks'
@@ -107,9 +108,16 @@ function LuckScene({ s, set, solved }: SceneProps<Luck>) {
   const run = useRun({ end: 4 * s.T, rate: s.T, onEnd: () => set(s.many ? { many3: Math.min(5, s.many3 + 1) } : { few3: Math.min(5, s.few3 + 1) }) })
   // while it runs, a new trial is drawn on top of the old ones
   const fresh = run.t > 0 && run.t < run.end
-  const when = moments(n, s.T, (s.many ? 11 : 1) + (fresh ? tries : Math.max(0, tries - 1)))
+  const kind = s.many ? 11 : 1
+  // worked out once for each trial: thousands of nuclei are too many for every frame
+  const past = useMemo(() => Array.from({ length: tries + 1 }, (_, k) => moments(n, s.T, kind + k)), [n, s.T, kind, tries])
+  const inOrder = useMemo(() => past.map((w) => [...w].sort((a, b) => a - b)), [past])
+  const [few, many] = useMemo(() => [s.few3 >= 3 ? off(SIZES.few, s.T, s.few3) : 0, s.many3 >= 3 ? off(SIZES.many, s.T, s.many3) : 0], [s.few3, s.many3, s.T])
+  const last = fresh ? tries : Math.max(0, tries - 1)
+  const when = past[last]
+  /** `w`: the moments of the decays, in order */
   const stairs = (w: number[], end: number, X: (v: number) => number, Y: (v: number) => number) => {
-    const list = w.filter((x) => x <= end).sort((a, b) => a - b)
+    const list = w.filter((x) => x <= end)
     const every = Math.max(1, Math.floor(list.length / 220))
     let d = `M${X(0)} ${Y(100)}`
     list.forEach((x, i) => {
@@ -124,9 +132,9 @@ function LuckScene({ s, set, solved }: SceneProps<Luck>) {
         {(X, Y) => (
           <>
             {Array.from({ length: tries }, (_, k) => (
-              <path key={k} className={`line trial${s.many ? ' many' : ''}`} d={stairs(moments(n, s.T, (s.many ? 11 : 1) + k), 4 * s.T, X, Y)} />
+              <path key={k} className={`line trial${s.many ? ' many' : ''}`} d={stairs(inOrder[k], 4 * s.T, X, Y)} />
             ))}
-            {fresh && <path className={`line trial now${s.many ? ' many' : ''}`} d={stairs(when, run.t, X, Y)} />}
+            {fresh && <path className={`line trial now${s.many ? ' many' : ''}`} d={stairs(inOrder[last], run.t, X, Y)} />}
             <path className="line fit" d={curve((t) => 100 * left(t, s.T), 0, 4 * s.T, X, Y)} />
           </>
         )}
@@ -150,8 +158,8 @@ function LuckScene({ s, set, solved }: SceneProps<Luck>) {
       </div>
       <Readings
         items={[
-          { label: 'Suurin poikkeama, 20', value: s.few3 >= 3 ? `${fi(off(SIZES.few, s.T, s.few3))} %` : '–' },
-          { label: 'Suurin poikkeama, 2000', value: s.many3 >= 3 ? `${fi(off(SIZES.many, s.T, s.many3))} %` : '–' },
+          { label: 'Suurin poikkeama, 20', value: few ? `${fi(few)} %` : '–' },
+          { label: 'Suurin poikkeama, 2000', value: many ? `${fi(many)} %` : '–' },
         ]}
       />
       <Fixed items={[`puoliintumisaika ${fi(s.T)} s`, 'oranssi: laskettu käyrä']} />

@@ -37,11 +37,12 @@ export default function Sim() {
     [needle],
   )
 
-  /** Topics of the module without a lesson yet. */
-  const planned = (module: string) => {
-    const have = new Set(LESSONS.filter((l) => l.module === module).map((l) => l.code))
-    return (index?.exams ?? []).flatMap((e) => (e.practice?.module === module && !have.has(e.practice.code) ? [e.practice.title] : []))
-  }
+  /** Topics without a lesson yet, by module. */
+  const planned = MODULES.flatMap((m) => {
+    const have = new Set(LESSONS.filter((l) => l.module === m.id).map((l) => l.code))
+    const topics = (index?.exams ?? []).flatMap((e) => (e.practice?.module === m.id && !have.has(e.practice.code) ? [e.practice.title] : []))
+    return topics.length ? [{ m, topics }] : []
+  })
 
   const seen = LESSONS.filter((l) => db.sims[l.id]).sort((a, b) => db.sims[b.id].updatedAt - db.sims[a.id].updatedAt)
   const open = LESSONS.filter((l) => !doneIn(l, db.sims[l.id]).all)
@@ -91,23 +92,18 @@ export default function Sim() {
         )
       })}
 
-      {!needle && !!index && (
+      {!needle && planned.length > 0 && (
         <section className="part-section">
           <h2>{t('simPlanned')}</h2>
           <dl className="card sim-later small">
-            {MODULES.map((m) => {
-              const later = planned(m.id)
-              return (
-                later.length > 0 && (
-                  <div key={m.id}>
-                    <dt>{m.name[lang]}</dt>
-                    <dd className="muted" lang="fi">
-                      {later.join(' · ')}
-                    </dd>
-                  </div>
-                )
-              )
-            })}
+            {planned.map(({ m, topics }) => (
+              <div key={m.id}>
+                <dt>{m.name[lang]}</dt>
+                <dd className="muted" lang="fi">
+                  {topics.join(' · ')}
+                </dd>
+              </div>
+            ))}
           </dl>
         </section>
       )}

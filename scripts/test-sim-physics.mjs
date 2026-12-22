@@ -47,6 +47,10 @@ const photon = await server.ssrLoadModule('/src/sim/physics/photon.ts')
 const atom = await server.ssrLoadModule('/src/sim/physics/atom.ts')
 const nucleus = await server.ssrLoadModule('/src/sim/physics/nucleus.ts')
 const decay = await server.ssrLoadModule('/src/sim/physics/decay.ts')
+const binding = await server.ssrLoadModule('/src/sim/physics/binding.ts')
+const shield = await server.ssrLoadModule('/src/sim/physics/shield.ts')
+const quarks = await server.ssrLoadModule('/src/sim/physics/quarks.ts')
+const cosmos = await server.ssrLoadModule('/src/sim/physics/cosmos.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -1319,4 +1323,111 @@ test('samples that shrink: halves, chance, activity, carbon dating and two ways 
   const list = Array.from({ length: 400 }, (_, i) => d.pulses(40, i))
   near(list.reduce((a, b) => a + b) / 400, 40, 0.02)
   assert.ok(list.every((x) => x >= 0 && Number.isInteger(x)) && d.pulses(0, 3) === 0)
+})
+
+test('mass and energy: binding, reactions, a reactor and fusion', () => {
+  const b = binding
+  // the exercises: helium-4 0.03038 u and 28.3 MeV, polonium 5.40 MeV, helium from hydrogen 26.7 MeV
+  near(b.defect(2, 4, b.MASS['He-4']), 0.030377, 0.0001)
+  near(b.defect(2, 4, b.MASS['He-4']) * b.MEV, 28.3, 0.001)
+  near(b.released(['Po-210'], ['Pb-206', 'He-4']), 5.4, 0.003)
+  near((4 * b.MH - b.MASS['He-4']) * b.MEV, 26.7, 0.002)
+  // the table of the curve and the masses say the same
+  for (const [Z, name] of [[2, 'He-4'], [3, 'Li-7'], [4, 'Be-9'], [6, 'C-12'], [7, 'N-14'], [8, 'O-16'], [13, 'Al-27'], [26, 'Fe-56']]) {
+    const [, A, E] = b.bound(name)
+    near((b.defect(Z, A, b.MASS[name]) * b.MEV) / A, E, 0.002)
+  }
+  // the top of the curve is at iron and nickel
+  const top = b.BOUND.reduce((x, y) => (y[2] > x[2] ? y : x))
+  assert.equal(top[0], 'Ni-62')
+  assert.equal(b.nucleusAt(57)[0], 'Fe-56')
+  // two reactions give energy, one takes it
+  near(b.released(['n', 'B-10'], ['Li-7', 'He-4']), 2.79, 0.002)
+  near(b.released(['n', 'N-14'], ['C-14', 'H-1']), 0.626, 0.002)
+  near(b.released(['He-4', 'Al-27'], ['P-30', 'n']), -2.64, 0.003)
+  // the reactor: steady with the rods half way, dying without water
+  assert.equal(b.power(50, true, 8), 100)
+  assert.ok(b.power(40, true, 8) > 150 && b.power(60, true, 8) < 65 && b.power(20, false, 8) < 1)
+  // fusion of deuterium and tritium at 10 keV: 1.1e-22 m3/s, and most readily near 70 keV
+  near(b.reactivity(116), 1.136e-22, 0.002)
+  assert.ok(b.reactivity(15) < 1e-25 && b.fusions(15) === 0 && b.fusions(150) >= 5)
+})
+
+test('shields, doses, an X-ray tube and radon in a house', () => {
+  const s = shield
+  // the exercises: 3 half-value layers leave 12.5 %, 0.58 1/cm for 1.2 cm, 6.0 cm of lead for 1 %
+  near(s.behind(3.6, 1.2), 0.125, 1e-9)
+  near(s.mu(1.2), 0.58, 0.005)
+  near(s.thickness(0.01, Math.LN2 / 0.77), 6.0, 0.004)
+  near(s.behind(s.thickness(0.05, 5.3), 5.3), 0.05, 1e-9)
+  // paper stops alpha, aluminium stops beta, nothing stops gamma
+  assert.ok(s.through('a', 'paper') === 0 && s.through('b', 'paper') > 0.9 && s.through('b', 'alu') === 0 && s.through('g', 'lead') > 0)
+  near(s.rate(120, 2), 30, 1e-9)
+  near(s.rate(120, 1, true), 12, 1e-9)
+  // the tube: nothing above the voltage, peaks only when it is high enough
+  assert.equal(s.tube(60, 59), 0)
+  assert.ok(s.tube(59.3, 100) > 2 * s.tube(56, 100))
+  assert.ok(Math.abs(s.tube(59.3, 65) - s.tube(58.3, 65)) < 0.05)
+  near(s.shortest(60), 20.7, 0.002)
+  // radon: more air, less radon; it decays slowly
+  assert.ok(s.radon(100, 1) < s.radon(100, 0.5))
+  near(s.radon(75.6, 0), 10000, 0.01)
+})
+
+test('quarks, what never changes, and photon pairs in a ring', () => {
+  const q = quarks
+  // the exercises: proton +1, neutron 0; n -> p + e is not possible, p -> e+ + photon is not
+  assert.equal(q.charge(['u', 'u', 'd']), 1)
+  assert.equal(q.charge(['u', 'd', 'd']), 0)
+  assert.equal(q.charge(['u', 'D']), 1)
+  assert.equal(q.charge(['u', 'u', 'u']), 2)
+  assert.equal(q.hadron(['d', 'u', 'u']), 'protoni')
+  assert.equal(q.hadron(['D', 'u']), 'pioni π⁺')
+  assert.equal(q.hadron(['u', 'u', 'D']), undefined)
+  assert.equal(q.broken({ before: ['n'], after: ['p', 'e'] }), 'L')
+  assert.equal(q.broken({ before: ['p'], after: ['ep', 'g'] }), 'B')
+  // one reaction of the lesson can happen, each of the others breaks one law of its own
+  assert.deepEqual(q.REACTIONS.map(q.broken), ['', 'B', 'L', 'Q'])
+  q.REACTIONS.forEach((r) => assert.ok(['Q', 'B', 'L'].filter((k) => q.sumOf(r.before, k) !== q.sumOf(r.after, k)).length <= 1))
+  // both photons meet the ring, and the line between passes the place they come from
+  for (let i = 0; i < 12; i++) {
+    const [a, b] = q.pair(i, 0.26, 0.34)
+    near(Math.hypot(...a), 1, 1e-9)
+    near(Math.hypot(...b), 1, 1e-9)
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+    assert.ok(Math.abs((b[0] - a[0]) * (a[1] - 0.34) - (a[0] - 0.26) * (b[1] - a[1])) / L < 0.04)
+  }
+})
+
+test('the universe: redshift, distances, the order of events, helium and unseen matter', () => {
+  const c = cosmos
+  // the exercises: z = 0.0200 and 6000 km/s, 86 Mpc, 1.8e41 kg
+  near(c.redshift(669.4, 656.3), 0.02, 0.002)
+  near(c.speedOf(0.02), 6000, 1e-9)
+  near(6000 / c.H0, 86, 0.004)
+  near(c.inside(220e3, 2.5e20), 1.8e41, 0.01)
+  // the measured galaxies lie around the line of 70
+  const k = fit.slopeOf(c.GALAXIES)
+  assert.ok(k > 67 && k < 73, `${k}`)
+  assert.ok(c.GALAXIES.some(([d, v]) => Math.abs(v - c.H0 * d) > 150))
+  // later is colder, and every event has its own place on the axis
+  const T = c.EPOCHS.map((e) => e.T)
+  const t = c.EPOCHS.map((e) => e.t)
+  assert.deepEqual([...T].sort((a, b) => b - a), T)
+  assert.deepEqual([...t].sort((a, b) => a - b), t)
+  c.EPOCHS.forEach((e, i) => {
+    near(c.timeAt(i), e.t, 1e-9)
+    near(c.heatAt(i), e.T, 1e-9)
+    assert.equal(c.epochAt(i).id, e.id)
+  })
+  assert.ok(c.timeAt(2.5) > c.EPOCHS[2].t && c.timeAt(2.5) < c.EPOCHS[3].t)
+  // one neutron for seven protons gives a quarter of helium
+  near(c.helium(2, 16), 0.25, 1e-9)
+  // seen matter alone: slower outside; with unseen matter as measured
+  assert.ok(c.orbit(26) < 0.7 * c.orbit(6) && c.orbit(26, 1) > 0.9 * c.orbit(6, 1))
+  assert.ok(c.offBy(1) < 5 && c.offBy(0) > 40 && c.offBy(2) > 30)
+  // a heavy star is brighter but dies young
+  near(c.life(1), 1e10, 1e-9)
+  assert.ok(c.life(10) < 1e8)
+  assert.deepEqual([1, 12, 30].map(c.leftover), ['dwarf', 'neutron', 'hole'])
 })

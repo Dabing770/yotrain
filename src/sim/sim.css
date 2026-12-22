@@ -7047,8 +7047,11 @@
   stroke-width: 1;
   opacity: 0.4;
 }
-.sim-quanta .glint {
-  fill: #ffe27a;
+.sim-quanta .glints {
+  fill: none;
+  stroke: #ffe27a;
+  stroke-width: 5;
+  stroke-linecap: round;
 }
 .sim-quanta .glint.back {
   fill: #ff6a5c;
@@ -7279,6 +7282,746 @@
 .sim-plot .line.trial.now {
   stroke-width: 2.4;
   opacity: 1;
+}
+
+/* ================================================================== FY8: mass, energy and reactions of nuclei */
+.sim-nuclei .scale-pan {
+  fill: #8794a3;
+}
+.sim-nuclei .scale-body {
+  fill: #46535f;
+}
+.sim-nuclei .scale-screen {
+  fill: #dbeee0;
+  stroke: #1d262e;
+  stroke-width: 2;
+}
+.sim-view .scale-digits {
+  fill: #14301d;
+  font-size: 17px;
+  font-weight: 700;
+}
+.sim-plot .nuclide-dot {
+  fill: var(--c-a);
+}
+.sim-plot .climb path {
+  fill: none;
+  stroke: #2f9e5a;
+  stroke-width: 3;
+}
+.sim-plot .climb circle {
+  fill: #2f9e5a;
+}
+.sim-plot .climb.down path {
+  stroke: #d8453b;
+}
+.sim-plot .climb.down circle {
+  fill: #d8453b;
+}
+.sim-plot .climb .start,
+.sim-plot .climb.down .start {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.sim-reaction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.sim-reaction .equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  font-size: 23px;
+  font-weight: 600;
+}
+.sim-reaction .equation i {
+  font-style: normal;
+  color: var(--text-2);
+}
+.sim-reaction .term {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.sim-reaction .sums {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 20px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.sim-reaction .sums b {
+  color: var(--text);
+}
+.sim-reaction .sums b.good {
+  color: var(--accent);
+}
+.sim-reaction .sums b.bad {
+  color: var(--weak-ink);
+}
+.sim-nuc {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.sim-nuc b {
+  margin-right: 3px;
+}
+.sim-nuc .numbers {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.05;
+  font-size: 0.58em;
+}
+.sim-nuc sup,
+.sim-nuc sub {
+  position: static;
+  font-size: 1em;
+  line-height: 1.1;
+  vertical-align: baseline;
+}
+.sim-nuc.blank {
+  justify-content: center;
+  min-width: 42px;
+  min-height: 38px;
+  border: 2px dashed var(--text-2);
+  border-radius: 9px;
+  color: var(--text-2);
+}
+.sim-nuclei .mass-bar {
+  fill: color-mix(in srgb, var(--c-v) 34%, var(--surface));
+  stroke: var(--c-v);
+  stroke-width: 1.5;
+}
+.sim-nuclei .mass-gone {
+  fill: color-mix(in srgb, #2f9e5a 18%, transparent);
+  stroke: #2f9e5a;
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+.sim-nuclei .mass-new {
+  fill: #d8453b;
+}
+.sim-view .mass-says {
+  fill: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.sim-reactor .vessel {
+  fill: #6f7c89;
+  stroke: #39444d;
+  stroke-width: 2;
+}
+.sim-reactor .coolant {
+  fill: #a7d8f0;
+}
+.sim-reactor .fuel {
+  fill: #f08a24;
+  stroke: #8f4a08;
+  stroke-width: 1.4;
+}
+.sim-reactor .hanger {
+  stroke: #39444d;
+  stroke-width: 3;
+}
+.sim-reactor .absorber {
+  fill: #262d34;
+  stroke: #0d1115;
+  stroke-width: 1;
+}
+.sim-reactor .free-neutron {
+  fill: #234f9e;
+  stroke: #fff;
+  stroke-width: 1;
+}
+.sim-reactor .free-neutron.quick {
+  fill: #ffe27a;
+  stroke: #39444d;
+}
+.sim-nuclei .coil-wall {
+  fill: none;
+  stroke: #8f6fd6;
+  stroke-width: 4;
+  stroke-dasharray: 16 8;
+}
+.sim-nuclei .fusion-flash {
+  fill: #ffe27a;
+}
+
+/* ================================================================== FY8: radiation that breaks atoms */
+.sim-shield .source-box {
+  fill: #f0c342;
+  stroke: #7a5d0c;
+  stroke-width: 2;
+}
+.sim-view .source-name {
+  fill: #2c2205;
+  font-size: 24px;
+  font-weight: 700;
+}
+.sim-shield .slab {
+  stroke: #56616c;
+  stroke-width: 1;
+}
+.sim-shield .slab.paper {
+  fill: #fdfbf2;
+}
+.sim-shield .slab.alu {
+  fill: #c4ced7;
+}
+.sim-shield .slab.lead {
+  fill: #5a6470;
+}
+.sim-shield .slab.steel {
+  fill: #8a97a5;
+}
+.sim-shield .slab.concrete {
+  fill: #b9b4aa;
+}
+.sim-shield .slab.body {
+  fill: #e9b99a;
+}
+.sim-shield .slab.air {
+  fill: #cfe8f5;
+  fill-opacity: 0.45;
+  stroke-dasharray: 5 5;
+}
+.sim-shield .bit.alpha {
+  fill: #d8453b;
+  stroke: #7f1d16;
+  stroke-width: 1;
+}
+.sim-shield .bit.beta {
+  fill: #2f7fe0;
+  stroke: #174f96;
+  stroke-width: 1;
+}
+.sim-shield .bit.unknown {
+  fill: var(--text);
+}
+.sim-shield .photon {
+  fill: none;
+  /* the colour of a wave that no eye sees */
+  stroke: var(--c-a) !important;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.sim-shield .counter-box {
+  fill: #2c3742;
+  stroke: #11181f;
+  stroke-width: 2;
+}
+.sim-shield .tissue {
+  fill: #f6d9cf;
+}
+.sim-shield .cell {
+  fill: #fbe9e2;
+  stroke: #d9a291;
+  stroke-width: 1.6;
+}
+.sim-shield .cell-heart {
+  fill: #c98bb0;
+}
+.sim-shield .ion {
+  fill: #d11f1f;
+}
+.sim-shield .floor-line,
+.sim-shield .ruler-line,
+.sim-shield .stand {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 2;
+}
+.sim-shield .radiation {
+  fill: none;
+  stroke: #e58a10;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.sim-shield .source-ball {
+  fill: #f0c342;
+  stroke: #7a5d0c;
+  stroke-width: 2;
+}
+.sim-shield .lead-glass {
+  fill: #86a9b8;
+  stroke: #3f5a66;
+  stroke-width: 1.6;
+}
+.sim-shield .worker circle,
+.sim-shield .worker path {
+  fill: #3d6f9e;
+  stroke: #1f3f5e;
+  stroke-width: 1.6;
+}
+.sim-shield .worker circle {
+  fill: #e6b48f;
+}
+.sim-shield .badge {
+  fill: #fff;
+  stroke: #1f3f5e;
+  stroke-width: 1.2;
+}
+.sim-shield .filament {
+  fill: none;
+  stroke: #ffb454;
+  stroke-width: 2.4;
+}
+.sim-shield .target-metal {
+  fill: #a3adba;
+  stroke: #e6edf6;
+  stroke-width: 1.2;
+}
+.sim-shield .film {
+  fill: #dfe7f3;
+}
+.sim-shield .hand {
+  fill: #6d7ea0;
+  fill-opacity: 0.75;
+}
+.sim-shield .bone {
+  fill: none;
+  stroke: #f4f8ff;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sim-shield .sky-room {
+  fill: #cfe5f2;
+}
+.sim-shield .soil {
+  fill: #8c6b4b;
+}
+.sim-shield .roof {
+  fill: #a8503c;
+}
+.sim-shield .room {
+  fill: #fbf6ea;
+  stroke: #6b5a45;
+  stroke-width: 3;
+}
+.sim-shield .window-pane {
+  fill: #a8d6ef;
+  stroke: #6b5a45;
+  stroke-width: 2.5;
+}
+.sim-shield .radon {
+  fill: #7d3cc0;
+}
+.sim-shield .pipe {
+  fill: none;
+  stroke: #56616c;
+  stroke-width: 8;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+.sim-shield .draught {
+  fill: none;
+  stroke: #2f7fe0;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* ================================================================== FY8: quarks and forces */
+.sim-quarks .bag {
+  fill: color-mix(in srgb, var(--text-2) 10%, transparent);
+  stroke: var(--text-2);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+.sim-quarks .bag.full {
+  fill: color-mix(in srgb, #f0b429 16%, transparent);
+  stroke: #c98a12;
+  stroke-dasharray: none;
+}
+.sim-quarks .seat {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+}
+.sim-quarks .quark {
+  stroke: #1c2630;
+  stroke-width: 1.6;
+}
+.sim-quarks .quark.anti {
+  fill: var(--surface);
+  stroke-width: 4;
+}
+.sim-view .quark-name {
+  fill: #fff;
+  font-weight: 700;
+}
+.sim-view .quark-name.anti {
+  fill: var(--text);
+}
+.sim-quarks .overline {
+  stroke: var(--text);
+  stroke-width: 2.4;
+}
+.sim-quarks .glue {
+  fill: none;
+  stroke: #b77d10;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.sim-view .big-charge {
+  fill: var(--text);
+  font-size: 30px;
+  font-weight: 700;
+}
+.sim-anti {
+  text-decoration: overline;
+  text-decoration-thickness: 2px;
+}
+.sim-zoom .waterdrop {
+  fill: #58b4e8;
+  stroke: #1d6f9e;
+  stroke-width: 3;
+}
+.sim-zoom .shine {
+  fill: none;
+  stroke: #e6f6ff;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.sim-zoom .atom-o {
+  fill: #d8453b;
+  stroke: #7f1d16;
+  stroke-width: 2;
+}
+.sim-zoom .atom-h {
+  fill: #eef2f5;
+  stroke: #7b8791;
+  stroke-width: 2;
+}
+.sim-view .on-atom {
+  fill: #fff;
+  font-size: 27px;
+  font-weight: 700;
+}
+.sim-view .on-atom.h {
+  fill: #2b343c;
+  font-size: 19px;
+}
+.sim-zoom .haze {
+  fill: var(--c-v);
+  opacity: 0.55;
+}
+.sim-quarks .core-dot {
+  fill: #d8453b;
+}
+.sim-quarks .proton {
+  fill: #d8453b;
+  stroke: #8f231c;
+  stroke-width: 1;
+}
+.sim-quarks .neutron {
+  fill: #8d9bb0;
+  stroke: #56627a;
+  stroke-width: 1;
+}
+.sim-zoom .quark-glow {
+  fill: #f0b429;
+  opacity: 0.2;
+}
+.sim-quarks .cloudy {
+  fill: color-mix(in srgb, var(--c-v) 14%, transparent);
+}
+.sim-quarks .plus-core {
+  fill: #d8453b;
+}
+.sim-view .on-core {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.sim-quarks .electron {
+  fill: #2f7fe0;
+  stroke: #174f96;
+  stroke-width: 1.2;
+}
+.sim-quarks .positron {
+  fill: #e0653a;
+  stroke: #96391a;
+  stroke-width: 1.2;
+}
+.sim-quarks .ghostly {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2.5;
+}
+.sim-quarks .photon {
+  fill: none;
+  stroke: #d99a00 !important;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.sim-quarks .heavy-boson {
+  fill: none;
+  stroke: #8a4fd0;
+  stroke-width: 3;
+}
+.sim-quarks .w-boson {
+  fill: #8a4fd0;
+  stroke: #4b2580;
+  stroke-width: 1.6;
+}
+.sim-view .on-boson {
+  fill: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.sim-quarks .flip-ring {
+  fill: none;
+  stroke: #f0a51d;
+  stroke-width: 3.4;
+}
+.sim-quarks .orbit-line {
+  fill: none;
+  stroke: #6e80a5;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+}
+.sim-quarks .earth-ball {
+  fill: #2f7fc4;
+  stroke: #a9d4ff;
+  stroke-width: 2;
+}
+.sim-quarks .moon-ball {
+  fill: #c3c8cf;
+}
+.sim-quarks .unknown-link {
+  fill: none;
+  stroke: #ffd35c;
+  stroke-width: 2.4;
+  stroke-dasharray: 3 6;
+}
+.sim-big-line {
+  margin: 0;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+}
+.sim-tally .good {
+  color: var(--accent);
+  font-weight: 600;
+}
+.sim-tally .bad {
+  color: var(--weak-ink);
+  font-weight: 600;
+}
+.sim-table.sim-tally :is(th, td) {
+  padding-inline: 7px;
+  white-space: nowrap;
+}
+.sim-table.sim-tally tbody th {
+  white-space: normal;
+}
+@container (max-width: 420px) {
+  .sim-table.sim-tally :is(th, td) {
+    padding-inline: 4px;
+    font-size: 13.5px;
+  }
+}
+.sim-quarks .detector-ring {
+  fill: none;
+  stroke: #5bd3ea;
+  stroke-width: 7;
+  stroke-dasharray: 9 3;
+}
+.sim-quarks .head {
+  fill: #26375c;
+  stroke: #8fa3cb;
+  stroke-width: 2;
+}
+.sim-quarks .head-line {
+  stroke: #51648a;
+  stroke-width: 1.5;
+}
+.sim-quarks .hit-line {
+  stroke: #ffd35c;
+  stroke-width: 1.4;
+  opacity: 0.6;
+}
+.sim-quarks .hit-line.last {
+  stroke-width: 2.4;
+  opacity: 1;
+}
+.sim-quarks .tumour {
+  fill: #ff6a5c;
+}
+.sim-quarks .marker {
+  fill: none;
+  stroke: #4ade80;
+  stroke-width: 3;
+}
+.sim-quarks .layer {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.sim-quarks .layer.l1 {
+  fill: color-mix(in srgb, #3f9e5e 26%, var(--surface));
+}
+.sim-quarks .layer.l2 {
+  fill: color-mix(in srgb, #e0a13a 30%, var(--surface));
+}
+.sim-quarks .layer.l3 {
+  fill: color-mix(in srgb, #8a4fd0 20%, var(--surface));
+}
+.sim-quarks .trail {
+  fill: none;
+  stroke: var(--c-v);
+  stroke-width: 3;
+}
+.sim-quarks .trail.faint {
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+}
+.sim-quarks .trail.none {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  stroke-dasharray: 2 7;
+}
+.sim-quarks .trail-hit {
+  fill: var(--c-v);
+}
+.sim-quarks .shower {
+  fill: var(--c-mu);
+}
+
+/* ================================================================== FY8: the universe */
+.sim-cosmos .galaxy .disc {
+  fill: #7f9fd6;
+  fill-opacity: 0.35;
+}
+.sim-cosmos .galaxy path {
+  fill: none;
+  stroke: #cfe0ff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.sim-cosmos .galaxy .middle {
+  fill: #ffe9b0;
+}
+.sim-cosmos .galaxy.mine .disc {
+  fill: #ffb454;
+  fill-opacity: 0.6;
+}
+.sim-cosmos .galaxy.mine path {
+  stroke: #ffd35c;
+}
+.sim-cosmos .drift {
+  stroke: #ff8a5c;
+  stroke-width: 1.6;
+  opacity: 0.75;
+}
+.sim-cosmos .stretch-grid {
+  fill: none;
+  stroke: #40537c;
+  stroke-width: 1.4;
+}
+.sim-cosmos .stretch-wave {
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.sim-cosmos .ruler {
+  fill: none;
+  stroke: #eef4ff;
+  stroke-width: 1.6;
+}
+.sim-cosmos .proton {
+  fill: #d8453b;
+  stroke: #ffc9c2;
+  stroke-width: 0.8;
+}
+.sim-cosmos .neutron {
+  fill: #7d8ba1;
+  stroke: #e2e8f0;
+  stroke-width: 0.8;
+}
+.sim-cosmos .electron {
+  fill: #1f5fc0;
+}
+.sim-cosmos .atom-cloud {
+  fill: #7fb2ff;
+  fill-opacity: 0.3;
+  stroke: #9cc3ff;
+  stroke-width: 1;
+}
+.sim-cosmos .planet-path {
+  fill: none;
+  stroke: #5a6d95;
+  stroke-width: 1.2;
+}
+.sim-cosmos .sun-core {
+  fill: #ffd35c;
+}
+.sim-cosmos .planet {
+  fill: #c3c8cf;
+}
+.sim-cosmos .planet.p1 {
+  fill: #58a8ff;
+}
+.sim-cosmos .planet.p2 {
+  fill: #d59a5c;
+}
+.sim-cosmos .planet.p3 {
+  fill: #8fd6d2;
+}
+.sim-cosmos .dark-halo {
+  fill: #8f6fd6;
+}
+.sim-cosmos .bulge {
+  fill: #ffe0a0;
+  opacity: 0.8;
+}
+.sim-cosmos .orbit-star,
+.sim-cosmos .back-star {
+  fill: #e6efff;
+}
+.sim-cosmos .shell {
+  fill: none;
+  stroke: #7fd6e0;
+}
+.sim-cosmos .white-dwarf {
+  fill: #f2f8ff;
+  stroke: #a9d4ff;
+  stroke-width: 3;
+  stroke-opacity: 0.6;
+}
+.sim-cosmos .white-dwarf.small {
+  stroke: #c79bff;
+  stroke-width: 4;
+}
+.sim-cosmos .blast {
+  fill: #fff4d0;
+}
+.sim-cosmos .debris {
+  fill: #ff9d5c;
+}
+.sim-cosmos .hole {
+  fill: #000;
+  stroke: #ffb454;
+  stroke-width: 1.6;
+}
+.sim-cosmos .glow-ring {
+  fill: none;
+  stroke: #ffb454;
+  stroke-width: 5;
+  opacity: 0.8;
 }
 
 .sim-thumb .north {

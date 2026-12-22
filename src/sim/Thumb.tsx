@@ -449,6 +449,41 @@ const ART: Record<string, JSX.Element> = {
       <circle className="spot" cx="31" cy="41" r="4.500" />
     </>
   ),
+  'fy8-reaktiot': (
+    <>
+      <path className="axis" d="M12 8V68H112" />
+      <path className="graph" d="M15 62C20 30 26 18 44 15C66 13 90 20 110 27" />
+      <circle className="spot" cx="44" cy="15" r="4.500" />
+      <path className="line" d="M22 64Q24 40 34 26M108 34Q86 30 66 24" />
+      <path className="line" d="M29 28L35 25L35 32M71 21L65 24L70 29" />
+    </>
+  ),
+  'fy8-ionisoiva': (
+    <>
+      <circle className="spot" cx="16" cy="40" r="7" />
+      <path className="line thick" d="M44 12V68M70 12V68M96 12V68" />
+      <path className="graph" d="M24 24H41" />
+      <path className="graph b" d="M24 40H67" />
+      <path className="graph v" d="M24 56q5-9 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 8-4" />
+    </>
+  ),
+  'fy8-hiukkaset': (
+    <>
+      <circle className="line" cx="60" cy="40" r="32" />
+      <circle className="bulb" cx="47" cy="48" r="9" />
+      <circle className="minus" cx="73" cy="48" r="9" />
+      <circle className="bulb" cx="60" cy="26" r="9" />
+      <path className="graph" d="M54 41l3-7M66 41l-3-7M57 49h6" />
+    </>
+  ),
+  'fy8-kosmos': (
+    <>
+      <circle className="spot" cx="60" cy="40" r="5" />
+      <path className="graph b" d="M44 48C38 34 52 24 68 30M76 32C82 46 68 56 52 50" />
+      <path className="line" d="M34 28L18 18M86 28L102 18M34 52L18 62M86 52L102 62" />
+      <path className="line" d="M18 26L18 18L27 18M102 26L102 18L93 18M18 54L18 62L27 62M102 54L102 62L93 62" />
+    </>
+  ),
 }
 
 export default function Thumb({ id }: { id: string }) {

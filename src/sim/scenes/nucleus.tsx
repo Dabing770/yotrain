@@ -161,9 +161,11 @@ export function DecayView({ Z, A, d, t, label }: { Z: number; A: number; d: Deca
               <>
                 <g transform={`translate(${cx + 40 + far * s * 1.1} ${cy - 22 - 50 * s})`}>
                   <circle className={d === 'b-' ? 'electron' : 'positron'} r={6} />
-                  <text className="sim-small strong" y={-12} textAnchor="middle">
-                    {d === 'b-' ? 'e⁻' : 'e⁺'}
-                  </text>
+                  {cx + 40 + far * s * 1.1 < w - 14 && (
+                    <text className="sim-small strong" y={-12} textAnchor="middle">
+                      {d === 'b-' ? 'e⁻' : 'e⁺'}
+                    </text>
+                  )}
                 </g>
                 <g transform={`translate(${cx + 40 + far * s * 1.3} ${cy + 26 + 50 * s})`}>
                   <circle className="ghostly" r={4.5} />
@@ -329,9 +331,19 @@ export function FoilView({ n, label }: { n: number; label: string }) {
                 const [x, y] = spot(deg)
                 return <path key={i} className="ray" d={`M${cx + 3} ${cy}L${x} ${y}`} />
               })}
+            {/* most of them hit nearly the same place: one path for all of these */}
+            <path
+              className="glints"
+              d={all
+                .slice(0, n)
+                .filter((deg) => Math.abs(deg) <= 90)
+                .map((deg) => `M${spot(deg).map((v) => v.toFixed(1)).join(' ')}h0`)
+                .join('')}
+            />
             {all.slice(0, n).map((deg, i) => {
+              if (Math.abs(deg) <= 90) return null
               const [x, y] = spot(deg)
-              return <circle key={i} className={`glint${Math.abs(deg) > 90 ? ' back' : ''}`} cx={x} cy={y} r={Math.abs(deg) > 90 ? 5 : Math.abs(deg) > 15 ? 3 : 2.2} />
+              return <circle key={i} className="glint back" cx={x} cy={y} r={5} />
             })}
             <rect className="goldfoil" x={cx - 3} y={cy - 40} width={6} height={80} rx={1} />
             <text className="sim-small" x={cx} y={cy + 58} textAnchor="middle">

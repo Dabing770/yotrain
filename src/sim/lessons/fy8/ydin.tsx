@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { fi, tex } from '../../format'
 import { daughter, element, NAME_OF, nuclide, scattered, shared, stable, symbol, THORIUM, turned, type Decay } from '../../physics/nucleus'
 import { first, wrongChoice, wrongNumber } from '../../player/checks'
@@ -354,12 +355,14 @@ const chain = step<Chain>({
 
 // ------------------------------------------------------------------ 5 · where the energy went
 type Neu = { src: string; seen: string[]; guess: string; Q: number; E1: number; rest: string; why: string }
-const [QA, HITS] = [7.69, 400]
+/** MeV that polonium-214 sets free, and what the alpha particle gets of it: the heavy nucleus takes a little */
+const [QA, ALPHA, HITS] = [7.83, 7.69, 400]
 function NeuScene({ s, set, solved }: SceneProps<Neu>) {
   const beta = s.src === 'b'
   const run = useRun({ end: 1, rate: 0.2, onEnd: () => set({ seen: s.seen.includes(s.src) ? s.seen : [...s.seen, s.src] }) })
   const n = Math.round(HITS * run.t)
-  const list = Array.from({ length: n }, (_, i) => (beta ? shared(i, s.Q) : QA))
+  const all = useMemo(() => Array.from({ length: HITS }, (_, i) => (beta ? shared(i, s.Q) : ALPHA)), [beta, s.Q])
+  const list = all.slice(0, n)
   return (
     <>
       <EnergyCount list={list} max={beta ? 1.4 : 9} Q={beta ? s.Q : QA} name={beta ? 'Vismutti-210 lähettää β⁻-hiukkasia' : 'Polonium-214 lähettää α-hiukkasia'} label={`Kuvaaja: kuinka monella hiukkasella on mikäkin energia. ${n} hiukkasta on mitattu.${n > 200 ? (beta ? ' Energiat jakautuvat nollasta maksimiin.' : ' Kaikilla on sama energia.') : ''}`} />
