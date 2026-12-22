@@ -69,6 +69,113 @@ export function Particles({ n, T, x, y, w, h, r = 4, seed = 1, colour }: { n: nu
   )
 }
 
+type Grain = { x: number; y: number; dx: number; dy: number; phase: number }
+const COLS = 8
+const ROWS = 6
+/** Where a particle has its place in the solid, px from the lower left corner of the box; the top ones get loose first */
+const place = (i: number, w: number): [number, number] => {
+  const gap = (w - 14) / COLS
+  const row = ROWS - 1 - Math.floor(i / COLS)
+  return [7 + gap * ((i % COLS) + 0.5 + (row % 2 ? 0.2 : -0.2)), 9 + row * 16]
+}
+
+/**
+ * The same 48 particles as a solid, a liquid and a gas: each trembles in its place, slides past the others near the
+ * bottom, or flies. `solid` and `gas` are shares of them, the rest is liquid.
+ */
+export function Matter({ solid, gas, T, x, y, w, h }: { solid: number; gas: number; /** K */ T: number; x: number; y: number; w: number; h: number }) {
+  const n = COLS * ROWS
+  const group = useRef<SVGGElement>(null)
+  const dots = useRef<Grain[]>([])
+  if (!dots.current.length)
+    for (let i = 0; i < n; i++) {
+      const a = 2 * Math.PI * dice(9, i * 2)
+      const [px, py] = place(i, w)
+      dots.current.push({ x: px, y: py, dx: Math.cos(a), dy: Math.sin(a), phase: 2 * Math.PI * dice(9, i * 2 + 1) })
+    }
+  const loose = Math.round((1 - solid) * n)
+  const flying = Math.round(gas * n)
+  // the liquid fills the bottom as high as there is of it
+  const pool = Math.max(16, ((n - flying) / n) * ROWS * 16)
+  const now = useRef({ T, loose, flying, pool, w, h, x, y })
+  const jumped = Math.abs(loose - now.current.loose) + Math.abs(flying - now.current.flying) > 6
+  now.current = { T, loose, flying, pool, w, h, x, y }
+  /** a place where a particle in that state may be: when the picture starts there, or the experiment jumps */
+  const settle = (d: Grain, i: number) => {
+    if (i >= loose) [d.x, d.y] = place(i, w)
+    else {
+      d.x = 6 + dice(4, i * 2) * (w - 12)
+      d.y = i < flying ? pool + 8 + dice(4, i * 2 + 1) * Math.max(4, h - pool - 14) : 6 + dice(4, i * 2 + 1) * (pool - 6)
+    }
+  }
+  const first = useRef(true)
+  if (first.current || jumped) {
+    dots.current.forEach(settle)
+    first.current = false
+  }
+  useEffect(() => {
+    if (calm()) return
+    let last = performance.now()
+    let id = requestAnimationFrame(function tick(at) {
+      const dt = Math.min(Math.max(at - last, 0) / 1000, 0.05)
+      last = at
+      const b = now.current
+      const list = group.current?.children
+      const warm = Math.sqrt(Math.max(0, b.T) / 300)
+      if (list)
+        for (let i = 0; i < Math.min(n, list.length); i++) {
+          const d = dots.current[i]
+          let [sx, sy] = [0, 0]
+          if (i >= b.loose) {
+            // back to its place, trembling
+            const [px, py] = place(i, b.w)
+            d.x += (px - d.x) * Math.min(1, dt * 6)
+            d.y += (py - d.y) * Math.min(1, dt * 6)
+            const amp = 2.6 * warm ** 2
+            sx = Math.sin(at / 55 + d.phase) * amp
+            sy = Math.cos(at / 47 + d.phase * 2) * amp
+          } else {
+            const fly = i < b.flying
+            const pace = (fly ? 130 : 34) * warm * dt
+            if (!fly && Math.random() < dt * 2.5) {
+              const a = Math.random() * 2 * Math.PI
+              d.dx = Math.cos(a)
+              d.dy = Math.sin(a)
+            }
+            d.x += d.dx * pace
+            d.y += d.dy * pace
+            const [low, high] = fly ? [Math.min(b.pool, b.h - 20), b.h - 6] : [6, b.pool]
+            if (d.x < 6 || d.x > b.w - 6) {
+              d.x = clamp(d.x, 6, b.w - 6)
+              d.dx = -d.dx
+            }
+            if (d.y < low || d.y > high) {
+              // a particle that has just come free rises at its own pace
+              if (fly && d.y < low) d.dy = Math.abs(d.dy) || 1
+              else d.y += (clamp(d.y, low, high) - d.y) * Math.min(1, dt * 8)
+              if (d.y > high) d.dy = -Math.abs(d.dy)
+              if (!fly && d.y < low) d.dy = Math.abs(d.dy)
+            }
+          }
+          list[i].setAttribute('cx', (b.x + d.x + sx).toFixed(1))
+          list[i].setAttribute('cy', (b.y + b.h - d.y - sy).toFixed(1))
+        }
+      id = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(id)
+  }, [n])
+  return (
+    <g className="sim-matter" aria-hidden>
+      {pool > 17 && solid < 0.98 && flying < n && <rect className="pool" x={x} y={y + h - pool - 5} width={w} height={pool + 5} />}
+      <g ref={group}>
+        {dots.current.map((d, i) => (
+          <circle key={i} className={i >= loose ? 'solid' : i < flying ? 'gas' : 'liquid'} cx={(x + d.x).toFixed(1)} cy={(y + h - d.y).toFixed(1)} r={5.4} />
+        ))}
+      </g>
+    </g>
+  )
+}
+
 /** A round pressure gauge in a picture. */
 export function PressureGauge({ x, y, r = 36, value, max, unit = 'kPa', digits = 0, hidden }: { x: number; y: number; r?: number; value: number; max: number; unit?: string; digits?: number; hidden?: boolean }) {
   const turn = (v: number) => (-225 + clamp(v / max, 0, 1.04) * 270) * (Math.PI / 180)

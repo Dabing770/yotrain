@@ -20,6 +20,9 @@ const track = await server.ssrLoadModule('/src/sim/physics/track.ts')
 const work = await server.ssrLoadModule('/src/sim/physics/work.ts')
 const state = await server.ssrLoadModule('/src/sim/physics/state.ts')
 const heatwork = await server.ssrLoadModule('/src/sim/physics/heatwork.ts')
+const melt = await server.ssrLoadModule('/src/sim/physics/melt.ts')
+const expand = await server.ssrLoadModule('/src/sim/physics/expand.ts')
+const gaslaw = await server.ssrLoadModule('/src/sim/physics/gaslaw.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -513,4 +516,98 @@ test('heat: a covered mug stays hot, two blocks meet in the middle, engines and 
   for (const u of [0.1, 0.4, 0.8]) near(heatwork.evened(80, 20, u)[0] + heatwork.evened(80, 20, u)[1], 100)
   near(heatwork.best(800, 300), 0.625)
   assert.ok(heatwork.cop(-25) < heatwork.cop(-5) && heatwork.cop(-5) < heatwork.cop(7))
+})
+
+test('melting: energy for each part, a thermometer that stands still, mixtures that keep their energy', () => {
+  // 0.20 kg of ice from -15 °C: warm it, melt it, warm the water, boil it away
+  const parts = melt.costs(0.2, -15)
+  near(parts[0], 6300)
+  near(parts[1], 66600)
+  near(parts[2], 83800)
+  near(parts[3], 452000)
+  // half of the ice has melted, and it is still 0 °C
+  const mid = melt.warmed(0.2, -15, 6300 + 33300)
+  assert.equal(mid.T, 0)
+  near(mid.solid, 0.5)
+  const steam = melt.warmed(0.2, -15, 6300 + 66600 + 83800 + 226000)
+  assert.equal(steam.T, 100)
+  near(steam.gas, 0.5)
+  // the temperature never falls while heat comes in
+  let last = -99
+  for (let Q = 0; Q < 620e3; Q += 1500) {
+    const { T, solid, gas } = melt.warmed(0.2, -15, Q)
+    assert.ok(T >= last - 1e-9 && solid >= 0 && gas >= 0 && solid + gas <= 1 + 1e-9)
+    last = T
+  }
+  // what one gives, the other takes
+  const T = melt.mixed({ m: 0.25, c: 4190, T: 20 }, { m: 0.15, c: 450, T: 100 })
+  near(0.25 * 4190 * (T - 20), 0.15 * 450 * (100 - T))
+  // ice in a drink: just enough, and too much
+  const ice = melt.iceFor(0.4, 22, 6)
+  near(ice, 0.0749, 0.005)
+  near(melt.iced(0.4, 22, ice).T, 6)
+  assert.equal(melt.iced(0.4, 22, 0.16).T, 0)
+  assert.ok(melt.iced(0.4, 22, 0.16).left > 0)
+  near(melt.iced(0.4, 22, 0).T, 22)
+  // boiling: 100 °C in the air down here, and there and back again
+  near(melt.boilsAt(100), 101.3, 0.01)
+  near(melt.boilsAt(60), 19.9, 0.03)
+  for (const p of [20, 54, 101, 200]) near(melt.boilsAt(melt.boiling(p)), p, 0.01)
+})
+
+test('growing: a rail, a full tank, a strip that bends to the slower side, water that is heaviest at 4 °C', () => {
+  near(expand.longer(expand.ALPHA.steel, 80, 25), 0.024)
+  near(expand.longer(expand.ALPHA.cu, 1.6, 80), 2 * expand.longer(expand.ALPHA.cu, 0.8, 80))
+  near(expand.more(expand.PETROL, 60, 24), 1.368)
+  assert.ok(expand.bent(expand.ALPHA.al, expand.ALPHA.steel, 100, 1, 70) > 0)
+  near(expand.bent(expand.ALPHA.al, expand.ALPHA.steel, 100, 1, -50), -expand.bent(expand.ALPHA.al, expand.ALPHA.steel, 100, 1, 50))
+  // known densities of water
+  near(expand.density(4), 999.97, 1e-5)
+  near(expand.density(20), 998.2, 1e-5)
+  for (let t = 0; t <= 12; t += 0.5) assert.ok(expand.density(t) <= expand.density(4) + 1e-9, t)
+  // a lake: it turns over until all of it is at 4 °C, and only then it freezes, from the top
+  const film = expand.lakeFilm(12, -8, 8)
+  assert.equal(film.length, 81)
+  let ice = 0
+  for (const { layers, ice: now } of film) {
+    const deep = layers[layers.length - 1]
+    assert.ok(deep >= 3.9, `${deep} at the bottom`)
+    if (now > 0) assert.ok(layers[0] < 0.01)
+    assert.ok(now >= ice)
+    ice = now
+  }
+  assert.ok(ice > 0.3 && ice < 0.8)
+})
+
+test('gases: one law for all changes, the standard atmosphere, a balloon that grows on its way up', () => {
+  near(gaslaw.refit(3, 101, 288, 25, 223), (3 * 101 * 223) / (25 * 288))
+  // the three ways keep p·V / T, and each keeps one thing as it was
+  const from = { p: 100_000, V: 0.002, T: 300 }
+  for (const way of ['bar', 'koo', 'ter'])
+    for (const u of [0, 0.3, 1]) {
+      const x = gaslaw.along(way, u, from)
+      near((x.p * x.V) / x.T, 200 / 300)
+      assert.equal(x[{ bar: 'p', koo: 'V', ter: 'T' }[way]], from[{ bar: 'p', koo: 'V', ter: 'T' }[way]])
+    }
+  near(gaslaw.pressureOf(0.1, 0.003, 300), 83140)
+  // tables of the standard atmosphere
+  near(gaslaw.sky(0).p, 101325)
+  near(gaslaw.sky(5).p, 54020, 0.003)
+  near(gaslaw.sky(11).p, 22632, 0.002)
+  near(gaslaw.sky(12).p, 19330, 0.003)
+  near(gaslaw.sky(20).p, 5475, 0.003)
+  near(gaslaw.sky(25).p, 2511, 0.01)
+  let last = 0
+  for (let h = 0; h <= 25; h += 0.5) {
+    const V = gaslaw.swollen(3, h)
+    assert.ok(V > last)
+    last = V
+  }
+  near(gaslaw.swollen(3, gaslaw.reaches(3, 40)), 40)
+  // the gauge of the closed bottle is off by less than a kilopascal and shows the same every time
+  for (let t = 0; t <= 95; t += 5) {
+    const T = state.kelvin(t)
+    assert.ok(Math.abs(gaslaw.gauge(T) - (101 * T) / 293.15) < 0.8)
+    assert.equal(gaslaw.gauge(T), gaslaw.gauge(T))
+  }
 })

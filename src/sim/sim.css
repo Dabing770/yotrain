@@ -3855,3 +3855,410 @@
     animation: none;
   }
 }
+
+/* ================================================================== FY3: warming, melting, boiling */
+.sim-plates {
+  background: var(--surface-2);
+}
+.sim-plates .fill.water,
+.sim-gas .pool {
+  fill: color-mix(in srgb, #4fb3e6 38%, transparent);
+}
+.sim-plates .fill.sand {
+  fill: #dcb66b;
+}
+.sim-plates .grain {
+  fill: #a57c2f;
+}
+.sim-plates .glass {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.sim-plates .plate {
+  fill: #7d8b93;
+}
+.sim-plates .plate.on {
+  fill: #ff5a1f;
+}
+.sim-plates .stand {
+  fill: #4a565c;
+}
+.sim-plates .tube,
+.sim-gas .tube {
+  fill: var(--surface);
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+.sim-plates .column,
+.sim-gas > svg > .column {
+  stroke: #d8402a;
+  stroke-width: 4.6;
+  stroke-linecap: round;
+}
+.sim-plates .column-end,
+.sim-gas > svg > .column-end {
+  fill: #d8402a;
+}
+.sim-matter .pool {
+  fill: color-mix(in srgb, #4fb3e6 26%, transparent);
+}
+.sim-matter circle {
+  fill: #2f8fd0;
+  stroke: color-mix(in srgb, #0d3e5e 60%, transparent);
+  stroke-width: 1;
+}
+.sim-matter .solid {
+  fill: #a8dcf5;
+}
+.sim-matter .gas {
+  fill: #e98a5b;
+}
+.sim-plot .of-q {
+  --c: #e2512a;
+}
+.sim-gas .foam {
+  fill: color-mix(in srgb, #e9e3cf 90%, var(--surface));
+  stroke: #b3a77e;
+  stroke-width: 1.6;
+}
+.sim-gas .string {
+  stroke: var(--text-2);
+  stroke-width: 1.8;
+}
+.sim-gas .metal {
+  stroke: var(--text);
+  stroke-width: 1.4;
+}
+.sim-gas .bell {
+  fill: color-mix(in srgb, #bfe3f5 24%, transparent);
+  stroke: #6fa6bf;
+  stroke-width: 3;
+}
+.sim-gas .juice {
+  fill: color-mix(in srgb, #f0a43a 60%, var(--surface));
+}
+@keyframes sim-bubble {
+  from {
+    transform: translateY(0) scale(0.5);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-54px) scale(1.15);
+    opacity: 0.2;
+  }
+}
+.sim-gas .bubble {
+  fill: color-mix(in srgb, #fff 80%, transparent);
+  stroke: #2b7fae;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sim-bubble 1.3s linear infinite;
+}
+.sim-gas .steam {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  animation: sim-wave 2.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-gas .bubble,
+  .sim-gas .steam {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* ================================================================== FY3: things that grow when they get warm */
+.sim-bench,
+.sim-strip,
+.sim-collar,
+.sim-tank {
+  background: var(--surface-2);
+}
+.sim-bench .table,
+.sim-collar .table,
+.sim-tank .ground {
+  fill: color-mix(in srgb, #b98e5e 70%, var(--surface));
+}
+.sim-bench .wall,
+.sim-strip .clamp {
+  fill: #66757d;
+}
+.sim-bench .foot {
+  fill: color-mix(in srgb, #66757d 55%, var(--surface));
+}
+.sim-bench .rod {
+  stroke: color-mix(in srgb, #000 45%, transparent);
+  stroke-width: 1.2;
+}
+.sim-bench .pin,
+.sim-bench .needle {
+  stroke: var(--text);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.sim-bench .face {
+  fill: var(--surface);
+  stroke: #66757d;
+  stroke-width: 4;
+}
+.sim-bench .tick {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+}
+.sim-bench .needle {
+  stroke: #d8402a;
+}
+.sim-bench .hub {
+  fill: #d8402a;
+}
+.sim-bench .sim-small.on-table {
+  fill: var(--text);
+}
+.sim-bench .steam {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  animation: sim-wave 2.4s linear infinite;
+}
+
+.sim-bridge {
+  background: linear-gradient(#cfeafb, #eef8fd);
+}
+.sim-bridge.cold {
+  background: linear-gradient(#dfe7ec, #f3f6f8);
+}
+.sim-bridge .water {
+  fill: color-mix(in srgb, #4fb3e6 40%, transparent);
+}
+.sim-bridge.cold .water {
+  fill: #e8f3f9;
+}
+.sim-bridge .land {
+  fill: #8d9a7b;
+}
+.sim-bridge .deck {
+  fill: #55636b;
+}
+.sim-bridge .pier {
+  fill: #8b979d;
+}
+.sim-bridge .lens {
+  fill: #dff0f9;
+  stroke: #2d3b42;
+  stroke-width: 4;
+}
+.sim-bridge .lens-line {
+  stroke: #2d3b42;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+}
+.sim-bridge .ends {
+  fill: none;
+  stroke: #17242a;
+  stroke-width: 1.8;
+}
+.sim-bridge .crack {
+  fill: none;
+  stroke: #d8402a;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.sim-bridge text {
+  fill: #17242a;
+}
+
+.sim-strip .al {
+  fill: #a9c3d2;
+  stroke: #5b7a8c;
+  stroke-width: 1;
+}
+.sim-strip .steel {
+  fill: #4e5a61;
+}
+.sim-strip .wire {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.2;
+}
+.sim-strip .contact {
+  fill: #e0a326;
+  stroke: #7a5608;
+  stroke-width: 1.4;
+}
+.sim-strip .fan-box {
+  fill: var(--surface);
+  stroke: var(--text-2);
+  stroke-width: 2.4;
+}
+.sim-strip .blades path {
+  fill: #7d8b93;
+}
+.sim-strip .fan-on .blades path {
+  fill: #2f8fd0;
+}
+@keyframes sim-fan {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sim-strip .fan-on .blades {
+  animation: sim-fan 0.7s linear infinite;
+}
+.sim-strip .line.part {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 4;
+}
+
+.sim-collar .ring {
+  stroke: color-mix(in srgb, #000 50%, transparent);
+  stroke-width: 1.4;
+  fill-rule: evenodd;
+}
+.sim-collar .ring.front {
+  filter: brightness(0.86);
+}
+.sim-collar .shaft path {
+  fill: #b9c4ca;
+  stroke: #66757d;
+  stroke-width: 1.6;
+}
+.sim-collar .shaft .edge {
+  fill: none;
+}
+
+.sim-tank .petrol {
+  fill: #e2b33c;
+}
+.sim-tank .steel {
+  fill: none;
+  stroke: #55636b;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sim-collar .bad,
+.sim-tank .bad {
+  fill: var(--c-bad, #c62f2f);
+}
+
+.sim-lake {
+  background: linear-gradient(#dbe5ea, #f2f6f8 26%);
+}
+.sim-lake .bed {
+  fill: #8a7a5c;
+}
+.sim-lake .ice {
+  fill: #f4fbff;
+  stroke: #8fb9cc;
+  stroke-width: 1.4;
+}
+.sim-lake text {
+  fill: #17242a;
+}
+.sim-lake .sim-small.strong.on-water {
+  fill: #fff;
+  paint-order: stroke;
+  stroke: rgb(0 0 0 / 0.42);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-bench .steam,
+  .sim-strip .fan-on .blades {
+    animation: none;
+  }
+}
+
+/* ================================================================== FY3: gases */
+.sim-gas .mark,
+.sim-sky .mark {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+}
+.sim-gas .bottle {
+  fill: var(--surface);
+  stroke: #66757d;
+  stroke-width: 5;
+}
+.sim-air.cold {
+  background: linear-gradient(color-mix(in srgb, #a9d3ea 45%, var(--surface-2)), var(--surface-2));
+}
+.sim-air .flake {
+  stroke: color-mix(in srgb, #4f9ec7 70%, var(--surface));
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.sim-air .balloon,
+.sim-sky .balloon {
+  fill: color-mix(in srgb, #e8586a 34%, transparent);
+  stroke: #c13a4e;
+  stroke-width: 2;
+}
+.sim-air .was {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+}
+.sim-air .level {
+  fill: #e8586a;
+}
+.sim-tyre .road,
+.sim-sky .ground {
+  fill: color-mix(in srgb, #7f8c86 60%, var(--surface));
+}
+.sim-tyre .rubber {
+  fill: #2c3437;
+}
+.sim-tyre .air {
+  opacity: 0.55;
+}
+.sim-tyre .rim {
+  fill: #d5dde1;
+  stroke: #7d8b93;
+  stroke-width: 3;
+}
+.sim-tyre .spoke {
+  stroke: #7d8b93;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.sim-tyre .hub {
+  fill: #55636b;
+}
+.sim-sky {
+  background: linear-gradient(#0c1c3f, #1f4f8f 34%, #5aa4dc 66%, #b9e0f5);
+}
+.sim-sky .mark {
+  stroke: rgb(255 255 255 / 0.75);
+}
+.sim-sky .balloon {
+  fill: rgb(255 255 255 / 0.82);
+  stroke: #fff;
+}
+.sim-sky .burst path {
+  fill: #fff;
+}
+.sim-sky .string {
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+.sim-sky .box {
+  fill: #f0a43a;
+}
+.sim-sky .cloud,
+.sim-sky .snow {
+  fill: rgb(255 255 255 / 0.85);
+}
+.sim-sky .peak {
+  fill: #6d7a86;
+}

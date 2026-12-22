@@ -29,6 +29,7 @@ const ART: Record<string, JSX.Element> = {
   ),
   'fy2-energia': (
     <>
+      <path className="line" d="M6 68h108" />
       <path className="fill" d="M0 22h34v22L0 34z" />
       <path className="line" d="M34 14l10 48M34 22v20" />
       <path className="wire" d="M38 38h8l18 20h8" />
@@ -37,7 +38,6 @@ const ART: Record<string, JSX.Element> = {
       <path className="wire" d="M82 58h14V40" />
       <circle className="lit" cx="96" cy="30" r="17" />
       <circle className="part on" cx="96" cy="30" r="9" />
-      <path className="line" d="M6 68h108" />
     </>
   ),
   'fy2-hyotysuhde': (
@@ -73,7 +73,7 @@ const ART: Record<string, JSX.Element> = {
   ),
   'fy3-paine': (
     <>
-      <path className="water" d="M0 24h120v56H0z" />
+      <path className="fill" d="M0 24h120v56H0z" />
       <path className="line" d="M0 24q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" />
       <rect className="car b" x="46" y="44" width="28" height="16" rx="8" />
       <path className="force" d="M60 28v13M56 37l4 5 4-5M60 77V64M56 68l4-5 4 5M26 52h16M38 48l5 4-5 4M94 52H78M82 48l-5 4 5 4" />
@@ -91,7 +91,33 @@ const ART: Record<string, JSX.Element> = {
       <circle className="spot" cx="55" cy="60" r="2.6" />
       <circle className="spot" cx="66" cy="62" r="2.6" />
       <path className="red" d="M96 18v34" />
-      <circle className="red" cx="96" cy="58" r="6" />
+      <circle className="bulb" cx="96" cy="58" r="6" />
+    </>
+  ),
+  'fy3-olomuoto': (
+    <>
+      <path className="axis" d="M18 8v62h94" />
+      <path className="dash dark" d="M60 50h48M18 24h64" />
+      <path className="graph i" d="M18 66L32 50H60L84 24h24" />
+      <rect className="car b" x="37" y="29" width="16" height="16" rx="3" />
+      <path className="line" d="M41 34l5-1M42 40l7-3" />
+    </>
+  ),
+  'fy3-laajeneminen': (
+    <>
+      <path className="fill" d="M0 58h120v22H0z" />
+      <path className="ground-line" d="M0 42h16v38H0zM104 42h16v38h-16z" />
+      <path className="joint" d="M8 34h48v8H8zM64 34h48v8H64zM33 42h5v26h-5zM82 42h5v26h-5z" />
+      <path className="force" d="M30 22h20M45 17l5 5-5 5M90 22H70M75 17l-5 5 5 5" />
+      <circle className="bulb" cx="106" cy="13" r="7" />
+    </>
+  ),
+  'fy3-kaasu': (
+    <>
+      <path className="axis" d="M20 8v62h92" />
+      <path className="graph v" d="M34 16H90" />
+      <path className="graph i" d="M34 16C40 46 62 58 106 61" />
+      <circle className="spot b" cx="34" cy="16" r="4.4" />
     </>
   ),
   'fy4-auto': (
