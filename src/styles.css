@@ -50,10 +50,16 @@
   --fy: #00a383;
   /* the basic physics exercises */
   --harj: #e0479e;
-  /* the multiple-choice sets */
+  /* the multiple-choice sets: colour, text in it, a faint ground, and text on the colour */
   --quiz: #7c3aed;
   --quiz-ink: #6d28d9;
   --quiz-soft: #7c3aed17;
+  --quiz-on: #fff;
+  /* in maths: far from the red and green of the answers, from the violet of physics and from the blue of maths */
+  --quiz-ma: #be08a5;
+  --quiz-ma-ink: #9c0a88;
+  --quiz-ma-soft: #be08a514;
+  --quiz-ma-on: #fff;
   --cal-0: #ebedf0;
   --ma-1: #bcd9fb;
   --ma-2: #6fadf3;
@@ -121,6 +127,11 @@
     --quiz: #a78bfa;
     --quiz-ink: #c4b5fd;
     --quiz-soft: #a78bfa29;
+    --quiz-on: #1e1038;
+    --quiz-ma: #f04fd6;
+    --quiz-ma-ink: #ffa1ec;
+    --quiz-ma-soft: #f04fd626;
+    --quiz-ma-on: #33062a;
     --cal-0: #2b2b2f;
     --ma-1: #12365f;
     --ma-2: #1c5ba6;
@@ -186,6 +197,11 @@
   --quiz: #a78bfa;
   --quiz-ink: #c4b5fd;
   --quiz-soft: #a78bfa29;
+  --quiz-on: #1e1038;
+  --quiz-ma: #f04fd6;
+  --quiz-ma-ink: #ffa1ec;
+  --quiz-ma-soft: #f04fd626;
+  --quiz-ma-on: #33062a;
   --cal-0: #2b2b2f;
   --ma-1: #12365f;
   --ma-2: #1c5ba6;
@@ -1111,6 +1127,9 @@ body:has(.home, .exam-calendar) {
 }
 .go-icon.violet {
   --tint: var(--quiz);
+}
+.go-icon.magenta {
+  --tint: var(--quiz-ma);
 }
 .empty {
   text-align: center;
@@ -2438,8 +2457,8 @@ body:has(.home, .exam-calendar) {
   }
   :root:not(:lang(zh)) .nav a { min-height: 44px; justify-content: center; }
 }
-/* Physics has a seventh item, for which the Finnish and English names are too long: tighter on
-   small desktops, and only the icons where even that does not fit. */
+/* With the multiple choice there are seven items, for which the Finnish and English names are too long:
+   tighter on small desktops, and only the icons where even that does not fit. */
 @media (min-width: 961px) and (max-width: 1400px) {
   :root:not(:lang(zh)) .topbar-inner:has([href='#/quiz']) { gap: 12px; }
   :root:not(:lang(zh)) .topbar-inner:has([href='#/quiz']) .brand { width: 28px; }
@@ -5614,28 +5633,27 @@ summary.daily-sum::-webkit-details-marker {
 }
 
 /* ------------------------------------------------------------------ multiple choice */
-/* a page in violet: buttons, chosen options and the radar chart take it from here */
+/* a page in violet, in maths in magenta: buttons, chosen options and the radar chart take it from here */
 .quiz {
   --accent: var(--quiz-ink);
   --accent-fill: var(--quiz);
   --accent-soft: var(--quiz-soft);
-  --accent-ink: #fff;
+  --accent-ink: var(--quiz-on);
   max-width: 860px;
   margin: 0 auto;
 }
-:root[data-theme='dark'] .quiz {
-  --accent-ink: #1e1038;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .quiz {
-    --accent-ink: #1e1038;
-  }
+.quiz.ma {
+  --quiz: var(--quiz-ma);
+  --quiz-ink: var(--quiz-ma-ink);
+  --quiz-soft: var(--quiz-ma-soft);
+  --quiz-on: var(--quiz-ma-on);
 }
 .quiz .btn.primary {
   box-shadow: inset 0 1px #ffffff38, 0 3px 8px color-mix(in srgb, var(--quiz) 22%, transparent);
 }
 .quiz-make {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 14px;
   padding: 28px 24px;
@@ -5646,6 +5664,26 @@ summary.daily-sum::-webkit-details-marker {
   margin: 0;
   max-width: 56ch;
 }
+/* the text for the chosen level fades in over the other one */
+.quiz-level-help {
+  display: grid;
+}
+.quiz-level-help > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+.quiz-level-help > .on {
+  opacity: 1;
+}
+.quiz-level {
+  flex: none;
+  white-space: nowrap;
+}
+.quiz-level.yo {
+  background: var(--quiz-soft);
+  color: var(--accent);
+}
 .quiz-make-state {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -5654,6 +5692,10 @@ summary.daily-sum::-webkit-details-marker {
   padding: 12px 26px;
   font-size: 1.05rem;
   font-weight: 650;
+  /* a long label takes a second line on a narrow phone */
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 /* one mark per question: empty, written, checked */
 .quiz-slots {
@@ -5741,7 +5783,7 @@ summary.daily-sum::-webkit-details-marker {
 .quiz-item-head .chip {
   white-space: normal;
 }
-.quiz-item-head .badge {
+.quiz-item-head .badge:not(.quiz-level) {
   flex: none;
   display: inline-flex;
   align-items: center;

@@ -54,7 +54,7 @@ export default function Home() {
     .filter(([, d]) => d.text.trim())
     .sort((a, b) => b[1].updatedAt - a[1].updatedAt)
   const draftQ = drafts.length ? qById[drafts[0][0]] : undefined
-  const lastQuiz = quizList(fullDb).find((z) => z.submittedAt)
+  const lastQuiz = quizList(fullDb, subject).find((z) => z.submittedAt)
   const quiz = lastQuiz && quizScore(lastQuiz)
   const recent = [...db.attempts].sort((a, b) => b.submittedAt - a.submittedAt).slice(0, 6)
 
@@ -114,31 +114,27 @@ export default function Home() {
             </section>
           )}
 
-          {(wrong.length > 0 || !!draftQ || !!harj?.total) && (
-            <div className="card go-list">
-              {draftQ && (
-                <GoRow to={`/practice/${draftQ.examId}/${draftQ.number}`} icon="pencil" tint="amber" title={`${draftQ.number}. ${draftQ.title}`}>
-                  {t('continueDraft')} · {examTitle(examById[draftQ.examId], t, lang)}
-                </GoRow>
-              )}
-              {wrong.length > 0 && (
-                <GoRow to="/review" icon="wrong" tint="red" title={t('reviewHomeCard', { n: wrong.length })}>
-                  {t('navReview')}
-                </GoRow>
-              )}
-              {subject === 'fy' && (
-                <GoRow to="/quiz" icon="choice" tint="violet" title={t('quizHome')}>
-                  {t('quizHomeSub')}
-                  {quiz && ` · ${t('quizLast', { s: `${quiz.score}/${quiz.max}` })}`}
-                </GoRow>
-              )}
-              {!!harj?.total && (
-                <GoRow to="/library?group=harj" icon="layers" tint="pink" title={t('harjCard')}>
-                  {t('groupHarj')} · {harj.done}/{harj.total} {t('questions')}
-                </GoRow>
-              )}
-            </div>
-          )}
+          <div className="card go-list">
+            {draftQ && (
+              <GoRow to={`/practice/${draftQ.examId}/${draftQ.number}`} icon="pencil" tint="amber" title={`${draftQ.number}. ${draftQ.title}`}>
+                {t('continueDraft')} · {examTitle(examById[draftQ.examId], t, lang)}
+              </GoRow>
+            )}
+            {wrong.length > 0 && (
+              <GoRow to="/review" icon="wrong" tint="red" title={t('reviewHomeCard', { n: wrong.length })}>
+                {t('navReview')}
+              </GoRow>
+            )}
+            <GoRow to="/quiz" icon="choice" tint={subject === 'fy' ? 'violet' : 'magenta'} title={t('quizHome')}>
+              {t(subject === 'fy' ? 'quizHomeSubFy' : 'quizHomeSubMa')}
+              {quiz && ` · ${t('quizLast', { s: `${quiz.score}/${quiz.max}` })}`}
+            </GoRow>
+            {!!harj?.total && (
+              <GoRow to="/library?group=harj" icon="layers" tint="pink" title={t('harjCard')}>
+                {t('groupHarj')} · {harj.done}/{harj.total} {t('questions')}
+              </GoRow>
+            )}
+          </div>
 
           <section className="card recent-card">
             <div className="section-head">

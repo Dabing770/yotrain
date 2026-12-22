@@ -35,7 +35,10 @@ export const TOPICS: { id: TopicId; hue: number; name: Record<Lang, string> }[] 
   { id: 'fy8', hue: 140, name: { zh: 'FY8 物质、辐射与量子', fi: 'FY8 Aine, säteily ja kvantittuminen', en: 'FY8 Matter, radiation & quanta' } },
 ]
 
-export const topicsOf = (s: Subject) => TOPICS.filter((t) => t.id.startsWith('fy') === (s === 'fy'))
+/** Topic ids tell the subject: "fy4" is physics, "der" maths. */
+export const subjectOfTopic = (id: string): Subject => (id.startsWith('fy') ? 'fy' : 'ma')
+
+export const topicsOf = (s: Subject) => TOPICS.filter((t) => subjectOfTopic(t.id) === s)
 
 export const TOPIC_BY_ID = Object.fromEntries(TOPICS.map((t) => [t.id, t])) as Record<TopicId, (typeof TOPICS)[number]>
 

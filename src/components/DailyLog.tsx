@@ -5,10 +5,10 @@ import { useT, type TKey } from '../i18n'
 import { actions, type Db, type StudySubject } from '../store'
 import { dayStart, sessionsByDay, totals, type Session } from '../lib/activity'
 import { fmtDuration, fmtShortDay, fmtSpan, fmtTime, fmtWeekday } from '../lib/format'
-import { quizIdOf } from '../lib/quiz'
+import { quizIdOf, QUIZ_TITLE } from '../lib/quiz'
 import { lessonById, lessonUrl } from '../sim/catalogue'
 import { simIdOf } from '../sim/progress'
-import { SUBJECT_NAME } from '../subjects'
+import { SUBJECT_NAME, subjectOf } from '../subjects'
 import { examTitle } from './ui'
 import Icon from './Icon'
 
@@ -66,7 +66,7 @@ export function DailyLog({ db, now }: { db: Db; now: number }) {
       return { text: `${t('dailyMock')} · ${e ? examTitle(e, t, lang) : (m?.examId ?? '')}`, to: m ? `/mock/${m.id}` : undefined }
     }
     const quiz = quizIdOf(s.ref)
-    if (quiz) return { text: t('quizTitle'), to: db.quizzes[quiz] ? `/quiz/${quiz}` : '/quiz' }
+    if (quiz) return { text: t(QUIZ_TITLE[subjectOf(s.ref!)]), to: db.quizzes[quiz] ? `/quiz/${quiz}` : '/quiz' }
     const sim = simIdOf(s.ref)
     if (sim) {
       const lesson = lessonById(sim)

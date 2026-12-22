@@ -20,6 +20,7 @@ import Progress from './pages/Progress'
 import Review from './pages/Review'
 import Settings from './pages/Settings'
 import Quiz, { QuizSetPage } from './pages/Quiz'
+import { quizSubject } from './lib/quiz'
 
 // The editor (MathQuill + MathJax) is heavy: load it only on answer pages.
 const Practice = lazy(() => import('./pages/Practice'))
@@ -74,14 +75,16 @@ function ScrollToTop() {
   return null
 }
 
-/** Opening an exam, a question or a mock of the other subject switches the site to that subject. */
+/** Opening an exam, a question, a mock or a multiple-choice set of the other subject switches the site to that subject. */
 function FollowSubject() {
   const { pathname } = useLocation()
   const loaded = useDbLoaded()
   useEffect(() => {
     const [, page, id] = pathname.split('/')
     const examId = page === 'mock' ? getDb().mocks.find((m) => m.id === id)?.examId : page === 'exam' || page === 'practice' ? id : undefined
-    if (page === 'quiz' || page === 'sim') updateSettings({ subject: 'fy' })
+    const quiz = page === 'quiz' ? getDb().quizzes[id ?? ''] : undefined
+    if (page === 'sim') updateSettings({ subject: 'fy' })
+    else if (quiz) updateSettings({ subject: quizSubject(quiz) })
     else if (examId) updateSettings({ subject: subjectOf(examId) })
   }, [pathname, loaded])
   return null
@@ -101,7 +104,8 @@ function SubjectSwitch() {
           if (s === subject) return
           updateSettings({ subject: s })
           // these pages belong to one subject (and the library's filters too): start from the other one's library
-          if (/^\/(exam|practice|mock|library|quiz|sim)/.test(pathname)) navigate('/library')
+          if (/^\/(exam|practice|mock|library|sim)/.test(pathname)) navigate('/library')
+          else if (pathname.startsWith('/quiz/')) navigate('/quiz')
         }}
       />
     </div>
@@ -117,8 +121,7 @@ function Nav() {
   const items: { to: string; icon: IconName; label: string; end?: boolean; badge?: number }[] = [
     { to: '/', icon: 'home', label: t('navHome'), end: true },
     { to: '/library', icon: 'library', label: t('navLibrary') },
-    // like question 1 of the physics exam; maths has none
-    ...(subject === 'fy' ? [{ to: '/quiz', icon: 'choice' as const, label: t('navQuiz') }] : []),
+    { to: '/quiz', icon: 'choice', label: t('navQuiz') },
     { to: '/review', icon: 'wrong', label: t('navReview'), badge: wrongCount },
     { to: '/progress', icon: 'trend', label: t('navProgress') },
     { to: '/history', icon: 'chart', label: t('navHistory') },

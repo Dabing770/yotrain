@@ -26,6 +26,8 @@ export type Settings = {
    * study (on paper, a video, a book, …) or a break
    */
   askAway: boolean
+  /** the level last chosen for a new multiple-choice set */
+  quizLevel: Record<'ma' | 'fy', 'yo' | 'easy'>
 }
 
 const SETTINGS_KEY = 'yotrain.settings.v1'
@@ -48,6 +50,7 @@ const DEFAULT_SETTINGS: Settings = {
   lastSyncAt: 0,
   homeExam: '',
   askAway: true,
+  quizLevel: { ma: 'yo', fy: 'yo' },
 }
 
 function loadSettings(): Settings {
@@ -182,9 +185,9 @@ export type Hint = { text: string; at: number }
 /** One multiple-choice question written by the AI. `id` stays the same when the question is done again. */
 export type QuizItem = {
   id: string
-  /** module: 'fy1' … 'fy8' */
+  /** a module of physics ('fy1' … 'fy8') or a maths topic ('der'); it tells the subject of the set */
   topic: string
-  /** course topic, e.g. "4.2", and its name */
+  /** course topic, e.g. "4.2", and its name; in maths there is only the name, and the code is '' */
   code: string
   title: string
   /** Markdown with LaTeX, in Finnish */
@@ -194,10 +197,12 @@ export type QuizItem = {
   answer: number
   /** explanation, in the language chosen for feedback */
   why: string
+  /** below exam level: it stays out of the radar chart */
+  easy?: boolean
   /** marked by the user as faulty: it counts nowhere */
   bad?: boolean
 }
-/** A set of multiple-choice questions (question 1 of the physics exam), kept apart from the exam answers. */
+/** A set of multiple-choice questions on one subject, kept apart from the exam answers. */
 export type Quiz = {
   id: string
   createdAt: number

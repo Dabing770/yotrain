@@ -2,20 +2,45 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useT } from '../i18n'
 import { actions, getDb, useDb, useSettings, type Choices, type Quiz as QuizSet, type QuizItem } from '../store'
-import { Clock, Collapsible, Crumb, ScoreRing, TopicChips } from '../components/ui'
+import { Clock, Collapsible, Crumb, ScoreRing, Segmented, TopicChips } from '../components/ui'
 import Icon, { Chev } from '../components/Icon'
 import { LevelGroup } from '../components/Weakness'
 import { fmtClock, fmtDate } from '../lib/format'
 import { renderLine, renderQuestion } from '../lib/markdown'
-import { isRight, quizAnswered, quizLevels, quizList, quizRef, quizScore, quizWrong, QUIZ_RECENT, QUIZ_SIZE } from '../lib/quiz'
+import {
+  isRight,
+  quizAnswered,
+  quizDifficulty,
+  quizLevels,
+  quizList,
+  quizRef,
+  quizScore,
+  quizSubject,
+  quizWrong,
+  QUIZ_RECENT,
+  QUIZ_SIZE,
+  QUIZ_TITLE,
+  type Difficulty,
+} from '../lib/quiz'
 import { maker, startRedo, useMaker } from '../lib/quizmaker'
 import { useAnswerClock } from '../lib/answerClock'
 import { MIN_GRADED } from '../lib/weakness'
+import { useSubject, type Subject } from '../subjects'
+import { subjectOfTopic } from '../topics'
 
-/** Multiple-choice sets: write a new one, go on with an open one, and how they have gone so far. */
+/** Texts that differ between the subjects. */
+const TEXT = {
+  ma: { intro: 'quizIntroMa', yo: 'quizYoHelpMa', radar: 'quizRadarMa', radarHelp: 'quizRadarHelpMa', radarNone: 'quizRadarNoneMa' },
+  fy: { intro: 'quizIntroFy', yo: 'quizYoHelpFy', radar: 'quizRadarFy', radarHelp: 'quizRadarHelpFy', radarNone: 'quizRadarNoneFy' },
+} as const
+const LEVEL = { yo: 'quizYo', easy: 'quizEasy' } as const
+
+/** Multiple-choice sets of the chosen subject: write a new one, go on with an open one, and how they have gone so far. */
 export default function Quiz() {
   const { t, lang } = useT()
   const db = useDb()
+  const subject = useSubject()
+  const text = TEXT[subject]
   const navigate = useNavigate()
   const { ready } = useMaker()
   // a set finished while this page (or another one) was open
@@ -25,25 +50,25 @@ export default function Quiz() {
     navigate(`/quiz/${ready}`)
   }, [ready, navigate])
 
-  const sets = useMemo(() => quizList(db), [db])
+  const sets = useMemo(() => quizList(db, subject), [db, subject])
   const open = sets.filter((z) => !z.submittedAt)
   const past = sets.filter((z) => z.submittedAt)
-  const levels = useMemo(() => quizLevels(db), [db])
-  const wrong = useMemo(() => quizWrong(db), [db])
+  const levels = useMemo(() => quizLevels(db, subject), [db, subject])
+  const wrong = useMemo(() => quizWrong(db, subject), [db, subject])
 
   const remove = (z: QuizSet) => confirm(t('quizDeleteConfirm')) && actions.deleteQuiz(z.id)
   const name = (z: QuizSet) => (z.redo ? t('quizRedoTag') : t('quizNewTag', { n: z.items.length }))
 
   return (
-    <div className="quiz">
+    <div className={`quiz ${subject}`}>
       <header className="page-head">
         <div>
-          <h1>{t('quizTitle')}</h1>
-          <p className="muted">{t('quizIntro')}</p>
+          <h1>{t(QUIZ_TITLE[subject])}</h1>
+          <p className="muted">{t(text.intro)}</p>
         </div>
       </header>
 
-      <Maker />
+      <Maker subject={subject} />
 
       {open.length > 0 && (
         <section className="part-section">
@@ -52,6 +77,7 @@ export default function Quiz() {
             {open.map((z) => (
               <SetRow key={z.id} z={z} onDelete={() => remove(z)}>
                 <span className="qrow-title">{name(z)}</span>
+                <LevelBadge level={quizDifficulty(z)} />
                 <span className="muted small">{fmtDate(z.createdAt, lang)}</span>
                 <span className="badge">{t('quizAnswered', { n: quizAnswered(z), m: z.items.length })}</span>
               </SetRow>
@@ -61,10 +87,10 @@ export default function Quiz() {
       )}
 
       <section className="part-section" id="radar">
-        <h2>{t('quizRadar')}</h2>
+        <h2>{t(text.radar)}</h2>
         <div className="card">
-          {past.length > 0 && <p className="muted small weak-help">{t('quizRadarHelp', { n: QUIZ_RECENT, m: MIN_GRADED })}</p>}
-          <LevelGroup levels={levels} colour="quiz" label={t('quizRadar')} none={t('quizRadarNone')} />
+          {levels.some((l) => l.avg !== undefined) && <p className="muted small weak-help">{t(text.radarHelp, { n: QUIZ_RECENT, m: MIN_GRADED })}</p>}
+          <LevelGroup key={subject} levels={levels} colour="quiz" label={t(text.radar)} none={t(text.radarNone)} />
         </div>
       </section>
 
@@ -81,7 +107,7 @@ export default function Quiz() {
             <Collapsible title={`${t('quizWrongShow')} (${wrong.length})`}>
               <ol className="quiz-items plain">
                 {wrong.map((r) => (
-                  <Item key={r.item.id} item={r.item} pick={r.pick} result />
+                  <Item key={r.item.id} item={r.item} pick={r.pick} result mixed />
                 ))}
               </ol>
             </Collapsible>
@@ -98,6 +124,7 @@ export default function Quiz() {
               return (
                 <SetRow key={z.id} z={z} onDelete={() => remove(z)}>
                   <span className="qrow-title">{name(z)}</span>
+                  <LevelBadge level={quizDifficulty(z)} />
                   <span className="muted small">{fmtDate(z.submittedAt!, lang)}</span>
                   <span className="muted small quiz-time">{fmtClock(z.elapsedSec)}</span>
                   <span className={`badge tone-${toneOf(score, max)}`}>
@@ -111,6 +138,12 @@ export default function Quiz() {
       )}
     </div>
   )
+}
+
+/** In the colour of the page if it counts in the radar chart; nothing for a set of both levels. */
+function LevelBadge({ level }: { level: Difficulty | undefined }) {
+  const { t } = useT()
+  return level ? <span className={`badge quiz-level ${level}`}>{t(LEVEL[level])}</span> : null
 }
 
 const toneOf = (score: number, max: number) => (!max ? 'done' : score / max >= 0.75 ? 'good' : score / max >= 0.5 ? 'ok' : 'weak')
@@ -130,19 +163,23 @@ function SetRow({ z, onDelete, children }: { z: QuizSet; onDelete: () => void; c
   )
 }
 
-/** The button for a new set, and how far the writing is: one mark for every question. */
-function Maker() {
+/** The button for a new set and its level, and how far the writing is: one mark for every question. */
+function Maker({ subject }: { subject: Subject }) {
   const { t } = useT()
-  const [s] = useSettings()
-  const { slots, replacing, error } = useMaker()
+  const [s, update] = useSettings()
+  const { slots, plan, replacing, error } = useMaker()
+  const difficulty = s.quizLevel[subject]
 
-  if (slots) {
+  if (slots && plan) {
     const m = slots.length
     const ok = slots.filter((x) => x === 'ok').length
     const written = slots.filter((x) => x !== 'wait').length
     const text = replacing ? t('quizReplacing', { n: replacing }) : ok || written === m ? t('quizChecking', { n: ok, m }) : t('quizWriting', { n: written, m })
     return (
       <section className="card quiz-make">
+        <p className="muted small">
+          {t(QUIZ_TITLE[plan.subject])} · {t(LEVEL[plan.difficulty])}
+        </p>
         <p className="quiz-make-state" role="status">
           <span className="spinner" /> {text}
         </p>
@@ -162,13 +199,28 @@ function Maker() {
   }
   return (
     <section className="card quiz-make">
-      {error && (
+      {error && plan?.subject === subject && (
         <p className="warn small" role="alert">
           {t('quizFail')}: {error}
         </p>
       )}
+      <div role="group" aria-label={t('quizLevel')}>
+        <Segmented
+          value={difficulty}
+          options={(['yo', 'easy'] as const).map((d) => ({ value: d, label: t(LEVEL[d]) }))}
+          onChange={(d) => update({ quizLevel: { ...s.quizLevel, [subject]: d } })}
+        />
+      </div>
+      {/* both texts take up their room, so that the button stays where it is */}
+      <p className="muted small quiz-level-help">
+        {(['yo', 'easy'] as const).map((d) => (
+          <span key={d} className={d === difficulty ? 'on' : ''} aria-hidden={d !== difficulty}>
+            {t(d === 'yo' ? TEXT[subject].yo : 'quizEasyHelp')}
+          </span>
+        ))}
+      </p>
       {s.apiKey ? (
-        <button className="btn primary big" onClick={maker.start}>
+        <button className="btn primary big" onClick={() => void maker.start({ subject, difficulty })}>
           <Icon name="shuffle" /> {t('quizStart')}
         </button>
       ) : (
@@ -185,11 +237,12 @@ function Maker() {
 export function QuizSetPage() {
   const { id } = useParams()
   const { t } = useT()
+  const subject = useSubject()
   const quiz = useDb().quizzes[id ?? '']
   if (!quiz)
     return (
-      <div className="quiz">
-        <Crumb to="/quiz">{t('quizTitle')}</Crumb>
+      <div className={`quiz ${subject}`}>
+        <Crumb to="/quiz">{t(QUIZ_TITLE[subject])}</Crumb>
         <div className="card empty-card">
           <Icon name="choice" />
           <p>{t('quizMissing')}</p>
@@ -206,6 +259,8 @@ function SetView({ quiz }: { quiz: QuizSet }) {
   const [elapsed, setElapsed] = useState(quiz.elapsedSec)
   const elapsedRef = useRef(elapsed)
   const { id, picks, items } = quiz
+  const subject = quizSubject(quiz)
+  const difficulty = quizDifficulty(quiz)
   const answered = quizAnswered(quiz)
 
   const keep = () => {
@@ -215,8 +270,8 @@ function SetView({ quiz }: { quiz: QuizSet }) {
   // The time of the set itself stops when it is handed in; reading the results still goes into the study log.
   const waiting = useAnswerClock({
     kind: 'q',
-    ref: quizRef(id),
-    subject: 'fy',
+    ref: quizRef(quiz),
+    subject,
     count: (sec) => {
       if (getDb().quizzes[id]?.submittedAt) return
       elapsedRef.current = Math.max(0, elapsedRef.current + sec)
@@ -247,10 +302,13 @@ function SetView({ quiz }: { quiz: QuizSet }) {
   const wrong = items.filter((x, i) => !x.bad && !isRight(x, picks[i]))
 
   return (
-    <div className="quiz">
+    <div className={`quiz ${subject}`}>
       <div className="practice-bar">
-        <Crumb to="/quiz">{t('quizTitle')}</Crumb>
-        <Clock sec={done ? quiz.elapsedSec : elapsed + waiting} className={waiting && !done ? 'timer waiting' : 'timer'} title={t('elapsed')} />
+        <Crumb to="/quiz">{t(QUIZ_TITLE[subject])}</Crumb>
+        <span className="practice-bar-right">
+          <LevelBadge level={difficulty} />
+          <Clock sec={done ? quiz.elapsedSec : elapsed + waiting} className={waiting && !done ? 'timer waiting' : 'timer'} title={t('elapsed')} />
+        </span>
       </div>
 
       {done && (
@@ -262,7 +320,7 @@ function SetView({ quiz }: { quiz: QuizSet }) {
               <button
                 className="btn primary"
                 onClick={() => {
-                  void maker.start()
+                  void maker.start({ subject, difficulty: difficulty ?? 'yo' })
                   navigate('/quiz')
                 }}
               >
@@ -273,9 +331,11 @@ function SetView({ quiz }: { quiz: QuizSet }) {
                   {t('quizRedo', { n: wrong.length })}
                 </button>
               )}
-              <Link to="/quiz" className="btn">
-                <Icon name="chart" /> {t('quizRadar')}
-              </Link>
+              {difficulty !== 'easy' && (
+                <Link to="/quiz" className="btn">
+                  <Icon name="chart" /> {t(TEXT[subject].radar)}
+                </Link>
+              )}
             </div>
           </div>
         </section>
@@ -285,7 +345,7 @@ function SetView({ quiz }: { quiz: QuizSet }) {
 
       <ol className="quiz-items">
         {items.map((item, i) => (
-          <Item key={item.id} item={item} n={i + 1} pick={picks[i]} result={done} onPick={(o) => choose(i, o)} />
+          <Item key={item.id} item={item} n={i + 1} pick={picks[i]} result={done} mixed={!difficulty} onPick={(o) => choose(i, o)} />
         ))}
       </ol>
 
@@ -307,12 +367,15 @@ function SetView({ quiz }: { quiz: QuizSet }) {
   )
 }
 
-/** One question: to answer, or with the result and the explanation. */
-function Item({ item, n, pick, result, onPick }: { item: QuizItem; n?: number; pick: Choices[number]; result?: boolean; onPick?: (option: number | null) => void }) {
+/** One question: to answer, or with the result and the explanation. `mixed`: among questions of both levels. */
+function Item({ item, n, pick, result, mixed, onPick }: { item: QuizItem; n?: number; pick: Choices[number]; result?: boolean; mixed?: boolean; onPick?: (option: number | null) => void }) {
   const { t } = useT()
   const ns = useId()
   // the texts of one question never change
-  const html = useMemo(() => ({ q: renderQuestion(item.q), options: item.options.map(renderLine), why: renderQuestion(item.why) }), [item.q, item.options, item.why])
+  const html = useMemo(() => {
+    const subject = subjectOfTopic(item.topic)
+    return { q: renderQuestion(item.q, subject), options: item.options.map((o) => renderLine(o, subject)), why: renderQuestion(item.why, subject) }
+  }, [item.topic, item.q, item.options, item.why])
   const right = isRight(item, pick)
   const tone = !result ? '' : item.bad ? ' bad' : right ? ' right' : ' wrong'
 
@@ -321,6 +384,7 @@ function Item({ item, n, pick, result, onPick }: { item: QuizItem; n?: number; p
       <div className="quiz-item-head">
         {n !== undefined && <span className="quiz-num">1.{n}</span>}
         <TopicChips topics={[item.topic]} small />
+        {mixed && item.easy && <LevelBadge level="easy" />}
         {result && !item.bad && (
           <span className={`badge tone-${right ? 'good' : 'weak'}`}>
             <Icon name={right ? 'check' : 'close'} /> {right ? '2/2' : '0/2'}
