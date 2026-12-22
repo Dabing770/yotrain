@@ -530,7 +530,7 @@ const lesson: Lesson = {
     'Teho on energiaa sekunnissa: $P=UI$. 1 W = 1 J/s.',
     'Energia on teho kertaa aika: $E=Pt$. Muuta aika sekunneiksi.',
     'Joulen laki: $P=RI^2$. Kun virta kaksinkertaistuu, lämpöteho nelinkertaistuu.',
-    'Kun virta on sama, suurempi resistanssi lämpenee enemmän.',
+    'Kun virta on sama, eniten lämpenee se osa, jonka resistanssi on suurin.',
   ],
   limits: 'Kaikki lämpö jää veteen: lasi ja ilma eivät lämpene. Vastuksen resistanssi ei muutu, vaikka vastus lämpenee. Johtojen arvot on valittu niin, että ero näkyy hyvin.',
 }

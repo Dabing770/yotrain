@@ -118,7 +118,7 @@ const faster = step<Faster>({
   solve: (s) => ({ ...s, guess: s.guess || 'up', seen: true, dv: fi(s.a, 1) }),
   vary: (n) => ({ a: [1.5, 1, 2.2][(n - 1) % 3] }),
   after: (s) =>
-    `Auto kulkee joka sekunti pidemmän matkan kuin edellisessä. Siksi pisteiden väli kasvaa ja paikan kuvaaja kaareutuu ylöspäin.\n\nNopeuden kuvaaja on suora, koska nopeus kasvaa joka sekunti yhtä paljon. [[kiihtyvyys|Kiihtyvyys]] kertoo, kuinka paljon:\n\n$$a=\\frac{\\Delta v}{\\Delta t}=${tex(s.a, 1)}\\ \\mathrm{\\tfrac{m}{s^2}}$$`,
+    `Auto kulkee joka sekunti pidemmän matkan kuin edellisellä sekunnilla. Siksi pisteiden väli kasvaa ja paikan kuvaaja kaareutuu ylöspäin.\n\nNopeuden kuvaaja on suora, koska nopeus kasvaa joka sekunti yhtä paljon. [[kiihtyvyys|Kiihtyvyys]] kertoo, kuinka paljon:\n\n$$a=\\frac{\\Delta v}{\\Delta t}=${tex(s.a, 1)}\\ \\mathrm{\\tfrac{m}{s^2}}$$`,
   limits: { a: [0.5, 2.2] },
 })
 
@@ -156,9 +156,9 @@ const brake = step<Brake>({
   text: 'Auto voi myös jarruttaa. Silloin nopeus pienenee ja liike on [[hidastuva liike|hidastuvaa]]. Katkoviiva näyttää, miten nopeuden pitää muuttua.',
   start: { v0: 4, a: 1, goal: { v0: 12, a: -2 }, ran: [], minus: '' },
   tasks: [
-    { text: 'Lue katkoviivasta alkunopeus ja kiihtyvyys. Säädä ne autoon ja aja koe.', done: (s) => s.ran[0]?.v0 === s.goal.v0 && s.ran[0].a === s.goal.a },
+    { text: 'Lue katkoviivasta alkunopeus ja kiihtyvyys. Säädä auto niiden mukaan ja aja koe.', done: (s) => s.ran[0]?.v0 === s.goal.v0 && s.ran[0].a === s.goal.a },
     {
-      text: 'Kiihtyvyydellä on miinusmerkki. Mitä se tarkoittaa tässä?',
+      text: 'Kiihtyvyyden edessä on miinusmerkki. Mitä se tarkoittaa tässä?',
       key: 'minus',
       options: [
         ['back', 'Auto ajaa taaksepäin.'],

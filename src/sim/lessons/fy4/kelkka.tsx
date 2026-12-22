@@ -106,7 +106,7 @@ function ForceScene({ s, set, solved, verdict }: SceneProps<Drawn>) {
 }
 
 const forces = step<Drawn>({
-  text: 'Lapsi vetää kelkkaa narusta. Naru on vinossa, 30° maasta ylöspäin. Kelkka liukuu lumella oikealle. Piirrä kelkan [[voimakuvio]].',
+  text: 'Lapsi vetää kelkkaa narusta. Naru on vinossa, 30°:n kulmassa maahan nähden. Kelkka liukuu lumella oikealle. Piirrä kelkan [[voimakuvio]].',
   start: NOTHING,
   tasks: forceTasks('kelkkaan', 3),
   Scene: ForceScene,

@@ -506,7 +506,7 @@ const ice = step<Ice>({
   solve: (s) => ({ ...s, back: fi(s.F), ab: fi(s.F / s.b, 1), aa: fi(s.F / s.a, 2) }),
   vary: (n) => [{ a: 80, b: 40, F: 60 }, { a: 90, b: 30, F: 45 }, { a: 70, b: 35, F: 70 }][(n - 1) % 3],
   after: (s) =>
-    `Lapsi vaikuttaa aikuiseen voimalla ${fi(s.F)} N. Kiihtyvyydet ovat\n\n$$a_{\\text{lapsi}}=\\frac{${tex(s.F)}\\ \\mathrm N}{${tex(s.b)}\\ \\mathrm{kg}}=${tex(s.F / s.b, 1)}\\ \\mathrm{\\tfrac{m}{s^2}}$$\n\n$$a_{\\text{aikuinen}}=\\frac{${tex(s.F)}\\ \\mathrm N}{${tex(s.a)}\\ \\mathrm{kg}}=${tex(s.F / s.a, 2)}\\ \\mathrm{\\tfrac{m}{s^2}}$$`,
+    `Lapsi vaikuttaa aikuiseen ${fi(s.F)} N:n voimalla. Kiihtyvyydet ovat\n\n$$a_{\\text{lapsi}}=\\frac{${tex(s.F)}\\ \\mathrm N}{${tex(s.b)}\\ \\mathrm{kg}}=${tex(s.F / s.b, 1)}\\ \\mathrm{\\tfrac{m}{s^2}}$$\n\n$$a_{\\text{aikuinen}}=\\frac{${tex(s.F)}\\ \\mathrm N}{${tex(s.a)}\\ \\mathrm{kg}}=${tex(s.F / s.a, 2)}\\ \\mathrm{\\tfrac{m}{s^2}}$$`,
   limits: { a: [30, 120], b: [15, 100], F: [10, 200] },
 })
 

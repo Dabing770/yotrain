@@ -281,7 +281,7 @@ const good = step<Good>({
   text: 'Myös mittarilla on [[resistanssi]]. Huono mittari muuttaa piiriä, jota se mittaa. Lampun resistanssi on 3,0 Ω. Ilman mittareita sen virta olisi 2,00 A ja jännite 6,00 V.',
   start: { ra: 1, rv: 1, a: '', v: '' },
   tasks: [
-    { text: 'Muuta mittareiden resistansseja. Kummankin lukeman ero saa olla alle 1 %.', done: (s) => Math.abs(off(s).a) < 0.01 && Math.abs(off(s).v) < 0.01 },
+    { text: 'Muuta mittareiden resistansseja. Kummankin lukeman eron pitää olla alle 1 %.', done: (s) => Math.abs(off(s).a) < 0.01 && Math.abs(off(s).v) < 0.01 },
     { text: 'Hyvän **virtamittarin** resistanssi on', key: 'a', options: SIZES },
     { text: 'Hyvän **jännitemittarin** resistanssi on', key: 'v', options: SIZES },
   ],
@@ -407,7 +407,7 @@ function FreshScene({ s, set, solved }: SceneProps<Fresh>) {
 }
 
 const another = step<Fresh>({
-  text: 'Tässä piirissä on [[vastus]] ja lamppu peräkkäin. Paristo on nyt vahvempi. Käytä molempia mittareita. Ohjeita ei enää ole.',
+  text: 'Tässä piirissä on [[vastus]] ja lamppu peräkkäin. Pariston jännite on nyt suurempi. Käytä molempia mittareita. Ohjeita ei enää ole.',
   start: { U: 9, R: 1.5, wires: START6, i: '', u: '', why: '' },
   tasks: [
     { text: 'Mittaa piirin virta.', key: 'i', unit: 'A' },

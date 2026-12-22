@@ -527,7 +527,7 @@ const twice = step<Twice>({
   },
   solve: (s) => ({ ...s, v: 60, guess: s.guess || '4', runs: [30, 60], f1: '1,7', f2: '6,7', ratio: '4' }),
   after:
-    'Tarvittava voima on $F=\\frac{mv^2}{r}$. Vauhti on korotettu toiseen potenssiin. Kun $v$ kaksinkertaistuu, $v^2$ nelinkertaistuu, ja voima kasvaa samassa suhteessa.\n\nVaihda vaaka-akseliksi $v^2$. Pisteet ovat nyt suoralla, joka kulkee origon kautta: $F$ ja $v^2$ ovat suoraan verrannollisia.',
+    'Tarvittava voima on $F=\\frac{mv^2}{r}$. Vauhti on korotettu toiseen potenssiin. Kun $v$ kaksinkertaistuu, $v^2$ nelinkertaistuu, ja voima kasvaa samassa suhteessa.\n\nVaihda vaaka-akseliksi $v^2$. Pisteet ovat nyt suoralla, joka kulkee origon kautta: $F$ ja $v^2$ ovat suoraan verrannolliset.',
 })
 
 // ------------------------------------------------------------------ 5, 6 and the end · the limit
@@ -672,7 +672,7 @@ const limit = step<Lab>({
     { text: 'Etsi raja: kaksi peräkkäistä kokonaislukua (km/h), joista pienemmällä auto pysyy kaarteessa ja suuremmalla ei. Aja molemmat.', done: (s) => mine(s).some((x) => x.ok && mine(s).some((y) => !y.ok && near(y.v, x.v + 1, 0.01))) },
   ],
   Scene: LimitScene,
-  hint: 'Puolita väli: kokeile vauhtia, joka on suurimman onnistuneen ja pienimmän epäonnistuneen puolivälissä. Napit − ja + muuttavat vauhtia yhden kilometrin tunnissa.',
+  hint: 'Puolita väli: kokeile vauhtia, joka on suurimman onnistuneen ja pienimmän epäonnistuneen puolivälissä. Napit − ja + muuttavat vauhtia 1 km/h kerrallaan.',
   check: (s) => {
     const all = mine(s)
     const good = Math.max(-1, ...all.filter((x) => x.ok).map((x) => x.v))
@@ -718,7 +718,7 @@ const wider = step<Wider>({
   tasks: [
     { text: 'Vedä kaarteen säde kaksinkertaiseksi.', done: (s) => near(s.r, s.to, 0.5) },
     { text: 'Ennusta uusi suurin vauhti.', key: 'guess', unit: 'km/h' },
-    { text: 'Testaa ennustetta: aja sen alapuolella ja yläpuolella.', done: tested },
+    { text: 'Testaa ennuste: aja vähän hitaammin ja vähän nopeammin.', done: tested },
     { text: 'Auton massa kaksinkertaistuu. Mitä suurimmalle vauhdille tapahtuu? Voit kokeilla vastattuasi.', key: 'mass', options: [['up', 'kasvaa'], ['same', 'pysyy samana'], ['down', 'pienenee']] },
   ],
   Scene: WiderScene,

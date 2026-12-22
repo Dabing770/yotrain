@@ -4,6 +4,7 @@ Practise Finnish matriculation exam (YO) questions in advanced mathematics (pitk
 
 - 32 exams, 384 questions (maths 16/208, physics 16/176) with their pictures and videos, formulas rendered with KaTeX (checked at build time: any formula KaTeX cannot render fails the build).
 - Physics also has a group of basic exercises, "Fysiikka harjoitus": 48 topics from modules FY1–FY8, 384 exercises with solutions in Finnish, 112 pictures. They are written with AI, not exam questions, and stay out of the exam statistics, recommendations and mocks.
+- Simulations (`#/sim`): nine short physics lessons in simple Finnish, with the English term beside each new word. FY4: motion, two carts pushing each other apart, a sled on a rope, friction. FY5: a car on a bend. FY6: meters, Ohm's law, how current divides, why a resistor gets hot. A lesson has five or six steps: predict, do the experiment, answer, get a question back on the usual mistakes, see an example and try again with new numbers. Lessons and exercises on the same topic link to each other. They count as study time, but stay out of the exam statistics, mistakes and recommendations. On trial: the physics and the Finnish have not been reviewed by a teacher.
 - Answer with YTL's open-source Abitti editor ([rich-text-editor](https://github.com/digabi/rich-text-editor)); equations are rendered locally to SVG with MathJax.
 - Multiple-choice items are picked and answer fields filled in directly in the question. Questions made of choice items only are scored instantly with the official answer key, without AI.
 - Single-question practice, 6-hour mock exams with the rules of each subject, history and per-topic statistics.
@@ -17,7 +18,7 @@ Practise Finnish matriculation exam (YO) questions in advanced mathematics (pitk
 - Time away: coming back after 5 minutes or more (from another tab or window, on any page, also after closing the site, up to 12 hours), the site asks the same. The subject (maths, physics or other) and the times can be changed, to cut them to the part actually studied. Both questions can be turned off in Settings.
 - The records page lists study time day by day with every span, groups the answers by day, and the top bar shows today's total.
 - The study flame lights after 60 minutes across subjects. It changes colour every day, reaching blue on day 7 and pink on day 20. After day 90 the colours continue on a 70-day cycle.
-- Interface in Chinese, Finnish and English. Records and exam dates live in IndexedDB and are included in Settings' JSON backup. Optional GitHub Gist sync keeps dates and deletion markers in `yotrain-calendar.json`, the study log in `yotrain-study.json` and the multiple-choice sets in `yotrain-quiz.json`, alongside the study records. Older backups can be merged without clearing the calendar.
+- Interface in Chinese, Finnish and English. Records and exam dates live in IndexedDB and are included in Settings' JSON backup. Optional GitHub Gist sync keeps dates and deletion markers in `yotrain-calendar.json`, the study log in `yotrain-study.json`, the multiple-choice sets in `yotrain-quiz.json` and the simulations in `yotrain-sim.json`, alongside the study records. Older backups can be merged without clearing the calendar.
 
 The questions are YTL exam papers (official documents, not protected by copyright), transcribed from Yle Abitreenit. This project is not affiliated with YTL, Abitti or Yle.
 
@@ -27,7 +28,7 @@ The questions are YTL exam papers (official documents, not protected by copyrigh
 npm install
 npm run data   # parse exam Markdown -> public/data, download attachments -> public/assets
 npm run dev
-npm test       # Node 24, including calendar, simulated sync, streak, study log and multiple-choice tests
+npm test       # Node 24, including calendar, simulated sync, streak, study log and multiple-choice tests, and the physics and texts of the simulations
 npm run build
 ```
 
@@ -36,6 +37,8 @@ The source folders of both subjects are set in `scripts/subjects.mjs`. Maths ids
 `scripts/build-practice.mjs` (part of `npm run data`) turns the exercise notes into practice sets `fy-harj-<module>-<topic>`; their points (★ 3, ★★ 6, ★★★ 9) are set in `scripts/subjects.mjs`. The notes explain the solutions in Chinese; `scripts/practice-fi.tsv` holds the Finnish text, one line per solution line, and the build stops if a line is missing, its formulas differ from the note or Chinese is left.
 
 Choice items get a `data-choice` group in the question HTML (`- [ ]` lists, `Vaihtoehdot:` lists and `［a ／ b］`), and `choices` in the exam JSON holds the points of every option. The keys come from the exam XML; for exams that have them only in the PDF they are in `scripts/choice-keys.json`. The build fails if a key does not match the options.
+
+The simulations live in `src/sim/`: names and addresses of the lessons in `catalogue.ts`, their links to exercises in `links.ts` (the build fails if one leads nowhere), models without any drawing in `physics/`, pictures in `scenes/` and one file per lesson in `lessons/`. A lesson is loaded when it is opened. Ids of lessons and steps are kept in the users' records and never change; `SIM_ON` in `catalogue.ts` takes away every way in.
 
 ## Official grading guidelines (hyvän vastauksen piirteet)
 

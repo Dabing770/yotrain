@@ -596,7 +596,7 @@ function ThreeScene({ s, set, solved }: SceneProps<Three>) {
 }
 
 const three = step<Three>({
-  text: 'Tässä piirissä on kolme samanlaista lamppua. Nyt tarvitset molempia sääntöjä: miten jännite jakautuu sarjassa ja mikä on samaa rinnan.',
+  text: 'Tässä piirissä on kolme samanlaista lamppua. Nyt tarvitset molempia sääntöjä: miten jännite jakautuu sarjassa ja mikä on sama rinnankytkennässä.',
   start: { U: 12, on: false, out: false, best: '', u: '', gone: '' },
   tasks: [
     {

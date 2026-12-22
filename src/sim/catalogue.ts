@@ -175,7 +175,7 @@ export const LESSONS: LessonMeta[] = [
     slug: 'lampo',
     code: '6.2',
     title: 'Miksi vastus lämpenee?',
-    about: 'Lämmitä vettä vastuksella. Selvitä, miten virta, resistanssi ja aika vaikuttavat lämpöön.',
+    about: 'Lämmitä vettä vastuksella. Selvitä, miten virta, resistanssi ja aika vaikuttavat lämmön määrään.',
     steps: [
       { id: 'teho', title: 'Kuinka nopeasti energiaa muuttuu lämmöksi?' },
       { id: 'energia', title: 'Mikä ero on teholla ja energialla?' },
