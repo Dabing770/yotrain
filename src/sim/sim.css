@@ -1067,6 +1067,11 @@
 .sim-plot .dot.other {
   fill: var(--c-a);
 }
+/* the dots elsewhere on the site have a size of their own, which would flatten a square */
+.sim-plot rect.dot {
+  width: 11px;
+  height: 11px;
+}
 .sim-plot .dot.read {
   fill: var(--surface);
   stroke: var(--text);
