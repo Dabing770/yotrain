@@ -1,6 +1,7 @@
 // Integrity check of the generated data (run after `npm run data`; CI runs it before building).
 import fs from 'node:fs'
 import path from 'node:path'
+import { runnerImport } from 'vite'
 import { CJK } from './subjects.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
@@ -97,6 +98,32 @@ for (const meta of index.exams.filter((e) => !e.practice)) {
 }
 if (questions + exercises !== index.questions.length) bad(`index has ${index.questions.length} questions, exams ${questions}, practice ${exercises}`)
 
+// --- the simulations (src/sim): their links must lead to the exercises they name, and to steps that exist
+const { LESSONS, isStop, lessonById } = (await runnerImport(path.join(ROOT, 'src/sim/catalogue.ts'))).module
+const { LINKS } = (await runnerImport(path.join(ROOT, 'src/sim/links.ts'))).module
+const codes = new Map(sets.map((s) => [s.practice.code, s]))
+for (const l of LESSONS) {
+  if (l.id !== `${l.module}-${l.slug}`) bad(`simulation ${l.id}: address ${l.module}/${l.slug}`)
+  if (codes.get(l.code)?.practice.module !== l.module) bad(`simulation ${l.id}: no practice set ${l.code} in ${l.module}`)
+  for (const id of l.needs) if (!lessonById(id) || id === l.id) bad(`simulation ${l.id}: needs ${id}`)
+  if (new Set(l.steps.map((s) => s.id)).size !== l.steps.length || l.steps.length < 4 || l.steps.length > 7) bad(`simulation ${l.id}: steps`)
+  if (!LINKS.some((x) => x.lesson === l.id)) bad(`simulation ${l.id}: no exercise`)
+}
+if (new Set(LESSONS.map((l) => l.id)).size !== LESSONS.length) bad('simulations: the same id twice')
+for (const x of LINKS) {
+  const where = `simulation link ${x.lesson} -> ${x.code} #${x.number}`
+  const lesson = lessonById(x.lesson)
+  if (!lesson) bad(`${where}: no such lesson`)
+  else for (const s of [x.step, ...(x.after ? [x.after] : [])]) if (!isStop(lesson, s)) bad(`${where}: no step ${s}`)
+  const set = codes.get(x.code)
+  if (set?.id !== x.examId) bad(`${where}: set ${set?.id}, not ${x.examId}`)
+  const q = index.questions.find((y) => y.id === x.questionId)
+  if (!q || q.examId !== x.examId || q.number !== x.number) bad(`${where}: no question ${x.questionId}`)
+  else if (q.title !== x.title) bad(`${where}: "${q.title}", not "${x.title}"`)
+}
+if (new Set(LINKS.map((x) => x.questionId)).size !== LINKS.length) bad('simulation links: an exercise with two simulations')
+
+console.log(`${LESSONS.length} simulations, ${LINKS.length} links to exercises`)
 console.log(`${sets.length} practice sets, ${exercises} exercises`)
 console.log(`${index.exams.length - sets.length} exams, ${questions} questions; guidelines: ${hvpHtml} rendered, ${hvpText} PDF text; ${groups} choice items, ${keyed} with the official key, ${auto} questions gradable from it`)
 if (problems.length) {

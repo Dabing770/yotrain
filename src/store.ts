@@ -212,6 +212,34 @@ export type Quiz = {
   updatedAt: number
 }
 
+/** A step of a simulation lesson: done on one's own, or only looked up in the example so far. */
+export type SimStep = { how: 'own' | 'shown'; at: number }
+/** The experiment of one step as it was left: parameters, arrows, wires, readings, answers. Plain data. */
+export type SimWork = {
+  s: Record<string, unknown>
+  /** which set of numbers: 0 = the lesson's own, then new ones after every example */
+  n: number
+  /** checks that were not right yet */
+  tries: number
+  /** the hint is open */
+  hint?: boolean
+  /** the example is on the screen */
+  shown?: boolean
+}
+/** Progress in one simulation lesson, by lesson id ("fy5-kaarteessa"). */
+export type Sim = {
+  id: string
+  /** of this record; the lesson has its own version */
+  schemaVersion: 1
+  lessonVersion: number
+  /** where to go on */
+  step: string
+  /** by step id */
+  work: Record<string, SimWork>
+  steps: Record<string, SimStep>
+  updatedAt: number
+}
+
 /** A calendar date on the user's clock, never a timestamp with an offset. */
 export type ExamEvent = { id: string; name: string; date: string; updatedAt: number }
 
@@ -245,6 +273,8 @@ export type Db = {
   study: Record<string, StudySeg>
   /** multiple-choice sets, by id */
   quizzes: Record<string, Quiz>
+  /** simulation lessons, by lesson id */
+  sims: Record<string, Sim>
 }
 
 /** Until 2026-12 everything was one value under this key. */
@@ -254,12 +284,14 @@ const V1_KEY = 'yotrain.db.v1'
  * fields that changed: typing in a draft no longer rewrites every answer and photo.
  */
 const PREFIX = 'yotrain.db.v2.'
-const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {} }
+const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {}, sims: {} }
 
 let db: Db = EMPTY
 let loaded = false
 /** Only after the stored records were read: a failed read must never overwrite them with empty lists. */
 let canSave = false
+/** The browser did not take the last save (no room, or storage is off). */
+let refused = false
 const dbSubs = new Set<() => void>()
 let saveTimer: number | undefined
 
@@ -313,10 +345,20 @@ function flush(): Promise<void> {
   const values = changed.map((k) => db[k as keyof Db])
   changed.forEach((k, i) => (saved[k] = values[i]))
   // undefined is stored as it is (e.g. favoritesAt); loading skips it
-  return setMany(changed.map((k, i) => [PREFIX + k, values[i]])).catch((e) => {
-    console.error('IndexedDB save failed', e)
-    changed.forEach((k, i) => saved[k] === values[i] && (saved[k] = UNSAVED))
-  })
+  return setMany(changed.map((k, i) => [PREFIX + k, values[i]])).then(
+    () => setRefused(false),
+    (e) => {
+      console.error('IndexedDB save failed', e)
+      changed.forEach((k, i) => saved[k] === values[i] && (saved[k] = UNSAVED))
+      setRefused(true)
+    },
+  )
+}
+
+function setRefused(v: boolean) {
+  if (refused === v) return
+  refused = v
+  dbSubs.forEach((f) => f())
 }
 
 function commit(next: Db, immediate = false) {
@@ -338,6 +380,10 @@ export function useDb(): Db {
 }
 export function useDbLoaded() {
   return useSyncExternalStore((f) => (dbSubs.add(f), () => dbSubs.delete(f)), () => loaded)
+}
+/** False when nothing can be kept in this browser: the work goes on, but closing the page loses it. */
+export function useStored() {
+  return useSyncExternalStore((f) => (dbSubs.add(f), () => dbSubs.delete(f)), () => !loaded || (canSave && !refused))
 }
 export function getDb() {
   return db
@@ -461,6 +507,23 @@ export const actions = {
         quizzes[z.id] = { ...z, items: z.items.map((x) => (x.id === itemId ? { ...x, bad: bad || undefined } : x)), updatedAt: Math.max(now, z.updatedAt + 1) }
     commit({ ...db, quizzes }, true)
   },
+  /** Write the progress in a simulation lesson; the time is set here. */
+  saveSim(sim: Omit<Sim, 'updatedAt'>, immediate = false) {
+    // later than the last version, and than a deletion a moment ago
+    const updatedAt = Math.max(Date.now(), (db.sims[sim.id]?.updatedAt ?? 0) + 1, (db.deleted[`sim:${sim.id}`] ?? 0) + 1)
+    commit({ ...db, sims: { ...db.sims, [sim.id]: { ...sim, updatedAt } } }, immediate)
+  },
+  /** Forget the progress in these lessons (all of them by default); answers and study time stay. */
+  deleteSims(ids = Object.keys(db.sims)) {
+    const sims = { ...db.sims }
+    const deleted = { ...db.deleted }
+    for (const id of ids) {
+      if (!Object.hasOwn(sims, id)) continue
+      deleted[`sim:${id}`] = Math.max(Date.now(), sims[id].updatedAt)
+      delete sims[id]
+    }
+    commit({ ...db, sims, deleted }, true)
+  },
   startMock(examId: string): Mock {
     const now = Date.now()
     const m: Mock = { id: uid(), examId, startedAt: now, endsAt: now + 6 * 3600 * 1000, answers: {}, unloggedSec: 0, updatedAt: now }
@@ -524,6 +587,7 @@ export const actions = {
     for (const seg of Object.values(db.study)) keys.push(`study:${seg.id}`)
     const deleted = tomb(keys)
     for (const z of Object.values(db.quizzes)) deleted[`quiz:${z.id}`] = Math.max(Date.now(), z.updatedAt)
+    for (const x of Object.values(db.sims)) deleted[`sim:${x.id}`] = Math.max(Date.now(), x.updatedAt)
     for (const event of Object.values(db.examEvents)) deleted[`examEvent:${event.id}`] = Math.max(Date.now(), event.updatedAt)
     await commit({ ...EMPTY, favoritesAt: Date.now(), deleted }, true)
   },

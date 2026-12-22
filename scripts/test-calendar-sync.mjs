@@ -5,6 +5,7 @@ import { registerHooks } from 'node:module'
 import test from 'node:test'
 
 const storeUrl = new URL('../src/store.ts', import.meta.url).href
+const progressUrl = new URL('../src/sim/progress.ts', import.meta.url).href
 const idb = `
   const saved = new Map()
   export async function get(k) { return structuredClone(saved.get(k)) }
@@ -16,6 +17,7 @@ const idb = `
 registerHooks({
   resolve(specifier, context, next) {
     if (specifier === '../store') return { url: storeUrl, shortCircuit: true }
+    if (specifier === '../sim/progress') return { url: progressUrl, shortCircuit: true }
     if (specifier === 'idb-keyval') return { url: 'data:text/javascript,' + encodeURIComponent(idb), shortCircuit: true }
     return next(specifier, context)
   },

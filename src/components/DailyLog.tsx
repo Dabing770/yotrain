@@ -6,6 +6,8 @@ import { actions, type Db, type StudySubject } from '../store'
 import { dayStart, sessionsByDay, totals, type Session } from '../lib/activity'
 import { fmtDuration, fmtShortDay, fmtSpan, fmtTime, fmtWeekday } from '../lib/format'
 import { quizIdOf } from '../lib/quiz'
+import { lessonById, lessonUrl } from '../sim/catalogue'
+import { simIdOf } from '../sim/progress'
 import { SUBJECT_NAME } from '../subjects'
 import { examTitle } from './ui'
 import Icon from './Icon'
@@ -24,8 +26,9 @@ export function useSubjectName() {
   return (s: StudySubject) => (s === 'other' ? t('subjectOther') : SUBJECT_NAME[s][lang])
 }
 
-const KINDS: { kind: 'q' | 'mock' | 'away'; key: TKey }[] = [
+const KINDS: { kind: 'q' | 'sim' | 'mock' | 'away'; key: TKey }[] = [
   { kind: 'q', key: 'dailyQ' },
+  { kind: 'sim', key: 'dailySim' },
   { kind: 'mock', key: 'dailyMock' },
   { kind: 'away', key: 'dailyAway' },
 ]
@@ -64,6 +67,11 @@ export function DailyLog({ db, now }: { db: Db; now: number }) {
     }
     const quiz = quizIdOf(s.ref)
     if (quiz) return { text: t('quizTitle'), to: db.quizzes[quiz] ? `/quiz/${quiz}` : '/quiz' }
+    const sim = simIdOf(s.ref)
+    if (sim) {
+      const lesson = lessonById(sim)
+      return { text: [t('dailySim'), lesson?.title].filter(Boolean).join(' · '), to: lesson && lessonUrl(lesson) }
+    }
     const q = s.ref ? qById.get(s.ref) : undefined
     const e = q && examById.get(q.examId)
     if (!q) return { text: s.ref ?? '' }

@@ -1,4 +1,5 @@
 import { attemptScore, mockDuration, type Db, type StudyKind, type StudySeg, type StudySubject } from '../store'
+import { simIdOf } from '../sim/progress'
 import { groupDb, isPractice, otherDb, subjectDb, subjectOf } from '../subjects'
 
 /**
@@ -117,14 +118,15 @@ export function sessionsByDay(db: Db): Map<number, Session[]> {
   return out
 }
 
-export type DayTotals = { sec: number; by: Record<StudySubject, number>; q: number; mock: number; away: number }
+export type DayTotals = { sec: number; by: Record<StudySubject, number>; q: number; sim: number; mock: number; away: number }
 /** The seconds of some pieces, by subject and by what they were spent on. */
 export function totals(list: Session[]): DayTotals {
-  const t: DayTotals = { sec: 0, by: { ma: 0, fy: 0, other: 0 }, q: 0, mock: 0, away: 0 }
+  const t: DayTotals = { sec: 0, by: { ma: 0, fy: 0, other: 0 }, q: 0, sim: 0, mock: 0, away: 0 }
   for (const s of list) {
     t.sec += s.sec
     t.by[s.subject] += s.sec
-    t[s.kind] += s.sec
+    // a simulation is logged like an answer page, but nobody answers exercises in it
+    t[simIdOf(s.ref) ? 'sim' : s.kind] += s.sec
   }
   return t
 }

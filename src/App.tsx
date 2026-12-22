@@ -24,6 +24,9 @@ import Quiz, { QuizSetPage } from './pages/Quiz'
 // The editor (MathQuill + MathJax) is heavy: load it only on answer pages.
 const Practice = lazy(() => import('./pages/Practice'))
 const Mock = lazy(() => import('./pages/Mock'))
+// Every lesson brings its own experiment, and nobody else needs them.
+const Sim = lazy(() => import('./pages/Sim'))
+const SimLesson = lazy(() => import('./pages/SimLesson'))
 
 class ErrorBoundary extends Component<{ children: ReactNode; resetKey: string }, { error: Error | null }> {
   state = { error: null as Error | null }
@@ -78,7 +81,7 @@ function FollowSubject() {
   useEffect(() => {
     const [, page, id] = pathname.split('/')
     const examId = page === 'mock' ? getDb().mocks.find((m) => m.id === id)?.examId : page === 'exam' || page === 'practice' ? id : undefined
-    if (page === 'quiz') updateSettings({ subject: 'fy' })
+    if (page === 'quiz' || page === 'sim') updateSettings({ subject: 'fy' })
     else if (examId) updateSettings({ subject: subjectOf(examId) })
   }, [pathname, loaded])
   return null
@@ -98,7 +101,7 @@ function SubjectSwitch() {
           if (s === subject) return
           updateSettings({ subject: s })
           // these pages belong to one subject (and the library's filters too): start from the other one's library
-          if (/^\/(exam|practice|mock|library|quiz)/.test(pathname)) navigate('/library')
+          if (/^\/(exam|practice|mock|library|quiz|sim)/.test(pathname)) navigate('/library')
         }}
       />
     </div>
@@ -132,7 +135,7 @@ function Nav() {
         <nav className="nav" ref={nav}>
           <span className="nav-thumb" ref={thumb} aria-hidden />
           {items.map((i) => (
-            <NavLink key={i.to} to={i.to} end={i.end} title={i.label} className={({ isActive }) => (isActive ? 'active' : '')}>
+            <NavLink key={i.to} to={i.to} end={i.end} title={i.label} className={({ isActive }) => (isActive || (i.to === '/library' && pathname === '/sim') ? 'active' : '')}>
               <Icon name={i.icon} />
               <span className="nav-label">{i.label}</span>
               {!!i.badge && <span className="nav-badge">{i.badge}</span>}
@@ -174,6 +177,8 @@ export default function App() {
               <Route path="/mock/:mockId" element={<Mock />} />
               <Route path="/quiz" element={<Quiz />} />
               <Route path="/quiz/:id" element={<QuizSetPage />} />
+              <Route path="/sim" element={<Sim />} />
+              <Route path="/sim/:module/:lesson/:step?" element={<SimLesson />} />
               <Route path="/review" element={<Review />} />
               <Route path="/progress" element={<Progress />} />
               <Route path="/history" element={<History />} />

@@ -1,5 +1,6 @@
 // Sync records between devices through one secret GitHub Gist owned by the user.
 // The token (Gists: read & write) stays in this browser's localStorage; the DeepSeek key is never uploaded.
+import { mergeSims, readSims } from '../sim/progress'
 import { actions, getDb, getSettings, onDbChange, updateSettings, validExamDate, type Attempt, type Db, type Mock, type Quiz, type StudySeg } from '../store'
 
 const API = 'https://api.github.com'
@@ -7,6 +8,7 @@ const FILE = 'yotrain-data.json'
 const CALENDAR_FILE = 'yotrain-calendar.json'
 const STUDY_FILE = 'yotrain-study.json'
 const QUIZ_FILE = 'yotrain-quiz.json'
+const SIM_FILE = 'yotrain-sim.json'
 const DESC = 'Yotrain sync (YO practice records)'
 
 type SyncState = { status: 'idle' | 'syncing' | 'ok' | 'error'; error?: string; at?: number }
@@ -53,7 +55,7 @@ function stable(v: unknown): string {
       .join(',')}}`
   return JSON.stringify(v)
 }
-const BLANK: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {} }
+const BLANK: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {}, sims: {} }
 const canon = (x: Partial<Db>) => stable(mergeDb({ ...BLANK, ...x } as Db, {}))
 
 /** Old backups omit the calendar. Reject malformed entries before changing local data. */
@@ -135,6 +137,7 @@ export function mergeDb(local: Db, remote: Partial<Db>): Db {
     examEvents: mergeRecord(local.examEvents ?? {}, readExamEvents(remote.examEvents), 'examEvent', deleted, (d) => d.updatedAt),
     study: mergeRecord(local.study ?? {}, readStudy(remote.study), 'study', deleted, (g) => g.updatedAt),
     quizzes: mergeRecord(local.quizzes ?? {}, readQuizzes(remote.quizzes), 'quiz', deleted, (z) => z.updatedAt),
+    sims: mergeSims(local.sims ?? {}, readSims(remote.sims), deleted),
     favorites: favRemote > favLocal ? (remote.favorites ?? []) : local.favorites,
     favoritesAt: Math.max(favLocal, favRemote) || undefined,
     deleted,
@@ -185,17 +188,19 @@ async function readFile(f: GistFile | undefined): Promise<Partial<Db> | null> {
   return j.db ?? j
 }
 
-// Older clients rewrite the main file with only the fields they know. Keep calendar entries, the study
-// log and the multiple-choice sets, AND their deletion markers together in sibling files in the same Gist.
-function splitDb({ examEvents, study, quizzes, deleted, ...rest }: Db) {
+// Older clients rewrite the main file with only the fields they know. Keep calendar entries, the study log,
+// the multiple-choice sets and the simulations, AND their deletion markers together in sibling files in the same Gist.
+function splitDb({ examEvents, study, quizzes, sims, deleted, ...rest }: Db) {
   const recordsDeleted: Db['deleted'] = {}
   const calendarDeleted: Db['deleted'] = {}
   const studyDeleted: Db['deleted'] = {}
   const quizDeleted: Db['deleted'] = {}
+  const simDeleted: Db['deleted'] = {}
   for (const [k, t] of Object.entries(deleted)) {
     if (k.startsWith('examEvent:')) calendarDeleted[k] = t
     else if (k.startsWith('study:')) studyDeleted[k] = t
     else if (k.startsWith('quiz:')) quizDeleted[k] = t
+    else if (k.startsWith('sim:')) simDeleted[k] = t
     else recordsDeleted[k] = t
   }
   return {
@@ -203,11 +208,12 @@ function splitDb({ examEvents, study, quizzes, deleted, ...rest }: Db) {
     calendar: { examEvents, deleted: calendarDeleted },
     log: { study, deleted: studyDeleted },
     sets: { quizzes, deleted: quizDeleted },
+    lessons: { sims, deleted: simDeleted },
   }
 }
 
 /** A sibling file holds one field and only the deletion markers that start with `prefix`. */
-function validSide(file: Partial<Db> | null, field: 'examEvents' | 'study' | 'quizzes', prefix: string) {
+function validSide(file: Partial<Db> | null, field: 'examEvents' | 'study' | 'quizzes' | 'sims', prefix: string) {
   return (
     !file ||
     (!!file[field] && !!file.deleted && typeof file.deleted === 'object' && !Array.isArray(file.deleted) &&
@@ -249,24 +255,27 @@ export function syncNow(): Promise<void> {
     setState({ status: 'syncing' })
     try {
       let gist = await findGist()
-      const [remote, dates, log, choice] = await Promise.all([
+      const [remote, dates, log, choice, sim] = await Promise.all([
         readFile(gist?.files[FILE]),
         readFile(gist?.files[CALENDAR_FILE]),
         readFile(gist?.files[STUDY_FILE]),
         readFile(gist?.files[QUIZ_FILE]),
+        readFile(gist?.files[SIM_FILE]),
       ])
       if (!validSide(dates, 'examEvents', 'examEvent:')) throw new Error('Invalid exam calendar')
       if (!validSide(log, 'study', 'study:')) throw new Error('Invalid study log')
       if (!validSide(choice, 'quizzes', 'quiz:')) throw new Error('Invalid multiple-choice sets')
+      if (!validSide(sim, 'sims', 'sim:')) throw new Error('Invalid simulation progress')
       const merged = mergeDb(getDb(), {
         ...remote,
         examEvents: dates?.examEvents,
         study: log?.study,
         quizzes: choice?.quizzes,
-        deleted: { ...remote?.deleted, ...dates?.deleted, ...log?.deleted, ...choice?.deleted },
+        sims: sim?.sims,
+        deleted: { ...remote?.deleted, ...dates?.deleted, ...log?.deleted, ...choice?.deleted, ...sim?.deleted },
       })
       if (canon(merged) !== canon(getDb())) actions.replaceAll(merged)
-      const { records, calendar, log: study, sets } = splitDb(merged)
+      const { records, calendar, log: study, sets, lessons } = splitDb(merged)
       const files: Record<string, GistFile> = {}
       if (!remote || canon(remote) !== canon(records)) files[FILE] = packed(records)
       const hasDates = Object.keys(calendar.examEvents).length || Object.keys(calendar.deleted).length
@@ -275,6 +284,8 @@ export function syncNow(): Promise<void> {
       if (log ? stable(log) !== stable(study) : hasLog) files[STUDY_FILE] = packed(study)
       const hasSets = Object.keys(sets.quizzes).length || Object.keys(sets.deleted).length
       if (choice ? stable(choice) !== stable(sets) : hasSets) files[QUIZ_FILE] = packed(sets)
+      const hasLessons = Object.keys(lessons.sims).length || Object.keys(lessons.deleted).length
+      if (sim ? stable(sim) !== stable(lessons) : hasLessons) files[SIM_FILE] = packed(lessons)
       if (!gist) {
         gist = (await gh('/gists', {
           method: 'POST',

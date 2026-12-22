@@ -48,7 +48,7 @@ const { mergeDb, syncNow } = await load('/src/lib/sync.ts')
 await server.close()
 
 const MIN = 60_000
-const blank = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {} }
+const blank = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {}, sims: {} }
 const span = (id, kind, subject, start, min, ref, extra = {}) => ({ id, kind, subject, start, end: start + min * MIN, sec: min * 60, updatedAt: 1, ...(ref ? { ref } : {}), ...extra })
 const daySec = (db, ts) => (sessionsByDay(db).get(dayStart(ts)) ?? []).reduce((n, s) => n + s.sec, 0)
 

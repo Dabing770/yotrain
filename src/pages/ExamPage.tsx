@@ -7,6 +7,7 @@ import { Clock, Collapsible, Crumb, ErrorBox, ExamHtml, Loading, StatusBadge, To
 import { fmtDate } from '../lib/format'
 import { SUBJECT_EXAM } from '../subjects'
 import { GradeBadge } from '../components/GradeBadge'
+import { SimLinksFor } from '../components/SimLinks'
 import { gradeFor, mockTotal } from '../lib/grades'
 
 export default function ExamPage() {
@@ -77,6 +78,8 @@ export default function ExamPage() {
       <Collapsible title={t(set ? 'keywords' : 'instructions')} defaultOpen={!!set}>
         <ExamHtml html={exam.introHtml} />
       </Collapsible>
+
+      {set && <SimLinksFor code={set.code} />}
 
       {exam.parts.map((p) => (
         <section key={p.id} className="part-section">

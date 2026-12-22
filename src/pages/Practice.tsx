@@ -7,6 +7,7 @@ import AnswerEditor, { type AnswerEditorHandle } from '../components/AnswerEdito
 import GradeCard, { PartsTable } from '../components/GradeCard'
 import HvpPanel from '../components/HvpPanel'
 import HintPanel from '../components/HintPanel'
+import { SimLinkRow } from '../components/SimLinks'
 import { getQueue, reviewUrl, wrongItem } from '../lib/review'
 import Icon, { Chev } from '../components/Icon'
 import { Clock, Crumb, ErrorBox, ExamHtml, Loading, TopicChips, examTitle, partLabel } from '../components/ui'
@@ -207,7 +208,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   }
 
   // opened from the library: the way back leads to that list, with its filters
-  const from = useLocation().state as FromLibrary | null
+  const from = useLocation().state as (FromLibrary & { /** opened from a simulation: its address */ sim?: string }) | null
   const library = inReview ? undefined : from?.library
   const inHarj = new URLSearchParams(library).get('group') === 'harj'
   const picked = new URLSearchParams(library).get('topic')?.split(',').filter(Boolean) ?? []
@@ -227,7 +228,9 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   return (
     <div className="practice">
       <div className="practice-bar">
-        {inReview ? (
+        {from?.sim ? (
+          <Crumb to={from.sim}>{t('simBack')}</Crumb>
+        ) : inReview ? (
           <Crumb to="/review">{t('reviewTitle')}</Crumb>
         ) : library !== undefined ? (
           <span>
@@ -281,6 +284,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
           </h1>
           <ExamHtml html={q.html} fields={nFields ? { values: fields, onChange: (f) => save({ fields: f }), numbers: q.choices?.map((c) => c.n) } : undefined} />
+          <SimLinkRow questionId={q.id} />
         </article>
 
         <div className="answer-col">

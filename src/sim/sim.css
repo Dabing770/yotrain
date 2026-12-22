@@ -1,0 +1,1822 @@
+/* ================================================================== simulations */
+/* Loaded with the simulation pages only. Every quantity keeps its colour in pictures, graphs and readings. */
+.sim,
+.sim-home {
+  --c-v: #0b63ce;
+  --c-a: #8a2fd0;
+  --c-mu: #cf4317;
+  --c-g: #9a5b00;
+  --c-n: #157a40;
+  --c-pull: #0e7490;
+  --c-wrong: #6b7280;
+  --sim-ground: #e6efea;
+  --sim-dot: #1b4a3a1f;
+  --sim-road: #66757c;
+  --sim-mark: #ffffffd9;
+  --sim-ink: var(--text);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) :is(.sim, .sim-home) {
+    --c-v: #6cb2ff;
+    --c-a: #c79bff;
+    --c-mu: #ff8a5c;
+    --c-g: #f0b429;
+    --c-n: #4ade80;
+    --c-pull: #5bd3ea;
+    --c-wrong: #a3adb3;
+    --sim-ground: #1b2b2b;
+    --sim-dot: #d9fff01a;
+    --sim-road: #46545a;
+    --sim-mark: #ffffffb0;
+  }
+}
+:root[data-theme='dark'] :is(.sim, .sim-home) {
+  --c-v: #6cb2ff;
+  --c-a: #c79bff;
+  --c-mu: #ff8a5c;
+  --c-g: #f0b429;
+  --c-n: #4ade80;
+  --c-pull: #5bd3ea;
+  --c-wrong: #a3adb3;
+  --sim-ground: #1b2b2b;
+  --sim-dot: #d9fff01a;
+  --sim-road: #46545a;
+  --sim-mark: #ffffffb0;
+}
+
+/* ------------------------------------------------------------------ the page */
+.sim-bar {
+  gap: 8px 16px;
+}
+.sim-name {
+  margin-right: auto;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.sim-stops ol {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sim-stop {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--text-2);
+  font-size: 0.88rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform 0.1s ease-out, background-color 0.15s ease;
+}
+.sim-stop.own {
+  background: var(--good-soft);
+  color: var(--good-ink);
+}
+.sim-stop.shown {
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+}
+.sim-stop[aria-current] {
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+}
+.sim-stop:active {
+  transform: scale(0.92);
+}
+.sim-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 14px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  font-size: 0.92rem;
+}
+.sim-note.warn {
+  background: var(--weak-soft);
+}
+.sim-note > span {
+  flex: 1 1 18rem;
+}
+.sim-grid {
+  display: grid;
+  grid-template: 'stage head' auto 'stage panel' 1fr / minmax(0, 1.75fr) minmax(320px, 1fr);
+  gap: 16px 18px;
+  align-items: start;
+}
+.sim-head {
+  grid-area: head;
+}
+.sim-stage {
+  grid-area: stage;
+  position: sticky;
+  top: calc(var(--chrome-h) + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  container-type: inline-size;
+}
+.sim-panel {
+  grid-area: panel;
+}
+.sim-head h1 {
+  font-size: 1.4rem;
+  line-height: 1.25;
+  letter-spacing: -0.014em;
+  margin: 2px 0 10px;
+  outline: none;
+}
+.sim-head .eyebrow {
+  margin: 0;
+}
+.sim-text > :first-child {
+  margin-top: 0;
+}
+.sim-text > :last-child {
+  margin-bottom: 0;
+}
+.sim-text p,
+.sim-text ul {
+  margin: 0.65em 0;
+}
+.sim-text .katex-display {
+  margin: 0.8em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+/* words */
+.sim-words {
+  position: relative;
+}
+.sim-term {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline dotted 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  cursor: help;
+}
+@media (hover: hover) {
+  .sim-term:hover {
+    color: var(--accent);
+  }
+}
+.sim-en {
+  color: var(--text-2);
+  font-style: italic;
+}
+.sim-word {
+  position: absolute;
+  z-index: 20;
+  width: min(300px, 100%);
+  padding: 12px 16px;
+  border-radius: 16px;
+  box-shadow: var(--elev-up);
+  background: var(--panel);
+  -webkit-backdrop-filter: saturate(160%) blur(20px);
+  backdrop-filter: saturate(160%) blur(20px);
+  font-size: 0.92rem;
+  animation: materialize 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.sim-word p {
+  margin: 4px 0 0;
+}
+
+/* ------------------------------------------------------------------ tasks */
+.sim-tasks {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sim-tasks > li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+}
+.sim-mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--text-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.sim-tasks > .now > .sim-mark {
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+}
+.sim-tasks > .done > .sim-mark {
+  background: var(--good-soft);
+  color: var(--good-ink);
+}
+.sim-tasks > .wrong > .sim-mark {
+  background: var(--weak-soft);
+  color: var(--weak-ink);
+}
+.sim-tasks > li:not(.now, .done, .wrong) > div {
+  color: var(--text-2);
+}
+.sim-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.sim-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 0.93rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease-out;
+}
+.sim-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.sim-option.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  font-weight: 600;
+}
+.sim-option:active:not(.locked) {
+  transform: scale(0.97);
+}
+.sim-option.locked {
+  cursor: default;
+}
+.sim-option.locked:not(.on) {
+  opacity: 0.5;
+}
+.sim-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.wrong .sim-option.on {
+  background: var(--weak-soft);
+  color: var(--weak-ink);
+  box-shadow: inset 0 0 0 1.5px var(--weak-ink);
+}
+.sim-number {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.sim .sim-number input {
+  width: 7.5rem;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.sim .sim-number input[aria-invalid] {
+  border-color: var(--weak-ink);
+}
+.sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.sim-hint,
+.sim-said {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  animation: materialize 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.sim-hint {
+  display: flex;
+  gap: 10px;
+  background: var(--fill);
+}
+.sim-hint > .icon {
+  margin-top: 0.15em;
+  color: var(--ok-ink);
+}
+.sim-said.not {
+  background: var(--ok-soft);
+}
+.sim-said {
+  transition: opacity 0.25s ease;
+}
+/* said before something was changed: still there to read, but no longer the point */
+.sim-said.old {
+  opacity: 0.55;
+}
+.sim-said.not > strong {
+  color: var(--ok-ink);
+}
+.sim-said.good {
+  background: var(--good-soft);
+}
+.sim-said.good > strong {
+  color: var(--good-ink);
+}
+.sim-said .sim-text {
+  margin-top: 2px;
+}
+.sim-after {
+  margin-top: 16px;
+}
+.sim-example {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--ok-soft);
+  font-size: 0.92rem;
+}
+.sim-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 18px -10px -8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.sim-gap {
+  flex: 1;
+}
+.sim-practice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 10px;
+  padding: 11px 16px;
+  border-radius: 16px;
+  background: var(--fill);
+  color: var(--text);
+  transition: background-color 0.15s ease, transform 0.1s ease-out;
+}
+@media (hover: hover) {
+  .sim-practice:hover {
+    background: var(--fill-2);
+    text-decoration: none;
+  }
+}
+.sim-practice:active {
+  transform: scale(0.985);
+}
+.sim-practice .eyebrow {
+  flex: 0 0 100%;
+}
+.sim-practice strong {
+  flex: 1;
+  font-weight: 600;
+}
+.sim-ending h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+.sim-ending h2:first-child {
+  margin-top: 0;
+}
+.sim-list {
+  margin: 0 -8px;
+  padding: 0;
+  list-style: none;
+}
+.sim-list button {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .sim-list button:hover {
+    background: var(--fill);
+  }
+}
+.sim-list .own .sim-mark {
+  background: var(--good-soft);
+  color: var(--good-ink);
+}
+.sim-list .shown .sim-mark {
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+}
+.sim-remember {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.sim-remember li {
+  margin: 0.4em 0;
+}
+
+/* ------------------------------------------------------------------ the experiment */
+.sim-two {
+  display: grid;
+  gap: 16px;
+}
+.sim-two > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+@container (min-width: 620px) {
+  .sim-two {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .sim-two.wide-side {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+/* picture, sliders, results: under each other in this order, or with the results beside the picture */
+.sim-lab {
+  display: grid;
+  gap: 14px 16px;
+}
+.sim-lab > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+@container (min-width: 620px) {
+  .sim-lab {
+    grid-template: 'map side' auto 'set set' auto / minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .sim-lab-map {
+    grid-area: map;
+  }
+  .sim-lab-set {
+    grid-area: set;
+  }
+  .sim-lab-side {
+    grid-area: side;
+  }
+}
+/* what to do now, above the experiment where the list of tasks is far below it */
+.sim-now {
+  display: none;
+}
+.sim-view {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.sim-view > svg {
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sim-view text {
+  fill: var(--sim-ink);
+  font-family: inherit;
+}
+.sim-view .sim-small {
+  font-size: 13px;
+  fill: var(--text-2);
+}
+.sim-view .sim-small.strong {
+  fill: var(--sim-ink);
+  font-weight: 600;
+}
+.sim-view .sim-small.bad {
+  fill: var(--weak-ink);
+  font-weight: 600;
+}
+/* what just happened */
+.sim-event {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--weak-soft);
+  color: var(--weak-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  transform: translateX(-50%);
+  box-shadow: 0 1px 6px #0002;
+}
+.sim-event:empty {
+  display: none;
+}
+.sim-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.sim-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.sim-row.spread {
+  justify-content: space-between;
+}
+.sim-row .btn.on {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  color: var(--accent);
+}
+
+/* quantities, set like in a formula */
+.sim-label text {
+  font-family: KaTeX_Math, 'Times New Roman', serif;
+  font-style: italic;
+}
+.sim-label .up {
+  font-family: KaTeX_Main, 'Times New Roman', serif;
+  font-style: normal;
+}
+.sim-label .bar {
+  stroke: currentColor;
+  stroke-width: 1.2;
+  fill: none;
+}
+.sim-sym {
+  font-family: KaTeX_Math, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.08em;
+}
+
+/* arrows */
+.sim-arrow {
+  --c: var(--c-mu);
+  color: var(--c);
+}
+.sim-arrow.v {
+  --c: var(--c-v);
+}
+.sim-arrow:is(.a, .dv) {
+  --c: var(--c-a);
+}
+.sim-arrow.G {
+  --c: var(--c-g);
+}
+.sim-arrow.N {
+  --c: var(--c-n);
+}
+.sim-arrow.pull {
+  --c: var(--c-pull);
+}
+.sim-arrow.wrong {
+  --c: var(--c-wrong);
+}
+.sim-arrow .shaft {
+  stroke: var(--c);
+  stroke-width: 4.5;
+  fill: none;
+}
+.sim-arrow .head {
+  fill: var(--c);
+}
+.sim-arrow .head.open {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sim-arrow.v .shaft {
+  stroke-width: 3;
+}
+/* acceleration is no force: hollow */
+.sim-arrow.a .shaft {
+  stroke-width: 5.5;
+  stroke-dasharray: none;
+}
+.sim-arrow.a .shaft,
+.sim-arrow.a .head {
+  opacity: 0.9;
+}
+.sim-arrow.a .head {
+  fill: var(--surface-2);
+  stroke: var(--c);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.sim-arrow.thin .shaft {
+  stroke-width: 2.6;
+}
+.sim-arrow.need .shaft {
+  stroke-width: 2.4;
+  stroke-dasharray: 5 5;
+}
+.sim-arrow.need .head {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.8;
+}
+.sim-arrow.faint {
+  opacity: 0.45;
+}
+.sim-view .sim-arrow text {
+  fill: var(--c);
+  paint-order: stroke;
+  stroke: var(--sim-halo, var(--surface-2));
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.sim-map {
+  --sim-halo: var(--sim-ground);
+}
+.sim-map .sim-label text {
+  paint-order: stroke;
+  stroke: var(--sim-ground);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+/* an arrow that can be aimed */
+.sim-aim {
+  outline: none;
+}
+.sim-ring {
+  fill: color-mix(in srgb, var(--accent) 7%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 6;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.sim-aim:focus-visible .sim-ring {
+  stroke-dasharray: none;
+  stroke-width: 2.5;
+  opacity: 1;
+}
+.sim-reach {
+  fill: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.sim-reach:active {
+  cursor: grabbing;
+}
+.sim-knob {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 3;
+  pointer-events: none;
+}
+.sim-aim .sim-arrow {
+  pointer-events: none;
+}
+@keyframes sim-call {
+  50% {
+    opacity: 0.25;
+  }
+}
+.sim-aim.empty .sim-ring {
+  animation: sim-call 1.8s ease-in-out 3;
+}
+.sim-turn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+.sim-turn output {
+  min-width: 3.2em;
+  text-align: center;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ controls */
+.sim-round {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.1s ease-out, background-color 0.15s ease;
+}
+.sim-round:active:not(:disabled) {
+  transform: scale(0.9);
+  background: var(--fill-2);
+}
+.sim-round:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.sim-run {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sim-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+  cursor: pointer;
+  transition: transform 0.1s ease-out;
+}
+.sim-play:active:not(:disabled) {
+  transform: scale(0.93);
+}
+.sim-play:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.sim-play .icon {
+  width: 22px;
+  height: 22px;
+}
+.sim-clock {
+  min-width: 3.4em;
+  text-align: right;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+.sim-run-more {
+  display: inline-flex;
+  align-items: center;
+}
+.sim-rate {
+  min-width: 38px;
+  height: 30px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sim-toggle {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--fill);
+}
+.sim-toggle button {
+  min-width: 42px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 0.88rem;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.sim-toggle button[aria-pressed='true'] {
+  background: var(--thumb);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px #0002;
+}
+
+/* range fields: a thick track that fills up, and a thumb a finger can find */
+.sim input[type='range'] {
+  --p: 0%;
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1;
+  min-width: 60px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.sim input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--accent-fill) var(--p), var(--fill-2) var(--p));
+}
+.sim input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--accent-fill) var(--p), var(--fill-2) var(--p));
+}
+.sim input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px #0003, 0 2px 6px #0004;
+  transition: transform 0.12s ease-out;
+}
+.sim input[type='range']::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px #0003, 0 2px 6px #0004;
+}
+.sim input[type='range']:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.sim input[type='range']:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.sim input[type='range']:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.sim input[type='range']:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.sim input[type='range'].sim-time::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+}
+.sim input[type='range'].sim-time::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+}
+.sim input[type='range']:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.sim-sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 10px 24px;
+}
+.sim-slider-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+.sim-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.sim .sim-value input {
+  padding: 3px 7px;
+  text-align: right;
+  font-size: 0.95rem;
+  font-weight: 650;
+  border-radius: 9px;
+}
+.sim-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sim-withunit {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+.sim-withunit > .sim-rate {
+  margin-bottom: 2px;
+}
+.sim-fixed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 0;
+  color: var(--text-2);
+}
+.sim-readings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+}
+.sim-readings dt {
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+.sim-readings dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.sim-readings .a dd {
+  color: var(--c-a);
+}
+.sim-readings .v dd {
+  color: var(--c-v);
+}
+.sim-readings .bad dd {
+  color: var(--weak-ink);
+}
+
+/* ------------------------------------------------------------------ graphs */
+.sim-plot .grid {
+  stroke: var(--line);
+  fill: none;
+}
+.sim-plot .axis {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  fill: none;
+}
+.sim-view .sim-plot .tick {
+  font-size: 12px;
+  fill: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.sim-plot .line {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.sim-plot .line.need {
+  stroke: var(--c-mu);
+}
+.sim-plot .line.grip {
+  stroke: var(--c-n);
+  stroke-dasharray: 9 5;
+}
+.sim-view .sim-small.grip {
+  fill: var(--c-n);
+  font-weight: 600;
+}
+.sim-plot .line.mark {
+  stroke: var(--c-v);
+  stroke-width: 1.4;
+  stroke-dasharray: 2 4;
+}
+.sim-plot .dot {
+  fill: var(--c-mu);
+  stroke: var(--surface-2);
+  stroke-width: 2;
+}
+.sim-plot .cross {
+  stroke: var(--weak-ink);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  fill: none;
+}
+
+/* ------------------------------------------------------------------ the bend */
+.sim-map {
+  background: var(--sim-ground) radial-gradient(circle, var(--sim-dot) 1.1px, transparent 1.4px) 0 0 / 22px 22px;
+}
+.sim-map .road {
+  stroke: var(--sim-road);
+  fill: none;
+}
+.sim-map .edge {
+  stroke: var(--sim-mark);
+  stroke-width: 1.6;
+  fill: none;
+}
+.sim-map .mid {
+  stroke: var(--sim-mark);
+  stroke-width: 1.8;
+  stroke-dasharray: 11 11;
+  fill: none;
+}
+.sim-map .centre {
+  fill: var(--sim-ink);
+}
+.sim-view .radius {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+  fill: none;
+}
+.sim-map .tangent {
+  stroke: var(--c-v);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 6;
+  fill: none;
+  opacity: 0.7;
+}
+.sim-map .guide-dv {
+  stroke: var(--c-a);
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  fill: none;
+}
+.sim-trail circle {
+  fill: var(--c-v);
+  opacity: 0.75;
+}
+.sim-car .shade {
+  fill: #0003;
+}
+.sim-car .body {
+  fill: #ffb020;
+  stroke: #7a4a00;
+  stroke-width: 0.8;
+}
+.sim-car .glass {
+  fill: #22343b;
+}
+.sim-car .lamp {
+  stroke: #fffbe6;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  fill: none;
+}
+.sim-car.ghost {
+  opacity: 0.4;
+}
+.sim-behind .body {
+  fill: #ffb020;
+  stroke: #7a4a00;
+  stroke-width: 1.4;
+}
+.sim-behind .glass {
+  fill: #22343b;
+}
+.sim-behind .tyre {
+  fill: #1d2529;
+}
+.sim-behind .lamp {
+  fill: #d93a2f;
+}
+.sim-behind .plate {
+  fill: #fff;
+}
+.sim-asphalt {
+  fill: var(--sim-road);
+}
+.sim-edge {
+  stroke: var(--sim-mark);
+  stroke-width: 2;
+}
+.sim-forcebars {
+  display: grid;
+  gap: 8px;
+}
+.sim-bar-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  font-size: 0.9rem;
+}
+.sim-bar-row b {
+  font-variant-numeric: tabular-nums;
+}
+.sim-bar-track {
+  grid-column: 1 / -1;
+  order: 1;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.sim-bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+}
+.sim-bar-row.need i {
+  background: var(--c-mu);
+}
+.sim-bar-row.grip i {
+  background: var(--c-n);
+}
+/* a force the road cannot give: only its outline */
+.sim-bar-row.over i {
+  background: repeating-linear-gradient(-45deg, var(--c-mu) 0 4px, transparent 4px 8px);
+  box-shadow: inset 0 0 0 1.5px var(--c-mu);
+}
+.sim-bar-row.over b {
+  color: var(--weak-ink);
+}
+.sim-tries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+.sim-tries span {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--good-soft);
+  color: var(--good-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sim-tries .bad {
+  background: var(--weak-soft);
+  color: var(--weak-ink);
+}
+.sim-socket {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+}
+.sim-socket.on {
+  fill: var(--sim-ink);
+  stroke: none;
+}
+.sim-drag {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.sim-drag:active {
+  cursor: grabbing;
+}
+.sim-pick {
+  cursor: pointer;
+}
+.sim-pick .sim-grab {
+  stroke: transparent;
+  stroke-width: 30;
+  fill: none;
+}
+.sim-drag .sim-grab {
+  stroke: transparent;
+  stroke-width: 44;
+  stroke-linecap: round;
+  fill: none;
+}
+.sim-drag:focus-visible .sim-grab {
+  stroke: var(--accent-soft);
+}
+
+/* forces and what causes them */
+.sim-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sim-chips .chip-btn,
+.sim-row .chip-btn {
+  min-height: 36px;
+  padding: 5px 14px;
+  font-size: 0.9rem;
+}
+.sim-chips .chip-btn.on,
+.sim-row .chip-btn.on {
+  --hue: 175;
+}
+.sim-forces {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sim-forces li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  font-size: 0.92rem;
+}
+.sim-forces li.now {
+  background: var(--accent-soft);
+}
+.sim-forces li.wrong {
+  box-shadow: inset 0 0 0 1.5px var(--weak-ink);
+}
+.sim-forces strong {
+  flex: 1 1 8rem;
+}
+.sim-ways {
+  display: inline-flex;
+  gap: 3px;
+}
+.sim-ways button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fill);
+  cursor: pointer;
+}
+.sim-ways button[aria-pressed='true'] {
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+}
+.sim-forces label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+}
+
+/* ------------------------------------------------------------------ narrow screens */
+@media (max-width: 1000px) {
+  .sim-grid {
+    grid-template: 'head' 'stage' 'panel' / minmax(0, 1fr);
+    gap: 14px;
+  }
+  .sim-stage {
+    position: static;
+  }
+  .sim-now {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .sim-now > .sim-mark {
+    flex: none;
+    background: var(--accent-fill);
+    color: var(--accent-ink);
+  }
+}
+@media (max-width: 600px) {
+  .sim-name {
+    flex-basis: 100%;
+    order: -1;
+  }
+  .sim-bar .crumb {
+    order: -2;
+  }
+  .sim-stops {
+    width: 100%;
+  }
+  .sim-stops ol {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .sim-stop {
+    width: 38px;
+    height: 38px;
+  }
+  .sim-stage {
+    padding: 12px;
+    margin-inline: -6px;
+  }
+  .sim-head h1 {
+    font-size: 1.25rem;
+  }
+  .sim-run {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+}
+@media (pointer: coarse) {
+  .sim-round,
+  .sim-ways button {
+    width: 42px;
+    height: 42px;
+  }
+  .sim .sim-number input,
+  .sim .sim-value input {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-hint,
+  .sim-said,
+  .sim-word,
+  .sim-aim.empty .sim-ring {
+    animation: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .sim-word {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ================================================================== the list of simulations */
+.sim-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+}
+.sim-thumb .ground {
+  fill: var(--sim-ground);
+}
+.sim-thumb .road {
+  stroke: var(--sim-road);
+  stroke-width: 20;
+  fill: none;
+}
+.sim-thumb .dash {
+  stroke: var(--sim-mark);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 6;
+  fill: none;
+}
+.sim-thumb .car {
+  fill: #ffb020;
+}
+.sim-thumb .pane {
+  fill: #22343b;
+}
+.sim-thumb .force {
+  stroke: var(--c-mu);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.sim-go {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 22px;
+  padding: 16px 22px 16px 16px;
+  color: var(--text);
+  transition: transform 0.12s ease-out, box-shadow 0.2s ease;
+}
+.sim-go p {
+  margin: 4px 0;
+}
+.sim-go .dots {
+  max-width: 260px;
+  margin-top: 10px;
+}
+@media (hover: hover) {
+  .sim-go:hover,
+  .sim-card:hover {
+    text-decoration: none;
+    box-shadow: var(--elev-up);
+  }
+}
+.sim-go:active,
+.sim-card:active {
+  transform: scale(0.99);
+}
+.sim-search {
+  display: block;
+  max-width: 460px;
+  margin-top: 22px;
+}
+.sim-home .sim-search input[type='search'] {
+  width: 100%;
+  padding-left: 36px;
+}
+.sim-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.sim-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 12px 14px;
+  color: var(--text);
+  transition: transform 0.12s ease-out, box-shadow 0.2s ease;
+}
+.sim-card-text {
+  flex: 1;
+  padding: 0 6px;
+}
+.sim-card p {
+  margin: 4px 0 0;
+}
+.sim-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.sim-card-foot .dots {
+  flex: 1;
+}
+.sim-needs {
+  padding: 0 6px;
+}
+.sim-hits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.sim-hits i {
+  color: var(--text-2);
+}
+.sim-later {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 18px 22px;
+  line-height: 1.6;
+}
+.sim-later > div {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 2px 16px;
+}
+.sim-later dt {
+  font-weight: 600;
+}
+.sim-later dd {
+  margin: 0;
+}
+.sim-home-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 36px;
+}
+@media (max-width: 700px) {
+  .sim-go {
+    grid-template-columns: 96px minmax(0, 1fr);
+    padding: 14px;
+  }
+  .sim-go .btn {
+    grid-column: 1 / -1;
+  }
+  .sim-cards,
+  .sim-later > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sim-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  .sim-card-foot,
+  .sim-needs {
+    grid-column: 1 / -1;
+  }
+}
+.sim-thumb .wire,
+.sim-thumb .line {
+  stroke: var(--sim-ink);
+  stroke-width: 2.2;
+  fill: none;
+}
+.sim-thumb .line.thick {
+  stroke-width: 4.5;
+}
+.sim-thumb .part {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.2;
+}
+.sim-thumb .part.on {
+  fill: #ffd23f;
+}
+.sim-thumb .part.on + .line {
+  stroke: #1f2a2e;
+}
+.sim-thumb .lit {
+  fill: #ffd23f;
+  opacity: 0.35;
+}
+.sim-thumb text {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--sim-ink);
+}
+
+/* ================================================================== the circuit board */
+.sim-board {
+  background: var(--surface-2) radial-gradient(circle, var(--line) 1.2px, transparent 1.5px) 0 0 / 20px 20px;
+  touch-action: pan-y;
+}
+.sim-board .sim-event {
+  left: 12px;
+  top: auto;
+  bottom: 12px;
+  transform: none;
+}
+.sim-part .tile {
+  fill: var(--surface);
+  stroke: var(--line);
+}
+.sim-part :is(.lead, .plate, .body, .lever) {
+  stroke: var(--sim-ink);
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+}
+.sim-part .body {
+  fill: var(--surface);
+}
+.sim-part.lamp .body {
+  transition: fill 0.3s ease;
+}
+.sim-part .plate.minus {
+  stroke-width: 5;
+  stroke-linecap: butt;
+}
+.sim-part .lever {
+  stroke-width: 3.2;
+  transition: transform 0.18s ease-out;
+}
+.sim-part .pin {
+  fill: var(--sim-ink);
+}
+.sim-part .glow {
+  fill: #ffd23f;
+  filter: blur(9px);
+  pointer-events: none;
+}
+.sim-view .sim-part .letter {
+  font-size: 18px;
+  font-weight: 700;
+}
+.sim-part.ammeter .body {
+  stroke: var(--c-mu);
+}
+.sim-part.voltmeter .body {
+  stroke: var(--c-v);
+}
+.sim-view .sim-part.ammeter .letter {
+  fill: var(--c-mu);
+}
+.sim-view .sim-part.voltmeter .letter {
+  fill: var(--c-v);
+}
+.sim-view .sim-part .name {
+  font-size: 13px;
+  fill: var(--text-2);
+}
+.sim-view .sim-part .value {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.sim-view .sim-part .sign {
+  font-size: 15px;
+  font-weight: 700;
+}
+.sim-part :is(.name, .value, .sign) {
+  paint-order: stroke;
+  stroke: var(--surface-2);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.sim-part.press {
+  cursor: pointer;
+  outline: none;
+}
+.sim-part.press .tile {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+.sim-part.press:focus-visible .tile {
+  stroke-width: 3;
+}
+.sim-part.press:active .tile {
+  fill: var(--accent-soft);
+}
+.sim-wire .cable {
+  stroke: var(--sim-cable, #4a5a62);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  fill: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .sim-wire .cable {
+    stroke: #8b9ba3;
+  }
+}
+:root[data-theme='dark'] .sim-wire .cable {
+  stroke: #8b9ba3;
+}
+.sim-wire.gone .cable {
+  opacity: 0.18;
+}
+.sim-wire.picked .cable {
+  stroke: var(--accent);
+}
+.sim-wire .hit {
+  stroke: transparent;
+  stroke-width: 26;
+  fill: none;
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+}
+.sim-wire .hit:focus-visible {
+  stroke: var(--accent-soft);
+}
+@media (hover: hover) {
+  .sim-wire:hover .cable {
+    stroke: var(--accent);
+  }
+}
+@keyframes sim-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+.sim-wire .flow {
+  stroke: #ffd23f;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 17.9;
+  fill: none;
+  pointer-events: none;
+  animation: sim-flow 1s linear infinite;
+}
+.sim-newwire {
+  stroke: var(--accent);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+  fill: none;
+  pointer-events: none;
+}
+.sim-plug circle:first-child {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+  pointer-events: none;
+  transition: r 0.12s ease-out;
+}
+.sim-plug.lit circle:first-child {
+  fill: var(--accent-fill);
+  stroke: var(--accent);
+}
+.sim-plug.call circle:first-child {
+  stroke: var(--accent);
+}
+.sim-socket-hit {
+  fill: transparent;
+  cursor: crosshair;
+  outline: none;
+  touch-action: none;
+}
+.sim-socket-hit:focus-visible {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.sim-unplug {
+  cursor: pointer;
+}
+.sim-unplug .reach {
+  fill: transparent;
+  stroke: none;
+}
+.sim-unplug circle {
+  fill: var(--weak-ink);
+}
+.sim-unplug path {
+  stroke: var(--surface);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.sim-legend {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+.sim-legend i {
+  letter-spacing: 1px;
+  color: var(--ok-ink);
+}
+.sim-dials {
+  align-items: center;
+}
+.sim-dial {
+  width: min(100%, 230px);
+  margin: 0;
+  text-align: center;
+}
+.sim-dial svg {
+  display: block;
+  width: 100%;
+}
+.sim-dial .face {
+  fill: var(--surface-2);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.sim-dial .arc,
+.sim-dial .big,
+.sim-dial .small {
+  stroke: var(--text);
+  stroke-width: 1.4;
+  fill: none;
+}
+.sim-dial .small {
+  stroke-width: 1;
+  opacity: 0.75;
+}
+.sim-dial .big {
+  stroke-width: 2;
+}
+.sim-dial text {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sim-dial .unit {
+  font-size: 17px;
+  font-weight: 700;
+}
+.sim-dial.A .unit {
+  fill: var(--c-mu);
+}
+.sim-dial.V .unit {
+  fill: var(--c-v);
+}
+.sim-dial .needle {
+  transition: transform 0.45s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+.sim-dial .needle path {
+  fill: var(--weak-ink);
+}
+.sim-dial .hub {
+  fill: var(--text);
+}
+.sim-dial figcaption {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+.sim-dial figcaption b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+@container (min-width: 620px) {
+  .sim-two.board {
+    grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  }
+}
+@container (max-width: 619px) {
+  .sim-dials {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    justify-items: center;
+  }
+  .sim-dials > :is(.btn, p) {
+    grid-column: 1 / -1;
+  }
+}
+.sim .sim-dials .btn {
+  white-space: normal;
+}
+.sim-readings .good dd {
+  color: var(--good-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-wire .flow {
+    animation: none;
+  }
+  .sim-dial .needle,
+  .sim-part .lever {
+    transition: none;
+  }
+}

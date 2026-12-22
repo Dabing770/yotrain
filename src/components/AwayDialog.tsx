@@ -3,11 +3,12 @@ import { useT } from '../i18n'
 import { AWAY_LONG, answerAway, getAway, getPage, onAway, type AnswerPage, type Away } from '../lib/away'
 import { fmtDuration } from '../lib/format'
 import { quizIdOf } from '../lib/quiz'
+import { simIdOf } from '../sim/progress'
 import { STUDY_SUBJECTS, type StudySubject } from '../store'
 import { useSubjectName } from './DailyLog'
 import { Segmented, useNow } from './ui'
 
-const ANSWER_PAGE = /^#\/(practice|mock|quiz)\/./
+const ANSWER_PAGE = /^#\/(practice|mock|quiz|sim)\/./
 
 /** Time without the user: was it study or a break? Shown over any page of the site. */
 export default function AwayDialog() {
@@ -62,7 +63,7 @@ function openDialog(dialog: HTMLDialogElement, show: () => void) {
   }
 }
 
-const whatIs = (page: AnswerPage) => (page.done?.() ? 'Done' : page.kind === 'mock' ? 'Mock' : quizIdOf(page.ref) ? 'Quiz' : 'Q')
+const whatIs = (page: AnswerPage) => (page.done?.() ? 'Done' : page.kind === 'mock' ? 'Mock' : quizIdOf(page.ref) ? 'Quiz' : simIdOf(page.ref) ? 'Sim' : 'Q')
 
 function QuickForm({ away, page, now, onMore }: { away: Away; page: AnswerPage; now: number; onMore: () => void }) {
   const { t, lang } = useT()
@@ -80,8 +81,8 @@ function QuickForm({ away, page, now, onMore }: { away: Away; page: AnswerPage; 
     const dialog = ref.current!
     // The user may be reading the question for work on paper: cover the answer beside it instead.
     const place = () => {
-      const question = document.querySelector('.question-card')?.getBoundingClientRect()
-      const answer = document.querySelector('.answer-col, .mock-main > .answer-card')?.getBoundingClientRect()
+      const question = document.querySelector('.question-card, .sim-stage')?.getBoundingClientRect()
+      const answer = document.querySelector('.answer-col, .mock-main > .answer-card, .sim-panel')?.getBoundingClientRect()
       const beside = away.idle && question && answer && answer.left >= question.right
       dialog.style.width = beside ? `${Math.min(560, answer.width)}px` : ''
       dialog.style.marginRight = beside ? `${document.documentElement.clientWidth - answer.right}px` : ''

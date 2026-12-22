@@ -1,9 +1,10 @@
 import { useEffect, useMemo } from 'react'
-import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import type { ExamMeta, QuestionMeta } from '../data'
 import { LEVELS, PARTS, pickGroup, useSubject, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { placeIn, rememberPlace, type FromLibrary, type Returning } from '../lib/libraryReturn'
+import { SIM_ON } from '../sim/catalogue'
 import { topicsOf } from '../topics'
 import { questionStatus, statusTone, useDb } from '../store'
 import Icon, { Chev } from '../components/Icon'
@@ -17,8 +18,9 @@ export default function Library() {
   const { t, lang } = useT()
   const db = useDb()
   const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
 
-  // physics has two groups: the past exams and the basic exercises
+  // physics has two groups of questions, the past exams and the basic exercises; the simulations have a page of their own
   const hasPractice = !!all?.exams.some((e) => e.practice)
   const harj = hasPractice && params.get('group') === 'harj'
   const index = useMemo(() => all && pickGroup(all, harj), [all, harj])
@@ -99,10 +101,13 @@ export default function Library() {
           {hasPractice && (
             <Segmented
               value={harj ? 'harj' : 'yo'}
-              onChange={(g) => setParams({ ...(g === 'harj' ? { group: g } : {}), ...(view === 'question' ? { view } : {}) }, { replace: true })}
+              onChange={(g: 'yo' | 'harj' | 'sim') =>
+                g === 'sim' ? navigate('/sim') : setParams({ ...(g === 'harj' ? { group: g } : {}), ...(view === 'question' ? { view } : {}) }, { replace: true })
+              }
               options={[
                 { value: 'yo', label: t('groupYo') },
                 { value: 'harj', label: t('groupHarj') },
+                ...(SIM_ON ? [{ value: 'sim' as const, label: t('groupSim') }] : []),
               ]}
             />
           )}

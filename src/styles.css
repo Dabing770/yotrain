@@ -1374,6 +1374,15 @@ body:has(.home, .exam-calendar) {
 .lib-switches {
   flex-wrap: wrap;
 }
+@media (max-width: 480px) {
+  /* three groups of physics questions side by side */
+  .lib-switches .segmented button {
+    flex: 1 1 auto;
+    padding-inline: 9px;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+}
 .set-card {
   justify-content: space-between;
 }
@@ -5897,4 +5906,47 @@ summary.daily-sum::-webkit-details-marker {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+/* ways to the simulations: under an exercise, and on the page of its set */
+.sim-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--text);
+  transition: transform 0.1s ease-out;
+}
+.sim-link > .icon:first-child {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+.sim-link > span:not(.chev) {
+  flex: 1;
+  display: grid;
+  gap: 1px;
+}
+.sim-link:active {
+  transform: scale(0.985);
+}
+@media (hover: hover) {
+  .sim-link:hover {
+    text-decoration: none;
+  }
+  .sim-link:hover strong {
+    color: var(--accent);
+  }
+}
+.sim-links {
+  display: grid;
+  gap: 10px;
+}
+.sim-links > .sim-link {
+  margin: 0;
+  background: var(--surface);
 }
