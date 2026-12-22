@@ -9,9 +9,12 @@
   --c-n: #157a40;
   --c-pull: #0e7490;
   --c-wrong: #6b7280;
+  --c-s: #b3246a;
   --sim-ground: #e6efea;
   --sim-dot: #1b4a3a1f;
   --sim-road: #66757c;
+  --sim-snow: #f7fbfd;
+  --sim-coil: #6b7780;
   --sim-mark: #ffffffd9;
   --sim-ink: var(--text);
 }
@@ -24,9 +27,12 @@
     --c-n: #4ade80;
     --c-pull: #5bd3ea;
     --c-wrong: #a3adb3;
+    --c-s: #ff8cc0;
     --sim-ground: #1b2b2b;
     --sim-dot: #d9fff01a;
     --sim-road: #46545a;
+    --sim-snow: #3c5160;
+    --sim-coil: #9aa7af;
     --sim-mark: #ffffffb0;
   }
 }
@@ -38,9 +44,12 @@
   --c-n: #4ade80;
   --c-pull: #5bd3ea;
   --c-wrong: #a3adb3;
+  --c-s: #ff8cc0;
   --sim-ground: #1b2b2b;
   --sim-dot: #d9fff01a;
   --sim-road: #46545a;
+  --sim-snow: #3c5160;
+  --sim-coil: #9aa7af;
   --sim-mark: #ffffffb0;
 }
 
@@ -126,6 +135,9 @@
   padding: 16px;
   container-type: inline-size;
 }
+.sim-stage > p {
+  margin: 0;
+}
 .sim-panel {
   grid-area: panel;
 }
@@ -149,11 +161,33 @@
 .sim-text ul {
   margin: 0.65em 0;
 }
-.sim-text .katex-display {
+.sim-text table {
+  border-collapse: collapse;
   margin: 0.8em 0;
+  font-variant-numeric: tabular-nums;
+}
+.sim-text :is(th, td) {
+  padding: 5px 18px 5px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.sim-text th {
+  font-weight: 600;
+  color: var(--text-2);
+}
+.sim-text .katex-display {
+  margin: 0.6em 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 2px 0;
+}
+/* too long for a phone: on to the next line after = or ·, as in handwriting */
+.sim-text .katex-display > .katex {
+  white-space: normal;
+  text-wrap: balance;
+}
+.sim-text .katex-display .katex-base {
+  margin: 0.2em 0;
 }
 
 /* words */
@@ -457,6 +491,9 @@
   .sim-two.wide-side {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   }
+  .sim-two.even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 /* picture, sliders, results: under each other in this order, or with the results beside the picture */
 .sim-lab {
@@ -531,6 +568,10 @@
   text-align: center;
   transform: translateX(-50%);
   box-shadow: 0 1px 6px #0002;
+}
+.sim-event.mild {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .sim-event:empty {
   display: none;
@@ -894,6 +935,7 @@
 .sim-slider-top {
   display: flex;
   align-items: center;
+  min-height: 27px;
   justify-content: space-between;
   gap: 8px;
   font-size: 0.92rem;
@@ -911,6 +953,12 @@
   font-size: 0.95rem;
   font-weight: 650;
   border-radius: 9px;
+}
+.sim-sym sub {
+  font-family: KaTeX_Main, 'Times New Roman', serif;
+  font-style: normal;
+  font-size: 0.72em;
+  line-height: 0;
 }
 .sim-slider-row {
   display: flex;
@@ -956,6 +1004,9 @@
 .sim-readings .v dd {
   color: var(--c-v);
 }
+.sim-readings .i dd {
+  color: var(--c-mu);
+}
 .sim-readings .bad dd {
   color: var(--weak-ink);
 }
@@ -996,15 +1047,362 @@
   stroke-width: 1.4;
   stroke-dasharray: 2 4;
 }
+.sim-plot .sim-small {
+  paint-order: stroke;
+  stroke: var(--surface-2);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
 .sim-plot .dot {
   fill: var(--c-mu);
   stroke: var(--surface-2);
   stroke-width: 2;
 }
+.sim-plot .line.fit {
+  stroke: var(--c-mu);
+}
+.sim-plot .line.other {
+  stroke: var(--c-a);
+}
+.sim-plot .dot.other {
+  fill: var(--c-a);
+}
+.sim-plot .dot.read {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 2.4;
+}
 .sim-plot .cross {
   stroke: var(--weak-ink);
   stroke-width: 2.8;
   stroke-linecap: round;
+  fill: none;
+}
+
+/* the colour of the quantity a graph shows */
+.sim-plot .of-s {
+  --c: var(--c-s);
+}
+.sim-plot .of-v {
+  --c: var(--c-v);
+}
+.sim-plot .of-a {
+  --c: var(--c-a);
+}
+.sim-plot .line.of {
+  stroke: var(--c);
+  stroke-width: 3;
+}
+.sim-plot .dot.of {
+  fill: var(--c);
+}
+.sim-plot .area {
+  fill: color-mix(in srgb, var(--c) 20%, transparent);
+}
+.sim-plot .line.now {
+  stroke: var(--text-2);
+  stroke-width: 1.3;
+}
+.sim-plot .line.goal {
+  stroke: var(--text-2);
+  stroke-width: 2.4;
+  stroke-dasharray: 8 6;
+}
+.sim-plot .line.part {
+  stroke: var(--text-2);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 4;
+}
+.sim-seek {
+  fill: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+/* ------------------------------------------------------------------ a straight road from the side */
+.sim-road {
+  background: var(--sim-ground);
+}
+.sim-road .asphalt {
+  fill: var(--sim-road);
+}
+.sim-road .stripe {
+  stroke: var(--sim-mark);
+  stroke-width: 1.8;
+  stroke-dasharray: 12 12;
+}
+.sim-road .post {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+}
+.sim-road .was {
+  fill: var(--c-s);
+  stroke: var(--sim-ground);
+  stroke-width: 1.4;
+}
+.sim-road .here {
+  stroke: var(--c-s);
+  stroke-width: 2.2;
+}
+.sim-vehicle .body {
+  fill: #ffb020;
+  stroke: #7a4a00;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.sim-vehicle.bus .body {
+  fill: #5bb0e8;
+  stroke: #1d4d6e;
+}
+.sim-vehicle .glass {
+  fill: #22343b;
+}
+.sim-vehicle .lamp {
+  fill: #fffbe6;
+}
+.sim-vehicle .tyre {
+  fill: #1d2529;
+}
+.sim-vehicle .rim {
+  fill: #c9d2d6;
+}
+.sim-vehicle .spoke {
+  stroke: #5b676d;
+  stroke-width: 1.4;
+}
+
+/* ------------------------------------------------------------------ carts and skaters that push each other */
+.sim-track .rail {
+  stroke: var(--text-2);
+  stroke-width: 3;
+}
+.sim-track .track {
+  fill: var(--sim-road);
+}
+.sim-track .earth {
+  fill: #6fae7a;
+}
+.sim-view .sim-small.on-earth {
+  fill: #173a20;
+  font-weight: 600;
+}
+.sim-track .spring {
+  stroke: var(--text-2);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  fill: none;
+}
+.sim-track .plunger {
+  stroke: var(--sim-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sim-cart .body {
+  fill: #ffb020;
+  stroke: #7a4a00;
+  stroke-width: 1;
+}
+.sim-cart .weight {
+  fill: #7d8b93;
+  stroke: #4a555b;
+  stroke-width: 0.8;
+}
+.sim-cart .tyre {
+  fill: #1d2529;
+}
+.sim-cart .screen {
+  fill: #12211f;
+}
+.sim-view .sim-cart .who {
+  font-size: 16px;
+  font-weight: 700;
+  fill: #3a2300;
+}
+.sim-view .sim-cart .reading {
+  font-size: 12px;
+  font-weight: 600;
+  fill: #8dfac0;
+  font-variant-numeric: tabular-nums;
+}
+.sim-ice {
+  background: var(--sim-ground);
+}
+.sim-ice .ice {
+  fill: color-mix(in srgb, #9fd4ee 55%, var(--surface));
+}
+.sim-person {
+  --coat: #2f6fb5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sim-person.child {
+  --coat: #d2513a;
+}
+.sim-person :is(.coat, .arm) {
+  stroke: var(--coat);
+}
+.sim-person .arm {
+  filter: brightness(0.82);
+}
+.sim-person .leg {
+  stroke: #37474f;
+}
+.sim-person .skate {
+  stroke: #90a4ae;
+  stroke-width: 3;
+}
+.sim-person .face {
+  fill: #f1c9a5;
+}
+.sim-person .hat {
+  fill: var(--coat);
+}
+
+/* ------------------------------------------------------------------ a sled on snow, a box on a floor */
+.sim-snow,
+.sim-road.snow {
+  --sim-halo: transparent;
+  background: color-mix(in srgb, #6fb1e0 30%, var(--surface));
+}
+.sim-snow .snow,
+.sim-road.snow .asphalt {
+  fill: var(--sim-snow);
+  stroke: #7fa6bd;
+  stroke-width: 1.4;
+}
+.sim-road.snow .was {
+  stroke: #fff;
+}
+.sim-sled .load {
+  fill: #c96a3b;
+  stroke: #6d3519;
+  stroke-width: 1.2;
+}
+.sim-sled .strap {
+  stroke: #6d3519;
+  stroke-width: 3;
+}
+.sim-sled .plank {
+  stroke: #a9783f;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.sim-sled .leg {
+  stroke: #7c5527;
+  stroke-width: 5;
+}
+.sim-sled .runner {
+  stroke: #7c5527;
+  stroke-width: 5;
+  stroke-linecap: round;
+  fill: none;
+}
+.sim-view .rope {
+  stroke: var(--text-2);
+  stroke-width: 2;
+  fill: none;
+}
+.sim-scale .plate {
+  fill: #90a4ae;
+}
+.sim-scale .base {
+  fill: #12211f;
+}
+.sim-view .sim-scale .reading {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #8dfac0;
+  font-variant-numeric: tabular-nums;
+}
+.sim-angle path {
+  stroke: var(--text-2);
+  stroke-width: 1.3;
+  stroke-dasharray: 3 3;
+  fill: none;
+}
+.sim-view .sim-label.pull text {
+  fill: var(--c-pull);
+  color: var(--c-pull);
+}
+.sim-label.pull .bar {
+  stroke: var(--c-pull);
+}
+.sim-parts .grid {
+  stroke: var(--line);
+}
+.sim-parts .axis {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  fill: none;
+}
+.sim-view .sim-parts .tick {
+  font-size: 12px;
+  fill: var(--text-2);
+}
+.sim-parts .corner {
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+  fill: none;
+}
+.sim-parts .corner.hit {
+  stroke: var(--good-ink);
+  stroke-width: 2.2;
+}
+.sim-parts .meet {
+  fill: var(--text-2);
+}
+.sim-parts .meet.hit {
+  fill: none;
+  stroke: var(--good-ink);
+  stroke-width: 3;
+}
+.sim-floor .floor {
+  fill: #b98a52;
+}
+.sim-floor .joint {
+  stroke: #8a6233;
+  stroke-width: 1.4;
+}
+.sim-floor.rubber .floor {
+  fill: #3d474c;
+}
+.sim-floor.rubber .joint {
+  stroke: #59666c;
+}
+.sim-box rect {
+  fill: #d9ad72;
+  stroke: #7c5527;
+  stroke-width: 2;
+}
+.sim-box path {
+  stroke: #7c5527;
+  stroke-width: 1.4;
+  fill: none;
+}
+.sim-view .sim-box text {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #3a2300;
+  paint-order: stroke;
+  stroke: #d9ad72;
+  stroke-width: 5;
+}
+.sim-gauge .tube {
+  fill: color-mix(in srgb, #9fd4ee 40%, var(--surface));
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+}
+.sim-gauge .coil {
+  stroke: var(--c-pull);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  fill: none;
+}
+.sim-gauge .ring {
+  stroke: var(--text-2);
+  stroke-width: 3;
   fill: none;
 }
 
@@ -1361,8 +1759,64 @@
 .sim-thumb .car {
   fill: #ffb020;
 }
+.sim-thumb .car.b {
+  fill: #5bb0e8;
+}
 .sim-thumb .pane {
   fill: #22343b;
+}
+.sim-thumb .snow {
+  fill: color-mix(in srgb, #fff 82%, #9fc3d8);
+}
+.sim-thumb .ground-line {
+  fill: #b98a52;
+}
+.sim-thumb .crate {
+  fill: #d9ad72;
+  stroke: #7c5527;
+  stroke-width: 2;
+}
+.sim-thumb .crate-line {
+  stroke: #7c5527;
+  stroke-width: 1.4;
+  fill: none;
+}
+.sim-thumb .force.g {
+  stroke: var(--c-pull);
+}
+.sim-thumb .dash.dark {
+  stroke: var(--text-2);
+  stroke-dasharray: 3 3;
+}
+.sim-thumb .tyre {
+  fill: #1d2529;
+}
+.sim-thumb .axis {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  fill: none;
+}
+.sim-thumb .area {
+  fill: color-mix(in srgb, var(--c-v) 22%, transparent);
+}
+.sim-thumb .graph {
+  stroke-width: 3;
+  stroke-linejoin: round;
+  fill: none;
+}
+.sim-thumb .graph.v {
+  stroke: var(--c-v);
+}
+.sim-thumb .graph.i {
+  stroke: var(--c-mu);
+}
+.sim-thumb .graph.b {
+  stroke: var(--c-a);
+}
+.sim-thumb .spot {
+  fill: var(--c-mu);
+  stroke: var(--surface);
+  stroke-width: 1.6;
 }
 .sim-thumb .force {
   stroke: var(--c-mu);
@@ -1516,6 +1970,27 @@
 .sim-thumb .part.on + .line {
   stroke: #1f2a2e;
 }
+.sim-thumb .fill {
+  fill: color-mix(in srgb, #4fb3e6 34%, transparent);
+}
+.sim-thumb .coil {
+  stroke: #ff6a2b;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.sim-thumb .red {
+  stroke: #d8402a;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+.sim-thumb .bulb {
+  fill: #d8402a;
+}
+.sim-thumb .joint {
+  fill: var(--sim-ink);
+}
 .sim-thumb .lit {
   fill: #ffd23f;
   opacity: 0.35;
@@ -1569,6 +2044,9 @@
   filter: blur(9px);
   pointer-events: none;
 }
+.sim-part .glow.heat {
+  fill: #ff6a2b;
+}
 .sim-view .sim-part .letter {
   font-size: 18px;
   font-weight: 700;
@@ -1603,6 +2081,42 @@
   stroke-width: 4;
   stroke-linejoin: round;
   pointer-events: none;
+}
+.sim-part.joint circle {
+  fill: var(--sim-ink);
+}
+.sim-part.gone .tile {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+}
+.sim-part.ghost {
+  cursor: pointer;
+  outline: none;
+}
+.sim-part.ghost .reach {
+  fill: transparent;
+}
+.sim-part.ghost .body {
+  stroke-width: 1.8;
+  stroke-dasharray: 4 3.4;
+}
+.sim-view .sim-part.ghost .letter {
+  font-size: 15px;
+  opacity: 0.75;
+}
+.sim-part.ghost:focus-visible .reach {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.sim-part.ghost:active .body {
+  fill: var(--accent-soft);
+}
+@media (hover: hover) {
+  .sim-part.ghost:hover .body {
+    fill: var(--accent-soft);
+  }
 }
 .sim-part.press {
   cursor: pointer;
@@ -1650,7 +2164,7 @@
   stroke: var(--accent-soft);
 }
 @media (hover: hover) {
-  .sim-wire:hover .cable {
+  .sim-wire:has(.hit):hover .cable {
     stroke: var(--accent);
   }
 }
@@ -1801,7 +2315,7 @@
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     justify-items: center;
   }
-  .sim-dials > :is(.btn, p) {
+  .sim-dials > :is(.btn, p, .sim-dial:only-of-type) {
     grid-column: 1 / -1;
   }
 }
@@ -1817,6 +2331,117 @@
   }
   .sim-dial .needle,
   .sim-part .lever {
+    transition: none;
+  }
+}
+
+/* ================================================================== heat */
+.sim-glasses {
+  background: var(--surface-2);
+}
+.sim-glass .water {
+  fill: color-mix(in srgb, #4fb3e6 30%, transparent);
+}
+.sim-glass .wall {
+  stroke: var(--text-2);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  fill: none;
+}
+.sim-glass .lead {
+  stroke: var(--sim-coil);
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+.sim-glass .coil {
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: stroke 0.3s ease;
+}
+.sim-glass .hot {
+  stroke: #ff7a2f;
+  stroke-width: 14;
+  stroke-linecap: round;
+  fill: none;
+  filter: blur(7px);
+}
+@keyframes sim-wave {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+.sim-glass .wave {
+  stroke: #ff8a4c;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  fill: none;
+  animation: sim-wave 1.6s linear infinite;
+}
+.sim-glass .tube {
+  fill: var(--surface);
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+.sim-glass .column {
+  stroke: #d8402a;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+}
+.sim-glass .column-end {
+  fill: #d8402a;
+}
+.sim-view .sim-small.of-a {
+  fill: var(--c-mu);
+}
+.sim-view .sim-small.of-b {
+  fill: var(--c-a);
+}
+.sim-powers {
+  display: grid;
+  gap: 8px;
+}
+.sim-power {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr) 4rem;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+.sim-power .track {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.sim-power i {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #ffb04c, #ff5a1f);
+  transition: width 0.35s ease;
+}
+.sim-power b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-glass .wave {
+    animation: none;
+    opacity: 0.7;
+  }
+  .sim-power i,
+  .sim-glass .coil {
     transition: none;
   }
 }

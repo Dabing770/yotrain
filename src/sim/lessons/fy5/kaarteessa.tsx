@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { about, fi, near, num, tex, turn } from '../../format'
 import { along, change, drawn, fastest, glide, grip, holds, kmh, ms, need, reach, trackFor, type Bend } from '../../physics/bend'
 import { Fixed, Readings, RunBar, Slider } from '../../player/Controls'
+import { drawnWords, ForceArrows, ForceChips, ForceList, forceTasks, NOTHING, type Drawn } from '../../player/Forces'
 import { AimArrow, Arrow, Stage, Sym, wayOf } from '../../player/Svg'
 import { useRun } from '../../player/useRun'
 import { BendPlot, Car, ForceBars, RoadView, Trail, type Drive } from '../../scenes/bend'
@@ -11,7 +12,6 @@ import { step, type Lesson, type SceneProps } from '../../types'
 const CAR = { v: 60, r: 50, mu: 0.6, m: 1200 }
 /** The numbers of an experiment (km/h) as the model wants them (m/s). */
 const bend = (s: { v: number; r: number; mu: number; m: number }): Bend => ({ v: ms(s.v), r: s.r, mu: s.mu, m: s.m })
-
 
 // ------------------------------------------------------------------ 1 · which way without grip
 type Way = { v: number; r: number; turned: number; dir: number | null; seen: boolean; t: number }
@@ -295,24 +295,15 @@ const FORCES = {
   pako: { sym: 'F', name: 'keskipakovoima', way: '', by: '', kind: 'wrong' },
 } as const
 type Force = keyof typeof FORCES
-const WAYS = { ylos: 90, alas: 270, sisaan: 0, ulos: 180 } as const
-type Dir = keyof typeof WAYS
-const WAY_NAMES: Record<Dir, [string, string]> = { ylos: ['↑', 'ylös'], alas: ['↓', 'alas'], ulos: ['←', 'ulospäin'], sisaan: ['→', 'kohti keskipistettä'] }
-type Forces = { way: Partial<Record<Force, Dir | ''>>; by: Partial<Record<Force, string>>; /** the one being drawn */ now: Force | '' }
+const WAYS = {
+  ylos: { deg: 90, mark: '↑', name: 'ylös' },
+  alas: { deg: 270, mark: '↓', name: 'alas' },
+  ulos: { deg: 180, mark: '←', name: 'ulospäin' },
+  sisaan: { deg: 0, mark: '→', name: 'kohti keskipistettä' },
+}
 
-function ForceScene({ s, set, solved, verdict }: SceneProps<Forces>) {
-  const chosen = (Object.keys(FORCES) as Force[]).filter((f) => f in s.way)
-  const open = (way: Forces['way']) => (Object.keys(way) as Force[]).find((f) => !way[f]) ?? ''
-  const toggle = (f: Force) => {
-    const { [f]: _w, ...way } = s.way
-    const { [f]: _b, ...by } = s.by
-    set(f in s.way ? { way, by, now: open(way) } : { way: { ...s.way, [f]: '' }, now: f })
-  }
-  /** once an arrow is let go, the next one without a direction is ready to be drawn */
-  const turnTo = (f: Force, d: Dir, live?: boolean) => {
-    const way = { ...s.way, [f]: d }
-    set({ way, ...(live ? {} : { now: open(way) || f }) }, live)
-  }
+function ForceScene({ s, set, solved, verdict }: SceneProps<Drawn>) {
+  const words = drawnWords(FORCES, WAYS, s)
   const track = trackFor(CAR.r)
   const v = ms(45)
   const run = useRun({ end: reach({ ...bend(CAR), v }, track) / v, at: (track.lead + 0.8 * CAR.r) / v })
@@ -321,7 +312,7 @@ function ForceScene({ s, set, solved, verdict }: SceneProps<Forces>) {
     <div className="sim-two wide-side">
       <div>
         <p className="sim-caption">Auto takaa. Kaarteen keskipiste on oikealla.</p>
-        <Stage height={250} label={`Auto takaa kuvattuna vaakasuoralla tiellä. ${chosen.length ? `Voimat: ${chosen.map((f) => `${FORCES[f].name}${s.way[f] ? ` ${WAY_NAMES[s.way[f] as Dir][1]}` : ''}`).join(', ')}.` : 'Voimia ei ole vielä piirretty.'}`}>
+        <Stage height={250} label={`Auto takaa kuvattuna vaakasuoralla tiellä. ${words ? `Voimat: ${words}.` : 'Voimia ei ole vielä piirretty.'}`}>
           {(w) => {
             const [cx, ground] = [w / 2 - 6, 186]
             const spot: Record<Force, [number, number]> = {
@@ -342,81 +333,30 @@ function ForceScene({ s, set, solved, verdict }: SceneProps<Forces>) {
                   keskipiste
                 </text>
                 <CarBehind x={cx} y={ground} />
-                {chosen.map((f) => {
-                  const [x, y] = spot[f]
-                  const d = s.way[f]
-                  const F = FORCES[f]
-                  // G and N are equally long: they balance
-                  const len = f === 'paino' || f === 'tuki' ? 84 : 72
-                  if (solved || f !== s.now) {
-                    if (!d) return null
-                    const a = (WAYS[d] * Math.PI) / 180
-                    const [dx, dy] = [Math.cos(a) * len, -Math.sin(a) * len]
-                    return (
-                      <g key={f} className={solved ? undefined : 'sim-pick'} onClick={() => !solved && set({ now: f })}>
-                        {!solved && <path className="sim-grab" d={`M${x} ${y}l${dx} ${dy}`} />}
-                        <Arrow x={x} y={y} dx={dx} dy={dy} kind={F.kind} label={F.sym} />
-                      </g>
-                    )
-                  }
-                  return (
-                    <AimArrow
-                      key={f}
-                      x={x}
-                      y={y}
-                      deg={d ? WAYS[d] : null}
-                      len={len}
-                      snap={90}
-                      kind={F.kind}
-                      label={F.sym}
-                      name={`${F.name}, suunta`}
-                      onAim={(deg, live) => turnTo(f, (Object.keys(WAYS) as Dir[]).find((k) => WAYS[k] === deg % 360)!, live)}
-                    />
-                  )
-                })}
+                {/* G and N are equally long: they balance */}
+                <ForceArrows defs={FORCES} ways={WAYS} s={s} set={set} done={solved} spot={(f) => spot[f as Force]} len={(f) => (f === 'paino' || f === 'tuki' ? 84 : 72)} />
               </>
             )
           }}
         </Stage>
-        {!solved && (
-          <div className="sim-chips" role="group" aria-label="Lisää tai poista voima">
-            {(Object.keys(FORCES) as Force[]).map((f) => (
-              <button key={f} type="button" className={`chip chip-btn${f in s.way ? ' on' : ''}`} aria-pressed={f in s.way} onClick={() => toggle(f)}>
-                {f in s.way ? '' : '+ '}
-                {FORCES[f].name}
-              </button>
-            ))}
-          </div>
-        )}
+        {!solved && <ForceChips defs={FORCES} s={s} set={set} />}
       </div>
       <div>
-        {!solved && chosen.length > 0 && (
-          <ul className="sim-forces">
-            {chosen.map((f) => (
-              <li key={f} className={`${verdict?.at === f ? 'wrong' : ''}${s.now === f ? ' now' : ''}`} onPointerDown={() => s.now !== f && set({ now: f })}>
-                <strong>{FORCES[f].name}</strong>
-                <span className="sim-ways" role="group" aria-label={`${FORCES[f].name}: suunta`}>
-                  {(Object.keys(WAY_NAMES) as Dir[]).map((d) => (
-                    <button key={d} type="button" aria-pressed={s.way[f] === d} aria-label={WAY_NAMES[d][1]} title={WAY_NAMES[d][1]} onClick={() => turnTo(f, d)}>
-                      {WAY_NAMES[d][0]}
-                    </button>
-                  ))}
-                </span>
-                <label>
-                  Aiheuttaja
-                  <select value={s.by[f] ?? ''} onChange={(e) => set({ by: { ...s.by, [f]: e.target.value } })}>
-                    <option value="">valitse</option>
-                    <option value="maa">Maa</option>
-                    <option value="tie">tie</option>
-                    <option value="auto">auto itse</option>
-                    <option value="ei">ei löydy</option>
-                  </select>
-                </label>
-              </li>
-            ))}
-          </ul>
+        {!solved && (
+          <ForceList
+            defs={FORCES}
+            ways={WAYS}
+            causes={[
+              ['maa', 'Maa'],
+              ['tie', 'tie'],
+              ['auto', 'auto itse'],
+              ['ei', 'ei löydy'],
+            ]}
+            s={s}
+            set={set}
+            wrong={verdict?.at}
+          />
         )}
-        {!solved && !chosen.length && <p className="muted small">Lisää voima kuvan alta. Vedä sitten nuoli oikeaan suuntaan ja kerro, mikä kappale aiheuttaa voiman.</p>}
         {solved && (
           <>
             <p className="sim-caption">Sama ylhäältä</p>
@@ -454,14 +394,10 @@ function CarBehind({ x, y }: { x: number; y: number }) {
   )
 }
 
-const force = step<Forces>({
+const force = step<Drawn>({
   text: 'Kiihtyvyyden aiheuttaa aina voima. Voima on kahden kappaleen välinen: jokin toinen kappale vetää tai työntää autoa. Tie on vaakasuora, ja vauhti pysyy samana. Ilmanvastusta ja moottoria ei oteta huomioon.',
-  start: { way: {}, by: {}, now: '' },
-  tasks: [
-    { text: 'Lisää kuvaan voimat, jotka vaikuttavat autoon.', done: (s) => Object.keys(s.way).length >= 2 },
-    { text: 'Vedä jokainen nuoli oikeaan suuntaan.', done: (s) => Object.keys(s.way).length >= 2 && Object.values(s.way).every(Boolean) },
-    { text: 'Kerro jokaisesta voimasta, mikä kappale aiheuttaa sen.', done: (s) => Object.keys(s.way).length >= 2 && Object.keys(s.way).every((f) => s.by[f as Force]) },
-  ],
+  start: NOTHING,
+  tasks: forceTasks('autoon'),
   Scene: ForceScene,
   hint: 'Kysy: mitkä kappaleet koskettavat autoa? Mikä vetää autoa, vaikka ei kosketa sitä?',
   check: (s) => {

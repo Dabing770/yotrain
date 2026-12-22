@@ -2,8 +2,15 @@ import type { Lesson } from './types'
 
 /** Every lesson is a file of its own, loaded when it is opened. */
 export const LOAD: Record<string, () => Promise<{ default: Lesson }>> = {
+  'fy4-auto': () => import('./lessons/fy4/auto'),
+  'fy4-tyonto': () => import('./lessons/fy4/tyonto'),
+  'fy4-kelkka': () => import('./lessons/fy4/kelkka'),
+  'fy4-kitka': () => import('./lessons/fy4/kitka'),
   'fy5-kaarteessa': () => import('./lessons/fy5/kaarteessa'),
   'fy6-mittarit': () => import('./lessons/fy6/mittarit'),
+  'fy6-ohmin-laki': () => import('./lessons/fy6/ohmin-laki'),
+  'fy6-virran-jako': () => import('./lessons/fy6/virran-jako'),
+  'fy6-lampo': () => import('./lessons/fy6/lampo'),
 }
 
 const loaded = new Map<string, Promise<Lesson>>()

@@ -110,7 +110,8 @@ for (const l of LESSONS) {
           }
         // and so is a number that is none, or far off
         for (const t of step.tasks.filter((x) => x.unit !== undefined))
-          for (const x of ['', 'abc', '0', '-3', '1e9', '99999']) {
+          for (const x of ['', 'abc', '0', '-77', '1e9', '99999']) {
+            if (x && Number(x) === Number(String(done[t.key]).replace(',', '.'))) continue
             const w = step.check({ ...done, [t.key]: x })
             assert.equal(w.ok, false, `${where}: takes "${x}" for ${t.key}`)
             readable(w.say, `${where} ${t.key}="${x}"`)
@@ -130,6 +131,81 @@ const wrong = (lesson, step, patch, about) => {
   assert.equal(v.ok, false, `${lesson}/${step} takes ${JSON.stringify(patch)}`)
   assert.match(v.say, about)
 }
+
+test('motion: km/h, end instead of a moment, wrong sign, rectangle for a triangle', () => {
+  const L = 'fy4-auto'
+  wrong(L, 'tasainen', { s4: '36' }, /6 sekunnin kohdalla/)
+  wrong(L, 'tasainen', { sp: '21,6' }, /km\/h/)
+  wrong(L, 'tasainen', { sp: '0,17' }, /Jaoit ajan matkalla/)
+  assert.equal(at(L, 'tasainen', { sp: '6 m/s' }).ok, true)
+  wrong(L, 'kiihtyva', { dv: '12' }, /yhdessä/)
+  wrong(L, 'jarrutus', { ran: [{ v0: 12, a: 2 }] }, /etumerkki/)
+  wrong(L, 'jarrutus', { ran: [{ v0: 12, a: -3 }] }, /yhdessä sekunnissa/)
+  wrong(L, 'jarrutus', { minus: 'back' }, /taaksepäin/)
+  wrong(L, 'pinta-ala', { s: '60' }, /loppunopeudella/)
+  wrong(L, 'pinta-ala', { s: '20' }, /suorakulmion/)
+  wrong(L, 'pinta-ala', { s: '8' }, /ruutujen määrä/)
+  wrong(L, 'kolme', { a3: '2,5' }, /etumerkki/)
+  wrong(L, 'kolme', { s: '190' }, /suurinta nopeutta/)
+  wrong(L, 'kolme', { s: '100' }, /keskimmäinen osa/)
+})
+
+test('pushing: the heavier one pushes harder, both masses together, a moving body needs a force, wrong pairs', () => {
+  const L = 'fy4-tyonto'
+  wrong(L, 'voimat', { who: 'a' }, /katso antureita/)
+  wrong(L, 'voimat', { who: 'b' }, /raskaampi/)
+  wrong(L, 'voimat', { da: 0 }, /Vaunu A/)
+  assert.equal(at(L, 'voimat', { guess: 'b' }).ok, true)
+  wrong(L, 'kiihtyvyydet', { aa: '2', ab: '2' }, /yhteisellä massalla/)
+  wrong(L, 'massat', { ran: [{ a: 3, b: 1 }] }, /Kumpi vaunu on silloin kevyempi/)
+  wrong(L, 'massat', { forces: 'light' }, /Katso antureita/)
+  assert.equal(at(L, 'massat', { ran: [{ a: 2, b: 6 }] }).ok, true)
+  wrong(L, 'irti', { net: 'on' }, /vauhti kasvaisi/)
+  wrong(L, 'irti', { net: 'back' }, /vauhti pienenisi/)
+  wrong(L, 'parit', { g: 'trackUp' }, /samaan/)
+  wrong(L, 'parit', { p: 'on' }, /liike, ei voima/)
+  wrong(L, 'uusi', { back: '0' }, /aikuinenkin/)
+  wrong(L, 'uusi', { back: '150' }, /Massa ei vaikuta/)
+  wrong(L, 'uusi', { ab: '0,67' }, /aikuisen kiihtyvyys/)
+})
+
+test('sled: a force of motion, sine for cosine, radians, the whole pull, N = mg', () => {
+  const L = 'fy4-kelkka'
+  const done = lessons[L].steps.voimat.solve({})
+  wrong(L, 'voimat', { way: { ...done.way, liike: 'eteen' } }, /Liike itse ei ole voima/)
+  wrong(L, 'voimat', { way: { ...done.way, veto: 'eteen' } }, /Naru on vinossa/)
+  wrong(L, 'voimat', { way: { ...done.way, kitka: 'eteen' } }, /vastustaa liukumista/)
+  wrong(L, 'jako', { fx: '40' }, /sinin ja kosinin/)
+  wrong(L, 'jako', { fx: '80' }, /koko voima/)
+  wrong(L, 'jako', { fx: '12,3' }, /radiaaneilla/)
+  wrong(L, 'vaaka', { sum: '99,3' }, /eri suuntiin/)
+  wrong(L, 'vaaka', { sum: '50' }, /koko vetovoimaa/)
+  wrong(L, 'vaaka', { a: '3,46' }, /Unohdit kitkan/)
+  wrong(L, 'pysty', { N: '196' }, /kannattelee/)
+  wrong(L, 'pysty', { N: '236' }, /enemmän vai vähemmän/)
+  wrong(L, 'pysty', { G: '20' }, /massa kilogrammoina/)
+  wrong(L, 'pysty', { guess: 'same' }, /Korjaa vielä/)
+  wrong(L, 'vaakasuora', { deg: 5 }, /aivan vaakasuoraan/)
+  wrong(L, 'vaakasuora', { N: '156' }, /vinossa/)
+  wrong(L, 'vaakasuora', { a: '4' }, /Unohdit kitkan/)
+})
+
+test('friction: always the largest, still the peak when sliding, mass for the normal force, more pull for even speed', () => {
+  const L = 'fy4-kitka'
+  wrong(L, 'lepo', { f: '53' }, /suurin mahdollinen/)
+  wrong(L, 'lepo', { f: '20' }, /samanpituisena/)
+  wrong(L, 'lepo', { f: '0' }, /paikallaan/)
+  wrong(L, 'huippu', { low: '53' }, /liukuu jo/)
+  wrong(L, 'huippu', { peak: '40' }, /liukumisen aikana/)
+  wrong(L, 'kertoimet', { N: '12' }, /massa kilogrammoina/)
+  wrong(L, 'kertoimet', { mu0s: '2,2' }, /väärin päin/)
+  wrong(L, 'kertoimet', { mus: '0,45' }, /toista kitkaa/)
+  wrong(L, 'liuku', { ran: [55] }, /Vauhti kasvoi/)
+  wrong(L, 'liuku', { ran: [53] }, /liikkeelle lähtöön/)
+  wrong(L, 'liuku', { a: '5,3' }, /Unohdit kitkan/)
+  wrong(L, 'pinta', { k: '0,45' }, /puulattian/)
+  wrong(L, 'pinta', { twice: 'same' }, /tukivoimalle/)
+})
 
 test('bend: outwards, along the road, no acceleration, centrifugal force, twice the speed, mass', () => {
   const L = 'fy5-kaarteessa'
@@ -177,4 +253,70 @@ test('meters: open loop, short circuit, meter not in the loop, wrong place, wron
   wrong(L, 'uusi', { u: '9' }, /pariston jännite/)
   wrong(L, 'uusi', { u: '3' }, /vastuksen jännite/)
   wrong(L, 'uusi', { why: 'used' }, /ei kulu/)
+})
+
+test('Ohm: slope for resistance, all in one corner, a lamp that "obeys", the other component', () => {
+  const L = 'fy6-ohmin-laki'
+  const points = (R, ...U) => U.map((u) => ({ U: u, I: u / R }))
+  wrong(L, 'mittaa', { list: points(15, 5, 5.5, 6, 6.5) }, /lähellä toisiaan/)
+  wrong(L, 'mittaa', { i: '400' }, /milliampeereina/)
+  wrong(L, 'mittaa', { twice: 'four' }, /4 V/)
+  wrong(L, 'suora', { r: '0,067' }, /kulmakerroin/)
+  wrong(L, 'suora', { k: 0.09 }, /liian jyrkkä/)
+  wrong(L, 'suora', { r: '5,4' }, /Kerroit/)
+  wrong(L, 'ennuste', { i: '180' }, /Kerroit/)
+  wrong(L, 'ennuste', { i: '1,25' }, /väärin päin/)
+  wrong(L, 'ennuste', { u: '30' }, /Jaoit/)
+  wrong(L, 'ennuste', { U: 6 }, /Testaa vielä/)
+  wrong(L, 'lamppu', { shape: 'line' }, /viivain/)
+  wrong(L, 'lamppu', { law: 'yes' }, /ei riitä/)
+  wrong(L, 'kuuma', { r2: '6,7' }, /Pisteessä 2/)
+  wrong(L, 'kuuma', { why: 'used' }, /ei kulu/)
+  wrong(L, 'kumpi', { law: 'B' }, /neliöitä/)
+  wrong(L, 'kumpi', { change: 'grow' }, /lampulla/)
+})
+
+test('dividing: the whole voltage for each, adding resistances side by side, even shares, a brighter neighbour', () => {
+  const L = 'fy6-virran-jako'
+  wrong(L, 'sarja', { i: '3' }, /koko jännitteellä/)
+  wrong(L, 'sarja', { i: '4,5' }, /vain yksi virta/)
+  assert.equal(at(L, 'sarja', { guess: 'half' }).ok, true)
+  const one = [['P.a', 'R1.a'], ['R1.b', 'A.a'], ['A.b', 'P.b']]
+  wrong(L, 'rinnan', { wires: one }, /kaksi johtoa/)
+  wrong(L, 'rinnan', { wires: [['P.a', 'R1.a'], ['R1.b', 'R2.a'], ['R2.b', 'A.a'], ['A.b', 'P.b']] }, /sarjassa/)
+  // beside it, but past the meter
+  wrong(L, 'rinnan', { wires: [...one, ['R2.a', 'P.a'], ['R2.b', 'P.b']] }, /mittarin ohi/)
+  wrong(L, 'rinnan', { wires: [...one, ['P.a', 'P.b']] }, /Oikosulku/)
+  wrong(L, 'rinnan', { r: '12' }, /yhteen/)
+  wrong(L, 'solmu', { i: '3' }, /keskiarvo/)
+  wrong(L, 'solmu', { i: '2' }, /erotuksen/)
+  wrong(L, 'suunta', { dir: 'out' }, /yhtä suuret/)
+  wrong(L, 'suunta', { i: '6,5' }, /kaikki virrat yhteen/)
+  wrong(L, 'katkos', { i: '4' }, /ennen/)
+  wrong(L, 'katkos', { open: false }, /Avaa nyt kytkin/)
+  assert.equal(at(L, 'katkos', { lamp: 'more', main: 'same' }).ok, true)
+  wrong(L, 'lamput', { u: '12' }, /koko haaran/)
+  wrong(L, 'lamput', { u: '4' }, /kolmella/)
+})
+
+test('heat: U / I, minutes, twice the current twice the power, power of the wrong part, wrong time', () => {
+  const L = 'fy6-lampo'
+  wrong(L, 'teho', { p: '5' }, /resistanssin/)
+  wrong(L, 'teho', { what: 'total' }, /kaksi kertaa kauemmin/)
+  wrong(L, 'energia', { e: '50' }, /minuuteilla/)
+  wrong(L, 'energia', { e: '3' }, /kilojouleina/)
+  wrong(L, 'energia', { ta: 60, tb: 60, ran: [{ a: 60, b: 60 }] }, /600 J/)
+  wrong(L, 'energia', { ran: [{ a: 100, b: 30 }] }, /Aja koe uudelleen/)
+  wrong(L, 'nelio', { p: '90' }, /Kaksinkertaistuiko/)
+  wrong(L, 'nelio', { p: '30' }, /Pisteet eivät/)
+  wrong(L, 'nelio', { square: false }, /vaaka-akseli/)
+  wrong(L, 'kuvaaja', { r: '10' }, /Jaoit tehon virralla/)
+  wrong(L, 'kuvaaja', { r: '5' }, /kertaa virta/)
+  wrong(L, 'johto', { where: 'heater' }, /sarjassa/)
+  wrong(L, 'johto', { p: '250' }, /vastuksen teho/)
+  wrong(L, 'johto', { p: '0,5' }, /jännitteen/)
+  wrong(L, 'johto', { more: 'hundred' }, /25 W/)
+  wrong(L, 'aika', { t: '60', ran: [] }, /neliöstä/)
+  wrong(L, 'aika', { t: '60', ran: [60] }, /J ja vastus B/)
+  wrong(L, 'aika', { t: '480', ran: [] }, /enemmän vai vähemmän/)
 })

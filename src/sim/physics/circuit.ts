@@ -8,6 +8,8 @@ export type Part =
   | { id: string; kind: 'battery'; U: number }
   | { id: string; kind: 'resistor' | 'lamp'; R: number }
   | { id: string; kind: 'switch'; closed: boolean }
+  /** a point where wires meet, for drawing it: every wire goes to its `a` */
+  | { id: string; kind: 'node' }
   | { id: string; kind: 'ammeter' | 'voltmeter'; /** its own resistance; a good meter when left out */ R?: number }
 /** Two terminals: "lamppu.a", "paristo.b" */
 export type Wire = [string, string]
@@ -36,6 +38,7 @@ export const ends = (id: string): [string, string] => [`${id}.a`, `${id}.b`]
 function ohms(p: Part): number {
   if (p.kind === 'resistor' || p.kind === 'lamp') return p.R
   if (p.kind === 'switch') return p.closed ? WIRE : Infinity
+  if (p.kind === 'node') return WIRE
   if (p.kind === 'ammeter') return Math.max(p.R ?? GOOD_AMMETER, GOOD_AMMETER)
   return p.kind === 'voltmeter' ? (p.R ?? GOOD_VOLTMETER) : 0
 }
@@ -131,7 +134,7 @@ export function solve(parts: Part[], wires: Wire[]): Solution {
 export function joined(parts: Part[], wires: Wire[], a: string, b: string): boolean {
   const seen = new Set([a])
   const list = [a]
-  const links: Wire[] = [...wires, ...parts.flatMap((p) => (p.kind === 'switch' && p.closed ? [ends(p.id)] : []))]
+  const links: Wire[] = [...wires, ...parts.flatMap((p) => ((p.kind === 'switch' && p.closed) || p.kind === 'node' ? [ends(p.id)] : []))]
   while (list.length) {
     const x = list.pop()!
     if (x === b) return true

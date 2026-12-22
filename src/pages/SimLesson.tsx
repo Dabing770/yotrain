@@ -380,7 +380,7 @@ function StopView({ meta, lesson, id, at, saved, initial, onSave, onDone, go, re
         {def ? (
           <>
             {work.shown && <p className="sim-example">Tämä on esimerkki. Katso, miten tulos syntyy, ja kokeile sitten itse uusilla arvoilla.</p>}
-            <Tasks tasks={def.tasks} s={work.s} set={set} verdict={verdict} solved={solved} check={check} />
+            <Tasks tasks={def.tasks} s={work.s} set={set} verdict={verdict?.at && judged.current?.[verdict.at] !== work.s[verdict.at] ? undefined : verdict} solved={solved} check={check} />
             {!solved && (
               <div className="sim-actions">
                 <button type="button" className="btn primary" onClick={check}>

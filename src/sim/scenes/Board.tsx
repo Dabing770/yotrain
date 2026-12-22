@@ -14,8 +14,14 @@ export type Placed = Part & {
   value?: string
   /** quantity of the value: "R_1" */
   sym?: string
-  /** power at which a lamp shines as it should, W */
+  /** power at which a lamp shines as it should, or a resistor glows, W */
   full?: number
+  /** no name beside it on a narrow board: its letter is enough there */
+  brief?: boolean
+  /** taken out: only its place is left */
+  empty?: boolean
+  /** a place where the meter could be; a tap (`onPick`) moves it there */
+  ghost?: boolean
 }
 
 /** Half the length of a part, from its middle to a terminal */
@@ -34,6 +40,10 @@ function socketsOf(parts: Placed[], w: number, h: number): Map<string, Socket> {
   for (const p of parts) {
     const [ux, uy] = WAYS[p.turn ?? 0]
     const [cx, cy] = [p.x * w, p.y * h]
+    if (p.kind === 'node') {
+      out.set(`${p.id}.a`, { id: `${p.id}.a`, x: cx, y: cy, dx: 0, dy: 0, name: p.name })
+      continue
+    }
     const side = (k: 1 | -1) => (p.kind === 'battery' ? (k < 0 ? 'plusnapa' : 'miinusnapa') : ux * k < 0 ? 'vasen pää' : ux * k > 0 ? 'oikea pää' : uy * k < 0 ? 'yläpää' : 'alapää')
     for (const [end, k] of [['a', -1], ['b', 1]] as const)
       out.set(`${p.id}.${end}`, { id: `${p.id}.${end}`, x: cx + ux * LONG * k, y: cy + uy * LONG * k, dx: ux * k, dy: uy * k, name: `${p.name}, ${side(k)}` })
@@ -57,20 +67,34 @@ function cable(a: Socket, b: Point & Partial<Socket>, h: number) {
     mid: { x: (a.x + 3 * c1.x + 3 * c2.x + b.x) / 8, y: (a.y + 3 * c1.y + 3 * c2.y + b.y) / 8 },
   }
 }
+/** A wire with corners, as in a drawn circuit */
+function drawn(a: Point, corners: [number, number][], b: Point, w: number, h: number) {
+  const list = [a, ...corners.map(([x, y]) => ({ x: x * w, y: y * h })), b]
+  const d = (points: Point[]) => points.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('')
+  return { there: d(list), back: d([...list].reverse()), mid: a }
+}
+/** How long the dots take from one place to the next; `pace`: pixels in a second for every ampere */
+const flowTime = (I: number, pace: number) => `${(18 / Math.min(110, Math.max(7, Math.abs(I) * pace))).toFixed(2)}s`
 const same = (a: Wire, b: Wire) => (a[0] === b[0] && a[1] === b[1]) || (a[0] === b[1] && a[1] === b[0])
 
 /**
  * Parts with sockets, and cables between them. With `onWires` cables can be added (drag from socket to socket, or tap
- * one and then the other), moved (drag an end) and taken away (tap the cable, then ×). Dots run the way of the
- * current, the faster the more there is of it.
+ * one and then the other), moved (drag an end) and taken away (tap the cable, then ×). With `via` it is a drawn
+ * circuit instead: straight wires with corners, nothing to plug in. Dots run the way of the current, the faster the
+ * more there is of it.
  */
-export function Board({ parts, wires, solution, onWires, onToggle, label, height = (w) => (w < 420 ? 380 : 400), note, still, most = 14 }: {
+export function Board({ parts, wires, solution, onWires, onToggle, onPick, via, pace = 20, label, height = (w) => (w < 420 ? 380 : 400), note, still, most = 14 }: {
   parts: Placed[]
   wires: Wire[]
   solution: Solution
   onWires?: (wires: Wire[]) => void
   /** press a switch */
   onToggle?: (id: string) => void
+  /** move the meter to a place marked with `ghost` */
+  onPick?: (id: string) => void
+  /** the corners of every wire, in shares of the width and the height */
+  via?: [number, number][][]
+  pace?: number
   label: string
   height?: number | ((w: number) => number)
   note?: string
@@ -170,20 +194,18 @@ export function Board({ parts, wires, solution, onWires, onToggle, label, height
               setPicked(undefined)
             }}
           >
-            {parts.map((p) => (
-              <PartView key={p.id} p={p} w={w} h={h} solution={solution} onToggle={onToggle} />
-            ))}
+            {parts.map((p) => p.kind !== 'node' && <PartView key={p.id} p={p} w={w} h={h} solution={solution} onToggle={onToggle} onPick={onPick} pace={pace} still={still} />)}
             {wires.map((wire, i) => {
               const [a, b] = [sockets.get(wire[0]), sockets.get(wire[1])]
               if (!a || !b) return null
-              const { there: d, back, mid } = cable(a, b, h)
+              const { there: d, back, mid } = via ? drawn(a, via[i], b, w, h) : cable(a, b, h)
               const I = solution.wires[i] ?? 0
               const on = !still && Math.abs(I) > 2e-3
               const gone = drag?.moved === i
               return (
                 <g key={`${wire[0]} ${wire[1]}`} className={`sim-wire${picked === i ? ' picked' : ''}${gone ? ' gone' : ''}`}>
                   <path className="cable" d={d} />
-                  {on && !gone && <path className="flow" d={I > 0 ? d : back} style={{ animationDuration: `${(18 / Math.min(90, Math.max(7, Math.abs(I) * 20))).toFixed(2)}s` }} />}
+                  {on && !gone && <path className="flow" d={I > 0 ? d : back} style={{ animationDuration: flowTime(I, pace) }} />}
                   {edit && (
                     <path
                       className="hit"
@@ -218,7 +240,8 @@ export function Board({ parts, wires, solution, onWires, onToggle, label, height
             {drag && (
               <path className="sim-newwire" d={cable(sockets.get(drag.from)!, target ?? { x: drag.x, y: drag.y }, h).there} />
             )}
-            {[...sockets.values()].map((s) => {
+            {parts.map((p) => p.kind === 'node' && <Joint key={p.id} p={p} w={w} h={h} />)}
+            {!via && [...sockets.values()].map((s) => {
               const lit = from === s.id || drag?.from === s.id || target?.id === s.id
               return (
                 <g key={s.id} className={`sim-plug${lit ? ' lit' : ''}${from !== undefined && !lit ? ' call' : ''}`}>
@@ -254,16 +277,75 @@ export function Board({ parts, wires, solution, onWires, onToggle, label, height
   )
 }
 
+/** A point where wires meet; its name stands over the wire to the right of it, or to the left on the right side. */
+function Joint({ p, w, h }: { p: Placed; w: number; h: number }) {
+  const left = p.x > 0.5
+  return (
+    <g className="sim-part joint">
+      <circle cx={p.x * w} cy={p.y * h} r={6} />
+      <text className="name" x={p.x * w + (left ? -10 : 10)} y={p.y * h - 9} textAnchor={left ? 'end' : 'start'}>
+        {p.name}
+      </text>
+    </g>
+  )
+}
+
 /** The symbol of a part on its tile. */
-function PartView({ p, w, h, solution, onToggle }: { p: Placed; w: number; h: number; solution: Solution; onToggle?: (id: string) => void }) {
+function PartView({ p, w, h, solution, onToggle, onPick, pace, still }: { p: Placed; w: number; h: number; solution: Solution; onToggle?: (id: string) => void; onPick?: (id: string) => void; pace: number; still?: boolean }) {
   const [cx, cy] = [p.x * w, p.y * h]
   const turn = p.turn ?? 0
   const upright = turn % 2 === 1
-  const P = p.kind === 'lamp' ? solution.U(p.id) * solution.I(p.id) : 0
-  const glow = p.kind === 'lamp' ? Math.min(1, Math.sqrt(P / (p.full ?? 12))) : 0
+  // a lamp shines; a resistor gets warm, where that is the point
+  const shines = p.kind === 'lamp' || (p.kind === 'resistor' && !!p.full)
+  const glow = shines ? Math.min(1, Math.sqrt((solution.U(p.id) * solution.I(p.id)) / (p.full ?? 12))) : 0
   const press = p.kind === 'switch' && onToggle ? () => onToggle(p.id) : undefined
   // the name stays level and beside the part: under it, or to the side where there is room
-  const label = upright ? { x: p.x > 0.55 ? cx - 29 : cx + 29, y: cy - 2, anchor: p.x > 0.55 ? ('end' as const) : ('start' as const) } : { x: cx, y: cy + 42, anchor: 'middle' as const }
+  if (p.empty)
+    return (
+      <g className="sim-part gone">
+        <rect className="tile" x={cx - (upright ? 25 : LONG)} y={cy - (upright ? LONG : 25)} width={upright ? 50 : LONG * 2} height={upright ? LONG * 2 : 50} rx={12} />
+        <text className="name" x={cx} y={cy + 42} textAnchor="middle">
+          {p.name}
+        </text>
+      </g>
+    )
+  if (p.ghost) {
+    const I = solution.i[p.id] ?? 0
+    const [ux, uy] = WAYS[turn]
+    const lead = (k: 1 | -1) => `M${cx - ux * LONG * k} ${cy - uy * LONG * k}L${cx + ux * LONG * k} ${cy + uy * LONG * k}`
+    const pick = () => onPick?.(p.id)
+    return (
+      <g
+        className={`sim-part ghost ${p.kind}`}
+        role="button"
+        tabIndex={0}
+        aria-label={`Siirrä mittari tähän: ${p.name}`}
+        onClick={pick}
+        onKeyDown={(e: KeyboardEvent) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return
+          e.preventDefault()
+          pick()
+        }}
+      >
+        {p.kind === 'ammeter' && (
+          <g className="sim-wire">
+            <path className="cable" d={lead(1)} />
+            {!still && Math.abs(I) > 2e-3 && <path className="flow" d={lead(I > 0 ? 1 : -1)} style={{ animationDuration: flowTime(I, pace) }} />}
+          </g>
+        )}
+        <circle className="reach" cx={cx} cy={cy} r={26} />
+        <circle className="body" cx={cx} cy={cy} r={15} />
+        <text className="letter" x={cx} y={cy + 5.5} textAnchor="middle">
+          {p.kind === 'ammeter' ? 'A' : 'V'}
+        </text>
+        <text className={p.value ? 'value' : 'name'} x={upright ? cx + 23 : cx} y={cy + (upright ? 5 : 36)} textAnchor={upright ? 'start' : 'middle'}>
+          {p.value ?? p.name}
+        </text>
+      </g>
+    )
+  }
+  const named = !!p.name && !(p.brief && w < 420)
+  const label = upright ? { x: p.x > 0.55 ? cx - 29 : cx + 29, y: cy + (named && !p.value ? 5 : -2), anchor: p.x > 0.55 ? ('end' as const) : ('start' as const) } : { x: cx, y: cy + 42, anchor: 'middle' as const }
   return (
     <g
       className={`sim-part ${p.kind}${press ? ' press' : ''}`}
@@ -280,7 +362,7 @@ function PartView({ p, w, h, solution, onToggle }: { p: Placed; w: number; h: nu
         },
       })}
     >
-      {glow > 0.02 && <circle className="glow" cx={cx} cy={cy} r={24 + 22 * glow} style={{ opacity: 0.25 + 0.75 * glow }} />}
+      {glow > 0.02 && <circle className={`glow${p.kind === 'resistor' ? ' heat' : ''}`} cx={cx} cy={cy} r={24 + 22 * glow} style={{ opacity: 0.25 + 0.75 * glow }} />}
       <g transform={`translate(${cx} ${cy}) rotate(${turn * 90})`}>
         <rect className="tile" x={-LONG} y={-25} width={LONG * 2} height={50} rx={12} />
         {p.kind === 'battery' && (
@@ -300,7 +382,7 @@ function PartView({ p, w, h, solution, onToggle }: { p: Placed; w: number; h: nu
         {p.kind === 'resistor' && (
           <>
             <path className="lead" d={`M${-LONG} 0H-19M19 0H${LONG}`} />
-            <rect className="body" x={-19} y={-8} width={38} height={16} />
+            <rect className="body" x={-19} y={-8} width={38} height={16} style={glow > 0.02 ? { fill: `color-mix(in srgb, #ff6a2b ${Math.round(100 * glow)}%, var(--surface))` } : undefined} />
           </>
         )}
         {p.kind === 'switch' && (
@@ -327,11 +409,13 @@ function PartView({ p, w, h, solution, onToggle }: { p: Placed; w: number; h: nu
           <Sign x={cx + WAYS[turn][0] * 21 + WAYS[turn][1] * 14} y={cy + WAYS[turn][1] * 21 - WAYS[turn][0] * 14} s="−" />
         </>
       )}
-      <text className="name" x={label.x} y={label.y} textAnchor={label.anchor}>
-        {p.name}
-      </text>
+      {named && (
+        <text className="name" x={label.x} y={label.y} textAnchor={label.anchor}>
+          {p.name}
+        </text>
+      )}
       {p.value && (
-        <text className="value" x={label.x} y={label.y + 16} textAnchor={label.anchor}>
+        <text className="value" x={label.x} y={label.y + (named ? 16 : 6)} textAnchor={label.anchor}>
           {p.value}
         </text>
       )}

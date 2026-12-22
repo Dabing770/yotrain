@@ -8,7 +8,7 @@ export function fi(x: number, digits = 0): string {
 }
 
 /** The same inside $…$ */
-export const tex = (x: number, digits = 0) => fi(x, digits).replace('\u202f', '\\,').replace(',', '{,}').replace('−', '-')
+export const tex = (x: number, digits = 0) => fi(x, digits).replace(',', '{,}').replace(/\u202f/g, '\\,').replace('−', '-')
 
 /** Three significant figures, as in an answer: 24.26 -> "24,3", 6666.7 -> "6670" */
 export const digitsFor = (x: number, n = 3) => Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x) || 1)))

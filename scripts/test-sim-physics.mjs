@@ -6,6 +6,11 @@ import { createServer } from 'vite'
 const server = await createServer({ configFile: false, appType: 'custom', logLevel: 'error', server: { middlewareMode: true, hmr: false, watch: null } })
 const bend = await server.ssrLoadModule('/src/sim/physics/bend.ts')
 const { solve, beside, joined } = await server.ssrLoadModule('/src/sim/physics/circuit.ts')
+const line = await server.ssrLoadModule('/src/sim/physics/line.ts')
+const push = await server.ssrLoadModule('/src/sim/physics/push.ts')
+const pull = await server.ssrLoadModule('/src/sim/physics/pull.ts')
+const { resistance, current } = await server.ssrLoadModule('/src/sim/physics/component.ts')
+const heat = await server.ssrLoadModule('/src/sim/physics/heat.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -54,6 +59,110 @@ test('the way of the car: smooth, equally fast everywhere, straight on without g
   const { size, way } = bend.change(v, 60, 2)
   near(size / ((2 * Math.PI) / 180) / 50 * v, (v * v) / 50, 0.001)
   near(way, 60 - 1 - 90)
+})
+
+// ------------------------------------------------------------------ along a line
+test('a line: the bus between two stops, and braking that does not turn back', () => {
+  const bus = { v0: 0, legs: [{ a: 2, T: 5 }, { a: 0, T: 10 }, { a: -2.5, T: 4 }] }
+  near(line.lasts(bus), 19)
+  near(line.at(bus, 5).v, 10)
+  near(line.at(bus, 5).s, 25)
+  near(line.at(bus, 15).s, 125)
+  near(line.at(bus, 19).s, 145)
+  near(line.at(bus, 19).v, 0)
+  // before and after
+  assert.deepEqual([line.at(bus, -1).s, line.at(bus, -1).v], [0, 0])
+  near(line.at(bus, 100).s, 145)
+  const car = line.drive(12, -2, 10)
+  near(line.lasts(car), 10)
+  near(line.at(car, 6).s, 36)
+  near(line.at(car, 9).s, 36)
+  near(line.at(car, 9).v, 0)
+  assert.equal(line.at(car, 9).a, 0)
+  near(line.at(line.drive(3, 1.5, 4), 4).s, 24)
+})
+
+test('a line: the way is the area under the speed, whatever the legs are', () => {
+  const m = { v0: 4, legs: [{ a: 1.5, T: 2.2 }, { a: -0.7, T: 3 }, { a: 0, T: 1 }] }
+  let sum = 0
+  const n = 20000
+  for (let i = 0; i < n; i++) sum += (line.at(m, ((i + 0.5) / n) * 6.2).v * 6.2) / n
+  near(line.at(m, 6.2).s, sum, 1e-6)
+})
+
+test('pushing apart: equal forces, equal momentum, no push after they let go', () => {
+  for (const [a, b] of [[1, 2], [2, 2], [75, 25]]) {
+    const p = { a, b, F: 6, T: 0.4 }
+    const [x, y] = [line.at(push.away(p, a, 3), 3), line.at(push.away(p, b, 3), 3)]
+    near(a * x.v, b * y.v)
+    near(a * x.v, 6 * 0.4)
+    near(push.gap(p, 3), x.s + y.s)
+    near(line.at(push.away(p, a, 3), 0.4).v, x.v)
+  }
+  const p = { a: 1, b: 2, F: 6, T: 0.4 }
+  assert.deepEqual([0, 0.2, 0.4, 1].map((t) => push.force(p, t)), [0, 6, 0, 0])
+})
+
+test('the sled: worked example, a level rope, and friction that only holds back', () => {
+  const s = { m: 20, F: 80, deg: 30, R: 30 }
+  near(pull.along(s), 69.28)
+  near(pull.upward(s), 40)
+  near(pull.support(s), 156.2)
+  near(pull.speedsUp(s), 1.964)
+  const flat = { ...s, deg: 0 }
+  near(pull.support(flat), 196.2)
+  near(pull.speedsUp(flat), 2.5)
+  assert.equal(pull.speedsUp({ ...s, F: 30 }), 0)
+  // the parts make up the whole again
+  for (let deg = 0; deg <= 90; deg += 7) near(Math.hypot(pull.along({ F: 80, deg }), pull.upward({ F: 80, deg })), 80)
+})
+
+test('friction: as large as the pull until the peak, smaller once it slides, and no jump in the way', () => {
+  const f = { m: 12, mu0: 0.45, mu: 0.34 }
+  near(pull.most(f), 52.97)
+  near(pull.sliding(f), 40.02)
+  for (const P of [0, 10, 45, 52.9]) assert.equal(pull.friction(f, P), P)
+  near(pull.friction(f, 53), 40.02)
+  near(pull.friction(f, 500), 40.02)
+  // twice the mass, twice the friction, the same coefficient
+  near(pull.most({ ...f, m: 24 }) / pull.most(f), 2)
+  const end = pull.rampEnd(f, 5, 1.15)
+  near(pull.ramp(f, 5, end).x, 1.15)
+  let last = 0
+  for (let t = 0; t <= end; t += 0.01) {
+    const { x, v, P, slides } = pull.ramp(f, 5, t)
+    assert.ok(x >= last - 1e-12 && x - last < 0.05 && v >= 0, `jump at ${t}`)
+    assert.equal(slides, P > pull.most(f))
+    last = x
+  }
+})
+
+// ------------------------------------------------------------------ components and heat
+test('components: a resistor is straight, a lamp bends down, the thermistor up', () => {
+  near(current({ kind: 'ohm', R: 15 }, 6), 0.4)
+  const lamp = { kind: 'lamp', R0: 5, k: 5 / 3 }
+  near(resistance(lamp, 1), 6.667)
+  near(resistance(lamp, 6), 15)
+  near(current(lamp, 6), 0.4)
+  const ntc = { kind: 'ntc', R0: 80, k: 18 }
+  for (let U = 1; U < 10; U++) {
+    assert.ok(resistance(lamp, U + 1) > resistance(lamp, U) && current(lamp, U + 1) > current(lamp, U))
+    assert.ok(resistance(ntc, U + 1) < resistance(ntc, U) && current(ntc, U + 1) > current(ntc, U))
+  }
+  assert.equal(current(lamp, 0), 0)
+})
+
+test('heat: P = RI², E = Pt, level once it is off, and the same heat in a quarter of the time', () => {
+  near(heat.power({ R: 5, I: 2 }), 20)
+  near(heat.power({ R: 5, I: 4 }) / heat.power({ R: 5, I: 2 }), 4)
+  const [a, b] = [{ R: 10, I: 1, T: 120 }, { R: 10, I: 2, T: 30 }]
+  near(heat.heat(a), 1200)
+  near(heat.heat(b), 1200)
+  near(heat.heat(b, 15), 600)
+  near(heat.heat(b, 1000), 1200)
+  assert.equal(heat.heat(a, -5), 0)
+  near(heat.warmer(1200, 0.1), 2.864)
+  near(heat.warmer(4190, 1), 1)
 })
 
 // ------------------------------------------------------------------ circuits
@@ -166,4 +275,30 @@ test('circuits: is it beside, is it joined', () => {
   assert.equal(joined(parts, wires, 'P.a', 'L.a'), true)
   assert.equal(joined(parts, wires, 'P.a', 'L.b'), false)
   assert.equal(ring('a', 'b').length, 2)
+})
+
+test('circuits: a drawn junction changes nothing, and what enters it leaves it', () => {
+  const parts = [P(12), R('a', 6), R('b', 3), { id: 'N', kind: 'node' }, { id: 'M', kind: 'node' }]
+  const wires = [['P.a', 'N.a'], ['N.a', 'a.a'], ['N.a', 'b.a'], ['a.b', 'M.a'], ['b.b', 'M.a'], ['M.a', 'P.b']]
+  const s = solve(parts, wires)
+  near(s.I('a'), 2)
+  near(s.I('b'), 4)
+  near(s.wires[0], 6)
+  near(s.wires[1] + s.wires[2], s.wires[0])
+  near(s.wires[5], 6)
+  assert.equal(beside(parts, wires, 'a', 'b'), true)
+  assert.equal(joined(parts, [['P.a', 'N.a'], ['N.b', 'a.a']], 'P.a', 'a.a'), true)
+})
+
+test('circuits: three lamps, one alone and two after each other; one taken out', () => {
+  const lamp = (id) => ({ id, kind: 'lamp', R: 6 })
+  const wires = [['P.a', 'A.a'], ['A.b', 'P.b'], ['P.a', 'B.a'], ['B.b', 'C.a'], ['C.b', 'P.b']]
+  const s = solve([P(12), lamp('A'), lamp('B'), lamp('C')], wires)
+  near(s.U('A'), 12)
+  near(s.U('B'), 6)
+  near(s.I('P'), 3)
+  const out = solve([P(12), lamp('A'), { id: 'B', kind: 'switch', closed: false }, lamp('C')], wires)
+  near(out.U('A'), 12)
+  assert.equal(out.I('C'), 0)
+  near(out.I('P'), 2)
 })

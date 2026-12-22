@@ -23,9 +23,20 @@ const q = (lesson: string, step: string, code: string, number: number, title: st
 }
 
 export const LINKS: SimLink[] = [
+  q('fy4-auto', 'kolme', '4.1', 4, 'Nopeuden kuvaaja'),
+  q('fy4-tyonto', 'voimat', '4.2', 5, 'Luistelijat'),
+  q('fy4-kelkka', 'vaaka', '4.3', 7, 'Kelkan veto'),
+  q('fy4-kitka', 'huippu', '4.4', 4, 'Kitka vetovoiman funktiona'),
   q('fy5-kaarteessa', 'kitka', '5.2', 4, 'Auto kaarteessa'),
   q('fy5-kaarteessa', 'vauhti', '5.2', 7, 'Voima nopeuden neliön funktiona', 'vauhti'),
   q('fy6-mittarit', 'virta', '6.1', 3, 'Mittarit piirissä'),
+  q('fy6-ohmin-laki', 'ennuste', '6.1', 2, 'Lämmitysvastus', 'ennuste'),
+  q('fy6-ohmin-laki', 'lamppu', '6.1', 4, 'Kaksi komponenttia'),
+  q('fy6-virran-jako', 'suunta', '6.3', 5, 'Virrat solmussa', 'suunta'),
+  q('fy6-virran-jako', 'lamput', '6.3', 3, 'Kolme lamppua'),
+  q('fy6-lampo', 'kuvaaja', '6.2', 7, 'Teho virran funktiona', 'kuvaaja'),
+  q('fy6-lampo', 'nelio', '6.2', 5, 'Lamppu väärässä jännitteessä'),
+  q('fy6-lampo', 'johto', '6.2', 8, 'Jatkojohtokela'),
 ]
 
 /** The simulation for one exercise. */

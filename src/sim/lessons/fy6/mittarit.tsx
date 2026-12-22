@@ -39,6 +39,8 @@ const lampSays = (c: Solution) => (c.I('L') > 0.01 ? 'Lamppu palaa.' : 'Lamppu e
 // ------------------------------------------------------------------ 1 · a closed loop
 type Loop = { closed: boolean; wires: Wire[] }
 const LOOP: Wire[] = [['P.a', 'K.a'], ['K.b', 'L.a'], ['L.b', 'P.b']]
+/** Two meters side by side: on a narrow board their names would run into each other. */
+const brief = (p: Placed): Placed => ({ ...p, brief: true })
 const loopParts = (closed: boolean): Placed[] => [battery(6), { id: 'K', kind: 'switch', closed, x: 0.13, y: 0.5, turn: 3, name: 'kytkin' }, lamp()]
 
 function LoopScene({ s, set, solved }: SceneProps<Loop>) {
@@ -231,7 +233,7 @@ const volts = step<Volts>({
 // ------------------------------------------------------------------ 4 · what a good meter is like
 type Good = { ra: number; rv: number; a: string; v: string }
 const BOTH: Wire[] = [['P.a', 'L.a'], ['L.b', 'A.a'], ['A.b', 'P.b'], ['V.a', 'L.a'], ['V.b', 'L.b']]
-const goodParts = (s: Good): Placed[] => [battery(6), lamp(), ammeter(0.87, 0.58, 1, 10 ** s.ra), voltmeter(0.5, 0.43, 0, 10 ** s.rv)]
+const goodParts = (s: Good): Placed[] => [battery(6), lamp(), brief(ammeter(0.87, 0.58, 1, 10 ** s.ra)), voltmeter(0.5, 0.43, 0, 10 ** s.rv)]
 const off = (s: Good) => {
   const c = solve(goodParts(s), BOTH)
   return { c, a: c.I('A') / 2 - 1, v: c.U('V') / 6 - 1 }
@@ -307,7 +309,7 @@ const good = step<Good>({
 type Mend = { wires: Wire[]; why: string }
 const SWAPPED: Wire[] = [['P.a', 'L.a'], ['L.b', 'V.a'], ['V.b', 'P.b'], ['A.a', 'L.a'], ['A.b', 'L.b']]
 const MENDED: Wire[] = [['P.a', 'L.a'], ['L.b', 'A.b'], ['A.a', 'P.b'], ['V.a', 'L.b'], ['V.b', 'L.a']]
-const mendParts = (): Placed[] => [battery(6), lamp(), ammeter(0.5, 0.43, 0), voltmeter(0.86, 0.58, 1)]
+const mendParts = (): Placed[] => [battery(6), lamp(), ammeter(0.5, 0.43, 0), brief(voltmeter(0.86, 0.58, 1))]
 const right2 = (parts: Placed[], wires: Wire[]) => {
   const c = solve(parts, wires)
   return inLoop(c) && beLamp(parts, wires, c)
@@ -383,7 +385,7 @@ const freshParts = (s: Pick<Fresh, 'U' | 'R'>): Placed[] => [
   battery(s.U),
   { id: 'R', kind: 'resistor', R: s.R, x: 0.24, y: 0.15, name: 'vastus', value: Ω(s.R) },
   { ...lamp(0.68, 0.15), value: Ω(OHMS) },
-  ammeter(0.88, 0.6),
+  brief(ammeter(0.88, 0.6)),
   voltmeter(0.5, 0.44),
 ]
 
@@ -462,7 +464,7 @@ const freeParts = (s: Free): Placed[] => [
   { id: 'K', kind: 'switch', closed: s.closed, x: 0.12, y: 0.56, turn: 3, name: 'kytkin' },
   { id: 'R', kind: 'resistor', R: s.R, x: 0.24, y: 0.15, name: 'vastus', value: Ω(s.R) },
   { ...lamp(0.68, 0.15), value: Ω(OHMS) },
-  ammeter(0.88, 0.6),
+  brief(ammeter(0.88, 0.6)),
   voltmeter(0.5, 0.44),
 ]
 

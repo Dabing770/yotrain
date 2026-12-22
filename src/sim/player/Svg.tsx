@@ -1,17 +1,19 @@
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
-import { fi } from '../format'
+import { fi, turn } from '../format'
 
 /**
  * A picture as wide as its place, drawn in real pixels: text stays readable and fingers find the handles on a
  * phone too. `height` may depend on the width.
  */
-export function Stage({ height, label, className = '', note, children }: {
+export function Stage({ height, label, className = '', note, mild, children }: {
   height: number | ((w: number) => number)
   /** what it shows, for those who do not see it */
   label: string
   className?: string
   /** what just happened, over the picture */
   note?: string
+  /** the note says what happens, not that something went wrong */
+  mild?: boolean
   children: (w: number, h: number) => ReactNode
 }) {
   const box = useRef<HTMLDivElement>(null)
@@ -31,7 +33,7 @@ export function Stage({ height, label, className = '', note, children }: {
           {children(w, h)}
         </svg>
       )}
-      <p className="sim-event" role="status">
+      <p className={`sim-event${mild ? ' mild' : ''}`} role="status">
         {note}
       </p>
     </div>
@@ -145,8 +147,8 @@ export function AimArrow({ x, y, deg, len = 90, kind, label, name, snap = 1, fix
   label?: string
   /** what is aimed, in words */
   name: string
-  /** it stops at multiples of this */
-  snap?: number
+  /** it stops at multiples of this, or only at these directions */
+  snap?: number | number[]
   fixed?: boolean
   onAim: (deg: number, live: boolean) => void
 }) {
@@ -156,6 +158,7 @@ export function AimArrow({ x, y, deg, len = 90, kind, label, name, snap = 1, fix
     const m = group.current!.ownerSVGElement!.getScreenCTM()!
     const [px, py] = [(e.clientX - m.e) / m.a - x, (e.clientY - m.f) / m.d - y]
     const raw = (Math.atan2(-py, px) * 180) / Math.PI
+    if (typeof snap !== 'number') return snap.reduce((best, d) => (turn(d, raw) < turn(best, raw) ? d : best))
     return (Math.round(raw / snap) * snap + 360) % 360
   }
   const drag = {
@@ -175,11 +178,15 @@ export function AimArrow({ x, y, deg, len = 90, kind, label, name, snap = 1, fix
     onLostPointerCapture: () => last.current !== null && onAim(last.current, false),
   }
   const key = (e: KeyboardEvent) => {
-    const by = snap > 1 ? snap : e.shiftKey ? 1 : 5
-    const d = { ArrowLeft: by, ArrowUp: by, ArrowRight: -by, ArrowDown: -by }[e.key]
-    if (d === undefined || fixed) return
+    const way = { ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 }[e.key]
+    if (!way || fixed) return
     e.preventDefault()
-    onAim(deg === null ? 0 : (deg + d + 360) % 360, false)
+    if (typeof snap !== 'number') {
+      const list = [...snap].sort((a, b) => a - b)
+      return onAim(deg === null ? list[0] : list[(list.indexOf(deg) + way + list.length) % list.length], false)
+    }
+    const by = snap > 1 ? snap : e.shiftKey ? 1 : 5
+    onAim(deg === null ? 0 : (deg + way * by + 360) % 360, false)
   }
   const rad = ((deg ?? 0) * Math.PI) / 180
   const [dx, dy] = [Math.cos(rad) * len, -Math.sin(rad) * len]

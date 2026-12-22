@@ -149,7 +149,8 @@ function GoOn({ l, saved }: { l: LessonMeta; saved?: SimRecord }) {
 function LessonCard({ l, words, saved }: { l: LessonMeta; words: { fi: string; en: string }[]; saved?: SimRecord }) {
   const { t } = useT()
   const { n, of, all } = doneIn(l, saved)
-  const needs = l.needs.filter((id) => !doneIn(lessonById(id)!, undefined).all).map((id) => lessonById(id)!.title)
+  const { sims } = useDb()
+  const needs = l.needs.filter((id) => !doneIn(lessonById(id)!, sims[id]).all).map((id) => lessonById(id)!.title)
   return (
     <Link to={lessonUrl(l)} className="card sim-card">
       <Thumb id={l.id} />
