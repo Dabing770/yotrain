@@ -118,6 +118,19 @@ export function Toggle<T extends string>({ label, value, options, onPick, disabl
   )
 }
 
+/** Things that can each be on or off. */
+export function Switches<K extends string>({ label, items, onPick, disabled }: { label: string; items: readonly { id: K; label: ReactNode; on: boolean }[]; onPick: (id: K) => void; disabled?: boolean }) {
+  return (
+    <div className="sim-switches" role="group" aria-label={label}>
+      {items.map((x) => (
+        <button key={x.id} type="button" aria-pressed={x.on} disabled={disabled} onClick={() => onPick(x.id)}>
+          <Icon name={x.on ? 'check' : 'plus'} size={15} /> {x.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 const RATES = [0.25, 0.5, 1, 2]
 
 /** Run, pause, back to the start, one step on, slower and faster; the bar is the time of the experiment. */

@@ -17,6 +17,9 @@ const noise = await server.ssrLoadModule('/src/sim/physics/noise.ts')
 const energy = await server.ssrLoadModule('/src/sim/physics/energy.ts')
 const earth = await server.ssrLoadModule('/src/sim/physics/earth.ts')
 const track = await server.ssrLoadModule('/src/sim/physics/track.ts')
+const work = await server.ssrLoadModule('/src/sim/physics/work.ts')
+const state = await server.ssrLoadModule('/src/sim/physics/state.ts')
+const heatwork = await server.ssrLoadModule('/src/sim/physics/heatwork.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -444,4 +447,70 @@ test('a track: it turns back at the height it came from, too high a hill cannot 
   near(last.x, 10, 1e-3)
   assert.equal(last.v, 0)
   near(last.q, 9.81 * 2, 1e-3)
+})
+
+test('work: along, across and against, the area under a force, and a slope that saves force but no work', () => {
+  near(work.workOf(50, 100, 30), 4330)
+  near(work.workOf(40, 5, 0), 200)
+  assert.ok(Math.abs(work.workOf(40, 5, 90)) < 1e-9)
+  near(work.workOf(40, 5, 180), -200)
+  const c = [[0, 40], [3, 40], [7, 0]]
+  near(work.forceAt(c, 2), 40)
+  near(work.forceAt(c, 5), 20)
+  near(work.areaTo(c, 3), 120)
+  near(work.areaTo(c, 7), 200)
+  near(work.areaTo(c, 5), 180)
+  assert.equal(work.areaTo(c, 0), 0)
+  const load = { m: 60, h: 1.2, R: 0 }
+  near(work.pushUp({ ...load, L: 4 }) * 2, work.pushUp({ ...load, L: 2 }))
+  near(work.workUp({ ...load, L: 4 }), 60 * 9.81 * 1.2)
+  near(work.workUp({ ...load, L: 4, R: 50 }), 60 * 9.81 * 1.2 + 200)
+  near(work.pedal(10), 300)
+})
+
+test('temperature and pressure: kelvins, soles on snow, a jar that cools, water in a tank', () => {
+  near(state.kelvin(-78), 195.15)
+  near(state.celsius(state.kelvin(21)), 21)
+  near(state.standing(60, 0.3), 1962)
+  // twice the kelvins, twice the pressure
+  near(state.sealed(state.P0, 300, 600), 2 * state.P0)
+  near(state.deep(1000, 10), 98100)
+  // an open pot gets lighter, a closed one does not; the flask stays hot
+  assert.ok(state.soup('pot', 60).m < 495)
+  assert.equal(state.soup('jar', 60).m, 500)
+  assert.ok(state.soup('flask', 60).T > 85 && state.soup('jar', 60).T < 60)
+})
+
+test('heat and work: a quick stroke keeps its work, a slow one gives it away, and they add up', () => {
+  const quick = heatwork.squeezed({ V1: 250e-6, V2: 100e-6, quick: true })
+  near(quick.T, 293.15 * 2.5 ** 0.4)
+  assert.equal(quick.Q, 0)
+  // p·V / T stays the same
+  near((quick.p * 100e-6) / quick.T, (state.P0 * 250e-6) / 293.15)
+  // the work is the area under p(V)
+  let area = 0
+  const n = 4000
+  for (let i = 0; i < n; i++) {
+    const V = 250e-6 - ((i + 0.5) * 150e-6) / n
+    area += heatwork.squeezed({ V1: 250e-6, V2: V, quick: true }).p * (150e-6 / n)
+  }
+  near(quick.W, area)
+  const slow = heatwork.squeezed({ V1: 250e-6, V2: 100e-6, quick: false })
+  near(slow.W + slow.Q, 0)
+  near(slow.p, 2.5 * state.P0)
+  assert.ok(slow.W < quick.W)
+  assert.ok(heatwork.squeezed({ V1: 100e-6, V2: 250e-6, quick: true }).W < 0)
+})
+
+test('heat: a covered mug stays hot, two blocks meet in the middle, engines and pumps between two temperatures', () => {
+  const none = { lid: false, gap: false, shiny: false }
+  assert.ok(heatwork.coffee(none, 60) < 30)
+  assert.ok(heatwork.coffee({ lid: true, gap: true, shiny: true }, 60) > 75)
+  // two of the three are not enough
+  for (const k of ['lid', 'gap', 'shiny']) assert.ok(heatwork.coffee({ lid: true, gap: true, shiny: true, [k]: false }, 60) < 70, k)
+  assert.deepEqual(heatwork.evened(80, 20, 0), [80, 20])
+  near(heatwork.evened(80, 20, 1)[0], 50)
+  for (const u of [0.1, 0.4, 0.8]) near(heatwork.evened(80, 20, u)[0] + heatwork.evened(80, 20, u)[1], 100)
+  near(heatwork.best(800, 300), 0.625)
+  assert.ok(heatwork.cop(-25) < heatwork.cop(-5) && heatwork.cop(-5) < heatwork.cop(7))
 })

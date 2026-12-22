@@ -61,6 +61,39 @@ const ART: Record<string, JSX.Element> = {
       <path className="wire" d="M82 60l5-14h24l5 14zM86 53h26M93 46l-2 14M105 46l2 14" />
     </>
   ),
+  'fy3-tyo': (
+    <>
+      <path className="snow" d="M0 62h120v18H0z" />
+      <rect className="car b" x="22" y="34" width="34" height="28" rx="3" />
+      <path className="force" d="M56 48h40M88 41l8 7-8 7" />
+      <path className="dash dark" d="M56 48L84 20" />
+      <path className="force g" d="M56 48l25-25M72 23h9v9" />
+      <path className="axis" d="M22 72h66M22 68v8M88 68v8" />
+    </>
+  ),
+  'fy3-paine': (
+    <>
+      <path className="water" d="M0 24h120v56H0z" />
+      <path className="line" d="M0 24q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" />
+      <rect className="car b" x="46" y="44" width="28" height="16" rx="8" />
+      <path className="force" d="M60 28v13M56 37l4 5 4-5M60 77V64M56 68l4-5 4 5M26 52h16M38 48l5 4-5 4M94 52H78M82 48l-5 4 5 4" />
+      <path className="axis" d="M10 28v46M10 40h5M10 52h5M10 64h5" />
+    </>
+  ),
+  'fy3-sisaenergia': (
+    <>
+      <path className="line thick" d="M40 12v56h40V12" />
+      <rect className="car b" x="42" y="30" width="36" height="7" rx="2" />
+      <path className="force" d="M60 6v20M55 21l5 6 5-6" />
+      <circle className="spot" cx="50" cy="48" r="2.6" />
+      <circle className="spot" cx="62" cy="44" r="2.6" />
+      <circle className="spot" cx="71" cy="54" r="2.6" />
+      <circle className="spot" cx="55" cy="60" r="2.6" />
+      <circle className="spot" cx="66" cy="62" r="2.6" />
+      <path className="red" d="M96 18v34" />
+      <circle className="red" cx="96" cy="58" r="6" />
+    </>
+  ),
   'fy4-auto': (
     <>
       <path className="axis" d="M22 14v46h80" />
