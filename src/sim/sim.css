@@ -4507,3 +4507,435 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
+
+/* ================================================================== FY5: torque and balance */
+.sim-view .measure {
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+  fill: none;
+}
+.sim-person.one {
+  --coat: #2f6fb5;
+}
+.sim-person.one.child {
+  --coat: #d2513a;
+}
+.sim-lever .plate {
+  fill: color-mix(in srgb, var(--text-2) 24%, var(--surface));
+}
+.sim-lever .wrench,
+.sim-lever .jaw {
+  fill: #8b99a1;
+  stroke: #46535a;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.sim-lever .nut {
+  fill: #c9a227;
+  stroke: #6b4a00;
+  stroke-width: 1.4;
+}
+.sim-lever .hole {
+  fill: #6b4a00;
+}
+.sim-lever .along {
+  stroke: var(--c-pull);
+  stroke-width: 1.6;
+  stroke-dasharray: 7 6;
+}
+.sim-lever .arm {
+  stroke: var(--c-n);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sim-lever .square {
+  stroke: var(--c-n);
+  stroke-width: 1.6;
+  fill: none;
+}
+.sim-view .sim-small.strong.armed {
+  fill: var(--c-n);
+  paint-order: stroke;
+  stroke: var(--surface-2);
+  stroke-width: 5px;
+}
+.sim-seesaw .floor,
+.sim-plank .floor,
+.sim-lorry .floor {
+  fill: color-mix(in srgb, #7f8c86 45%, var(--surface));
+}
+.sim-seesaw .stand {
+  fill: #66757d;
+}
+.sim-seesaw .block {
+  fill: #c8a878;
+  stroke: #7d6239;
+}
+.sim-seesaw .board,
+.sim-plank .board {
+  fill: #c78d45;
+  stroke: #7d5221;
+  stroke-width: 1.4;
+}
+.sim-seesaw .axle {
+  fill: var(--surface);
+  stroke: var(--sim-ink);
+  stroke-width: 2.4;
+}
+.sim-seesaw .tilting,
+.sim-plank .tilting,
+.sim-lorry .falls {
+  transition: transform 0.7s cubic-bezier(0.35, 0.05, 0.4, 1);
+}
+.sim-plank .post {
+  fill: #8a969c;
+}
+.sim-plank .scale {
+  fill: #12211f;
+}
+.sim-view .sim-plank .reading,
+.sim-plank text.reading {
+  font-size: 13px;
+  font-weight: 600;
+  fill: #8dfac0;
+  font-variant-numeric: tabular-nums;
+}
+.sim-plank .middle {
+  fill: var(--c-g);
+  stroke: var(--surface);
+  stroke-width: 1.4;
+}
+.sim-label.of-support {
+  color: var(--c-n);
+  fill: var(--c-n);
+}
+.sim-lorry .deck {
+  fill: #98a3aa;
+  stroke: #55616a;
+}
+.sim-lorry .tyre {
+  fill: #1d2529;
+}
+.sim-lorry .case {
+  fill: color-mix(in srgb, #59b6c9 40%, var(--surface));
+  stroke: #17505c;
+  stroke-width: 2;
+}
+.sim-lorry .load {
+  fill: #c8a878;
+  stroke: #7d6239;
+  stroke-width: 1.4;
+}
+.sim-lorry .load-line {
+  stroke: #7d6239;
+}
+.sim-lorry .cg {
+  fill: var(--c-g);
+  stroke: #fff;
+  stroke-width: 2;
+}
+.sim-lorry .plumb {
+  stroke: var(--c-g);
+  stroke-width: 2.6;
+  stroke-dasharray: 6 5;
+}
+.sim-lorry .foot {
+  fill: var(--c-mu);
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-seesaw .tilting,
+  .sim-plank .tilting,
+  .sim-lorry .falls {
+    transition: none;
+  }
+}
+
+/* ================================================================== a dark room, or space: the same in both themes */
+.sim-view.sim-night {
+  --text: #eef4ff;
+  --text-2: #b7c5dd;
+  --surface: #17233c;
+  --surface-2: #0c1529;
+  --line: #2b3b5c;
+  --sim-ink: #eef4ff;
+  --c-v: #6cb2ff;
+  --c-a: #c79bff;
+  --c-mu: #ff8a5c;
+  --c-g: #f0b429;
+  --c-n: #4ade80;
+  --c-pull: #5bd3ea;
+  --c-s: #ff8cc0;
+  color: var(--text);
+  background: radial-gradient(120% 90% at 50% 40%, #142142, #0a1122);
+}
+.sim-night .stars circle {
+  fill: #cfdcf5;
+  opacity: 0.55;
+}
+.sim-night .line {
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* ================================================================== FY5: gravitation */
+.sim-globe .sea {
+  fill: #2f7fc4;
+}
+.sim-globe .land {
+  fill: #58a565;
+}
+.sim-globe .shade {
+  fill: #050a1a;
+  opacity: 0.34;
+}
+.sim-globe.mars .sea {
+  fill: #c5613a;
+}
+.sim-globe.mars .land {
+  fill: #9d4526;
+}
+.sim-globe.moon .sea {
+  fill: #a9adb3;
+}
+.sim-globe.moon .land {
+  fill: #858a92;
+}
+.sim-night .craft .hull {
+  fill: #f1f5fb;
+  stroke: #5b6b88;
+}
+.sim-night .craft .panels,
+.sim-room .panels {
+  fill: #3e78c8;
+  stroke: #c6d8f5;
+  stroke-width: 0.8;
+}
+.sim-night .thread {
+  stroke: #dbe6fa;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+  opacity: 0.8;
+  fill: none;
+}
+.sim-night .centre {
+  fill: #fff;
+  stroke: #0a1122;
+}
+.sim-night .tower {
+  stroke: #dbe6fa;
+  stroke-width: 2;
+}
+.sim-night .path {
+  fill: none;
+  stroke: #ffd35c;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.sim-night .path.old {
+  stroke: #7f90b3;
+  stroke-width: 1.5;
+}
+.sim-night .path.whole {
+  stroke: #9fb1d3;
+  stroke-width: 1.6;
+}
+.sim-night .guide {
+  fill: none;
+  stroke: #6e80a5;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+}
+.sim-night .boom {
+  stroke: #ff8a5c;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sim-room .ground {
+  fill: #2f7fc4;
+  stroke: #a9d4ff;
+  stroke-width: 3;
+}
+.sim-room .pylon {
+  stroke: #9aa7bf;
+  stroke-width: 4;
+  fill: none;
+}
+.sim-room .hull {
+  fill: #c7d0de;
+}
+.sim-room .inside {
+  fill: #eef2f8;
+}
+.sim-room .scale-plate {
+  fill: #455a64;
+}
+.sim-room .scale-screen {
+  fill: #12211f;
+}
+.sim-room .cable {
+  stroke: #455a64;
+  stroke-width: 2;
+  fill: none;
+}
+.sim-view.sim-room .scale-says {
+  font-size: 14px;
+  font-weight: 600;
+  fill: #8dfac0;
+  font-variant-numeric: tabular-nums;
+}
+.sim-astro .suit {
+  fill: #fff;
+  stroke: #7b8794;
+  stroke-width: 1.4;
+}
+.sim-astro .limb {
+  stroke: #cfd6df;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.sim-astro .limb.thin {
+  stroke-width: 7;
+  fill: none;
+}
+.sim-astro .helmet {
+  fill: #fff;
+  stroke: #7b8794;
+  stroke-width: 1.4;
+}
+.sim-astro .visor {
+  fill: #e6a53a;
+}
+.sim-astro.floats {
+  animation: sim-float 5s ease-in-out infinite alternate;
+}
+@keyframes sim-float {
+  to {
+    translate: 0 -7px;
+  }
+}
+.sim-night .paper {
+  stroke: #8ea3cc;
+  stroke-width: 0.6;
+  opacity: 0.35;
+}
+.sim-night .wedge {
+  fill: #ffd35c;
+  opacity: 0.55;
+}
+.sim-night .wedge.away {
+  fill: #5bd3ea;
+}
+.sim-night .sun-disc {
+  fill: #ffd23f;
+}
+.sim-night .sun-glow {
+  fill: #ffb020;
+  opacity: 0.4;
+}
+.sim-night .comet {
+  fill: #f4fbff;
+}
+.sim-night .comet-tail {
+  fill: #bfe3ff;
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-astro.floats {
+    animation: none;
+  }
+}
+
+/* ================================================================== FY5: vibrations */
+.sim-coil {
+  fill: none;
+  stroke: #7c8a93;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sim-view .line.zero {
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+  fill: none;
+}
+.sim-view .line.end {
+  stroke: var(--text-2);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  fill: none;
+}
+.sim-view .line.tick {
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+}
+.sim-swinger .ceiling {
+  stroke: #66757d;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.sim-swinger .weight,
+.sim-swinger .ball {
+  fill: #c9743a;
+  stroke: #7a3f16;
+  stroke-width: 1.4;
+}
+.sim-swinger .second .weight {
+  fill: #2f7fc4;
+  stroke: #16456f;
+}
+.sim-swinger .string,
+.sim-swing-set .string {
+  stroke: var(--sim-ink);
+  stroke-width: 2;
+  fill: none;
+}
+.sim-swinger .mark .line.gap {
+  stroke: var(--c-a);
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+.sim-springcart .floor,
+.sim-swing-set .floor {
+  fill: color-mix(in srgb, #7f8c86 32%, var(--surface));
+}
+.sim-springcart .wall {
+  fill: #66757d;
+}
+.sim-springcart .crate {
+  fill: #2f7fc4;
+  stroke: #16456f;
+  stroke-width: 1.4;
+}
+.sim-springcart .tyre {
+  fill: #1d2529;
+}
+.sim-swing-set .beam {
+  fill: none;
+  stroke: #8a6a3f;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sim-swing-set .seat {
+  stroke: #5c3b16;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.sim-swing-set .reach {
+  fill: none;
+  stroke: var(--c-a);
+  stroke-width: 2.4;
+  stroke-dasharray: 3 6;
+}
+.sim-swing-set .pushing {
+  stroke: #2f6fb5;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.sim-view .sim-small.strong.of-mark {
+  fill: var(--c-a);
+}

@@ -25,6 +25,9 @@ const expand = await server.ssrLoadModule('/src/sim/physics/expand.ts')
 const gaslaw = await server.ssrLoadModule('/src/sim/physics/gaslaw.ts')
 const spring = await server.ssrLoadModule('/src/sim/physics/spring.ts')
 const crash = await server.ssrLoadModule('/src/sim/physics/crash.ts')
+const lever = await server.ssrLoadModule('/src/sim/physics/lever.ts')
+const orbit = await server.ssrLoadModule('/src/sim/physics/orbit.ts')
+const vibration = await server.ssrLoadModule('/src/sim/physics/vibration.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -670,4 +673,105 @@ test('hits: the area is the impulse, the mean force is half the largest, and the
   near(v(0.02), -10, 1e-6)
   // a ball of clay into a block: 20 g at 50 m/s into 480 g
   near(crash.swingUp(0.02, 0.48, 50), 0.2039, 0.001)
+})
+
+test('things that turn: the worked examples, a plank over the edge, and a lorry on a slope', () => {
+  near(lever.torque(60, 0.25), 15, 1e-9)
+  near(lever.torque(50, 0.3, 60), 12.99, 0.001)
+  near(lever.torque(50, 0.3, 120), lever.torque(50, 0.3, 60), 1e-9)
+  assert.ok(Math.abs(lever.torque(50, 0.3, 180)) < 1e-9)
+  assert.ok(lever.torque(50, 0.3, 270) < 0)
+  // 4,0 m and 20 kg on both ends, 60 kg one metre from the left end
+  const [N1, N2] = lever.supports({ L: 4, m: 20, a: 0, b: 4, M: 60, x: 1 })
+  near(N2, 245.25, 1e-4)
+  near(N1, 539.55, 1e-4)
+  // wherever the supports are, forces and torques add up to nothing
+  for (const p of [{ L: 5, m: 20, a: 0, b: 3.5, M: 60, x: 4.8 }, { L: 5, m: 30, a: 0, b: 1.5, M: 60, x: 5 }, { L: 6, m: 12, a: 0.5, b: 4, M: 80, x: 0 }]) {
+    const [l, r] = lever.supports(p)
+    near(l + r, (p.M + p.m) * 9.81, 1e-9)
+    near(l * p.a + r * p.b, 9.81 * (p.M * p.x + (p.m * p.L) / 2), 1e-9)
+  }
+  // the plank tips over the right support where m·(b − L/2) = M·(x − b)
+  const tip = 3.5 + (20 * 1) / 60
+  assert.ok(lever.supports({ L: 5, m: 20, a: 0, b: 3.5, M: 60, x: tip - 0.01 })[0] > 0)
+  assert.ok(lever.supports({ L: 5, m: 20, a: 0, b: 3.5, M: 60, x: tip + 0.01 })[0] < 0)
+  near(lever.tipsAt(2, 1), 45, 1e-9)
+  assert.ok(lever.tipsAt(2, 1.9) < lever.tipsAt(2, 1.1))
+})
+
+test('orbits: known satellites, energy and areas that stay, and what falls, stays and gets away', () => {
+  const { EARTH, GAMMA, MARS, SUN } = orbit
+  near(orbit.fallAt(EARTH.M, EARTH.R), 9.81, 0.002)
+  near(orbit.circular(EARTH.M, EARTH.R + 410e3), 7664, 0.001)
+  near(orbit.lap(EARTH.M, EARTH.R + 410e3) / 60, 92.6, 0.002)
+  near(orbit.lap(EARTH.M, 4.216e7), 86164, 0.002)
+  near(orbit.attraction(70, 60, 1), 2.8e-7, 0.001)
+  // a circle stays a circle, and comes back on time
+  const r = EARTH.R + 2e6
+  const v = orbit.circular(EARTH.M, r)
+  const round = orbit.fly(EARTH.M, EARTH.R, r, v, 86400)
+  assert.equal(round.end, 'round')
+  for (const p of round.list) near(Math.hypot(p.x, p.y), r, 1e-3)
+  near(round.list.at(-1).t, orbit.lap(EARTH.M, r), 0.004)
+  assert.equal(orbit.fly(EARTH.M, EARTH.R, r, 5000, 86400).end, 'ground')
+  assert.equal(orbit.fly(EARTH.M, EARTH.R, r, 1.2 * v, 86400 * 3).end, 'round')
+  assert.equal(orbit.fly(EARTH.M, EARTH.R, r, orbit.escape(EARTH.M, r) * 1.01, 86400 * 3).end, 'away')
+  // energy per kilogram is the same all the way, falling or not
+  for (const u of [0.7, 0.9, 1.1, 1.3]) {
+    const e = (p) => (p.v * p.v) / 2 - (GAMMA * EARTH.M) / Math.hypot(p.x, p.y)
+    const { list } = orbit.fly(EARTH.M, EARTH.R, r, u * v, 86400 * 2)
+    for (const p of list.slice(0, -1)) near(e(p), e(list[0]), 1e-4)
+  }
+  // a comet: the speeds at both ends, equal areas in equal times, and a year like that of the Earth
+  const [a, b] = [9e10, 5.4e11]
+  near(orbit.onEllipse(SUN, a, b, 0).v * a, orbit.onEllipse(SUN, a, b, 0.5).v * b, 1e-6)
+  near(orbit.onEllipse(SUN, a, b, 0.5).r, b, 1e-9)
+  const area = (from) => {
+    let sum = 0
+    const n = 400
+    for (let i = 0; i < n; i++) {
+      const [p, q] = [orbit.onEllipse(SUN, a, b, from + (0.08 * i) / n), orbit.onEllipse(SUN, a, b, from + (0.08 * (i + 1)) / n)]
+      sum += (p.x * q.y - q.x * p.y) / 2
+    }
+    return sum
+  }
+  near(area(-0.04), area(0.46), 1e-3)
+  near(area(-0.04), Math.PI * ((a + b) / 2) * Math.sqrt(a * b) * 0.08, 1e-3)
+  near(orbit.yearOf(SUN, 1.496e11, 1.496e11) / 86400, 365.2, 0.002)
+  // Mars from the time of a lap
+  const T = orbit.lap(MARS.M, 9e6)
+  near((4 * Math.PI ** 2 * 9e6 ** 3) / (GAMMA * T ** 2), MARS.M, 1e-9)
+})
+
+test('vibrations: periods, energy that stays, damping, and the peak of resonance', () => {
+  const v = vibration
+  near(v.springTime(0.25, 40), 0.4967, 0.001)
+  near(v.springTime(2, 20), v.springTime(0.5, 5), 1e-9)
+  near(v.springTime(4 * 0.8, 20), 2 * v.springTime(0.8, 20), 1e-9)
+  near(v.massFor(v.springTime(0.73, 31), 31), 0.73, 1e-9)
+  near(v.pendulumTime(0.994, 9.81), 2, 0.001)
+  near(v.pendulumTime(1, 1.62), 4.94, 0.002)
+  near(v.energyOf(40, 0.05), 0.05, 1e-9)
+  near(v.fastest(0.25, 40, 0.05), 0.632, 0.001)
+  // without damping ½kx² + ½mv² is the same at every moment, and the speed is the slope of the place
+  const [m, k, A] = [0.25, 90, 0.08]
+  const T = v.springTime(m, k)
+  for (let i = 0; i <= 40; i++) {
+    const t = (i / 40) * 1.7 * T
+    const p = v.swingAt(A, T, 0, t)
+    near((k * p.x ** 2 + m * p.v ** 2) / 2, v.energyOf(k, A), 1e-9)
+    const d = 1e-6
+    assert.ok(Math.abs((v.swingAt(A, T, 0.4, t + d).x - v.swingAt(A, T, 0.4, t - d).x) / (2 * d) - v.swingAt(A, T, 0.4, t).v) < 1e-5)
+  }
+  near(v.swingAt(8, 1, 0, 1).x, 8, 1e-9)
+  assert.ok(Math.abs(v.swingAt(8, 1, 0.5, 4).x) < 8 * Math.exp(-0.5 * 4) * 1.01)
+  // pushed for a long time from rest, it swings as far as the formula says, and farthest near its own frequency
+  const f0 = 0.315
+  for (const f of [0.2, 0.28, 0.315, 0.4]) {
+    const tail = v.pushed(f0, f, 0.1, 15.8, 120, 4000).slice(-700)
+    near(Math.max(...tail.map(Math.abs)), v.driven(f0, f, 0.1, 15.8), 0.01)
+  }
+  const at = [0.2, 0.25, 0.3, 0.315, 0.33, 0.4, 0.5].map((f) => v.driven(f0, f, 0.1, 15.8))
+  assert.equal(at.indexOf(Math.max(...at)), 3)
+  near(at[3], 40, 0.03)
 })

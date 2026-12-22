@@ -52,11 +52,11 @@ export type Point = { U: number; I: number }
 export const spread = (list: Point[], n: number, span: number) => list.length >= n && list[list.length - 1].U - list[0].U >= span
 
 /** Writes down what is shown now. A new measurement at the same `by` takes the place of the old one. */
-export function Record<T extends { [k in K]: number }, K extends keyof T>({ list, now, by, set, disabled }: { list: T[]; now: T; by: K; set: (list: T[]) => void; disabled?: boolean }) {
+export function Record<T extends { [k in K]: number }, K extends keyof T>({ list, now, by, set, disabled, signed }: { list: T[]; now: T; by: K; set: (list: T[]) => void; disabled?: boolean; /** nothing and less than nothing count, too */ signed?: boolean }) {
   const add = () => set([...list.filter((x) => Math.abs(x[by] - now[by]) > 0.01), now].sort((a, b) => a[by] - b[by]).slice(-12))
   return (
     <div className="sim-row spread">
-      <button type="button" className="btn small" disabled={disabled || now[by] <= 0} onClick={add}>
+      <button type="button" className="btn small" disabled={disabled || (!signed && now[by] <= 0)} onClick={add}>
         <Icon name="plus" /> Tallenna mittaus
       </button>
       <span className="muted small">

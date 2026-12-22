@@ -195,6 +195,18 @@ const ART: Record<string, JSX.Element> = {
       <path className="force g" d="M108 20H84M84 20l7-4M84 20l7 4" />
     </>
   ),
+  'fy5-momentti': (
+    <>
+      <path className="ground-line" d="M0 70h120" />
+      <path className="crate" d="M60 46L48 70h24z" />
+      <path className="line thick" d="M10 44h100" />
+      <rect className="crate" x="14" y="26" width="16" height="16" rx="2" />
+      <rect className="crate" x="78" y="16" width="26" height="26" rx="2" />
+      <path className="force g" d="M22 8v14M22 22l-4-6M22 22l4-6" />
+      <path className="force" d="M91 0v12M91 12l-4-6M91 12l4-6" />
+      <circle className="spot" cx="60" cy="46" r="4" />
+    </>
+  ),
   'fy5-kaarteessa': (
     <>
       <path className="road" d="M44 84V66a36 36 0 0 1 36-36h48" />
@@ -204,6 +216,23 @@ const ART: Record<string, JSX.Element> = {
         <path className="pane" d="M3.5-4.5H7v9H3.5z" />
       </g>
       <path className="force" d="M58 44l16 16M66 60.5h8.5V52" />
+    </>
+  ),
+  'fy5-planeetat': (
+    <>
+      <rect className="pane" width="120" height="80" />
+      <circle className="coil" cx="60" cy="42" r="28" />
+      <circle className="spot b" cx="60" cy="42" r="14" />
+      <path className="force" d="M80 22l14 14M94 36l-1-6M94 36l-6-1" />
+      <circle className="joint lit" cx="80" cy="22" r="4" />
+    </>
+  ),
+  'fy5-varahtely': (
+    <>
+      <path className="axis" d="M44 10v60M44 40h70" />
+      <path className="line" d="M44 22C52 22 54 58 62 58S72 22 80 22S90 58 98 58S108 22 114 22" />
+      <path className="wire" d="M20 6v6l-8 4 16 5-16 5 16 5-16 5 8 4v4" />
+      <rect className="crate" x="10" y="44" width="20" height="18" rx="2" />
     </>
   ),
   'fy6-mittarit': (
