@@ -223,6 +223,8 @@ export function Board({ parts, wires, solution, onWires, onToggle, onPick, via, 
                       onKeyDown={(e) => {
                         if (e.key !== 'Delete' && e.key !== 'Backspace' && e.key !== 'Enter') return
                         e.preventDefault()
+                        // the keyboard goes on from where the wire was
+                        e.currentTarget.ownerSVGElement?.querySelector<SVGElement>(`.sim-socket-hit[aria-label="${a.name}"]`)?.focus()
                         remove(i)
                       }}
                     />
@@ -321,10 +323,13 @@ function PartView({ p, w, h, solution, onToggle, onPick, pace, still }: { p: Pla
         tabIndex={0}
         aria-label={`Siirrä mittari tähän: ${p.name}`}
         onClick={pick}
-        onKeyDown={(e: KeyboardEvent) => {
+        onKeyDown={(e: KeyboardEvent<SVGElement>) => {
           if (e.key !== 'Enter' && e.key !== ' ') return
           e.preventDefault()
+          const svg = e.currentTarget.ownerSVGElement
           pick()
+          // the meter stands here now: the keyboard goes on from the next place
+          requestAnimationFrame(() => svg?.querySelector<SVGElement>('.sim-part.ghost')?.focus())
         }}
       >
         {p.kind === 'ammeter' && (

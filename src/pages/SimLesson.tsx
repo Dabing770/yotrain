@@ -322,7 +322,11 @@ function StopView({ meta, lesson, id, at, saved, initial, onSave, onDone, go, re
   }, [])
   // on a phone the answer comes up below the button
   useLayoutEffect(() => {
-    if (verdict) said.current?.scrollIntoView({ block: 'nearest' })
+    if (!verdict) return
+    said.current?.scrollIntoView({ block: 'nearest' })
+    // the button or the field is gone with the right answer: the keyboard goes on from what was said
+    const now = document.activeElement
+    if (verdict.ok && (!now || now === document.body || now.matches(':disabled'))) said.current?.focus({ preventScroll: true })
   }, [verdict])
 
   const check = () => {
@@ -402,7 +406,7 @@ function StopView({ meta, lesson, id, at, saved, initial, onSave, onDone, go, re
                 <Text md={say(def.hint)} />
               </div>
             )}
-            <div ref={said} role="status">
+            <div ref={said} role="status" tabIndex={-1}>
               {verdict && (
                 <div className={`sim-said ${verdict.ok ? 'good' : 'not'}${!verdict.ok && judged.current !== work.s ? ' old' : ''}`}>
                   <strong>{verdict.ok ? 'Oikein!' : 'Ei vielä.'}</strong>
