@@ -4262,3 +4262,248 @@
 .sim-sky .peak {
   fill: #6d7a86;
 }
+
+/* ================================================================== FY4: mechanical energy */
+.sim-race {
+  background: var(--surface-2);
+}
+.sim-race .floor {
+  fill: color-mix(in srgb, #7f8c86 45%, var(--surface));
+}
+.sim-race .level {
+  stroke: color-mix(in srgb, var(--text-2) 40%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.sim-race .finish {
+  stroke: var(--text);
+  stroke-width: 2.4;
+  stroke-dasharray: 5 5;
+}
+.sim-race .rail {
+  fill: none;
+  stroke-width: 3.4;
+  stroke: var(--w);
+}
+.sim-race .a {
+  --w: var(--c-mu);
+}
+.sim-race .b {
+  --w: var(--c-v);
+}
+.sim-race .c {
+  --w: var(--c-n);
+}
+.sim-race .who {
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--w);
+}
+.sim-race .ball {
+  fill: var(--w);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.sim-launch .wall {
+  fill: #66757d;
+}
+.sim-launch .coil {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.sim-launch .plate {
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sim-launch .post {
+  stroke: var(--text-2);
+  stroke-width: 2.6;
+}
+.sim-launch .bell {
+  fill: #c9a227;
+  stroke: #7a5608;
+  stroke-width: 1.4;
+}
+.sim-launch .bell.on {
+  fill: #ffd23f;
+}
+.sim-launch .top {
+  stroke: var(--c-v);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 5;
+}
+.sim-view .sim-launch .sim-small.strong {
+  paint-order: stroke;
+  stroke: var(--surface-2);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+/* ================================================================== FY4: momentum and collisions */
+.sim-arrow.p {
+  --c: var(--c-s);
+}
+.sim-lanes .tail {
+  stroke: var(--c-s);
+  stroke-width: 2.4;
+}
+.sim-airbag {
+  background: var(--sim-ground);
+}
+.sim-airbag .floor {
+  fill: color-mix(in srgb, #59666d 60%, var(--surface));
+}
+.sim-airbag .panel {
+  fill: #3d474d;
+  stroke: #1f2528;
+}
+.sim-airbag .bag {
+  fill: #f4f1e8;
+  stroke: #b9b29d;
+  stroke-width: 2;
+}
+.sim-airbag .neck {
+  stroke: #56636a;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.sim-airbag .body {
+  fill: #2f6fb5;
+}
+.sim-airbag .head {
+  fill: #f0b429;
+  stroke: #6b4a00;
+  stroke-width: 1.6;
+}
+.sim-airbag .spot {
+  fill: #14181a;
+}
+.sim-airbag .rim {
+  fill: none;
+  stroke: #14181a;
+  stroke-width: 1.6;
+}
+.sim-hit .push {
+  fill: color-mix(in srgb, var(--c-s) 30%, transparent);
+  stroke: var(--c-s);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.sim-hit .mean {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 4;
+}
+.sim-hit .dot {
+  fill: var(--c-s);
+  stroke: var(--surface);
+  stroke-width: 1.6;
+}
+.sim-wall .bricks {
+  fill: #b0614a;
+}
+.sim-wall .joint-line {
+  stroke: #e3c9be;
+  stroke-width: 1.6;
+}
+.sim-wall .ball {
+  fill: #ffb020;
+  stroke: #7a4a00;
+  stroke-width: 1.8;
+}
+.sim-wall .ball.soft {
+  fill: #a9745a;
+  stroke: #5e3a29;
+}
+.sim-glide .beam {
+  fill: #98a5ac;
+  stroke: #5a676e;
+}
+.sim-glide .hole {
+  fill: #3c474d;
+}
+.sim-glide .glider.B .body {
+  fill: #59b6c9;
+  stroke: #17505c;
+}
+.sim-view .sim-glide .glider.B .who {
+  fill: #06323b;
+}
+.sim-glide .tape {
+  fill: #3c474d;
+}
+.sim-glide .bumper {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sim-ledger .heap.p {
+  fill: color-mix(in srgb, var(--c-s) 58%, var(--surface));
+}
+.sim-ledger .heap.k {
+  fill: color-mix(in srgb, var(--c-v) 58%, var(--surface));
+}
+.sim-ledger .heap.sum {
+  stroke: var(--text);
+  stroke-width: 1.8;
+}
+.sim-ledger .was {
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.sim-ledger .zero {
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+}
+.sim-clay .beam {
+  stroke: var(--text-2);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.sim-clay .string {
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+}
+.sim-clay .level {
+  stroke: color-mix(in srgb, var(--text-2) 40%, transparent);
+  stroke-dasharray: 3 4;
+}
+.sim-clay .top {
+  stroke: var(--c-mu);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.sim-clay .stand {
+  stroke: var(--text-2);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sim-clay .gun {
+  fill: #59666d;
+  stroke: #262d31;
+}
+.sim-clay .clay {
+  fill: #b5552f;
+  stroke: #5e2a14;
+  stroke-width: 1.2;
+}
+.sim-clay .block {
+  fill: #d3ac72;
+  stroke: #7d6239;
+  stroke-width: 1.6;
+}
+.sim-clay .grain {
+  stroke: #a9834b;
+  stroke-width: 1.4;
+}
+.sim-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}

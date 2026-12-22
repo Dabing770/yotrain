@@ -157,6 +157,18 @@ export const TERMS: Record<string, Record<string, Term>> = {
     liukukitka: { fi: 'liukukitka', en: 'kinetic friction', say: 'Kitka, kun pinnat liukuvat toisiaan vasten. Toinen nimi: liikekitka.' },
     kitkakerroin: { fi: 'kitkakerroin', en: 'coefficient of friction', say: 'Kitka jaettuna tukivoimalla. Se riippuu pinnoista, ja sillä ei ole yksikköä.' },
   },
+  'fy4-energia': {
+    'mekaaninen energia': { fi: 'mekaaninen energia', en: 'mechanical energy', say: 'Liike-energia ja potentiaalienergia yhteensä.' },
+    jousivakio: { fi: 'jousivakio', en: 'spring constant', say: 'Kertoo, kuinka jäykkä jousi on. Yksikkö on N/m.' },
+    'työ–energiaperiaate': { fi: 'työ–energiaperiaate', en: 'work–energy theorem', say: 'Kokonaisvoiman työ on yhtä suuri kuin liike-energian muutos.' },
+  },
+  'fy4-tormays': {
+    liikemäärä: { fi: 'liikemäärä', en: 'momentum', say: 'Massa kertaa nopeus.' },
+    impulssi: { fi: 'impulssi', en: 'impulse', say: 'Voima kertaa aika. Se muuttaa liikemäärää.' },
+    törmäys: { fi: 'törmäys', en: 'collision', say: 'Kappaleet osuvat toisiinsa.' },
+    kimmoisa: { fi: 'kimmoisa', en: 'elastic', say: 'Liike-energia säilyy törmäyksessä.' },
+    kimmoton: { fi: 'kimmoton', en: 'inelastic', say: 'Osa liike-energiasta muuttuu lämmöksi ja muodonmuutokseksi.' },
+  },
   'fy5-kaarteessa': {
     kaarre: { fi: 'kaarre', en: 'bend', say: 'Kohta, jossa tie kääntyy. Sama kuin mutka.' },
     vauhti: { fi: 'vauhti', en: 'speed', say: 'Nopeuden suuruus. Vauhti ei kerro suuntaa.' },

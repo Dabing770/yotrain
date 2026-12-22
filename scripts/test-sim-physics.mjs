@@ -23,6 +23,8 @@ const heatwork = await server.ssrLoadModule('/src/sim/physics/heatwork.ts')
 const melt = await server.ssrLoadModule('/src/sim/physics/melt.ts')
 const expand = await server.ssrLoadModule('/src/sim/physics/expand.ts')
 const gaslaw = await server.ssrLoadModule('/src/sim/physics/gaslaw.ts')
+const spring = await server.ssrLoadModule('/src/sim/physics/spring.ts')
+const crash = await server.ssrLoadModule('/src/sim/physics/crash.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -610,4 +612,62 @@ test('gases: one law for all changes, the standard atmosphere, a balloon that gr
     assert.ok(Math.abs(gaslaw.gauge(T) - (101 * T) / 293.15) < 0.8)
     assert.equal(gaslaw.gauge(T), gaslaw.gauge(T))
   }
+})
+
+test('a spring: half kx², twice as far gives four times the height, and the cart gets as high as it says', () => {
+  near(spring.stored(400, 0.1), 2, 1e-9)
+  const s = { k: 400, x: 0.16, m: 0.4 }
+  near(spring.topOf(s), 1.305, 0.001)
+  near(spring.topOf({ ...s, x: 0.08 }) * 4, spring.topOf(s), 1e-9)
+  near((s.m * spring.speedOf(s) ** 2) / 2, spring.stored(s.k, s.x), 1e-9)
+  const hill = { h: (x) => (x < 3 ? 0 : x < 4 ? 0.3 * (x - 3) ** 2 : 0.3 + 0.6 * (x - 4)), from: 0, to: 8 }
+  const run = spring.launch(s, hill, 1.5, 5)
+  near(run[0].x, 1.5 - 5 * 0.16, 1e-9)
+  assert.equal(run[0].v, 0)
+  for (let i = 1; i < run.length; i++) assert.ok(run[i].t >= run[i - 1].t, 'the time goes on')
+  near(spring.reached(run, hill, 99), spring.topOf(s), 0.01)
+  assert.equal(spring.reached(run, hill, 0), 0)
+})
+
+test('crashes: the momentum always stays, the energy only when nothing sticks, and they never pass each other', () => {
+  const c = { m1: 0.4, v1: 0.9, m2: 0.2, v2: 0 }
+  const [u] = crash.after({ ...c, e: 0 })
+  near(u, 0.6, 1e-9)
+  const [a, b] = crash.after({ ...c, e: 1 })
+  near(a, 0.3, 1e-9)
+  near(b, 1.2, 1e-9)
+  for (const m2 of [0.1, 0.4, 0.8]) for (const v2 of [-1, -0.3, 0, 0.4]) for (const e of [0, 0.5, 1]) {
+    const x = { m1: 0.4, v1: 0.9, m2, v2, e }
+    const all = crash.sums(x)
+    assert.ok(Math.abs(all.p - all.q) < 1e-12, 'momentum')
+    assert.ok(e === 1 ? Math.abs(all.E - all.F) < 1e-12 : all.F < all.E, 'energy')
+    const long = crash.lasts(x, 0.6, 1, 2, 0.3)
+    assert.ok(long > 0 && long <= 6)
+    for (let t = 0; t <= long; t += long / 40) {
+      const now = crash.along(x, 0.6, 1, t)
+      assert.ok(now.a <= now.b + 1e-9, 'one through the other')
+    }
+  }
+  // equal masses change their speeds
+  assert.deepEqual(crash.after({ m1: 0.3, v1: 0.8, m2: 0.3, v2: 0, e: 1 }).map((v) => Number(v.toFixed(9))), [0, 0.8])
+})
+
+test('hits: the area is the impulse, the mean force is half the largest, and the head stops where it should', () => {
+  const [I, T] = [60, 0.008]
+  near(crash.peak(I, T), 15000, 1e-9)
+  let area = 0
+  const n = 2000
+  for (let i = 0; i < n; i++) area += crash.triangle(I, T, ((i + 0.5) * T) / n) * (T / n)
+  near(area, I, 1e-5)
+  near(crash.upTo(I, T, T / 2), 30, 1e-9)
+  assert.equal(crash.upTo(I, T, 1), I)
+  // 5 kg from 12 m/s to rest: half of v·T
+  near(crash.moved(12, 0, 0.08, 0.08), 0.48, 1e-9)
+  // the way is smooth where the parts meet, and its slope is the speed
+  for (const t of [0, 0.004, 0.008]) near(crash.moved(15, -10, 0.008, t + 1e-9) + 1, crash.moved(15, -10, 0.008, t - 1e-9) + 1, 1e-6)
+  const v = (t) => (crash.moved(15, -10, 0.008, t + 1e-7) - crash.moved(15, -10, 0.008, t - 1e-7)) / 2e-7
+  near(v(0.004), 15 - 12.5, 1e-3)
+  near(v(0.02), -10, 1e-6)
+  // a ball of clay into a block: 20 g at 50 m/s into 480 g
+  near(crash.swingUp(0.02, 0.48, 50), 0.2039, 0.001)
 })

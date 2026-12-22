@@ -166,6 +166,35 @@ const ART: Record<string, JSX.Element> = {
       <path className="force" d="M40 66H14M20 60l-6 6 6 6" />
     </>
   ),
+  'fy4-energia': (
+    <>
+      <path className="ground" d="M0 14C14 50 34 68 60 68S106 50 120 14V80H0z" />
+      <path className="line" d="M0 14C14 50 34 68 60 68S106 50 120 14" />
+      <path className="dash dark" d="M4 24h112" />
+      <g transform="translate(29 50) rotate(34)">
+      <path className="line" d="M-10-6h20" />
+      <circle className="tyre" cx="-5" cy="-3" r="2.6" />
+      <circle className="tyre" cx="5" cy="-3" r="2.6" />
+      <path className="line" d="M-3-7l2-8 1-8M3-7l-1-8" />
+      <circle className="spot" cx="0" cy="-26" r="4" />
+      </g>
+      <path className="force" d="M52 48l17 10M69 58l-7 1M69 58l-3-6" />
+    </>
+  ),
+  'fy4-tormays': (
+    <>
+      <path className="ground-line" d="M0 62h120" />
+      <rect className="crate" x="14" y="36" width="34" height="18" rx="3" />
+      <circle className="tyre" cx="22" cy="57" r="4.5" />
+      <circle className="tyre" cx="40" cy="57" r="4.5" />
+      <rect className="crate" x="66" y="36" width="34" height="18" rx="3" />
+      <circle className="tyre" cx="74" cy="57" r="4.5" />
+      <circle className="tyre" cx="92" cy="57" r="4.5" />
+      <path className="line" d="M57 28v-8M50 30l-6-6M64 30l6-6" />
+      <path className="force" d="M12 20h24M36 20l-7-4M36 20l-7 4" />
+      <path className="force g" d="M108 20H84M84 20l7-4M84 20l7 4" />
+    </>
+  ),
   'fy5-kaarteessa': (
     <>
       <path className="road" d="M44 84V66a36 36 0 0 1 36-36h48" />

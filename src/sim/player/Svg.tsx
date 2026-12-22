@@ -72,7 +72,7 @@ export function Sym({ x, y, s, bar, size = 17, anchor = 'start', className = '',
         {delta && <tspan className="up">Δ</tspan>}
         <tspan>{letter}</tspan>
         {sub && (
-          <tspan dy={size * 0.22} fontSize={size * 0.72} className={/^\d/.test(sub) ? 'up' : ''}>
+          <tspan dy={size * 0.22} fontSize={size * 0.72} className={/^\d/.test(sub) || main === 'E' ? 'up' : ''}>
             {sub}
           </tspan>
         )}
@@ -88,8 +88,8 @@ export function Sym({ x, y, s, bar, size = 17, anchor = 'start', className = '',
   )
 }
 
-/** v: velocity (thin, open head), a: acceleration (hollow), the rest are forces (solid). */
-export type ArrowKind = 'v' | 'a' | 'dv' | 'G' | 'N' | 'mu' | 'pull' | 'wrong'
+/** v: velocity (thin, open head), a: acceleration (hollow), p: momentum, the rest are forces (solid). */
+export type ArrowKind = 'v' | 'a' | 'dv' | 'p' | 'G' | 'N' | 'mu' | 'pull' | 'wrong'
 
 /** An arrow from (x, y) by (dx, dy) in pixels. `need`: a force that would be needed but is not there. */
 export function Arrow({ x, y, dx, dy, kind, label, bar = true, need, thin, at = 'tip', gap = 13, className = '' }: {

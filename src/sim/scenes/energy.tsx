@@ -295,12 +295,14 @@ export function TrackView({ track, list, t, tall, marks = [], heights = [], who 
         const deg = (Math.atan2(Y(track.h(m.x + e)) - Y(track.h(m.x - e)), X(m.x + e) - X(m.x - e)) * 180) / Math.PI
         const [px, py] = [X(m.x), Y(track.h(m.x))]
         const rad = (deg * Math.PI) / 180
-        const len = Math.abs(m.v) * 2.6
+        const len = Math.abs(m.v) * (who === 'board' ? 5 : 2.6)
+        // over the cart, or over the head of the skater
+        const off = who === 'board' ? 66 : 38
         return (
           <>
             <path className="hill" d={`${line}V${h}H${x0}z`} />
             {track.rough?.map(([a, b]) => (
-              <path key={a} className="rough" d={`M${X(a)} ${Y(track.h(a)) + 3}H${X(b)}`} />
+              <path key={a} className="rough" d={Array.from({ length: 25 }, (_, i) => a + ((b - a) * i) / 24).map((x, i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${(Y(track.h(x)) + 3).toFixed(1)}`).join('')} />
             ))}
             {heights.map((v) => (
               <g key={v}>
@@ -339,7 +341,7 @@ export function TrackView({ track, list, t, tall, marks = [], heights = [], who 
                 </g>
               )}
             </g>
-            {arrow && len > 4 && <Arrow x={px + Math.sin(rad) * 38} y={py - Math.cos(rad) * 38} dx={Math.cos(rad) * len * Math.sign(m.v)} dy={Math.sin(rad) * len * Math.sign(m.v)} kind="v" label="v" at={m.v > 0 ? 'other' : 'side'} />}
+            {arrow && len > 4 && <Arrow x={px + Math.sin(rad) * off} y={py - Math.cos(rad) * off} dx={Math.cos(rad) * len * Math.sign(m.v)} dy={Math.sin(rad) * len * Math.sign(m.v)} kind="v" label="v" at={m.v > 0 === (who === 'cart') ? 'other' : 'side'} />}
           </>
         )
       }}

@@ -18,6 +18,8 @@ export const LOAD: Record<string, () => Promise<{ default: Lesson }>> = {
   'fy4-tyonto': () => import('./lessons/fy4/tyonto'),
   'fy4-kelkka': () => import('./lessons/fy4/kelkka'),
   'fy4-kitka': () => import('./lessons/fy4/kitka'),
+  'fy4-energia': () => import('./lessons/fy4/energia'),
+  'fy4-tormays': () => import('./lessons/fy4/tormays'),
   'fy5-kaarteessa': () => import('./lessons/fy5/kaarteessa'),
   'fy6-mittarit': () => import('./lessons/fy6/mittarit'),
   'fy6-ohmin-laki': () => import('./lessons/fy6/ohmin-laki'),
