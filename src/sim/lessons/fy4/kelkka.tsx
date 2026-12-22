@@ -48,7 +48,7 @@ const size = (p: Pull): Record<Force, number> => ({ paino: weight(p.m) * PX, tuk
 function ForceScene({ s, set, solved, verdict }: SceneProps<Drawn>) {
   const list = drawnWords(FORCES, WAYS, s)
   const picture = (
-    <SledView deg={SLED.deg} height={solved ? 290 : 300} label={`Kelkka lumella. Naru lähtee kelkan etuosasta vinosti ylös oikealle. ${list ? `Voimat: ${list}.` : 'Voimia ei ole vielä piirretty.'}`}>
+    <SledView deg={SLED.deg} height={300} label={`Kelkka lumella. Naru lähtee kelkan etuosasta vinosti ylös oikealle. ${list ? `Voimat: ${list}.` : 'Voimia ei ole vielä piirretty.'}`}>
       {(at, k) => (
         <ForceArrows
           defs={FORCES}
@@ -202,7 +202,7 @@ function PartsPicture({ s, set, fixed }: { s: Parts; set: (patch: Partial<Parts>
             <Arrow x={x0} y={y0} dx={0} dy={-s.y * k} kind="pull" thin />
             <Arrow x={x0} y={y0} dx={X * k} dy={-Y * k} kind="pull" />
             <Sym x={(x0 + tx) / 2 - 14} y={(y0 + ty) / 2 - 12} s="F" bar className="pull" />
-            <Sym x={Math.max(x0 + 30, px - 34)} y={y0 - 10} s="F_x" className="pull" />
+            <Sym x={Math.max(x0 + 30, px - 34)} y={px - x0 < 170 ? y0 + 34 : y0 - 10} s="F_x" className="pull" />
             <Sym x={x0 + 10} y={Math.min(y0 - 24, py + 24)} s="F_y" className="pull" />
             <Angle x={x0} y={y0} deg={s.deg} r={54} />
             {!fixed && (

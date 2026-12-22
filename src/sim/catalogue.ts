@@ -440,8 +440,8 @@ export const LESSONS: LessonMeta[] = [
   },
 ]
 
-/** What the first visit is offered: it shows best what the lessons are like, and it needs nothing before it. */
-export const FIRST = 'fy4-auto'
+/** What the first visit is offered: the beginning of the series; it needs nothing before it. */
+export const FIRST = 'fy1-mittakaava'
 /** Of the lessons still `open`, the one that comes after another; from the start again after the last one. */
 export const nextOf = (open: LessonMeta[], after: LessonMeta) => open.find((l) => LESSONS.indexOf(l) > LESSONS.indexOf(after)) ?? open[0]
 

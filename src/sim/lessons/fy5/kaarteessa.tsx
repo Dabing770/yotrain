@@ -159,7 +159,7 @@ function VelocityScene({ s, set, solved }: SceneProps<Turned>) {
                 {(s.joined || solved) && <path className="guide-dv" d={`M${q[0].x} ${q[0].y}l${guide.dx} ${guide.dy}`} />}
                 <Car map={map} p={p[1]} ghost />
                 <Car map={map} p={p[0]} />
-                <Arrow x={q[1].x} y={q[1].y} {...tip(w2, 62)} kind="v" label="v_2" />
+                <Arrow x={q[1].x} y={q[1].y} {...tip(w2, 62)} kind="v" label="v_2" at="other" />
                 <Arrow x={q[0].x} y={q[0].y} {...tip(w1, 62)} kind="v" label="v_1" />
                 {!s.zero && <AimArrow x={q[0].x} y={q[0].y} deg={s.acc} len={70} kind="a" label="a" name="Kiihtyvyyden suunta" fixed={solved} onAim={(acc, live) => set({ acc }, live)} />}
               </>

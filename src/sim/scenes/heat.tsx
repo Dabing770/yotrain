@@ -93,7 +93,7 @@ export function HeatPlot({ list, t, tmax, max, goal, height = 210, label }: { li
               {goal !== undefined && (
                 <>
                   <path className="line goal" d={`M${X(0)} ${Y(goal)}H${X(tmax)}`} />
-                  <text className="sim-small" x={X(tmax) - 4} y={Y(goal) - 7} textAnchor="end">
+                  <text className="sim-small" x={X(0) + 6} y={Y(goal) - 7}>
                     {fi(goal)} J
                   </text>
                 </>
