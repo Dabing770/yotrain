@@ -43,6 +43,10 @@ const ac = await server.ssrLoadModule('/src/sim/physics/ac.ts')
 const radiation = await server.ssrLoadModule('/src/sim/physics/radiation.ts')
 const optics = await server.ssrLoadModule('/src/sim/physics/optics.ts')
 const slits = await server.ssrLoadModule('/src/sim/physics/slits.ts')
+const photon = await server.ssrLoadModule('/src/sim/physics/photon.ts')
+const atom = await server.ssrLoadModule('/src/sim/physics/atom.ts')
+const nucleus = await server.ssrLoadModule('/src/sim/physics/nucleus.ts')
+const decay = await server.ssrLoadModule('/src/sim/physics/decay.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -1212,4 +1216,107 @@ test('light behind slits: one, two, a grating, filters and a soap film', () => {
   // a film much thinner than a wave is dark
   assert.ok(s.film(5 * nm, 550 * nm) < 0.01)
   near(s.film((550 * nm) / (4 * 1.33), 550 * nm), 1, 1e-9)
+})
+
+test('photons, electrons set free by light, and matter waves', () => {
+  const p = photon
+  // the exercises: 2.48 eV, 290 nm for zinc, 2.68 eV from sodium, 1.6e16 photons in a second, 0.10 nm at 150 V
+  near(p.photon(500), 2.48, 0.001)
+  near(p.edge(4.3), 288, 0.002)
+  near(p.kinetic(p.photon(250), 2.28), 2.68, 0.001)
+  near(p.perSecond(5e-3, 650), 1.6e16, 0.03)
+  near(p.matterWave(9.11e-31, Math.sqrt((2 * 1.6e-19 * 150) / 9.11e-31)), 1.0e-10, 0.01)
+  // one constant in two units, and the handy value
+  near(p.HE * 1.6e-19, p.H, 0.002)
+  near(p.HE * 3e8 * 1e9, p.HC, 0.002)
+  // no electron passes a voltage that takes all its energy
+  assert.equal(p.passing(1.2, 1.2), 0)
+  assert.equal(p.passing(0, 1.2), 1)
+  assert.ok(p.passing(0.5, 1.2) > p.passing(1, 1.2))
+  // one by one, but in the end bright in the middle and dark beside it
+  const hits = Array.from({ length: 3000 }, (_, i) => p.landing(i, 2.5))
+  const within = (a, b) => hits.filter((x) => x >= a && x < b).length
+  assert.ok(within(-0.04, 0.04) > 8 * within(0.16, 0.24), `${within(-0.04, 0.04)} ${within(0.16, 0.24)}`)
+  assert.ok(Math.abs(hits.reduce((s, x) => s + x, 0) / hits.length) < 0.03)
+  assert.ok(hits.every((x) => Math.abs(x) <= 1))
+})
+
+test('hydrogen, a dye, a row of atoms and an electron in a box', () => {
+  const a = atom
+  // the exercises: 1.89 eV and 656 nm, 10.2 and 12.1 eV fit and 11.0 does not, 0.38 eV and 1100 nm in 1.0 nm
+  near(a.drop(3, 2), 1.89, 1e-9)
+  near(1240 / a.drop(3, 2), 656, 0.001)
+  assert.equal(a.meets(10.2), 2)
+  assert.equal(a.meets(12.09), 3)
+  assert.equal(a.meets(11), 'through')
+  assert.equal(a.meets(15), 'free')
+  near(a.box(1, 1), 0.38, 0.01)
+  near(1240 / (a.box(2, 1) - a.box(1, 1)), 1100, 0.01)
+  near(a.box(1, 0.5), 4 * a.box(1, 1), 1e-9)
+  // the clouds have the mean sizes of the theory: 1.5, 6 and 5 times the old radius
+  const mean = (s) => Array.from({ length: 4000 }, (_, i) => a.place(s, i).r).reduce((x, y) => x + y) / 4000 / a.A0
+  near(mean('s1'), 1.5, 0.03)
+  near(mean('s2'), 6, 0.03)
+  near(mean('p2'), 5, 0.03)
+  assert.ok(a.inside('s1', 1000, 0.12) > 0.88 && a.inside('s2', 1000, 0.12) < 0.4)
+  // photons: one more for every atom above, one less for every atom below, never fewer than none
+  const out = (k) => a.amplify(4, a.pumped(k, 12))[12]
+  assert.deepEqual([3, 6, 9, 10, 12].map(out), [0, 4, 10, 12, 16])
+  assert.ok(a.pumped(7, 12).filter(Boolean).length === 7)
+  assert.ok(a.glows(1240 / 450) && !a.glows(1240 / 650))
+  // the light of the lamps is where the levels say
+  a.LAMPS.vety.slice(1).forEach(([nm], i) => near(1240 / a.drop(5 - i, 2), nm, 0.002))
+})
+
+test('nuclei: decays, the thorium chain, alpha particles past gold and shared energy', () => {
+  const n = nucleus
+  // the exercises: radium-226, carbon-14, fluorine-18; uranium-238 through one alpha and two beta decays
+  assert.deepEqual(n.daughter(88, 226, 'a'), [86, 222])
+  assert.deepEqual(n.daughter(6, 14, 'b-'), [7, 14])
+  assert.deepEqual(n.daughter(9, 18, 'b+'), [8, 18])
+  assert.deepEqual(['a', 'b-', 'b-'].reduce(([Z, A], d) => n.daughter(Z, A, d), [92, 238]), [92, 234])
+  assert.deepEqual([1, 6, 26, 79, 82, 86, 92].map(n.symbol), ['H', 'C', 'Fe', 'Au', 'Pb', 'Rn', 'U'])
+  assert.ok(n.stable(6, 12) && n.stable(6, 13) && !n.stable(6, 14) && n.stable(82, 208) && !n.stable(43, 98) && n.stable(1, 1))
+  assert.ok(n.STABLES.length > 240 && n.STABLES.length < 260, `${n.STABLES.length}`)
+  // every step of the chain leads to the next nucleus
+  n.THORIUM.slice(0, -1).forEach((x, i) => assert.deepEqual(n.daughter(x.Z, x.A, x.d), [n.THORIUM[i + 1].Z, n.THORIUM[i + 1].A]))
+  // the path that is worked out in small steps turns by the angle of the formula, and comes no nearer than energy allows
+  for (const b of [20, 60, 100]) {
+    const way = n.flight(b, 5.5, 1200)
+    const [p, q] = [way.at(-20), way.at(-1)]
+    near((Math.atan2(Math.abs(q[1] - p[1]), q[0] - p[0]) * 180) / Math.PI, n.turned(b, 5.5), 0.06)
+  }
+  near(Math.min(...n.flight(0.001, 5.5, 1200).map(([x, y]) => Math.hypot(x, y))), n.nearest(5.5), 0.05)
+  near(n.nearest(5.5), 41.4, 0.01)
+  // most go nearly straight on
+  const all = Array.from({ length: 600 }, (_, i) => Math.abs(n.scattered(i, 560, 5.5)))
+  assert.ok(all.filter((a) => a < 15).length > 520)
+  const back = all.filter((a) => a > 90).length
+  assert.ok(back >= 1 && back <= 4, `${back}`)
+  // beta particles: anything between nothing and all
+  const E = Array.from({ length: 1000 }, (_, i) => n.shared(i, 1.16))
+  assert.ok(E.every((x) => x >= 0 && x <= 1.16))
+  assert.ok(E.filter((x) => x < 0.3).length > 200 && E.filter((x) => x > 0.8).length > 20)
+})
+
+test('samples that shrink: halves, chance, activity, carbon dating and two ways out', () => {
+  const d = decay
+  // the exercises: 80 -> 10 MBq, 1.00e-6 1/s for iodine-131, 236 MBq, 8700 years, 7.29 days
+  near(80 * d.left(18, 6), 10, 1e-9)
+  near(d.constant(8.02 * 86400), 1.0e-6, 0.001)
+  near(500 * d.left(6.5, 6.01), 236, 0.002)
+  near(d.age(0.35, 5730), 8700, 0.003)
+  near(d.together(8.02, 80), 7.29, 0.001)
+  near(1e9 / d.constant(8.02 * 86400), 1.0e15, 0.002)
+  // the same trial again is the same, another one is not
+  assert.deepEqual(d.moments(20, 10, 3), d.moments(20, 10, 3))
+  assert.notDeepEqual(d.moments(20, 10, 3), d.moments(20, 10, 4))
+  // half are left after a half-life, the more exactly the more there are
+  const off = (n) => Math.max(...[1, 2, 3, 4, 5].map((k) => Math.abs(d.count(d.moments(n, 10, k), 10) / n - 0.5)))
+  assert.ok(off(2000) < 0.035, `${off(2000)}`)
+  assert.ok(off(20) > off(2000))
+  // the counter: right on average, never below nothing
+  const list = Array.from({ length: 400 }, (_, i) => d.pulses(40, i))
+  near(list.reduce((a, b) => a + b) / 400, 40, 0.02)
+  assert.ok(list.every((x) => x >= 0 && Number.isInteger(x)) && d.pulses(0, 3) === 0)
 })

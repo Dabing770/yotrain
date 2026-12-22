@@ -409,6 +409,46 @@ const ART: Record<string, JSX.Element> = {
       <circle className="spot b" cx="106" cy="66" r="4.500" />
     </>
   ),
+  'fy8-fotoni': (
+    <>
+      <path className="line thick" d="M52 12V68" />
+      <path className="graph b" d="M6 18q4-9 8 0t8 0 8 0 8 0 6 2" />
+      <path className="graph b" d="M6 34q4-9 8 0t8 0 8 0 8 0 6 2" />
+      <circle className="spot" cx="78" cy="24" r="5" />
+      <circle className="spot" cx="98" cy="40" r="5" />
+      <path className="line" d="M58 28L70 25M58 38L90 40" />
+      <path className="graph" d="M6 58q8-10 16 0t16 0 8 0" />
+    </>
+  ),
+  'fy8-atomi': (
+    <>
+      <path className="line thick" d="M12 68H66M12 38H66M12 24H66M12 16H66" />
+      <path className="graph" d="M39 26V60M32 53L39 61L46 53" />
+      <circle className="spot" cx="39" cy="17" r="5" />
+      <path className="graph b" d="M74 44q4-10 8 0t8 0 8 0 8 0 6 2" />
+    </>
+  ),
+  'fy8-ydin': (
+    <>
+      <circle className="bulb" cx="38" cy="32" r="9" />
+      <circle className="fill" cx="52" cy="38" r="9" />
+      <circle className="fill" cx="36" cy="48" r="9" />
+      <circle className="bulb" cx="50" cy="53" r="9" />
+      <circle className="fill" cx="26" cy="41" r="9" />
+      <circle className="bulb" cx="41" cy="42" r="9" />
+      <path className="line" d="M64 34L88 22" />
+      <circle className="bulb" cx="98" cy="18" r="6" />
+      <circle className="fill" cx="106" cy="23" r="6" />
+    </>
+  ),
+  'fy8-hajoaminen': (
+    <>
+      <path className="axis" d="M14 8V68H110" />
+      <path className="graph" d="M14 14C24 40 44 60 108 65" />
+      <path className="dash dark" d="M14 41H31V68" />
+      <circle className="spot" cx="31" cy="41" r="4.500" />
+    </>
+  ),
 }
 
 export default function Thumb({ id }: { id: string }) {

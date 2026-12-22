@@ -6840,6 +6840,447 @@
   opacity: 0.85;
 }
 
+/* ================================================================== FY8: photons and matter waves */
+.sim-quanta .photon {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sim-quanta .gun {
+  fill: #7d8ba6;
+}
+.sim-quanta .plate,
+.sim-quanta .cathode,
+.sim-quanta .anode {
+  fill: #aab6c9;
+  stroke: #dfe7f3;
+  stroke-width: 1;
+}
+.sim-quanta .cathode {
+  fill: #c9a86a;
+}
+.sim-quanta .counter {
+  fill: #06101f;
+  stroke: #51648a;
+  stroke-width: 1.5;
+}
+.sim-view.sim-quanta .digits {
+  fill: #ffd35c;
+  font-size: 21px;
+  font-weight: 700;
+}
+.sim-quanta .glass-tube {
+  fill: #7fb2ff;
+  fill-opacity: 0.08;
+  stroke: #93a9cf;
+  stroke-width: 2;
+}
+.sim-quanta .bulb-lamp {
+  stroke: #dfe7f3;
+  stroke-width: 1;
+}
+.sim-quanta .electron {
+  fill: #58a8ff;
+  stroke: #dcecff;
+  stroke-width: 1.2;
+}
+.sim-quanta .lead {
+  fill: none;
+  stroke: #93a3c0;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.sim-quanta .dial {
+  fill: #17233c;
+  stroke: #dfe7f3;
+  stroke-width: 2;
+}
+.sim-view.sim-quanta .letter {
+  fill: #eef4ff;
+  font-size: 17px;
+  font-weight: 700;
+}
+.sim-quanta .hits {
+  fill: none;
+  stroke-linecap: round;
+}
+.sim-quanta .eyepiece {
+  fill: #05090f;
+  stroke: #6d7d9b;
+  stroke-width: 3;
+}
+.sim-quanta .cell-body {
+  fill: #3fa36a;
+  stroke: #c4f2d6;
+  stroke-width: 3;
+}
+.sim-quanta .cell-line {
+  fill: none;
+  stroke: #d9f7e4;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sim-quanta .cell-core {
+  fill: #1c5c3b;
+}
+.sim-quanta .atom-ball {
+  fill: #ffd35c;
+}
+.sim-quanta .ruler {
+  fill: none;
+  stroke: #eef4ff;
+  stroke-width: 1.6;
+}
+
+/* ================================================================== FY8: atoms, spectra and a laser */
+.sim-quanta .nucleus {
+  fill: #ff6a5c;
+}
+.sim-quanta .rim {
+  fill: none;
+  stroke: #ffd35c;
+  stroke-width: 2;
+}
+.sim-quanta .freedom {
+  fill: #7fb2ff;
+  fill-opacity: 0.13;
+}
+.sim-quanta .rung {
+  stroke: #dfe7f3;
+  stroke-width: 2.4;
+}
+.sim-quanta .rung.zero {
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+}
+.sim-quanta .rung.fine {
+  stroke: #a9b8d4;
+  stroke-width: 1.5;
+}
+.sim-quanta .cut {
+  fill: none;
+  stroke: #51648a;
+  stroke-width: 1.4;
+}
+.sim-quanta .fall {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sim-quanta .reach {
+  fill: none;
+  stroke: #ffd35c;
+  stroke-width: 2.2;
+  stroke-dasharray: 5 4;
+}
+.sim-quanta .reach.tip {
+  stroke-dasharray: none;
+}
+.sim-lines .strip {
+  fill: #06090f;
+}
+.sim-lines .tick {
+  stroke: var(--text-2);
+  stroke-width: 1.2;
+}
+.sim-quanta .vest {
+  stroke: #1c2433;
+  stroke-width: 2;
+}
+.sim-quanta .reflector {
+  fill: none;
+  stroke: #c9d3e2;
+  stroke-width: 11;
+}
+.sim-quanta .zip {
+  stroke: #1c2433;
+  stroke-width: 2.4;
+}
+.sim-quanta .halo {
+  fill: #d8ff3a;
+  opacity: 0.16;
+}
+.sim-view.sim-quanta .hot {
+  fill: #ff9d7a;
+}
+.sim-quanta .mini path {
+  fill: none;
+  stroke: #a9b8d4;
+  stroke-width: 2;
+}
+.sim-quanta .mini.now path {
+  stroke: #ffd35c;
+}
+.sim-view.sim-quanta .count {
+  fill: #ffd35c;
+  font-size: 19px;
+  font-weight: 700;
+}
+.sim-quanta .well {
+  fill: #7fb2ff;
+  fill-opacity: 0.08;
+  stroke: #dfe7f3;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.sim-quanta .standing {
+  fill: none;
+  stroke: #58a8ff;
+  stroke-width: 2.6;
+}
+
+/* ================================================================== FY8: nuclei and decays */
+.sim-quanta .ringwall {
+  fill: none;
+  stroke: #51648a;
+  stroke-width: 5;
+}
+.sim-quanta .beam {
+  stroke: #ff9d7a;
+  stroke-width: 3;
+  opacity: 0.8;
+}
+.sim-quanta .ray {
+  stroke: #ff9d7a;
+  stroke-width: 1;
+  opacity: 0.4;
+}
+.sim-quanta .glint {
+  fill: #ffe27a;
+}
+.sim-quanta .glint.back {
+  fill: #ff6a5c;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.sim-quanta .goldfoil,
+.sim-quanta .goldcore {
+  fill: #f0b429;
+  stroke: #fff0c2;
+  stroke-width: 1;
+}
+.sim-quanta .track {
+  fill: none;
+  stroke: #ff9d7a;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.sim-quanta .track.old {
+  stroke-width: 1.4;
+  opacity: 0.45;
+}
+.sim-quanta .aim {
+  stroke: #7f90b3;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 6;
+}
+.sim-quanta .alpha-dot {
+  fill: #ff6a5c;
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.sim-nuclei .proton {
+  fill: #d8453b;
+  stroke: #8f231c;
+  stroke-width: 1;
+}
+.sim-nuclei .neutron {
+  fill: #8d9bb0;
+  stroke: #56627a;
+  stroke-width: 1;
+}
+.sim-nuclei .flip {
+  fill: none;
+  stroke: #f0a51d;
+  stroke-width: 3;
+}
+.sim-view .nuclide-sign text {
+  fill: var(--text);
+  font-weight: 600;
+}
+.sim-nuclei .electron {
+  fill: #2f7fe0;
+  stroke: #174f96;
+  stroke-width: 1.2;
+}
+.sim-nuclei .positron {
+  fill: #e0653a;
+  stroke: #96391a;
+  stroke-width: 1.2;
+}
+.sim-nuclei .ghostly {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2.5;
+}
+.sim-nuclei .excited {
+  fill: #f0a51d;
+  opacity: 0.28;
+}
+.sim-nuclei .photon {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.sim-nuclei .line {
+  fill: none;
+}
+.sim-nuclei .cellbox {
+  fill: var(--surface);
+}
+.sim-nuclei .cellbox.firm {
+  fill: #5d9c86;
+}
+.sim-nuclei .cellbox.ring {
+  fill: none;
+  stroke: var(--c-mu);
+  stroke-width: 2.6;
+}
+.sim-nuclei .cellbox.from {
+  fill: color-mix(in srgb, var(--c-mu) 26%, var(--surface));
+}
+.sim-nuclei .cellbox.to {
+  fill: color-mix(in srgb, var(--accent) 30%, var(--surface));
+}
+.sim-nuclei .even {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+}
+.sim-nuclei .grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.sim-nuclei .firm-dot {
+  fill: #3f8f74;
+}
+.sim-nuclei .here-dot,
+.sim-nuclei .station.here {
+  fill: var(--c-mu);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+.sim-nuclei .station {
+  fill: var(--text);
+}
+.sim-nuclei .leap {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sim-nuclei .leap.alpha {
+  stroke: #d8453b;
+}
+.sim-nuclei .leap.beta {
+  stroke: #2f7fe0;
+}
+.sim-nuclei .count-bar {
+  fill: var(--c-v);
+}
+
+/* ================================================================== FY8: how samples shrink */
+.sim-decays .alive,
+.sim-decays .gone,
+.sim-decays .burst {
+  fill: none;
+  stroke-linecap: round;
+}
+.sim-decays .alive {
+  stroke: #d8453b;
+}
+.sim-decays .gone {
+  stroke: color-mix(in srgb, var(--text-2) 45%, var(--surface-2));
+}
+.sim-decays .burst {
+  stroke: #f4b52c;
+}
+.sim-decays .dish {
+  fill: var(--surface);
+  stroke: var(--text-2);
+  stroke-width: 2;
+}
+.sim-decays .radiation {
+  fill: none;
+  stroke: #e58a10;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.sim-decays .holder {
+  fill: #f0c342;
+  stroke: #7a5d0c;
+  stroke-width: 1.6;
+}
+.sim-decays .counter-tube {
+  fill: #9aa6b4;
+  stroke: #4d5966;
+  stroke-width: 1.6;
+}
+.sim-decays .tube-window {
+  fill: #5e4a34;
+}
+.sim-decays .cord {
+  fill: none;
+  stroke: #39444d;
+  stroke-width: 4;
+}
+.sim-decays .counter-box {
+  fill: #2c3742;
+  stroke: #11181f;
+  stroke-width: 2;
+}
+.sim-view .counter-digits {
+  fill: #a8f0b8;
+  font-size: 25px;
+  font-weight: 700;
+}
+.sim-view .counter-unit {
+  fill: #c3ced9;
+  font-size: 11px;
+}
+.sim-decays .log {
+  fill: #a8794c;
+  stroke: #5f3f22;
+  stroke-width: 2;
+}
+.sim-decays .log-end {
+  fill: #d6ab78;
+  stroke: #5f3f22;
+  stroke-width: 2;
+}
+.sim-decays .year-ring {
+  fill: none;
+  stroke: #9a6f42;
+  stroke-width: 1.4;
+}
+.sim-decays .carbon {
+  fill: #ffe27a;
+  stroke: #5f3f22;
+  stroke-width: 0.8;
+}
+.sim-decays .carbon.out {
+  fill: #8a6138;
+  stroke: none;
+}
+.sim-plot .line.trial {
+  fill: none;
+  stroke: var(--c-a);
+  stroke-width: 1.6;
+  opacity: 0.6;
+}
+.sim-plot .line.trial.many {
+  stroke: var(--c-v);
+}
+.sim-plot .line.trial.now {
+  stroke-width: 2.4;
+  opacity: 1;
+}
+
 .sim-thumb .north {
   fill: #cf3d36;
   stroke: #39444d;
