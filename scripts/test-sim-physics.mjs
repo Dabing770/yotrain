@@ -14,6 +14,9 @@ const heat = await server.ssrLoadModule('/src/sim/physics/heat.ts')
 const swing = await server.ssrLoadModule('/src/sim/physics/swing.ts')
 const fit = await server.ssrLoadModule('/src/sim/physics/fit.ts')
 const noise = await server.ssrLoadModule('/src/sim/physics/noise.ts')
+const energy = await server.ssrLoadModule('/src/sim/physics/energy.ts')
+const earth = await server.ssrLoadModule('/src/sim/physics/earth.ts')
+const track = await server.ssrLoadModule('/src/sim/physics/track.ts')
 test.after(() => server.close())
 
 const near = (x, right, share = 0.002) => assert.ok(Math.abs(x - right) <= Math.max(Math.abs(right) * share, 1e-6), `${x} is not ${right}`)
@@ -344,4 +347,101 @@ test('random errors: the same again for the same seed, around nothing, never far
   assert.equal(noise.shown(1.24649, 2), 1.25)
   near(noise.half([0.62, 0.65, 0.63, 0.66, 0.64]), 0.02)
   near(noise.mean([0.62, 0.65, 0.63, 0.66, 0.64]), 0.64)
+})
+
+test('energy: mgh, half mv², and a line that loses a quarter at twice the voltage', () => {
+  near(energy.potential(60, 3), 1765.8)
+  near(energy.kinetic(1200, 25), 375_000)
+  near(energy.kinetic(1200, 50) / energy.kinetic(1200, 25), 4)
+  near(energy.lineCurrent(10e6, 10e3), 1000)
+  // the textbook: 20 MW through 2 Ω
+  near(energy.lineLoss(20e6, 110e3, 2), 66_116, 1e-3)
+  near(energy.lineLoss(20e6, 20e3, 2), 2e6)
+  near(energy.lineLoss(6e6, 20e3, 5) / energy.lineLoss(6e6, 10e3, 5), 0.25)
+})
+
+test('energy: wind in the third power, water by its flow and its fall', () => {
+  // the textbook: 50 m blades, 10 m/s, 40 %
+  near(energy.windPower(10, 50), 1.9635e6)
+  near(energy.windPower(10, 50) / energy.windPower(5, 50), 8)
+  near(energy.waterPower(200, 25, 0.9), 44.145e6)
+})
+
+test('a bouncing ball: every bounce keeps its share, and height and speed belong together', () => {
+  const b = { H: 1.6, keep: 0.75 }
+  near(energy.top(b, 1), 1.2)
+  near(energy.top(b, 2), 0.9)
+  assert.deepEqual(energy.bounceAt(b, 0), { h: 1.6, v: 0, n: 0 })
+  for (const n of [1, 2, 3]) {
+    const at = energy.bounceAt(b, energy.topTime(b, n))
+    near(at.h, energy.top(b, n), 1e-6)
+    assert.ok(at.v < 1e-6)
+    assert.equal(at.n, n)
+  }
+  // between the bounces g·h + v²/2 stays the same
+  for (let t = 0.02; t < 3; t += 0.07) {
+    const at = energy.bounceAt(b, t)
+    near(9.81 * at.h + (at.v * at.v) / 2, 9.81 * energy.top(b, at.n), 1e-6)
+  }
+})
+
+test('a mix of electricity: the shares are weighed, and wind and sun do not count on a calm night', () => {
+  const mix = { hiili: 50, kaasu: 20, ydin: 15, vesi: 15, tuuli: 0, aurinko: 0 }
+  near(energy.emission(mix), 513.4)
+  assert.equal(energy.whole(mix), 100)
+  assert.equal(energy.steady({ ...mix, hiili: 0, tuuli: 40, aurinko: 10 }), 50)
+})
+
+test('the Earth: as warm as the textbook says, with and without the gases, and it settles there', () => {
+  near(earth.balance(0) - earth.ZERO, -18.1, 0.02)
+  near(earth.balance(0.78) - earth.ZERO, 15.5, 0.02)
+  for (const a of [0, 0.4, 0.78, 0.95]) {
+    near(earth.toSpace(earth.balance(a), a), earth.SUN, 1e-6)
+    // what the ground gives off goes to space or comes back
+    const T = 280
+    near(earth.toSpace(T, a) + earth.back(T, a), earth.glow(T), 1e-9)
+    // from above and from below to the same temperature
+    near(earth.later(330, a, 60), earth.balance(a), 1e-4)
+    near(earth.later(200, a, 60), earth.balance(a), 1e-4)
+  }
+  assert.ok(earth.later(earth.balance(0.78), 0.88, 5) > earth.balance(0.78) + 1)
+})
+
+test('a track: nothing gets lost without friction, and the time of a slope is the one of the formula', () => {
+  // 30°: a = g/2, 20 m long
+  const slope = { h: (x) => (20 * Math.cos(Math.PI / 6) - x) * Math.tan(Math.PI / 6), from: 0, to: 20 * Math.cos(Math.PI / 6) }
+  const down = track.ride(slope, 0)
+  const end = down[down.length - 1]
+  near(end.t, Math.sqrt((2 * 20) / (9.81 / 2)), 1e-3)
+  near(end.v, Math.sqrt(2 * 9.81 * 10), 1e-6)
+  near(track.momentAt(down, end.t / 2).x, slope.to / 4, 3e-3)
+
+  const h = track.hills([[4, 12], [24, 0], [40, 7], [56, 1]])
+  near(h(4), 12)
+  near(h(24), 0)
+  near(h(40), 7)
+  const list = track.ride({ h, from: 0, to: 56 }, 4)
+  for (const m of list) near(9.81 * h(m.x) + (m.v * m.v) / 2, 9.81 * 12, 1e-6)
+  near(track.whenAt(list, 24).v, Math.sqrt(2 * 9.81 * 12), 1e-3)
+})
+
+test('a track: it turns back at the height it came from, too high a hill cannot be climbed, a rough part stops it', () => {
+  const bowl = { h: (x) => 0.2 * (x - 10) ** 2, from: 0, to: 20 }
+  const list = track.ride(bowl, 6, 0, 30)
+  const right = Math.max(...list.map((m) => m.x))
+  near(right, 14, 1e-3)
+  assert.ok(list.some((m) => m.v < -1), 'comes back')
+  near(Math.min(...list.map((m) => m.x)), 6, 1e-2)
+
+  const h = track.hills([[4, 8], [24, 0], [40, 9], [56, 1]])
+  const small = track.ride({ h, from: 0, to: 56 }, 4, 0, 14)
+  assert.equal(track.whenAt(small, 40), undefined)
+
+  // μ·g·s = g·h: 2 m high, μ = 0.5, stops after 4 m of the rough floor
+  const floor = { h: (x) => (x < 4 ? 2 * (1 - Math.sin((Math.PI * x) / 8)) : 0), from: 0, to: 20, rough: [[6, 20, 0.5]] }
+  const stop = track.ride(floor, 0, 0, 60, 4000)
+  const last = stop[stop.length - 1]
+  near(last.x, 10, 1e-3)
+  assert.equal(last.v, 0)
+  near(last.q, 9.81 * 2, 1e-3)
 })

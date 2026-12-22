@@ -7,6 +7,9 @@ export function fi(x: number, digits = 0): string {
   return minus + int.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + (dec ? ',' + dec : '')
 }
 
+/** Decimals only where there are any: 22 -> "22", 5.5 -> "5,5" */
+export const brief = (x: number, digits = 1) => fi(x, Math.abs(x - Math.round(x)) < 1e-6 ? 0 : digits)
+
 /** The same inside $…$ */
 export const tex = (x: number, digits = 0) => fi(x, digits).replace(',', '{,}').replace(/\u202f/g, '\\,').replace('−', '-')
 

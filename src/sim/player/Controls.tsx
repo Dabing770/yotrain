@@ -121,7 +121,18 @@ export function Toggle<T extends string>({ label, value, options, onPick, disabl
 const RATES = [0.25, 0.5, 1, 2]
 
 /** Run, pause, back to the start, one step on, slower and faster; the bar is the time of the experiment. */
-export function RunBar({ run, step = 0.1, digits = 1, scale = 1, disabled, children }: { run: Run; step?: number; digits?: number; /** seconds of the experiment for one of the picture */ scale?: number; disabled?: boolean; children?: ReactNode }) {
+export function RunBar({ run, step = 0.1, digits = 1, scale = 1, unit = 's', speak = 'sekuntia', disabled, children }: {
+  run: Run
+  step?: number
+  digits?: number
+  /** seconds of the experiment for one of the picture */
+  scale?: number
+  /** when the time is counted in years or minutes: as it is written, and as it is said */
+  unit?: string
+  speak?: string
+  disabled?: boolean
+  children?: ReactNode
+}) {
   const { t, end, playing, rate } = run
   return (
     <div className="sim-run" role="group" aria-label="Kokeen ohjaus">
@@ -132,7 +143,7 @@ export function RunBar({ run, step = 0.1, digits = 1, scale = 1, disabled, child
         type="range"
         className="sim-time"
         aria-label="Aika"
-        aria-valuetext={`${fi(t * scale, digits)} sekuntia`}
+        aria-valuetext={`${fi(t * scale, digits)} ${speak}`}
         min={0}
         max={end}
         step={0.01}
@@ -141,7 +152,9 @@ export function RunBar({ run, step = 0.1, digits = 1, scale = 1, disabled, child
         style={{ '--p': `${end ? (t / end) * 100 : 0}%` } as React.CSSProperties}
         onChange={(e) => run.seek(Number(e.target.value))}
       />
-      <span className="sim-clock">{fi(t * scale, digits)} s</span>
+      <span className="sim-clock">
+        {fi(t * scale, digits)} {unit}
+      </span>
       <span className="sim-run-more">
         <button type="button" className="icon-btn" title="Askel eteenpäin" aria-label="Askel eteenpäin" disabled={disabled || t >= end} onClick={() => run.seek(t + step)}>
           <Icon name="step" size={18} />

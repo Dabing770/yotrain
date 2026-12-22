@@ -27,6 +27,40 @@ const ART: Record<string, JSX.Element> = {
       <circle className="spot b" cx="81" cy="25" r="4.5" />
     </>
   ),
+  'fy2-energia': (
+    <>
+      <path className="fill" d="M0 22h34v22L0 34z" />
+      <path className="line" d="M34 14l10 48M34 22v20" />
+      <path className="wire" d="M38 38h8l18 20h8" />
+      <circle className="part" cx="74" cy="58" r="8" />
+      <path className="line" d="M74 51v14M67 58h14" />
+      <path className="wire" d="M82 58h14V40" />
+      <circle className="lit" cx="96" cy="30" r="17" />
+      <circle className="part on" cx="96" cy="30" r="9" />
+      <path className="line" d="M6 68h108" />
+    </>
+  ),
+  'fy2-hyotysuhde': (
+    <>
+      <path className="line" d="M18 66V24M10 34h16M12 66l6-20 6 20M60 66V24M52 34h16M54 66l6-20 6 20" />
+      <path className="wire" d="M-4 32Q8 40 18 32Q39 46 60 32Q76 42 86 48" />
+      <path className="car b" d="M84 66V50l11-9 11 9v16z" />
+      <path className="pane" d="M91 53h8v8h-8z" />
+      <path className="force" d="M39 20q-4-5 0-9t0-9M47 22q-4-5 0-9t0-9" />
+      <path className="line" d="M0 66h120" />
+    </>
+  ),
+  'fy2-tuotanto': (
+    <>
+      <path className="fill" d="M0 68q30-10 60-4t60-2v18H0z" />
+      <path className="line thick" d="M44 66V34" />
+      <path className="car" d="M44 34q-7-14-2-28 6 12 2 28zM44 34q15-1 25 9-14 1-25-9zM44 34q-9 12-23 14 7-12 23-14z" />
+      <circle className="tyre" cx="44" cy="34" r="3.4" />
+      <circle className="lit" cx="96" cy="20" r="17" />
+      <circle className="part on" cx="96" cy="20" r="9" />
+      <path className="wire" d="M82 60l5-14h24l5 14zM86 53h26M93 46l-2 14M105 46l2 14" />
+    </>
+  ),
   'fy4-auto': (
     <>
       <path className="axis" d="M22 14v46h80" />
