@@ -105,7 +105,7 @@ const who = step<Who>({
   solve: (s) => ({ ...s, guess: s.guess || 'same', ran: true, da: 180, db: 0, who: 'same' }),
   vary: (n) => [{ a: 3, b: 1.5 }, { a: 1.5, b: 4 }, { a: 2, b: 2 }][(n - 1) % 3],
   after:
-    'Voima on aina kahden kappaleen [[vuorovaikutus]]. Kun A työntää B:tä, B työntää A:ta **yhtä suurella** ja **vastakkaisella** voimalla. Tämä on [[voiman ja vastavoiman laki]]:\n\n$$\\vec F_A=-\\vec F_B$$\n\nVoimat vaikuttavat eri kappaleisiin. Siksi ne eivät kumoa toisiaan, ja molemmat vaunut lähtevät liikkeelle.',
+    'Voima on aina kahden kappaleen [[vuorovaikutus]]. Kun A työntää B:tä, B työntää A:ta **yhtä suurella** ja **vastakkaisella** voimalla. Tämä on [[voiman ja vastavoiman laki]]:\n\n$$\\bar F_A=-\\bar F_B$$\n\nVoimat vaikuttavat eri kappaleisiin. Siksi ne eivät kumoa toisiaan, ja molemmat vaunut lähtevät liikkeelle.',
   limits: { a: [1, 5], b: [1, 5] },
 })
 

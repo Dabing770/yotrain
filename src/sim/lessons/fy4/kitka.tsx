@@ -51,7 +51,7 @@ const still = step<Still>({
       ],
       lock: (s) => s.top > 0,
     },
-    { text: 'Vedä ensin 20 N:n ja sitten 45 N:n voimalla. Vertaa nuolia $\\vec F$ ja $\\vec F_\\mu$.', done: (s) => s.top >= 45 },
+    { text: 'Vedä ensin 20 N:n ja sitten 45 N:n voimalla. Vertaa nuolia $\\bar F$ ja $\\bar F_\\mu$.', done: (s) => s.top >= 45 },
     { text: 'Kuinka suuri kitka on, kun vedät 45 N:n voimalla?', key: 'f', unit: 'N' },
   ],
   Scene: StillScene,

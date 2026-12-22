@@ -247,12 +247,12 @@ const parts = step<Parts>({
   text: 'Narun vetovoima on vino. Se vetää kelkkaa eteenpäin ja samalla vähän ylöspäin. Vinon voiman voi jakaa kahteen osaan, [[komponentti|komponentteihin]]: vaakasuoraan ja pystysuoraan.',
   start: { F: SLED.F, deg: SLED.deg, x: 40, y: 20, fx: '', fy: '' },
   tasks: [
-    { text: 'Vedä osat $F_x$ ja $F_y$ niin pitkiksi, että suorakulmion kulma osuu nuolen $\\vec F$ kärkeen.', done: (s) => near(s.x, along(s), 1.5) && near(s.y, upward(s), 1.5) },
+    { text: 'Vedä osat $F_x$ ja $F_y$ niin pitkiksi, että suorakulmion kulma osuu nuolen $\\bar F$ kärkeen.', done: (s) => near(s.x, along(s), 1.5) && near(s.y, upward(s), 1.5) },
     { text: 'Laske vaakasuora osa $F_x$.', key: 'fx', unit: 'N' },
     { text: 'Laske pystysuora osa $F_y$.', key: 'fy', unit: 'N' },
   ],
   Scene: PartsScene,
-  hint: 'Nuoli $\\vec F$ on suorakulmaisen kolmion pisin sivu. Vaakasuora osa on kulman $\\alpha$ vieressä: $F_x=F\\cos\\alpha$. Pystysuora osa on kulmaa vastapäätä: $F_y=F\\sin\\alpha$.',
+  hint: 'Nuoli $\\bar F$ on suorakulmaisen kolmion pisin sivu. Vaakasuora osa on kulman $\\alpha$ vieressä: $F_x=F\\cos\\alpha$. Pystysuora osa on kulmaa vastapäätä: $F_y=F\\sin\\alpha$.',
   check: (s) => {
     const [X, Y] = [along(s), upward(s)]
     const r = (s.deg * Math.PI) / 180
