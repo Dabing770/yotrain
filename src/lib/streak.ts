@@ -59,9 +59,9 @@ export function startStreak() {
 
 /** Both subjects together, with today's whole minutes; follows the clock. */
 export function useStreak(): Streak & { minutes: number } {
-  const { lit } = useDb()
+  const { lit, rests } = useDb()
   const day = dayKey(useNow(20000))
   const minutes = Math.floor(soFar(day) / 60)
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  return useMemo(() => ({ ...streakOf(lit, Date.now()), minutes }), [lit, day, minutes])
+  return useMemo(() => ({ ...streakOf(lit, rests, Date.now()), minutes }), [lit, rests, day, minutes])
 }

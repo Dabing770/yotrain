@@ -27,7 +27,7 @@ const { doneIn, fresh, placeOf, recordOf, revive } = await load('/src/sim/player
 const { totals, sessionsOf } = await load('/src/lib/activity.ts').then((m) => ({ ...m, sessionsOf: m.sessions ?? m.sessionsOf }))
 await server.close()
 
-const blank = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {}, sims: {} }
+const blank = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {}, sims: {}, rests: {} }
 const ID = 'fy5-kaarteessa'
 const meta = lessonById(ID)
 const work = (v) => ({ s: { v, runs: [] }, n: 0, tries: 0 })

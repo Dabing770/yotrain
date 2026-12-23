@@ -155,3 +155,32 @@ test('calendar edits made during an upload are picked up by automatic sync', asy
   await new Promise(setImmediate) // drain mock fetch callbacks without triggering a manual sync
   assert.deepEqual(JSON.parse(gist.files[side].content).db.examEvents[a.id], a)
 })
+
+test('rest days sync in their own file, and ending one keeps the days behind', async () => {
+  const file = 'yotrain-rest.json'
+  let gist
+  globalThis.fetch = async (url, opts) => {
+    if (opts.method) gist = { id: 'mock', description: '', files: { ...gist?.files, ...JSON.parse(opts.body).files } }
+    return Response.json(url.includes('?') ? (gist ? [gist] : []) : gist)
+  }
+  actions.replaceAll({})
+  updateSettings({ syncAuto: false, syncToken: 'fake-token', syncGistId: '' })
+  actions.addRest({ from: '2026-12-06', weekday: 6 })
+  actions.addRest({ from: '2026-12-24', to: '2026-12-26' })
+  const [weekly, dates] = Object.values(getDb().rests)
+  await syncNow()
+  assert.ok(!gist.files[main].content.includes('rests'))
+  const backup = getDb()
+  actions.replaceAll({})
+  await syncNow()
+  assert.deepEqual(getDb().rests, backup.rests)
+  actions.endRest(weekly.id, '2026-12-23')
+  actions.endRest(dates.id, '2026-12-23')
+  await syncNow()
+  const merged = mergeDb(backup, getDb())
+  assert.deepEqual(Object.keys(merged.rests), [weekly.id])
+  assert.equal(merged.rests[weekly.id].to, '2026-12-22')
+  const { db } = JSON.parse(gist.files[file].content)
+  assert.ok(db.deleted['rest:' + dates.id])
+  assert.deepEqual(mergeDb(merged, { rests: { x: { id: 'x', from: '2026-02-30', updatedAt: 1 } } }).rests, merged.rests)
+})

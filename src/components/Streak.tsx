@@ -5,6 +5,8 @@ import { dayKey, FLAME_GOAL, type WeekDay } from '../lib/activity'
 import { flameFor } from '../lib/flame'
 import { fmtWeekday } from '../lib/format'
 import { useStreak } from '../lib/streak'
+import Icon from './Icon'
+import RestDays from './RestDays'
 
 const GLYPH = 'M12.6 1.6c.5 3.6-1.3 5.4-3 7.3C7.9 10.8 6 12.8 6 15.9 6 19.6 8.7 22.4 12 22.4s6-2.8 6-6.3c0-2.5-1.2-4.6-2.4-6.2-.3 1.4-.9 2.3-1.8 2.9.5-4-.1-8.3-1.2-11.2Z'
 const Glyph = () => (
@@ -27,10 +29,10 @@ function useIgnited(today: boolean) {
 /** Always in the top bar, so the day lighting up is seen while answering. */
 export function StreakChip() {
   const { t } = useT()
-  const { n, today, minutes } = useStreak()
+  const { n, today, rest, minutes } = useStreak()
   const ignited = useIgnited(today)
-  const { hint, style } = flameFor(n, today)
-  const label = `${n ? t('streakNow', { n }) : t('streakCold')} · ${t(hint)}${today ? '' : ` (${t('streakMinutes', { n: minutes, m: GOAL })})`}`
+  const { hint, style } = flameFor(n, today, rest)
+  const label = `${n ? t('streakNow', { n }) : t('streakCold')} · ${t(hint)}${today || rest ? '' : ` (${t('streakMinutes', { n: minutes, m: GOAL })})`}`
   return (
     <>
       <Link to="/" className={`streak-chip heat${ignited ? ' ignited' : ''}`} style={style as CSSProperties} aria-label={label} title={label}>
@@ -106,7 +108,7 @@ const Flame = memo(function Flame() {
 
 const GOAL = FLAME_GOAL / 60
 const SEEN = 'yotrain.streak.seen'
-const dayLabel = (d: WeekDay): TKey => (d.lit ? 'streakLit' : d.when === 'past' ? 'streakMissed' : d.when === 'today' ? 'streakOpen' : 'streakAhead')
+const dayLabel = (d: WeekDay): TKey => (d.lit ? 'streakLit' : d.rest ? 'restDay' : d.when === 'past' ? 'streakMissed' : d.when === 'today' ? 'streakOpen' : 'streakAhead')
 
 export const StreakCard = memo(function StreakCard() {
   const { t, lang } = useT()
@@ -127,9 +129,11 @@ export const StreakCard = memo(function StreakCard() {
     return () => cancelAnimationFrame(id)
   }, [s.today, replay])
   const ignited = useIgnited(today)
-  const { hint, milestone, style } = flameFor(n, today)
+  const [planning, setPlanning] = useState(false)
+  const { hint, milestone, style } = flameFor(n, today, s.rest)
 
   return (
+    <>
     <section className={`card streak heat${ignited ? ' ignited' : ''}`} style={style as CSSProperties} data-milestone={milestone || undefined}>
       <div className="streak-top">
         <Flame />
@@ -139,7 +143,7 @@ export const StreakCard = memo(function StreakCard() {
             {n ? t('studyDays', { n }) : t('streakCold')}
           </strong>
           <p className="muted small">{t(hint)}</p>
-          {!s.today && (
+          {!s.today && (!s.rest || s.minutes > 0) && (
             <p className="streak-goal small">
               <span className="bar" aria-hidden>
                 <span style={{ width: `${Math.min(100, (s.minutes / GOAL) * 100)}%` }} />
@@ -148,15 +152,18 @@ export const StreakCard = memo(function StreakCard() {
             </p>
           )}
           {s.best > s.n && <p className="muted small">{t('streakBest', { n: s.best })}</p>}
+          <button className="btn ghost small streak-rest" aria-haspopup="dialog" onClick={() => setPlanning(true)}>
+            <Icon name="moon" /> {t('restDays')}
+          </button>
         </div>
       </div>
       <ol className="streak-week" aria-label={t('streakWeek')}>
         {s.week.map((day) => {
           const d = replay && day.when === 'today' ? { ...day, lit: false } : day
           return (
-            <li key={d.start} className={`${d.when}${d.lit ? ' lit' : ''}`}>
+            <li key={d.start} className={`${d.when}${d.lit ? ' lit' : d.rest ? ' day-off' : ''}`}>
               <i aria-hidden>
-                <Glyph />
+                {d.rest && !d.lit ? <Icon name="moon" size={17} /> : <Glyph />}
               </i>
               <span>{lang === 'zh' ? fmtWeekday(d.start, lang).slice(-1) : fmtWeekday(d.start, lang)}</span>
               <span className="sr-only">{t(dayLabel(d))}</span>
@@ -165,5 +172,7 @@ export const StreakCard = memo(function StreakCard() {
         })}
       </ol>
     </section>
+    {planning && <RestDays close={() => setPlanning(false)} />}
+    </>
   )
 })

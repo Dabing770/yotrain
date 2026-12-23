@@ -18,7 +18,8 @@ Practise Finnish matriculation exam (YO) questions in advanced mathematics (pitk
 - Time away: coming back after 5 minutes or more (from another tab or window, on any page, also after closing the site, up to 12 hours), the site asks the same. The subject (maths, physics or other) and the times can be changed, to cut them to the part actually studied. Both questions can be turned off in Settings.
 - The records page lists study time day by day with every span, groups the answers by day, and the top bar shows today's total.
 - The study flame lights after 60 minutes across subjects. It changes colour every day, reaching blue on day 7 and pink on day 20. After day 90 the colours continue on a 70-day cycle.
-- Interface in Chinese, Finnish and English. Records and exam dates live in IndexedDB and are included in Settings' JSON backup. Optional GitHub Gist sync keeps dates and deletion markers in `yotrain-calendar.json`, the study log in `yotrain-study.json`, the multiple-choice sets in `yotrain-quiz.json` and the simulations in `yotrain-sim.json`, alongside the study records. Older backups can be merged without clearing the calendar.
+- Rest days: a fixed weekday or chosen dates, from today on, set on the flame's card. They neither break the streak nor add to it; an hour of study on one still counts.
+- Interface in Chinese, Finnish and English. Records and exam dates live in IndexedDB and are included in Settings' JSON backup. Optional GitHub Gist sync keeps dates and deletion markers in `yotrain-calendar.json`, the study log in `yotrain-study.json`, the multiple-choice sets in `yotrain-quiz.json` the simulations in `yotrain-sim.json` and the rest days in `yotrain-rest.json`, alongside the study records. Older backups can be merged without clearing the calendar.
 
 The questions are YTL exam papers (official documents, not protected by copyright), transcribed from Yle Abitreenit. This project is not affiliated with YTL, Abitti or Yle.
 

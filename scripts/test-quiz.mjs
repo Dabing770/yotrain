@@ -31,7 +31,7 @@ await server.close()
 
 const index = JSON.parse(await readFile(new URL('../public/data/index.json', import.meta.url), 'utf8'))
 const settings = { apiKey: 'fake-key', baseUrl: 'https://api.example.test', model: 'deepseek-chat' }
-const blank = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {}, sims: {} }
+const blank = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {}, sims: {}, rests: {} }
 
 /** A written item whose right option is "oikea <n>". */
 const item = (n, name, extra = {}) => {

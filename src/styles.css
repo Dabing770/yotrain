@@ -4542,6 +4542,60 @@ input.blank:read-only {
   background: none;
   box-shadow: inset 0 0 0 1.5px var(--line-strong);
 }
+.streak-week .day-off i,
+.streak-week .today.day-off:not(.lit) i {
+  background: var(--fill-2);
+  color: var(--text-2);
+}
+.streak-rest.btn {
+  margin: 6px 0 0 -8px;
+  padding: 4px 8px;
+  color: var(--text-2);
+}
+.rest-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.rest-weekdays button {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s);
+  background: var(--fill);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.rest-weekdays [aria-pressed='true'] {
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+.rest-dialog h3 {
+  margin: 20px 0 8px;
+  font-size: 0.95rem;
+}
+.rest-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.rest-dates .btn,
+.rest-dates [role='alert'] {
+  grid-column: 1 / -1;
+}
+.rest-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rest-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+}
 .streak-week .today {
   color: var(--text);
   font-weight: 650;

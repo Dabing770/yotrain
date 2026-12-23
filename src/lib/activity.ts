@@ -1,4 +1,4 @@
-import { attemptScore, mockDuration, type Db, type StudyKind, type StudySeg, type StudySubject } from '../store'
+import { attemptScore, mockDuration, type Db, type Rest, type StudyKind, type StudySeg, type StudySubject } from '../store'
 import { simIdOf } from '../sim/progress'
 import { groupDb, isPractice, otherDb, subjectDb, subjectOf } from '../subjects'
 
@@ -215,41 +215,66 @@ export function flameDays(db: Db): Record<string, number> {
   return Object.fromEntries(Object.entries(at).filter(([k]) => sec[k] >= FLAME_GOAL))
 }
 
-export type WeekDay = { start: number; lit: boolean; when: 'past' | 'today' | 'future' }
-export type Streak = { n: number; /** today is lit already */ today: boolean; best: number; /** Monday first */ week: WeekDay[] }
+export type WeekDay = { start: number; lit: boolean; /** a planned rest day */ rest: boolean; when: 'past' | 'today' | 'future' }
+export type Streak = { n: number; /** today is lit already */ today: boolean; /** today is a rest day */ rest: boolean; best: number; /** Monday first */ week: WeekDay[] }
 
 /** Seconds in the records of one day. */
 export const recordedSec = (db: Db, day: string) => sessions(db).reduce((n, s) => (dayKey(s.at) === day ? n + s.sec : n), 0)
 
-/** Days in a row up to today. Today not lit yet does not break the streak. */
-export function streakOf(lit: Db['lit'], now: number): Streak {
+/** Monday = 0 */
+export const weekdayOf = (day: string) => (new Date(day + 'T00:00:00Z').getUTCDay() + 6) % 7
+
+/** Is that day a planned rest day? */
+export const isRest = (rests: Db['rests'], day: string) =>
+  Object.values(rests).some((r: Rest) => r.from <= day && (!r.to || day <= r.to) && (r.weekday === undefined || r.weekday === weekdayOf(day)))
+
+/**
+ * Runs of studied days (day keys). Rest days between them are stepped over: they neither end a run nor
+ * make it longer. `n` is the run up to today; today not done yet does not break it.
+ */
+function runs(keys: string[], rests: Db['rests'], today: string) {
+  const after = (k: string) => {
+    const [y, m, d] = k.split('-').map(Number)
+    return dayKey(new Date(y, m - 1, d + 1).getTime())
+  }
+  /** nothing but rest days between a and b */
+  const joined = (a: string, b: string) => {
+    let k = after(a)
+    while (k < b && isRest(rests, k)) k = after(k)
+    return k >= b
+  }
+  let best = 0
+  let run = 0
+  let last = ''
+  let n = 0
+  for (const k of [...keys].sort()) {
+    run = last && joined(last, k) ? run + 1 : 1
+    best = Math.max(best, run)
+    last = k
+    if (k <= today) n = k === today || joined(k, today) ? run : 0
+  }
+  return { n, best }
+}
+
+/** Days in a row up to today. Neither today not lit yet nor a rest day breaks the streak. */
+export function streakOf(lit: Db['lit'], rests: Db['rests'], now: number): Streak {
   const counts = (k: string) => (lit[k]?.goal ?? 0) >= FLAME_GOAL
   const on = (ts: number) => counts(dayKey(ts))
   const start = dayStart(now)
   const today = on(start)
-  let n = 0
-  for (let i = today ? 0 : -1; on(dayStart(now, i)); i--) n++
-  let best = 0
-  let run = 0
-  let next = ''
-  for (const k of Object.keys(lit).filter(counts).sort()) {
-    run = k === next ? run + 1 : 1
-    best = Math.max(best, run)
-    const [y, m, d] = k.split('-').map(Number)
-    next = dayKey(new Date(y, m - 1, d + 1).getTime())
-  }
+  const { n, best } = runs(Object.keys(lit).filter(counts), rests, dayKey(start))
   const week = Array.from({ length: 7 }, (_, i): WeekDay => {
     const day = dayStart(weekStart(now), i)
-    return { start: day, lit: on(day), when: day < start ? 'past' : day === start ? 'today' : 'future' }
+    return { start: day, lit: on(day), rest: isRest(rests, dayKey(day)), when: day < start ? 'past' : day === start ? 'today' : 'future' }
   })
-  return { n, today, best, week }
+  return { n, today, rest: isRest(rests, dayKey(start)), best, week }
 }
 
 /** The numbers for all subjects together, for each one, for the basic physics exercises and for other subjects. */
 export function studySummaries(db: Db, now: number) {
   const fy = subjectDb(db, 'fy')
   return {
-    all: { ...studySummary(db, now), streak: streakOf(db.lit, now).n },
+    all: { ...studySummary(db, now), streak: streakOf(db.lit, db.rests, now).n },
     ma: studySummary(subjectDb(db, 'ma'), now),
     fy: studySummary(fy, now),
     harj: studySummary(groupDb(fy, true), now),
@@ -275,10 +300,9 @@ function studySummary(db: Db, now: number) {
     else if (s.at >= lastWeek) lastWeekSec += s.sec
     if (s.at >= month) monthSec += s.sec
   }
-  // same rule as the flame; today not finished yet does not break the streak
-  const on = (day: number) => (perDay.get(day) ?? 0) >= FLAME_GOAL
-  let streak = 0
-  for (let i = on(today) ? 0 : -1; on(dayStart(now, i)); i--) streak++
+  // same rule as the flame
+  const full = [...perDay].filter(([, sec]) => sec >= FLAME_GOAL).map(([day]) => dayKey(day))
+  const streak = runs(full, db.rests, dayKey(today)).n
   return { todaySec, weekSec, lastWeekSec, avgSec: monthSec / 30, streak }
 }
 

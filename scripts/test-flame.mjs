@@ -55,7 +55,7 @@ test('day 19 to 20, a pending day, and a missed day at calendar boundaries', () 
     const lit = {}
     for (let d = -19; d < 0; d++) lit[dayKey(dayStart(today, d))] = { goal: FLAME_GOAL }
     const colour = (offset) => {
-      const { n, today: on } = streakOf(lit, dayStart(today, offset))
+      const { n, today: on } = streakOf(lit, {}, dayStart(today, offset))
       return flameFor(n, on)
     }
     assert.deepEqual(colour(0), flameFor(19, false))
@@ -66,4 +66,29 @@ test('day 19 to 20, a pending day, and a missed day at calendar boundaries', () 
     assert.equal(colour(2).style['--on'], 0)
     assert.equal(colour(2).hint, 'streakStart')
   }
+})
+
+test('rest days neither break the streak nor add to it', () => {
+  const lit = (...days) => Object.fromEntries(days.map((d) => [d, { goal: FLAME_GOAL }]))
+  const at = (day) => new Date(day + 'T12:00:00').getTime()
+  const sundays = { a: { id: 'a', from: '2026-12-01', weekday: 6, updatedAt: 1 } }
+  const days = lit('2026-12-18', '2026-12-19', '2026-12-21') // Friday, Saturday, Monday
+  assert.equal(streakOf(days, {}, at('2026-12-21')).n, 1)
+  const s = streakOf(days, sundays, at('2026-12-21'))
+  assert.deepEqual([s.n, s.best, s.rest, s.today], [3, 3, false, true])
+  // on the rest day itself, and the day after it before studying
+  const sunday = streakOf(lit('2026-12-18', '2026-12-19'), sundays, at('2026-12-20'))
+  assert.deepEqual([sunday.n, sunday.rest, sunday.week[6].rest], [2, true, true])
+  assert.equal(flameFor(sunday.n, false, true).hint, 'streakRest')
+  assert.equal(streakOf(lit('2026-12-18', '2026-12-19'), sundays, at('2026-12-21')).n, 2)
+  assert.equal(streakOf(lit('2026-12-18', '2026-12-19'), sundays, at('2026-12-22')).n, 0)
+  // studying on a rest day counts
+  assert.equal(streakOf({ ...days, ...lit('2026-12-20') }, sundays, at('2026-12-21')).n, 4)
+  // a holiday over the new year, and one day too short
+  const holiday = (to) => ({ b: { id: 'b', from: '2026-12-22', to, updatedAt: 1 } })
+  const around = lit('2026-12-21', '2027-01-04')
+  assert.equal(streakOf(around, holiday('2027-01-03'), at('2027-01-04')).n, 2)
+  assert.equal(streakOf(around, holiday('2027-01-02'), at('2027-01-04')).n, 1)
+  // rest without any study is no streak
+  assert.equal(streakOf({}, sundays, at('2026-12-20')).n, 0)
 })

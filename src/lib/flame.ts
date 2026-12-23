@@ -23,7 +23,7 @@ const loopStart = 30
 const period = 70
 const coral = colours.find(([d]) => d === loopStart)!
 
-export function flameFor(n: number, today: boolean) {
+export function flameFor(n: number, today: boolean, rest = false) {
   const day = n >= loopStart ? loopStart + (n - loopStart) % period : Math.max(1, n)
   let i = 0
   while (i + 1 < colours.length && colours[i + 1][0] <= day) i++
@@ -35,10 +35,10 @@ export function flameFor(n: number, today: boolean) {
   const message = n === 2 || n === 4 ? n : n === 8 || n === 9 ? 8 : from[0]
   return {
     milestone: n > 0 && day === from[0],
-    hint: today ? (`streak${message}` as const) : n ? 'streakWait' : 'streakStart',
+    hint: today ? (`streak${message}` as const) : n ? (rest ? 'streakRest' : 'streakWait') : 'streakStart',
     style: {
       '--t': Math.min(n, 7), // Only the size stops growing at a week.
-      '--on': today ? 1 : n ? 0.4 : 0,
+      '--on': today || (rest && n) ? 1 : n ? 0.4 : 0,
       '--flame-rim': blend(1),
       '--flame-mid': blend(2),
       '--flame-core': blend(3),

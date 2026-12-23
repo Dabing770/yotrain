@@ -254,6 +254,20 @@ export function validExamDate(date: string): boolean {
   return new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10) === date
 }
 
+/**
+ * Planned rest: the days `from` … `to` (no end: until further notice), or only one weekday of them.
+ * A rest day neither breaks the streak nor adds to it.
+ */
+export type Rest = {
+  id: string
+  /** local dates "2026-12-24" */
+  from: string
+  to?: string
+  /** 0 = Monday */
+  weekday?: number
+  updatedAt: number
+}
+
 export type Db = {
   attempts: Attempt[]
   mocks: Mock[]
@@ -280,6 +294,8 @@ export type Db = {
   quizzes: Record<string, Quiz>
   /** simulation lessons, by lesson id */
   sims: Record<string, Sim>
+  /** planned rest days, by id */
+  rests: Record<string, Rest>
 }
 
 /** Until 2026-12 everything was one value under this key. */
@@ -289,7 +305,7 @@ const V1_KEY = 'yotrain.db.v1'
  * fields that changed: typing in a draft no longer rewrites every answer and photo.
  */
 const PREFIX = 'yotrain.db.v2.'
-const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {}, sims: {} }
+const EMPTY: Db = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {}, sims: {}, rests: {} }
 
 let db: Db = EMPTY
 let loaded = false
@@ -477,6 +493,26 @@ export const actions = {
     if (!fresh.length) return
     commit({ ...db, lit: { ...db.lit, ...Object.fromEntries(fresh.map(([k, at]) => [k, { updatedAt: Math.max(at, (db.lit[k]?.updatedAt ?? 0) + 1), goal }])) } }, true)
   },
+  addRest(input: Pick<Rest, 'from' | 'to' | 'weekday'>) {
+    const id = uid()
+    commit({ ...db, rests: { ...db.rests, [id]: { id, ...input, updatedAt: Date.now() } } }, true)
+  },
+  /** No more rest from `today` on. Rest days already behind stay, so that the streak does not break. */
+  endRest(id: string, today: string) {
+    const cur = db.rests[id]
+    if (!cur) return
+    const at = Math.max(Date.now(), cur.updatedAt + 1)
+    if (cur.from < today) {
+      const d = new Date(today + 'T00:00:00Z')
+      d.setUTCDate(d.getUTCDate() - 1)
+      const to = d.toISOString().slice(0, 10)
+      commit({ ...db, rests: { ...db.rests, [id]: { ...cur, to, updatedAt: at } } }, true)
+      return
+    }
+    const rests = { ...db.rests }
+    delete rests[id]
+    commit({ ...db, rests, deleted: { ...db.deleted, [`rest:${id}`]: at } }, true)
+  },
   /** Write a span of the study log (a new one, or a longer version of one). */
   saveStudy(seg: StudySeg, immediate = false) {
     return commit({ ...db, study: { ...db.study, [seg.id]: seg } }, immediate)
@@ -593,6 +629,7 @@ export const actions = {
     const deleted = tomb(keys)
     for (const z of Object.values(db.quizzes)) deleted[`quiz:${z.id}`] = Math.max(Date.now(), z.updatedAt)
     for (const x of Object.values(db.sims)) deleted[`sim:${x.id}`] = Math.max(Date.now(), x.updatedAt)
+    for (const r of Object.values(db.rests)) deleted[`rest:${r.id}`] = Math.max(Date.now(), r.updatedAt)
     for (const event of Object.values(db.examEvents)) deleted[`examEvent:${event.id}`] = Math.max(Date.now(), event.updatedAt)
     await commit({ ...EMPTY, favoritesAt: Date.now(), deleted }, true)
   },

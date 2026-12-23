@@ -4,7 +4,7 @@ import type { Lang } from '../i18n'
 import { activeMock, attemptScore, getDb, getSettings, type Db } from '../store'
 import { pickGroup, subjectDb, subjectOf, SUBJECTS, type Subject } from '../subjects'
 import { TOPICS } from '../topics'
-import { dayKey, streakOf, studySummaries } from './activity'
+import { dayKey, isRest, streakOf, studySummaries } from './activity'
 import { PROMPT_LANG, streamChat, topicBlock } from './deepseek'
 import { pct } from './format'
 import { doneOf, subjectProgress } from './progress'
@@ -206,7 +206,7 @@ ${levels.some((l) => l.avg !== undefined) ? `Mistakes found in the weakest exam 
   }
 
   return `# STUDENT'S RECORDS
-Today is ${dayKey(now)} (${new Date(now).toLocaleDateString('en-GB', { weekday: 'long' })}). Days in a row with at least an hour of study: ${streakOf(db.lit, now).n}.
+Today is ${dayKey(now)} (${new Date(now).toLocaleDateString('en-GB', { weekday: 'long' })}). Days in a row with at least an hour of study (planned rest days do not break the row): ${streakOf(db.lit, db.rests, now).n}.${isRest(db.rests, dayKey(now)) ? ' Today is a rest day planned by the student.' : ''}
 Mock exam in progress: ${mock ? mock.examId : 'none'}
 
 ${SUBJECTS.map(part).join('\n\n')}`
