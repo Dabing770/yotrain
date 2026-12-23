@@ -1,7 +1,8 @@
 import type { Grade, PartScore, Settings } from '../store'
 import type { HvpKind } from '../data'
 import type { Subject } from '../subjects'
-import type { Lang } from '../i18n'
+import { translate, type Lang } from '../i18n'
+import { readObjects, type Obj, type Shape } from './aijson'
 
 const LANG_INSTRUCTION: Record<Lang, string> = {
   zh: 'Write all feedback text in Simplified Chinese. When you name a mathematical or physical concept, add the Finnish term in parentheses the first time, e.g. 导数 (derivaatta).',
@@ -49,7 +50,7 @@ Grading rules:
 - [video, jota et näe] marks a video in the question that you cannot see; rely on the text and the grading instructions.
 - The student's formulas are written in LaTeX between $ signs. Answer fields in the question are shown as ＿＿＿.
 
-Respond with a single JSON object and nothing else:
+Respond with exactly one JSON object for the whole question and nothing else (sub-questions go into "parts", not into objects of their own; no second version after it):
 {
   "score": <integer total>,
   "max": <integer maximum of the question>,
@@ -122,13 +123,6 @@ CHOICE ITEMS SCORED WITH THE OFFICIAL KEY (final points):
 
 ${parts.map((p) => `${p.label}: ${p.score}/${p.max} ${text(p)}`).join('\n')}
 `
-}
-
-function extractJson(text: string) {
-  const start = text.indexOf('{')
-  const end = text.lastIndexOf('}')
-  if (start < 0 || end < start) throw new Error('No JSON in response')
-  return JSON.parse(text.slice(start, end + 1))
 }
 
 type Block = { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } }
@@ -245,12 +239,12 @@ export async function streamChat(settings: Settings, messages: { role: string; c
 
 const statusOf = (e: unknown) => (e as { status?: number }).status
 
-/** JSON mode first; some models / image requests reject response_format, so retry once without. */
-async function chatJson(settings: Settings, messages: Message[], signal?: AbortSignal, model?: string) {
+/** With JSON mode, if `json`; some models / image requests reject response_format, so retry once without. */
+async function chatJson(settings: Settings, messages: Message[], json: boolean, signal?: AbortSignal, model?: string) {
   try {
-    return await chat(settings, messages, true, signal, model)
+    return await chat(settings, messages, json, signal, model)
   } catch (e) {
-    if (statusOf(e) === 400) return chat(settings, messages, false, signal, model)
+    if (json && statusOf(e) === 400) return chat(settings, messages, false, signal, model)
     throw e
   }
 }
@@ -281,13 +275,13 @@ export type AskResult = { content: string; model: string; images: { sent: number
  * vision model; if that request is refused (model or format not accepted), it falls back to
  * text only so grading still works, and reports that no picture was seen.
  */
-async function ask(settings: Settings, system: string, text: string, pictures: Pictures | undefined, signal?: AbortSignal): Promise<AskResult> {
+async function ask(settings: Settings, system: string, text: string, pictures: Pictures | undefined, json: boolean, signal?: AbortSignal): Promise<AskResult> {
   const total = pictures ? pictures.questionTotal + pictures.answerTotal : 0
   const blocks = pictures ? imageBlocks(pictures) : []
   const vision = settings.visionModel.trim()
   if (blocks.length && vision) {
     try {
-      const content = await chatJson(settings, [{ role: 'system', content: system }, { role: 'user', content: [{ type: 'text', text }, ...blocks] }], signal, vision)
+      const content = await chatJson(settings, [{ role: 'system', content: system }, { role: 'user', content: [{ type: 'text', text }, ...blocks] }], json, signal, vision)
       return { content, model: vision, images: { sent: blocks.length / 2, total } }
     } catch (e) {
       const st = statusOf(e)
@@ -295,8 +289,113 @@ async function ask(settings: Settings, system: string, text: string, pictures: P
       if (st === 401 || st === 402 || st === 429 || (e as Error).name === 'AbortError' || st === undefined) throw e
     }
   }
-  const content = await chatJson(settings, [{ role: 'system', content: system }, { role: 'user', content: text }], signal)
+  const content = await chatJson(settings, [{ role: 'system', content: system }, { role: 'user', content: text }], json, signal)
   return { content, model: settings.model, images: { sent: 0, total } }
+}
+
+/** What was read from an answer, and how much of it seems to be missing: 0 = nothing. */
+type Read<T> = { value: T; missing: number }
+
+const AGAIN = `Your last answer to this could not be read. Answer again with exactly ONE JSON object in the form described above: opened once, closed once at the very end, and nothing before or after it. Inside the strings write every backslash twice ("\\\\frac") and put a backslash before every quotation mark.`
+
+/**
+ * Ask for JSON and read it. If the answer cannot be read or part of it is lost, ask once more, now without JSON mode:
+ * then the API passes on whatever the AI writes, and the reader can make something of it.
+ */
+async function askJson<T>(settings: Settings, system: string, text: string, pictures: Pictures | undefined, read: (content: string) => Read<T> | undefined, signal?: AbortSignal) {
+  let best: (Omit<AskResult, 'content'> & Read<T>) | undefined
+  for (const json of [true, false]) {
+    try {
+      const { content, ...from } = await ask(settings, json ? system : `${system}\n\n${AGAIN}`, text, pictures, json, signal)
+      const got = read(content)
+      if (got && (!best || got.missing < best.missing)) best = { ...from, ...got }
+      if (got?.missing === 0) break
+      console.warn('This answer of the AI could not be read as a whole:', content)
+    } catch (e) {
+      if (signal?.aborted) throw e
+      // a SyntaxError: the reply around the answer was cut off. Else it was refused: a first answer with gaps is still better.
+      if (!(e instanceof SyntaxError) && !best) throw e
+    }
+  }
+  if (!best) throw new Error(translate(settings.lang, 'aiUnreadable'))
+  return best
+}
+
+const GRADE: Shape = {
+  keys: ['score', 'max', 'parts', 'summary', 'mistakes', 'suggestions', 'solution', 'alternatives'],
+  lists: { parts: ['label', 'score', 'max', 'comment'], alternatives: ['title', 'solution'] },
+}
+
+/** Points as the AI writes them: 5, "5", "5/6", "5 p."; undefined if it is anything else. */
+function points(x: unknown) {
+  const m = /^\s*(-?\d+(?:[.,]\d+)?)\s*(?:\/\s*\d+\s*)?(?:p\.?)?\s*$/.exec(String(x ?? ''))
+  return m ? Number(m[1].replace(',', '.')) : undefined
+}
+const sum = (list: Obj[], key: 'score' | 'max') => list.reduce((s, o) => s + (points(o[key]) ?? NaN), 0)
+const objectsIn = (x: unknown) => (Array.isArray(x) ? x.filter((o): o is Obj => !!o && typeof o === 'object') : [])
+/** A text; if the AI made an object of it, the texts in it. */
+const line = (x: unknown): string => (x && typeof x === 'object' ? Object.values(x).map(line).filter(Boolean).join(' – ') : String(x ?? ''))
+const linesIn = (x: unknown) => (Array.isArray(x) ? x : [x]).map(line).filter((s) => s.trim())
+
+/** The AI wrote an object for every sub-question instead of one for the question: put together. */
+function joined(list: Obj[]): Obj {
+  const named = list.map((o, i) => ({ o, label: String(o.label ?? objectsIn(o.parts)[0]?.label ?? i + 1) }))
+  const all = (key: string) => list.flatMap((o) => (Array.isArray(o[key]) ? o[key] : []))
+  return {
+    score: sum(list, 'score'),
+    max: sum(list, 'max'),
+    parts: named.flatMap(({ o, label }) => (objectsIn(o.parts).length ? objectsIn(o.parts) : [{ ...o, label }])),
+    summary: list.flatMap((o) => linesIn(o.summary)).join('\n\n'),
+    mistakes: all('mistakes'),
+    suggestions: all('suggestions'),
+    ...(list.some((o) => o.solution) && { solution: named.flatMap(({ o, label }) => linesIn(o.solution).map((s) => `**${label}**\n\n${s}`)).join('\n\n') }),
+    alternatives: all('alternatives'),
+  }
+}
+
+/** The grade in an answer; undefined if it does not say how many points: that must never pass for 0 points. */
+export function readGrade(content: string, max: number, keyed = false): Read<Pick<Grade, 'score' | 'summary' | 'parts' | 'mistakes' | 'suggestions' | 'solution' | 'alternatives'>> | undefined {
+  const { objects, torn, intact } = readObjects(content, GRADE)
+  const scored = objects.filter((o) => points(o.score) !== undefined)
+  const fromList = (o: Obj) => 'label' in o || 'title' in o
+  /** a sub-question or a method that has lost its place in the list */
+  let stray = objects.some(fromList)
+  let g: Obj | undefined
+  if (scored.length < 2) {
+    // one object, or one in pieces
+    g = Object.assign({}, ...objects.filter((o) => !fromList(o)), ...scored)
+  } else if (sum(scored, 'max') === max) {
+    // the official points of choice items are found by their labels
+    if (keyed && !scored.every((o) => o.label || objectsIn(o.parts).length)) return
+    g = joined(scored)
+    stray = false
+  } else {
+    // the same question again: the last one counts
+    g = scored.filter((o) => points(o.max) === max).pop()
+  }
+  // where the form is broken, the maximum tells whether these are the points of the whole question
+  if (!g || (!intact && points(g.max) !== max)) return
+  // a number without a word about the answer is not a grade
+  if (!('summary' in g || 'solution' in g)) return
+  const parts = objectsIn(g.parts)
+  const score = points(g.score) ?? (sum(parts, 'max') === max ? sum(parts, 'score') : NaN)
+  if (Number.isNaN(score)) return
+  const gaps = [torn, stray, parts.some((p) => points(p.score) === undefined || points(p.max) === undefined), !('summary' in g), !('solution' in g)]
+  return {
+    value: {
+      score: Math.max(0, Math.min(max, Math.round(score))),
+      summary: line(g.summary),
+      parts: parts.filter((p) => p.label !== undefined || p.score !== undefined).map((p) => ({ label: line(p.label), score: points(p.score) ?? 0, max: points(p.max) ?? 0, comment: line(p.comment) || undefined })),
+      mistakes: linesIn(g.mistakes),
+      suggestions: linesIn(g.suggestions),
+      solution: line(g.solution),
+      alternatives: objectsIn(g.alternatives)
+        .filter((x) => x.solution)
+        .slice(0, 3)
+        .map((x) => ({ title: line(x.title), solution: line(x.solution) })),
+    },
+    missing: intact ? 0 : gaps.filter(Boolean).length,
+  }
 }
 
 export async function gradeAnswer(settings: Settings, input: GradeInput, signal?: AbortSignal): Promise<Grade> {
@@ -312,31 +411,12 @@ ${input.keyed?.length ? keyBlock(input.keyed) : ''}
 STUDENT'S ANSWER:
 
 ${input.answerText.trim() || '(empty)'}`
-  const { content, model, images } = await ask(settings, gradeSystem(input.subject) + '\n\n' + LANG_INSTRUCTION[lang], user, input.pictures, signal)
-  const j = extractJson(content)
   const max = input.maxPoints
-  const clamp = (n: unknown, m: number) => Math.max(0, Math.min(m, Math.round(Number(n) || 0)))
+  const read = (content: string) => readGrade(content, max, !!input.keyed?.length)
+  const { value, model, images } = await askJson(settings, gradeSystem(input.subject) + '\n\n' + LANG_INSTRUCTION[lang], user, input.pictures, read, signal)
   return {
-    score: clamp(j.score, max),
+    ...value,
     max,
-    summary: String(j.summary ?? ''),
-    parts: Array.isArray(j.parts)
-      ? j.parts.map((p: Record<string, unknown>) => ({
-          label: String(p.label ?? ''),
-          score: Number(p.score) || 0,
-          max: Number(p.max) || 0,
-          comment: p.comment ? String(p.comment) : undefined,
-        }))
-      : [],
-    mistakes: Array.isArray(j.mistakes) ? j.mistakes.map(String) : [],
-    suggestions: Array.isArray(j.suggestions) ? j.suggestions.map(String) : [],
-    solution: String(j.solution ?? ''),
-    alternatives: Array.isArray(j.alternatives)
-      ? j.alternatives
-          .filter((x: Record<string, unknown>) => x && x.solution)
-          .slice(0, 3)
-          .map((x: Record<string, unknown>) => ({ title: String(x.title ?? ''), solution: String(x.solution) }))
-      : [],
     model,
     at: Date.now(),
     hvp: input.hvp ? input.hvp.source : 'none',
@@ -380,12 +460,15 @@ ${input.answerText.trim() || '(nothing yet)'}
 ---
 HINTS ALREADY GIVEN (${input.previous.length}):
 ${input.previous.map((h, i) => `${i + 1}. ${h}`).join('\n') || '(none)'}`
-  const { content } = await ask(settings, HINT_SYSTEM.replace('{SUBJECT}', SUBJECT_EN[input.subject]) + '\n\n' + LANG_INSTRUCTION[lang], user, input.pictures, signal)
-  try {
-    return String(extractJson(content).hint ?? '').trim() || content.trim()
-  } catch {
-    return content.trim()
-  }
+  const system = HINT_SYSTEM.replace('{SUBJECT}', SUBJECT_EN[input.subject]) + '\n\n' + LANG_INSTRUCTION[lang]
+  return (await askJson(settings, system, user, input.pictures, readHint, signal)).value
+}
+
+export function readHint(content: string): Read<string> | undefined {
+  const { objects, torn } = readObjects(content, { keys: ['hint'] })
+  // it may also have written the hint without JSON around it
+  const text = objects.length ? line(objects[objects.length - 1].hint) : /^\s*(?:```|[{[])/.test(content) ? '' : content
+  return text.trim() ? { value: text.trim(), missing: Number(torn) } : undefined
 }
 
 export const PROMPT_LANG: Record<Lang, string> = { zh: 'Simplified Chinese', fi: 'Finnish', en: 'English' }
