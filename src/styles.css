@@ -4893,8 +4893,148 @@ input.blank:read-only {
 }
 .progress-main {
   display: grid;
+  /* a wide table scrolls inside its card */
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   min-width: 0;
+}
+/* the grade forecast: a column for every grade */
+.forecast h2,
+.forecast h3,
+.forecast p {
+  margin: 0;
+}
+.forecast .forecast-sub {
+  margin-top: 2px;
+}
+.forecast-subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 28px 40px;
+  margin: 20px 0 18px;
+}
+.forecast-subject {
+  --sub: var(--ma);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.forecast-subject.fy {
+  --sub: var(--fy);
+}
+.forecast-subject h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.forecast-best {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.forecast-best p {
+  display: grid;
+}
+.odds {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 8px 0 2px;
+  outline: none;
+  cursor: default;
+  /* sideways reads the chart, up and down still scrolls the page */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.odds:focus-visible {
+  border-radius: var(--radius-s);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.odds-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.odds-plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 112px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.odds-bar {
+  width: 24px;
+  border-radius: 4px 4px 0 0;
+  /* one hue: the likeliest grade in full colour, the others lighter */
+  background: color-mix(in srgb, var(--sub) 42%, var(--surface));
+  transform-origin: bottom;
+  transition: height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.15s ease;
+  animation: odds-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.odds-col.best .odds-bar {
+  background: var(--sub);
+}
+.odds-col.on .odds-bar {
+  background: color-mix(in srgb, var(--sub) 72%, var(--surface));
+}
+.odds-col.best.on .odds-bar {
+  background: color-mix(in srgb, var(--sub) 86%, var(--text));
+}
+@keyframes odds-in {
+  from {
+    transform: scaleY(0);
+  }
+}
+/* what the examinees of the country got */
+.odds-mark,
+.odds-key {
+  height: 0;
+  border-top: 1.5px dashed var(--text-2);
+}
+.odds-mark {
+  position: absolute;
+  left: 50%;
+  width: 32px;
+  margin: 0 0 -1px -16px;
+}
+.odds-key {
+  flex: none;
+  width: 16px;
+}
+.odds .chart-tip {
+  top: 0;
+  width: max-content;
+}
+.forecast .forecast-tip {
+  margin-bottom: 10px;
+}
+.forecast-more summary {
+  cursor: pointer;
+  color: var(--text-2);
+}
+.forecast-more ul {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 14px;
+  padding-left: 1.2em;
+  max-width: 46em;
+}
+.forecast .chart-table {
+  margin-top: 6px;
+}
+.forecast .table th,
+.forecast .table td {
+  padding: 8px 10px;
+}
+.forecast .table tr:last-child th[scope='row'] {
+  border-bottom: 0;
 }
 .progress-chart h2 {
   margin: 0;
@@ -5357,6 +5497,7 @@ input.blank:read-only {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .odds-bar,
   .progress-ring g circle,
   .share-bar i.solid,
   .share-bar i.shaky,

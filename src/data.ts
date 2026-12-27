@@ -9,6 +9,8 @@ export type QuestionMeta = {
   points: number
   part: string
   topics: string[]
+  /** share of the points that picking options at random gives; only with choice items */
+  guess?: number
 }
 /** code "3.2", module "fy3", moduleTitle "FY3 Energia ja lämpö" */
 export type PracticeSet = { code: string; title: string; module: string; moduleTitle: string }
@@ -24,11 +26,21 @@ export type ExamMeta = {
   date: string | null
   questionCount: number
   boundaries: Boundaries | null
+  /** for the grade forecast (lib/examModel.ts), not in a practice set: how hard the exam was … */
+  level?: number
+  /** … and the lowest totals for L, E, M, C, B, A in the model; close to `boundaries` */
+  marks?: number[]
   parts: { id: string; answerCount: number | null; questions: number[] }[]
 }
 /** YTL's lowest total score (of 120) for each grade in one exam */
 export type Boundaries = Record<'L' | 'E' | 'M' | 'C' | 'B' | 'A', number>
-export type Index = { generated: string; exams: ExamMeta[]; questions: QuestionMeta[] }
+export type Index = {
+  generated: string
+  exams: ExamMeta[]
+  questions: QuestionMeta[]
+  /** which part of the examinees gets L, E, M, C, B, A and I in a spring exam, on average since 2019 */
+  national: Record<'ma' | 'fy', number[]>
+}
 
 export type Question = {
   id: string

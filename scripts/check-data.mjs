@@ -53,6 +53,9 @@ for (const meta of index.exams.filter((e) => !e.practice)) {
     const order = ['L', 'E', 'M', 'C', 'B', 'A'].map((g) => b[g])
     if (order.some((x, i) => i && x >= order[i - 1]) || order[0] > 120) bad(`${meta.id}: boundaries not descending: ${order}`)
     if (JSON.stringify(b) !== JSON.stringify(meta.boundaries)) bad(`${meta.id}: boundaries differ between index and exam`)
+    // for the grade forecast: made from these limits by build-levels.mjs
+    if (typeof meta.level !== 'number' || meta.marks?.length !== 6) bad(`${meta.id}: no difficulty, run scripts/build-levels.mjs`)
+    else if (meta.marks.some((x, i) => Math.abs(x - order[i]) > 10)) bad(`${meta.id}: limits in the model far from the real ones, run scripts/build-levels.mjs again`)
   }
   if (!exam.hvp) bad(`${meta.id}: grading guidelines missing`)
   else if (!exam.hvp.generalText) bad(`${meta.id}: general grading rules empty`)
@@ -96,6 +99,7 @@ for (const meta of index.exams.filter((e) => !e.practice)) {
   }
   if (total !== 120) bad(`${meta.id}: max ${total}, expected 120`)
 }
+for (const s of ['ma', 'fy']) if (Math.abs((index.national?.[s] ?? []).reduce((a, b) => a + b, 0) - 1) > 0.01) bad(`${s}: no national shares of the grades, run scripts/build-levels.mjs`)
 if (questions + exercises !== index.questions.length) bad(`index has ${index.questions.length} questions, exams ${questions}, practice ${exercises}`)
 
 // --- the simulations (src/sim): their links must lead to the exercises they name, and to steps that exist

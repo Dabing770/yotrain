@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
 import { useT } from '../i18n'
 import Coach from '../components/Coach'
+import GradeForecast from '../components/GradeForecast'
 import ProgressChart from '../components/ProgressChart'
 import { ErrorBox, Loading, useNow } from '../components/ui'
 import { fmtDuration, pct } from '../lib/format'
@@ -10,7 +11,7 @@ import { doneOf, subjectProgress, type GroupProgress, type Share, type SubjectPr
 import { useDb } from '../store'
 import { SUBJECTS, SUBJECT_NAME } from '../subjects'
 
-/** How far both subjects are, side by side whatever the switch says, and a coach to ask what comes next. */
+/** The grades to expect and how far both subjects are, side by side whatever the switch says, and a coach to ask what comes next. */
 export default function Progress() {
   const { t } = useT()
   const { data: index, error } = useIndex()
@@ -41,6 +42,7 @@ export default function Progress() {
       </header>
       <div className="progress-grid">
         <div className="progress-main">
+          <GradeForecast index={index} now={minute} />
           <ProgressChart subjects={subjects} now={minute} />
           <div className="progress-subjects">
             {subjects.map((p) => (
