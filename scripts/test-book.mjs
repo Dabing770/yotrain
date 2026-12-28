@@ -103,6 +103,12 @@ test('every page number leads to the page with the exercise, and every solution 
     assert.match(await textOf(q.page), new RegExp(`(^|\\D)${q.number}\\.`), `${q.id} on page ${q.page}`)
     if (q.solutionPage) assert.match(await textOf(q.solutionPage), new RegExp(`(^|\\D)${q.number}\\.`), `solution of ${q.id} on page ${q.solutionPage}`)
   }
+  // the theory: the page has the heading of the section, or the chapter begins there
+  const theories = new Map()
+  for (const e of book)
+    for (const q of JSON.parse(fs.readFileSync(path.join(ROOT, `public/data/exams/${e.id}.json`), 'utf8')).parts.flatMap((p) => p.questions)) theories.set(q.theory.code, q.theory)
+  assert.equal(theories.size, 48 + 1 + 15) // sections with exercises, chapter 9, and parts of the other whole chapters
+  for (const x of theories.values()) assert.match(await textOf(x.page), x.code.includes('.') ? new RegExp(`(^|\\D)${x.code.replace('.', '\\.')} `) : /CHAPTER/i, `${x.code} on page ${x.page}`)
   assert.ok(bookUrl(7).endsWith('/book-of-proof.pdf#page=21'))
   assert.deepEqual([pageLabel(1), pageLabel(0), pageLabel(-4), pageLabel(-13)], ['1', 'xiv', 'x', 'i'])
 })

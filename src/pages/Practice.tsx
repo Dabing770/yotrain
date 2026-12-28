@@ -272,6 +272,11 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
         <article className="card question-card">
           <div className="q-meta">
             {library !== undefined && <Link to={`/exam/${exam.id}`}>{examTitle(exam, t, lang)}</Link>}
+            {q.theory && (
+              <BookPage page={q.theory.page} title={`${q.theory.code} ${q.theory.title}`}>
+                {t('bookTheory', { s: q.theory.code, n: q.theory.page })}
+              </BookPage>
+            )}
             {q.page ? <BookPage page={q.page} /> : <span className="pill">{partLabel(q.part, t)}</span>}
             <span className="muted">{t('maxPoints', { n: q.points })}</span>
             <TopicChips topics={q.topics} small />

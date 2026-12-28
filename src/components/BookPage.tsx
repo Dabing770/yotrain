@@ -4,7 +4,7 @@ import { BOOK_SITE, bookUrl, openBook } from '../lib/book'
 import Icon from './Icon'
 
 /** A page number of Book of Proof: opens the book there. With Ctrl or the middle button it opens in a tab of its own. */
-export function BookPage({ page, className = 'pill book-page', children }: { page: number; className?: string; children?: ReactNode }) {
+export function BookPage({ page, title, className = 'pill book-page', children }: { page: number; /** what is there */ title?: string; className?: string; children?: ReactNode }) {
   const { t } = useT()
   return (
     <a
@@ -12,7 +12,7 @@ export function BookPage({ page, className = 'pill book-page', children }: { pag
       target="_blank"
       rel="noreferrer"
       className={className}
-      title={t('bookOpen', { n: page })}
+      title={title ? `${title} · ${t('bookOpen', { n: page })}` : t('bookOpen', { n: page })}
       onClick={(e) => {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
         e.preventDefault()

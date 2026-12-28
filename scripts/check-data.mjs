@@ -64,6 +64,7 @@ for (const meta of book) {
     page = q.page
     if (q.solutionPage !== undefined && !(q.solutionPage >= 292 && q.solutionPage <= 364 && q.number % 2 && q.hvp?.text)) bad(`${where}: solution on page ${q.solutionPage}`)
     if (q.solutionPage) solved++
+    if (!(q.theory?.page >= 3 && q.theory.page <= q.page && q.theory.code && q.theory.title)) bad(`${where}: theory ${JSON.stringify(q.theory)}`)
     if (listed?.page !== q.page || listed?.solutionPage !== q.solutionPage || listed?.examId !== meta.id) bad(`${where}: index and data differ`)
     if (!q.md || !q.html || !q.title || q.points !== 6 || q.topics.join() !== `bop${meta.book.chapter}`) bad(`${where}: incomplete`)
     if (/katex-error|\$\$?[^$<]*\\[a-z]+[^$<]*\$/.test(q.html) || /[\\$]/.test(q.title)) bad(`${where}: unrendered/garbled math`)

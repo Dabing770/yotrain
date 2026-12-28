@@ -73,6 +73,8 @@ export type Question = {
   hvp: { html: string | null; text: string } | null
   page?: number
   solutionPage?: number
+  /** the section of the book that explains what the exercise is about */
+  theory?: { code: string; title: string; page: number }
 }
 export type HvpKind = 'xml' | 'pdf' | 'own' | 'book'
 export type HvpInfo = {

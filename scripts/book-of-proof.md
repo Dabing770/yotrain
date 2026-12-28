@@ -976,6 +976,9 @@
 12 @110 Show that $\sum_{k=0}^{n}\binom{n}{k}\binom{k}{m}=\binom{n}{m}2^{n-m}$.
 
 # 4 @113 Direct Proof
+~ 4.3 @118 Direct Proof
+~ 4.4 @124 Using Cases: 14-16, 22
+~ 4.5 @125 Treating Similar Cases: 17
 
 > Use the method of direct proof to prove the following statements.
 
@@ -1036,6 +1039,8 @@
 28 @127 Let $a,b,c\in\Z$. Suppose $a$ and $b$ are not both zero, and $c\neq0$. Prove that $c\cdot\gcd(a,b)\leq\gcd(ca,cb)$.
 
 # 5 @128 Contrapositive Proof
+~ 5.1 @128 Contrapositive Proof
+~ 5.2 @131 Congruence of Integers: 18-24, 27, 30, 32
 
 > Prove the following statements with contrapositive proof. (In each case, think about how a direct proof would work. In most cases contrapositive is easier.)
 
@@ -1106,6 +1111,9 @@
 32 @136 If $a\equiv b$ (mod $n$), then $a$ and $b$ have the same remainder when divided by $n$.
 
 # 6 @137 Proof by Contradiction
+~ 6.1 @138 Proving Statements with Contradiction
+~ 6.2 @141 Proving Conditional Statements by Contradiction: 1, 2, 8, 9, 15, 16, 18, 22
+~ 4.2 @115 Definitions: 19
 
 > Use the method of proof by contradiction to prove the following statements. (In each case, you should also think about how a direct or contrapositive proof would work. You will find in most cases that proof by contradiction is easier.)
 
@@ -1160,6 +1168,12 @@
 24 @144 The number $\log_{2}3$ is irrational.
 
 # 7 @147 Proving Non-Conditional Statements
+~ 7.1 @147 If-and-Only-If Proof
+~ 7.3 @150 Existence Proofs; Existence and Uniqueness Proofs: 12, 17, 18, 20, 28-30, 34
+~ 4.2 @115 Definitions: 13, 16, 22-27, 31-33
+~ 4.3 @118 Direct Proof: 19
+~ 5.2 @131 Congruence of Integers: 10
+~ 6.1 @138 Proving Statements with Contradiction: 21
 
 > Prove the following statements. These exercises are cumulative, covering all techniques addressed in Chapters 4–7.
 
@@ -1236,6 +1250,9 @@
 36 @156 Suppose $a,b\in\N$. Then $a=\operatorname{lcm}(a,b)$ if and only if $b|a$.
 
 # 8 @157 Proofs Involving Sets
+~ 8.3 @162 How to Prove A = B
+~ 8.1 @157 How to Prove a ∈ A: 5
+~ 8.2 @159 How to Prove A ⊆ B: 1, 3, 4, 6, 7, 19, 21, 22, 25, 29, 31
 
 > Use the methods introduced in this chapter to prove the following statements.
 
@@ -1376,6 +1393,8 @@
 35 @179 In Chapter 5, Exercise 25 asked you to prove that if $2^{n}-1$ is prime, then $n$ is prime. Is the converse true?
 
 # 10 @180 Mathematical Induction
+~ 10.1 @182 Proof by Induction
+~ 10.5 @193 Fibonacci Numbers: 25-30, 32, 42
 
 > Prove the following statements with either induction, strong induction or proof by smallest counterexample.
 

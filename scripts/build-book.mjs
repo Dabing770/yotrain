@@ -3,6 +3,9 @@
 //
 // scripts/book-of-proof.md:
 //   # 1.1 @3 Introduction to Sets     a section (or a whole chapter) and the printed page it starts on
+//   ~ 4.4 @124 Using Cases: 14-16, 22  the theory for these exercises; without numbers for all the others. Without
+//                                     such lines it is the section itself. Where the method is for the reader to find
+//                                     (chapters 7 and 9), it names what the exercise is about, not how it is proved
 //   > Write each of …                 the instruction for the exercises after it
 //   5 @7 $\{x\in \R:x^{2}=3\}$        exercise 5, printed on page 7; "(a) …" lines are its sub-questions
 // scripts/book-of-proof-solutions.json: page and text of the solutions at the back of the book (odd numbers only).
@@ -108,9 +111,19 @@ for (const chunk of source.split(/^# /m).slice(1)) {
   const topic = `bop${ch}`
   const solutions = SOLUTIONS[code] ?? {}
   const used = new Set()
+  const theories = []
+  let rest = chunk.slice(head[0].length)
+  for (let m; (m = /^~ (\S+) @(\d+) ([^:\n]+)(?:: ([\d, -]+))?\n/.exec(rest)); rest = rest.slice(m[0].length)) {
+    const numbers = m[4]?.split(',').flatMap((x) => {
+      const [from, to = from] = x.trim().split('-').map(Number)
+      return Array.from({ length: to - from + 1 }, (_, i) => from + i)
+    })
+    theories.push({ numbers, theory: { code: m[1], title: m[3], page: Number(m[2]) } })
+  }
+  const theoryOf = (n) => (theories.find((x) => x.numbers?.includes(n)) ?? theories.find((x) => !x.numbers))?.theory ?? { code, title, page: Number(start) }
   const parts = []
   let last = 0
-  for (const block of chunk.slice(head[0].length).split(/\n(?=> |\d+ @)/).map((b) => b.trim()).filter(Boolean)) {
+  for (const block of rest.split(/\n(?=> |\d+ @)/).map((b) => b.trim()).filter(Boolean)) {
     if (block.startsWith('> ')) {
       parts.push({ id: `x${parts.length + 1}`, md: block.slice(2), questions: [] })
       continue
@@ -142,6 +155,7 @@ for (const chunk of source.split(/^# /m).slice(1)) {
       part: solution ? 'solved' : 'unsolved',
       topics: [topic],
       page: Number(m[2]),
+      theory: theoryOf(number),
       ...(solution ? { solutionPage: solution.page } : {}),
       html: check(where, layout(text)),
       md: text.replace(/!\[[^\]]*\]\([^)]*\)/g, '[kuva]'),
@@ -150,6 +164,8 @@ for (const chunk of source.split(/^# /m).slice(1)) {
   }
   for (const n of Object.keys(solutions)) if (!used.has(n)) problems.push(`${code}: a solution for exercise ${n}, which does not exist`)
   const questions = parts.flatMap((p) => p.questions)
+  const listed = theories.flatMap((x) => x.numbers ?? [])
+  if (new Set(listed).size !== listed.length || listed.some((n) => !questions.some((q) => q.number === n))) problems.push(`${code}: the theory of an exercise twice, or of one that does not exist`)
   const meta = {
     id,
     subject: 'bop',
