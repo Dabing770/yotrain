@@ -7,7 +7,6 @@ import { Spring } from '../lib/spring'
 import { useThumb } from '../lib/useThumb'
 import Icon, { Chev } from './Icon'
 import { useT } from '../i18n'
-import { sectionName } from '../lib/book'
 import { fmtClock } from '../lib/format'
 import { topicName } from '../topics'
 import { TOPIC_BY_ID, type TopicId } from '../topics'
@@ -382,7 +381,7 @@ export function seasonLabel(season: string, t: ReturnType<typeof useT>['t']) {
 }
 
 export function examTitle(e: Pick<ExamMeta, 'year' | 'season' | 'practice' | 'book'>, t: ReturnType<typeof useT>['t'], lang: string) {
-  if (e.book) return `${e.book.kind ? 'Calculus' : 'Book of Proof'} ${sectionName(e.book)}`
+  if (e.book) return `Book of Proof ${e.book.code}`
   if (e.practice || !e.season) return `${t('harjShort')} ${e.practice?.code ?? ''}`
   return lang === 'fi' ? `${e.year} ${seasonLabel(e.season, t)}` : lang === 'zh' ? `${e.year} ${seasonLabel(e.season, t)}季` : `${seasonLabel(e.season, t)} ${e.year}`
 }

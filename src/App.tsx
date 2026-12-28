@@ -3,7 +3,7 @@ import { HashRouter, NavLink, Route, Routes, useLocation, useNavigate } from 're
 import { useT } from './i18n'
 import { useMemo } from 'react'
 import { getDb, getSettings, updateSettings, useDbLoaded, useSettings } from './store'
-import { isBook, SUBJECTS, SUBJECT_NAME, SUBJECT_TINY, subjectOf, useSubject, useSubjectDb } from './subjects'
+import { SUBJECTS, SUBJECT_NAME, SUBJECT_SHORT, subjectOf, useSubject, useSubjectDb } from './subjects'
 import { wrongItems } from './lib/review'
 import { Loading, Segmented } from './components/ui'
 import Icon, { type IconName } from './components/Icon'
@@ -88,8 +88,8 @@ function FollowSubject() {
     const quiz = page === 'quiz' ? getDb().quizzes[id ?? ''] : undefined
     if (page === 'sim') updateSettings({ subject: 'fy' })
     else if (quiz) updateSettings({ subject: quizSubject(quiz) })
-    // multiple choice has nothing from the textbooks
-    else if (page === 'quiz' && getDb().quizzes && isBook(getSettings().subject)) updateSettings({ subject: 'ma' })
+    // multiple choice has no Book of Proof
+    else if (page === 'quiz' && getDb().quizzes && getSettings().subject === 'bop') updateSettings({ subject: 'ma' })
     else if (examId) updateSettings({ subject: subjectOf(examId) })
   }, [pathname, loaded])
   return null
@@ -104,13 +104,13 @@ function SubjectSwitch() {
     <div className="subject-switch" aria-label={t('subject')}>
       <Segmented
         value={subject}
-        options={SUBJECTS.map((s) => ({ value: s, label: <span title={SUBJECT_NAME[s][lang]}>{SUBJECT_TINY[s][lang]}</span> }))}
+        options={SUBJECTS.map((s) => ({ value: s, label: SUBJECT_SHORT[s][lang] === SUBJECT_NAME[s][lang] ? SUBJECT_NAME[s][lang] : <span title={SUBJECT_NAME[s][lang]}>{SUBJECT_SHORT[s][lang]}</span> }))}
         onChange={(s) => {
           if (s === subject) return
           updateSettings({ subject: s })
           // these pages belong to one subject (and the library's filters too): start from the other one's library
           if (/^\/(exam|practice|mock|library|sim)/.test(pathname)) navigate('/library')
-          else if (pathname.startsWith('/quiz')) navigate(isBook(s) ? '/library' : '/quiz')
+          else if (pathname.startsWith('/quiz')) navigate(s === 'bop' ? '/library' : '/quiz')
         }}
       />
     </div>
@@ -127,7 +127,7 @@ function Nav() {
     { to: '/', icon: 'home', label: t('navHome'), end: true },
     { to: '/library', icon: 'library', label: t('navLibrary') },
     // multiple choice is written for the exam
-    ...(isBook(subject) ? [] : [{ to: '/quiz', icon: 'choice' as const, label: t('navQuiz') }]),
+    ...(subject === 'bop' ? [] : [{ to: '/quiz', icon: 'choice' as const, label: t('navQuiz') }]),
     { to: '/review', icon: 'wrong', label: t('navReview'), badge: wrongCount },
     { to: '/progress', icon: 'trend', label: t('navProgress') },
     { to: '/history', icon: 'chart', label: t('navHistory') },
@@ -164,15 +164,15 @@ function Nav() {
 }
 
 function Book() {
-  const open = useOpenPage()
+  const page = useOpenPage()
   const { pathname } = useLocation()
   // leaving the page of the site leaves the book too
   useEffect(() => () => openBook(null), [pathname])
-  if (!open) return null
+  if (page === null) return null
   return (
     <ErrorBoundary resetKey={pathname}>
       <Suspense fallback={null}>
-        <BookReader key={open.book} {...open} />
+        <BookReader page={page} />
       </Suspense>
     </ErrorBoundary>
   )

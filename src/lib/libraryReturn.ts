@@ -12,25 +12,20 @@ export type Returning = { returning?: boolean }
 
 const KEY = 'yotrain.library.scroll'
 
-export function rememberPlace(search: string, shown = 0) {
+export function rememberPlace(search: string) {
   try {
-    sessionStorage.setItem(KEY, JSON.stringify({ search, y: window.scrollY, shown }))
+    sessionStorage.setItem(KEY, JSON.stringify({ search, y: window.scrollY }))
   } catch {
     // private mode: the list then simply opens at the top
   }
 }
 
-function saved(search: string): { y?: number; shown?: number } {
+/** Scroll position of the list with these filters, if that was the last one left. */
+export function placeIn(search: string): number | undefined {
   try {
-    const x = JSON.parse(sessionStorage.getItem(KEY) ?? 'null')
-    return x?.search === search ? x : {}
+    const saved = JSON.parse(sessionStorage.getItem(KEY) ?? 'null')
+    return saved?.search === search ? saved.y : undefined
   } catch {
-    return {}
+    return undefined
   }
 }
-
-/** How many rows the list with these filters showed, if that was the last one left. */
-export const shownIn = (search: string) => saved(search).shown ?? 0
-
-/** Scroll position of the list with these filters, if that was the last one left. */
-export const placeIn = (search: string): number | undefined => saved(search).y

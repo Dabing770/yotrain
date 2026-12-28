@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { expandExam, expandIndex, type CalcPlaces, type CalcSet } from './lib/calculus'
 
 export type QuestionMeta = {
   id: string
@@ -12,17 +11,15 @@ export type QuestionMeta = {
   topics: string[]
   /** share of the points that picking options at random gives; only with choice items */
   guess?: number
-  /** a textbook: the page of the exercise, and that of its solution at the back; see lib/book.ts for the number printed there */
+  /** Book of Proof: the printed page of the exercise, and that of its solution at the back of the book */
   page?: number
   solutionPage?: number
 }
 /** code "3.2", module "fy3", moduleTitle "FY3 Energia ja lämpö" */
 export type PracticeSet = { code: string; title: string; module: string; moduleTitle: string }
-/** A section of a textbook, "1.1", or a whole chapter, "4"; pages as lib/book.ts counts them. */
+/** A section of Book of Proof, "1.1", or a whole chapter, "4"; pages as printed in the book. */
 export type BookSection = {
   code: string
-  /** Calculus: a section or appendix, or what stands at the end of a chapter */
-  kind?: 'sec' | 'check' | 'quiz' | 'review' | 'plus'
   title: string
   chapter: number
   chapterTitle: string
@@ -32,13 +29,13 @@ export type BookSection = {
 }
 export type ExamMeta = {
   id: string
-  subject: 'ma' | 'fy' | 'bop' | 'calc'
+  subject: 'ma' | 'fy' | 'bop'
   year: number
   /** null for a practice set and for a section of the book */
   season: 'kevat' | 'syksy' | null
   /** a set of basic exercises on one topic instead of a past exam */
   practice?: PracticeSet
-  /** the exercises of a section of a textbook instead of a past exam */
+  /** the exercises of a section of Book of Proof instead of a past exam */
   book?: BookSection
   label: string
   date: string | null
@@ -76,20 +73,12 @@ export type Question = {
   hvp: { html: string | null; text: string } | null
   page?: number
   solutionPage?: number
-  /**
-   * Calculus: where the exercise stands in the reader's own PDF, with the instruction before it, and its answer at the back.
-   * `html` and `md` are empty: the book is under copyright, and nothing of it is on the site.
-   */
-  places?: Place[]
-  answerPlaces?: Place[]
   /** the section of the book that explains what the exercise is about */
   theory?: { code: string; title: string; page: number }
 }
-/** A piece of a page: [page, left, top, right, bottom], in points from the upper left corner. */
-export type Place = [page: number, left: number, top: number, right: number, bottom: number]
-export type HvpKind = 'xml' | 'pdf' | 'own' | 'book' | 'answer'
+export type HvpKind = 'xml' | 'pdf' | 'own' | 'book'
 export type HvpInfo = {
-  /** own: the exercise's own solution, not YTL's; book: the text of the solution in Book of Proof, for the AI only; answer: the answer at the back of Calculus */
+  /** own: the exercise's own solution, not YTL's; book: the text of the solution in Book of Proof, for the AI only */
   kind: HvpKind
   status: 'preliminary' | 'final'
   pdf: string | null
@@ -97,13 +86,13 @@ export type HvpInfo = {
 }
 export type Exam = {
   id: string
-  subject: 'ma' | 'fy' | 'bop' | 'calc'
+  subject: 'ma' | 'fy' | 'bop'
   year: number
   /** null for a practice set and for a section of the book */
   season: 'kevat' | 'syksy' | null
   /** a set of basic exercises on one topic instead of a past exam */
   practice?: PracticeSet
-  /** the exercises of a section of a textbook instead of a past exam */
+  /** the exercises of a section of Book of Proof instead of a past exam */
   book?: BookSection
   label: string
   date: string | null
@@ -112,36 +101,28 @@ export type Exam = {
   hvp: HvpInfo | null
   boundaries: Boundaries | null
   introHtml: string
-  parts: { id: string; title: string; answerCount: number | null; instructionHtml: string; /** Calculus */ instruction?: Place[]; questions: Question[] }[]
+  parts: { id: string; title: string; answerCount: number | null; instructionHtml: string; questions: Question[] }[]
 }
 
 const base = import.meta.env.BASE_URL
 
-async function load<T>(name: string): Promise<T> {
-  const r = await fetch(`${base}data/${name}.json`)
-  if (!r.ok) throw new Error(r.statusText)
-  return r.json()
-}
-
 let indexPromise: Promise<Index> | null = null
 export function loadIndex(): Promise<Index> {
-  indexPromise ??= Promise.all([load<Index>('index'), loadSets()]).then(([index, sets]) => expandIndex(index, sets))
+  indexPromise ??= fetch(`${base}data/index.json`).then((r) => {
+    if (!r.ok) throw new Error(r.statusText)
+    return r.json()
+  })
   return indexPromise
-}
-
-let setsPromise: Promise<CalcSet[]> | null = null
-const loadSets = () => (setsPromise ??= load<CalcSet[]>('calculus'))
-
-async function loadCalculus(id: string): Promise<Exam> {
-  const [sets, places] = await Promise.all([loadSets(), load<CalcPlaces>(`exams/${id}`)])
-  return expandExam(sets.find((s) => s.id === id)!, places)
 }
 
 const examCache = new Map<string, Promise<Exam>>()
 export function loadExam(id: string): Promise<Exam> {
   let p = examCache.get(id)
   if (!p) {
-    p = id.startsWith('calc-') ? loadCalculus(id) : load<Exam>(`exams/${id}`)
+    p = fetch(`${base}data/exams/${id}.json`).then((r) => {
+      if (!r.ok) throw new Error(r.statusText)
+      return r.json()
+    })
     examCache.set(id, p)
   }
   return p

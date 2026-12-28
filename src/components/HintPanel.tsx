@@ -5,7 +5,6 @@ import { getHint } from '../lib/deepseek'
 import { renderMd } from '../lib/markdown'
 import { answerHtmlToText } from '../lib/answer'
 import { gatherPictures } from '../lib/images'
-import { printedQuestion } from '../lib/printed'
 import { actions, getSettings, useDb } from '../store'
 import { subjectOf } from '../subjects'
 import Icon from './Icon'
@@ -29,15 +28,14 @@ export default function HintPanel({ q, answerHtml, hasKey }: { q: Question; answ
     try {
       const settings = getSettings()
       const html = answerHtml()
-      const printed = await printedQuestion(q, settings)
       const hint = await getHint(settings, {
         subject: subjectOf(q.id),
         questionTitle: `${q.number}. ${q.title} (${q.points} p.)`,
-        questionMd: printed?.md ?? q.md,
-        officialText: printed?.answer ?? q.hvp?.text,
+        questionMd: q.md,
+        officialText: q.hvp?.text,
         answerText: answerHtmlToText(html),
         previous: hints.map((h) => h.text),
-        pictures: { ...(await gatherPictures(q.html, html, !!settings.visionModel.trim())), ...printed?.pictures },
+        pictures: await gatherPictures(q.html, html, !!settings.visionModel.trim()),
       })
       actions.addHint(q.id, hint)
     } catch (e) {

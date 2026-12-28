@@ -79,12 +79,6 @@
   --bop-2: #c79f82;
   --bop-3: #8a5a3b;
   --bop-4: #4d2e1a;
-  /* Calculus */
-  --calc: #657a12;
-  --calc-1: #e0e8b4;
-  --calc-2: #aebd55;
-  --calc-3: #657a12;
-  --calc-4: #3a470a;
   /* other subjects (time away: S2, …) */
   --other: #d97706;
   --other-1: #fde4b8;
@@ -162,11 +156,6 @@
     --bop-2: #76543d;
     --bop-3: #c99a78;
     --bop-4: #f3dcc9;
-    --calc: #b4c95a;
-    --calc-1: #272d12;
-    --calc-2: #5d6a24;
-    --calc-3: #b4c95a;
-    --calc-4: #e9f2bd;
     --other: #f59e0b;
     --other-1: #4a3208;
     --other-2: #8a5a0c;
@@ -242,11 +231,6 @@
   --bop-2: #76543d;
   --bop-3: #c99a78;
   --bop-4: #f3dcc9;
-  --calc: #b4c95a;
-  --calc-1: #272d12;
-  --calc-2: #5d6a24;
-  --calc-3: #b4c95a;
-  --calc-4: #e9f2bd;
   --other: #f59e0b;
   --other-1: #4a3208;
   --other-2: #8a5a0c;
@@ -261,9 +245,6 @@
 }
 :root[data-subject='bop'] {
   --study-color: var(--bop);
-}
-:root[data-subject='calc'] {
-  --study-color: var(--calc);
 }
 
 /* ------------------------------------------------------------------ base */
@@ -1165,9 +1146,6 @@ body:has(.home, .exam-calendar) {
 }
 .go-icon.brown {
   --tint: var(--bop);
-}
-.go-icon.olive {
-  --tint: var(--calc);
 }
 .go-icon.violet {
   --tint: var(--quiz);
@@ -2509,30 +2487,10 @@ body:has(.home, .exam-calendar) {
   :root:not(:lang(zh)) .nav:has([href='#/quiz']) a { padding-inline: 8px; font-size: 0.88rem; }
   :root:not(:lang(zh)) .nav:has([href='#/quiz']) a .icon { display: none; }
 }
-/* the bar grows no wider than 1320 px, and the icons do not fit in that either */
+/* the bar grows no wider than 1320 px, and in Finnish the icons do not fit in that either */
 @media (min-width: 1401px) {
-  :root:not(:lang(zh)) .nav:has([href='#/quiz']) a { padding-inline: 10px; }
-  :root:not(:lang(zh)) .nav:has([href='#/quiz']) a .icon { display: none; }
-}
-/* and with four subjects in the switch there is less room again, also where there is no multiple choice */
-@media (max-width: 540px) {
-  .brand { width: 28px; }
-}
-@media (max-width: 460px) {
-  .subject-switch .segmented button { padding-inline: 9px !important; }
-}
-@media (max-width: 380px) {
-  .subject-switch .segmented button { padding-inline: 6px !important; }
-}
-@media (min-width: 961px) and (max-width: 1320px) {
-  :root:lang(en) .brand { width: 28px; }
-}
-@media (min-width: 961px) {
-  :root:not(:lang(zh)) .nav a .icon { display: none; }
-}
-@media (min-width: 961px) and (max-width: 1040px) {
-  :root:not(:lang(zh)) .topbar-inner { gap: 6px; }
-  :root:not(:lang(zh)) .nav a { padding-inline: 6px; }
+  :root:lang(fi) .nav:has([href='#/quiz']) a { padding-inline: 10px; }
+  :root:lang(fi) .nav:has([href='#/quiz']) a .icon { display: none; }
 }
 @media (max-width: 440px) {
   :root:not(:lang(zh)) .nav:has([href='#/quiz']) a { min-height: 44px; justify-content: center; }
@@ -3408,10 +3366,6 @@ a.mastery-row,
 .sub-dot.bop {
   background: var(--bop);
 }
-.bars-seg.calc,
-.sub-dot.calc {
-  background: var(--calc);
-}
 .bars-seg.other,
 .sub-dot.other {
   background: var(--other);
@@ -3606,9 +3560,6 @@ a.mastery-row,
 .bop .cal-day.l1::before {
   background: var(--bop-1);
 }
-.calc .cal-day.l1::before {
-  background: var(--calc-1);
-}
 .other .cal-day.l1::before {
   background: var(--other-1);
 }
@@ -3623,9 +3574,6 @@ a.mastery-row,
 }
 .bop .cal-day.l2::before {
   background: var(--bop-2);
-}
-.calc .cal-day.l2::before {
-  background: var(--calc-2);
 }
 .other .cal-day.l2::before {
   background: var(--other-2);
@@ -3642,9 +3590,6 @@ a.mastery-row,
 .bop .cal-day.l3::before {
   background: var(--bop-3);
 }
-.calc .cal-day.l3::before {
-  background: var(--calc-3);
-}
 .other .cal-day.l3::before {
   background: var(--other-3);
 }
@@ -3659,9 +3604,6 @@ a.mastery-row,
 }
 .bop .cal-day.l4::before {
   background: var(--bop-4);
-}
-.calc .cal-day.l4::before {
-  background: var(--calc-4);
 }
 .other .cal-day.l4::before {
   background: var(--other-4);
@@ -4770,9 +4712,6 @@ input.blank:read-only {
 .weakness.bop {
   --sub: var(--bop);
 }
-.weakness.calc {
-  --sub: var(--calc);
-}
 .weakness.quiz {
   --sub: var(--quiz);
 }
@@ -5194,9 +5133,6 @@ input.blank:read-only {
 .line-plot polyline.bop {
   stroke: var(--bop);
 }
-.line-plot polyline.calc {
-  stroke: var(--calc);
-}
 .line-key {
   flex: none;
   width: 16px;
@@ -5210,9 +5146,6 @@ input.blank:read-only {
 }
 .line-key.bop {
   border-color: var(--bop);
-}
-.line-key.calc {
-  border-color: var(--calc);
 }
 .line-dot {
   position: absolute;
@@ -5233,9 +5166,6 @@ input.blank:read-only {
 }
 .line-dot.bop {
   background: var(--bop);
-}
-.line-dot.calc {
-  background: var(--calc);
 }
 .line-cross {
   position: absolute;
@@ -5281,9 +5211,6 @@ input.blank:read-only {
 }
 .progress-card.bop {
   --sub: var(--bop);
-}
-.progress-card.calc {
-  --sub: var(--calc);
 }
 .progress-top {
   display: flex;
@@ -6319,23 +6246,16 @@ summary.daily-sum::-webkit-details-marker {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  --book: var(--bop);
-  background: color-mix(in srgb, var(--book) 14%, transparent);
-  color: color-mix(in srgb, var(--book) 72%, var(--text));
+  background: color-mix(in srgb, var(--bop) 14%, transparent);
+  color: color-mix(in srgb, var(--bop) 72%, var(--text));
   text-decoration: none;
-  border: 0;
-  font-family: inherit;
-  cursor: pointer;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 @media (hover: hover) {
   .book-page:hover {
-    background: color-mix(in srgb, var(--book) 24%, transparent);
+    background: color-mix(in srgb, var(--bop) 24%, transparent);
   }
-}
-.book-page.calc {
-  --book: var(--calc);
 }
 .book-links {
   display: inline-flex;
@@ -6361,10 +6281,10 @@ summary.daily-sum::-webkit-details-marker {
   margin-top: 24px;
 }
 /* on the progress page: a row of its own under maths and physics */
-.progress-stack:has(> .progress-card:is(.bop, .calc)) {
+.progress-stack:has(> .progress-card.bop) {
   grid-column: 1 / -1;
 }
-.progress-card:is(.bop, .calc) .share-list {
+.progress-card.bop .share-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   column-gap: 32px;
@@ -6379,104 +6299,6 @@ summary.daily-sum::-webkit-details-marker {
 }
 .exam-html .book-parts p {
   margin: 0;
-}
-/* Calculus: exercises cut out of the reader's own PDF, on the white paper they are printed on */
-.book-paper {
-  padding: 14px 16px;
-  border-radius: var(--radius-s);
-  background: #fff;
-  color: #111;
-  overflow-x: auto;
-}
-.book-piece {
-  display: block;
-  max-width: 100%;
-}
-.book-piece canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.book-instruction.book-paper {
-  width: fit-content;
-  max-width: 100%;
-  padding: 10px 14px;
-}
-.book-paper-list .book-piece {
-  box-sizing: content-box;
-  max-width: calc(100% - 20px);
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: #fff;
-}
-/* the number is part of the print */
-.book-paper-list .qrow-num {
-  display: none;
-}
-@media (max-width: 720px) {
-  /* the print needs the room, and its page is on the page of the exercise */
-  .book-paper-list .qrow-page {
-    display: none;
-  }
-}
-.book-solution .collapsible {
-  flex: 1 0 100%;
-}
-.book-solution .book-paper {
-  margin-top: 6px;
-}
-/* asking for the PDF */
-.book-file {
-  display: grid;
-  justify-items: start;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding: 20px 22px;
-}
-.book-file :is(h2, p) {
-  margin: 0;
-}
-.book-file p {
-  max-width: 46rem;
-}
-.book-file.over {
-  outline: 2px dashed var(--calc);
-  outline-offset: -8px;
-}
-.question-card .book-file {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-}
-.book-scroll > .book-file {
-  max-width: 40rem;
-  margin: 8vh auto 0;
-}
-.book-file-line .btn {
-  margin-left: 4px;
-}
-/* the chapters of a long book, folded away */
-.chapter-fold {
-  padding: 4px 0;
-}
-.chapter-fold .collapsible-head {
-  font-size: 1.05rem;
-}
-.chapter-fold .exam-grid {
-  padding: 8px 2px 14px;
-}
-.chapter-name {
-  font-weight: 650;
-}
-.chapter-count {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-}
-.show-more {
-  display: block;
-  margin: 16px auto 0;
 }
 /* the reader */
 .book-reader {

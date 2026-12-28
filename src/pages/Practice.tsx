@@ -8,10 +8,7 @@ import GradeCard, { PartsTable } from '../components/GradeCard'
 import HvpPanel from '../components/HvpPanel'
 import HintPanel from '../components/HintPanel'
 import { BookPage } from '../components/BookPage'
-import { BookFileCard, BookPieces } from '../components/BookPieces'
-import { BOOKS, exerciseName, similarSolved } from '../lib/book'
-import { useBookFile } from '../lib/bookFile'
-import { printedQuestion } from '../lib/printed'
+import { similarSolved } from '../lib/book'
 import { SimLinkRow } from '../components/SimLinks'
 import { getQueue, reviewUrl, wrongItem } from '../lib/review'
 import Icon, { Chev } from '../components/Icon'
@@ -27,7 +24,7 @@ import { useAnswerClock } from '../lib/answerClock'
 import { cut } from '../lib/studylog'
 import type { FromLibrary, Returning } from '../lib/libraryReturn'
 import { topicName } from '../topics'
-import { isBook, subjectOf } from '../subjects'
+import { subjectOf } from '../subjects'
 
 export default function Practice() {
   const { examId, num } = useParams()
@@ -43,22 +40,18 @@ export default function Practice() {
 export async function runGrading(attempt: Attempt, q: Question) {
   const exam = await loadExam(attempt.examId)
   const settings = getSettings()
-  const printed = await printedQuestion(q, settings)
-  const pictures = { ...(await gatherPictures(q.html, attempt.answerHtml, !!settings.visionModel.trim())), ...printed?.pictures }
+  const pictures = await gatherPictures(q.html, attempt.answerHtml, !!settings.visionModel.trim())
   const aiGrade = await gradeAnswer(settings, {
     subject: exam.subject,
     keyed: scoreChoices(q, attempt.choices)?.parts,
-    questionTitle: exam.book ? `${BOOKS[exam.subject === 'calc' ? 'calc' : 'bop'].name}, exercise ${q.number} of ${exam.label}` : `${q.number}. ${q.title}`,
-    questionMd: printed?.md ?? q.md,
+    questionTitle: exam.book ? `Book of Proof, exercise ${q.number} of ${exam.label}` : `${q.number}. ${q.title}`,
+    questionMd: q.md,
     maxPoints: q.points,
     // re-derived so that screenshots carry the same numbers as the pictures sent along
     answerText: attempt.answerHtml ? answerHtmlToText(attempt.answerHtml) : attempt.answerText,
     pictures,
-    hvp: printed
-      ? printed.answer
-        ? { text: printed.answer, general: '', source: 'answer', preliminary: false }
-        : null
-      : q.hvp && exam.hvp
+    hvp:
+      q.hvp && exam.hvp
         ? { text: q.hvp.text, general: exam.hvp.generalText, source: exam.hvp.kind, preliminary: exam.hvp.status === 'preliminary' }
         : null,
     similar: similarSolved(exam, q),
@@ -161,8 +154,6 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
   const [emptyWarn, setEmptyWarn] = useState(false)
 
   const hasKey = !!settings.apiKey.trim()
-  const file = useBookFile()
-  const bookOf = isBook(exam.subject) ? exam.subject : 'bop'
   const fav = db.favorites.includes(q.id)
   const wrong = useMemo(() => wrongItem(db, q.id), [db, q.id])
   // Review mode: prev/next walk the frozen wrong-answer queue instead of the exam.
@@ -284,9 +275,11 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
           <div className="q-meta">
             {library !== undefined && <Link to={`/exam/${exam.id}`}>{examTitle(exam, t, lang)}</Link>}
             {q.theory && (
-              <BookPage book={bookOf} page={q.theory.page} title={`${q.theory.code} ${q.theory.title}`} label={(n) => t('bookTheory', { s: q.theory!.code, n })} />
+              <BookPage page={q.theory.page} title={`${q.theory.code} ${q.theory.title}`}>
+                {t('bookTheory', { s: q.theory.code, n: q.theory.page })}
+              </BookPage>
             )}
-            {q.page ? <BookPage book={bookOf} page={q.page} /> : <span className="pill">{partLabel(q.part, t)}</span>}
+            {q.page ? <BookPage page={q.page} /> : <span className="pill">{partLabel(q.part, t)}</span>}
             <span className="muted">{t('maxPoints', { n: q.points })}</span>
             <TopicChips topics={q.topics} small />
             {wrong && (
@@ -297,21 +290,13 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
           </div>
           <h1 className="q-title">
             {exam.book ? (
-              t('bookExercise', { n: exerciseName(exam.book, q.number) })
+              t('bookExercise', { n: `${exam.book.code}.${q.number}` })
             ) : (
               <>
                 <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
               </>
             )}
           </h1>
-          {q.places &&
-            (file ? (
-              <div className="book-paper">
-                <BookPieces places={q.places} label={t('bookExercise', { n: exam.book ? exerciseName(exam.book, q.number) : q.number })} />
-              </div>
-            ) : (
-              file === null && <BookFileCard />
-            ))}
           <ExamHtml html={q.html} fields={nFields ? { values: fields, onChange: (f) => save({ fields: f }), numbers: q.choices?.map((c) => c.n) } : undefined} />
           <SimLinkRow questionId={q.id} />
         </article>

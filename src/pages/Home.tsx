@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
-import { isBook, pickGroup, subjectOf, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
+import { pickGroup, subjectOf, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { activeMock, attemptScore, mockLeft, useDb } from '../store'
 import { ErrorBox, Loading, TopicChips, examTitle, useNow } from '../components/ui'
@@ -21,7 +21,7 @@ export default function Home() {
   const { data: index, error } = useSubjectIndex()
   const { data: all } = useIndex()
   const subject = useSubject()
-  const book = isBook(subject)
+  const book = subject === 'bop'
   const { t, lang } = useT()
   const db = useSubjectDb()
   const fullDb = useDb()
@@ -64,7 +64,7 @@ export default function Home() {
       <header className="hero">
         <div>
           <h1>{t('homeTitle')}</h1>
-          <p className="muted">{t(subject === 'calc' ? 'calcSub' : book ? 'bookSub' : subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
+          <p className="muted">{t(book ? 'bookSub' : subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
         </div>
         <ExamCountdown />
       </header>
@@ -129,7 +129,7 @@ export default function Home() {
               </GoRow>
             )}
             {book ? (
-              <GoRow to="/library" icon="library" tint={subject === 'calc' ? 'olive' : 'brown'} title={t('bookHome')}>
+              <GoRow to="/library" icon="library" tint="brown" title={t('bookHome')}>
                 {stats.done}/{stats.total} {t('questions')}
               </GoRow>
             ) : (

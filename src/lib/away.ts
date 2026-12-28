@@ -1,4 +1,4 @@
-import { actions, getSettings, uid, type StudySubject } from '../store'
+import { actions, getSettings, STUDY_SUBJECTS, uid, type StudySubject } from '../store'
 import { logSpan, type Target } from './studylog'
 
 /**
@@ -53,6 +53,11 @@ function read<T>(key: string): T | null {
   } catch {
     return null
   }
+}
+/** The same for time away; nothing is asked about a subject that the site no longer has. */
+function readAway<T extends { subject?: StudySubject }>(key: string): T | null {
+  const q = read<T>(key)
+  return q?.subject && !STUDY_SUBJECTS.includes(q.subject) ? null : q
 }
 function write(key: string, value: unknown) {
   try {
@@ -132,7 +137,7 @@ function check(now = Date.now()) {
     idle = away = null
     notify()
   }
-  const seen = read<{ at: number; subject?: StudySubject; ref?: string }>(SEEN)
+  const seen = readAway<{ at: number; subject?: StudySubject; ref?: string }>(SEEN)
   const gap = seen ? now - seen.at : 0
   if (seen && !getAway() && !page?.paused?.() && getSettings().askAway && gap >= AWAY_MIN && gap <= AWAY_MAX) {
     away = { from: seen.at, subject: seen.subject ?? getSettings().subject, ref: seen.ref }
@@ -216,7 +221,7 @@ export function answerAway(study?: { start: number; end: number; subject: StudyS
 
 export function startAway() {
   // a question left unanswered (the page was reloaded or closed while it was open)
-  const open = read<Away>(PENDING)
+  const open = readAway<Away>(PENDING)
   if (open && fresh(open, Date.now())) away = open
   else write(PENDING, null)
   check()
@@ -242,7 +247,7 @@ export function startAway() {
   // answered or asked in another tab
   window.addEventListener('storage', (e) => {
     if (e.key !== PENDING) return
-    away = read<Away>(PENDING)
+    away = readAway<Away>(PENDING)
     // the user has just been there: nothing more to ask about that time here
     if (!away) touchedAt = Date.now()
     notify()

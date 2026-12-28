@@ -9,7 +9,7 @@ import { ErrorBox, Loading, useNow } from '../components/ui'
 import { fmtDuration, pct } from '../lib/format'
 import { doneOf, subjectProgress, type GroupProgress, type Share, type SubjectProgress } from '../lib/progress'
 import { updateSettings, useDb } from '../store'
-import { isBook, SUBJECTS, SUBJECT_NAME, type BookSubject } from '../subjects'
+import { SUBJECTS, SUBJECT_NAME } from '../subjects'
 import { subjectOfTopic } from '../topics'
 
 /** The grades to expect and how far every subject is, side by side whatever the switch says, and a coach to ask what comes next. */
@@ -48,7 +48,7 @@ export default function Progress() {
           <div className="progress-subjects">
             {subjects.map((p) => (
               <div key={p.subject} className="progress-stack">
-                {isBook(p.subject) ? <BookCard book={p.subject} g={p.exams} /> : <SubjectCard p={p} />}
+                {p.subject === 'bop' ? <BookCard g={p.exams} /> : <SubjectCard p={p} />}
                 {p.practice && <BasicsCard g={p.practice} />}
               </div>
             ))}
@@ -103,13 +103,13 @@ function BasicsCard({ g }: { g: GroupProgress }) {
   )
 }
 
-/** A textbook by chapter: a subject of its own, and nothing of it is in the figures of maths. */
-function BookCard({ book, g }: { book: BookSubject; g: GroupProgress }) {
+/** Book of Proof by chapter: a book of its own, and nothing of it is in the figures of maths. */
+function BookCard({ g }: { g: GroupProgress }) {
   const { t, lang } = useT()
   return (
     <GroupCard
-      className={book}
-      name={SUBJECT_NAME[book][lang]}
+      className="bop"
+      name={SUBJECT_NAME.bop[lang]}
       g={g}
       done={t('bookDone', { n: doneOf(g.share), m: g.share.total })}
       noPace={t('bookNoPace')}

@@ -5,7 +5,7 @@ import { makePracticePrompt, type PromptLevel } from '../lib/deepseek'
 import { renderMd } from '../lib/markdown'
 import { focusTopics, loadPrompt, promptTopics, savePrompt, topicLevels, type SavedPrompt, type TopicLevel } from '../lib/weakness'
 import { getSettings, useSettings } from '../store'
-import { isBook, pickGroup, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
+import { pickGroup, SUBJECT_NAME, useSubject, useSubjectDb, useSubjectIndex } from '../subjects'
 import { Segmented } from './ui'
 
 const COUNTS = ['5', '10', '15'] as const
@@ -20,7 +20,7 @@ export default function PracticePrompt() {
   const basics = useMemo(() => (index ? topicLevels(pickGroup(index, true), db) : []), [index, db])
   const [picked, setPicked] = useState<'yo' | 'harj'>()
   // the prompt is about the exam: nothing to write for Book of Proof
-  if (!index || isBook(subject)) return null
+  if (!index || subject === 'bop') return null
   // the same two groups as the radar charts; starts with one that has results
   const graded = (ls: TopicLevel[]) => ls.some((l) => l.avg !== undefined)
   const group = !basics.length ? 'yo' : (picked ?? (graded(basics) && !graded(exams) ? 'harj' : 'yo'))

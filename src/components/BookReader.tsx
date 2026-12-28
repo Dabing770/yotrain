@@ -1,36 +1,36 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { RenderTask } from 'pdfjs-dist/legacy/build/pdf.mjs'
+// the build for older browsers too: the other one needs the very latest
+import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist/legacy/build/pdf.mjs'
+import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'
 import { useIndex } from '../data'
 import { useT } from '../i18n'
-import { BOOKS, bookUrl, openBook, pageLabel, pageOf, sectionName, type OpenPage } from '../lib/book'
-import { useBookFile } from '../lib/bookFile'
-import { loadBook } from '../lib/pdf'
-import type { BookSubject } from '../subjects'
-import { BookFileCard } from './BookPieces'
+import { BOOK_PAGES, BOOK_PDF, bookUrl, FRONT, openBook, pageLabel } from '../lib/book'
 import Icon from './Icon'
+
+GlobalWorkerOptions.workerSrc = workerUrl
+
+let loaded: Promise<PDFDocumentProxy> | null = null
+/** The book, loaded once; after a failure the next try starts anew. */
+function loadBook() {
+  loaded ??= getDocument({ url: new URL(BOOK_PDF, location.href).href }).promise.catch((e) => {
+    loaded = null
+    throw e
+  })
+  return loaded
+}
 
 const ZOOMS = [0.75, 1, 1.25, 1.5, 2]
 /** Width of a page at zoom 1, in CSS pixels: the type is then a little larger than in print. */
 const WIDTH = 700
 
 /** What comes after the last section. */
-const BACK: Record<BookSubject, { name: string; title: string; page: number }[]> = {
-  bop: [
-    { name: 'Solutions', title: '', page: 292 },
-    { name: 'Index', title: '', page: 365 },
-  ],
-  calc: [
-    { name: 'Answers', title: '', page: 1235 },
-    { name: 'Index', title: '', page: 1305 },
-  ],
-}
+const BACK = [
+  { code: 'Solutions', title: '', page: 292 },
+  { code: 'Index', title: '', page: 365 },
+]
 
-/** A textbook over the page of the site, one page at a time. */
-export default function BookReader({ book, page }: OpenPage) {
-  const { front, last, name } = BOOKS[book]
-  const url = bookUrl(page, book)
-  const file = useBookFile()
-  const missing = !url && !file
+/** Book of Proof over the page of the site, one page at a time. */
+export default function BookReader({ page }: { page: number }) {
   const { t } = useT()
   const { data: index } = useIndex()
   const dialog = useRef<HTMLDialogElement>(null)
@@ -65,15 +65,15 @@ export default function BookReader({ book, page }: OpenPage) {
 
   const width = Math.round(Math.min(WIDTH, room) * zoom)
   useEffect(() => {
-    if (!width || missing) return
+    if (!width) return
     let task: RenderTask | undefined
     let stop = false
     setBusy(true)
     setError('')
     const draw = async () => {
-      const pdf = await loadBook(book)
+      const pdf = await loadBook()
       if (stop) return
-      const sheetOf = await pdf.getPage(page + front)
+      const sheetOf = await pdf.getPage(page + FRONT)
       if (stop) return
       const css = width / sheetOf.getViewport({ scale: 1 }).width
       const dense = Math.min(3, Math.max(1.5, devicePixelRatio || 1))
@@ -84,7 +84,7 @@ export default function BookReader({ book, page }: OpenPage) {
       canvas.height = Math.round(viewport.height)
       canvas.style.width = `${width}px`
       canvas.setAttribute('role', 'img')
-      canvas.setAttribute('aria-label', t('bookPage', { n: pageLabel(page, book) }))
+      canvas.setAttribute('aria-label', t('bookPage', { n: pageLabel(page) }))
       task = sheetOf.render({ canvas, viewport })
       await task.promise
       if (stop) return
@@ -101,7 +101,7 @@ export default function BookReader({ book, page }: OpenPage) {
       task?.cancel()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [book, page, width, missing])
+  }, [page, width])
 
   // a new page starts at its top
   useEffect(() => {
@@ -109,20 +109,17 @@ export default function BookReader({ book, page }: OpenPage) {
     setTyped(undefined)
   }, [page])
 
-  const sections = useMemo(
-    () => [...(index?.exams ?? []).flatMap((e) => (e.book && e.subject === book ? [{ ...e.book, name: sectionName(e.book), title: e.book.kind && e.book.kind !== 'sec' ? '' : e.book.title }] : [])), ...BACK[book]],
-    [index, book],
-  )
+  const sections = useMemo(() => [...(index?.exams ?? []).flatMap((e) => (e.book ? [e.book] : [])), ...BACK], [index])
   // the section whose exercises are here, or else the last one that has begun by this page
-  const here = (sections.find((s) => 'exercisePage' in s && s.exercisePage === page) ?? sections.filter((s) => s.page <= page).pop())?.name ?? ''
+  const here = (sections.find((s) => 'exercisePage' in s && s.exercisePage === page) ?? sections.filter((s) => s.page <= page).pop())?.code ?? ''
   const at = ZOOMS.indexOf(zoom)
-  const go = (n: number) => openBook(n, book)
+  const go = (n: number) => openBook(n)
 
   return (
     <dialog
       ref={dialog}
       className="book-reader"
-      aria-label={name}
+      aria-label="Book of Proof"
       onCancel={(e) => {
         e.preventDefault()
         openBook(null)
@@ -137,39 +134,39 @@ export default function BookReader({ book, page }: OpenPage) {
       }}
     >
       <div className="book-bar">
-        <select value={here} onChange={(e) => go(sections.find((s) => s.name === e.target.value)!.page)} aria-label={t('bookSection')}>
-          {!here && <option value="">{name}</option>}
+        <select value={here} onChange={(e) => go(sections.find((s) => s.code === e.target.value)!.page)} aria-label={t('bookSection')}>
+          {!here && <option value="">Book of Proof</option>}
           {sections.map((s) => (
-            <option key={s.name} value={s.name}>
-              {s.name} {s.title}
+            <option key={s.code} value={s.code}>
+              {s.code} {s.title}
             </option>
           ))}
         </select>
         <div className="book-turn">
-          <button className="icon-btn" onClick={() => go(page - 1)} disabled={page <= 1 - front} title={t('bookPrev')} aria-label={t('bookPrev')}>
+          <button className="icon-btn" onClick={() => go(page - 1)} disabled={page <= 1 - FRONT} title={t('bookPrev')} aria-label={t('bookPrev')}>
             <Icon name="left" />
           </button>
           <form
             onSubmit={(e) => {
               e.preventDefault()
-              const n = pageOf(typed ?? '', book)
-              if (n !== undefined) go(n)
+              const n = Number(typed)
+              if (typed?.trim() && Number.isInteger(n)) go(Math.max(1, n))
               setTyped(undefined)
               box.current?.focus()
             }}
           >
             <input
-              inputMode={book === 'calc' ? 'text' : 'numeric'}
-              value={typed ?? pageLabel(page, book)}
+              inputMode="numeric"
+              value={typed ?? pageLabel(page)}
               onChange={(e) => setTyped(e.target.value)}
               onFocus={(e) => e.target.select()}
               onBlur={() => setTyped(undefined)}
               aria-label={t('bookGo')}
               title={t('bookGo')}
             />
-            <span className="muted small">/ {pageLabel(last, book)}</span>
+            <span className="muted small">/ {BOOK_PAGES}</span>
           </form>
-          <button className="icon-btn" onClick={() => go(page + 1)} disabled={page >= last} title={t('bookNext')} aria-label={t('bookNext')}>
+          <button className="icon-btn" onClick={() => go(page + 1)} disabled={page >= BOOK_PAGES} title={t('bookNext')} aria-label={t('bookNext')}>
             <Icon name="right" />
           </button>
         </div>
@@ -180,28 +177,22 @@ export default function BookReader({ book, page }: OpenPage) {
           <button className="icon-btn" onClick={() => setZoom(ZOOMS[at + 1])} disabled={at === ZOOMS.length - 1} title={t('bookLarger')} aria-label={t('bookLarger')}>
             <Icon name="plus" />
           </button>
-          {url && (
-            <a className="btn ghost small" href={url} target="_blank" rel="noreferrer" title={t('bookTab')} aria-label={t('bookTab')}>
-              <span className="book-tab">{t('bookTab')} </span>↗
-            </a>
-          )}
+          <a className="btn ghost small" href={bookUrl(page)} target="_blank" rel="noreferrer" title={t('bookTab')} aria-label={t('bookTab')}>
+            <span className="book-tab">{t('bookTab')} </span>↗
+          </a>
           <button className="icon-btn" onClick={() => openBook(null)} title={t('close')} aria-label={t('close')}>
             <Icon name="close" />
           </button>
         </div>
       </div>
       <div className="book-scroll" ref={box} tabIndex={-1}>
-        {missing ? (
-          file === null && <BookFileCard />
-        ) : error ? (
+        {error ? (
           <div className="book-error">
-            <p>{t(url ? 'bookError' : file?.url ? 'bookFileOffline' : 'bookFileBroken')}</p>
+            <p>{t('bookError')}</p>
             <p className="muted small">{error}</p>
-            {url && (
-              <a className="btn" href={url} target="_blank" rel="noreferrer">
-                {t('bookTab')} ↗
-              </a>
-            )}
+            <a className="btn" href={bookUrl(page)} target="_blank" rel="noreferrer">
+              {t('bookTab')} ↗
+            </a>
           </div>
         ) : (
           <>

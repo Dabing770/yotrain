@@ -38,7 +38,8 @@ const server = await createServer({
   optimizeDeps: { noDiscovery: true },
 })
 const load = (path) => server.ssrLoadModule(path)
-const { actions, getDb, updateSettings } = await load('/src/store.ts')
+saved.set('yotrain.settings.v1', '{"subject":"gone"}') // a subject that the site had once
+const { actions, getDb, getSettings, updateSettings } = await load('/src/store.ts')
 const { dayStart, flameDays, sessionsByDay, totals, FLAME_GOAL } = await load('/src/lib/activity.ts')
 const { subjectDb, groupDb, otherDb } = await load('/src/subjects.ts')
 const studylog = await load('/src/lib/studylog.ts')
@@ -46,6 +47,7 @@ const away = await load('/src/lib/away.ts')
 const { runClock } = await load('/src/lib/answerClock.ts')
 const { mergeDb, syncNow } = await load('/src/lib/sync.ts')
 await server.close()
+const opened = getSettings().subject
 
 const MIN = 60_000
 const blank = { attempts: [], mocks: [], drafts: {}, favorites: [], hints: {}, deleted: {}, dismissed: {}, lit: {}, examEvents: {}, study: {}, quizzes: {}, sims: {}, rests: {} }
@@ -74,7 +76,7 @@ test('study time lands on the day it was spent; older records on the day handed 
   assert.equal(daySec(db, day1), 1800)
   assert.equal(daySec(db, day2), 600 + 600 + 300 + 420)
   const t = totals(sessionsByDay(db).get(dayStart(day2)))
-  assert.deepEqual(t.by, { ma: 600, fy: 1320, bop: 0, calc: 0, other: 0 })
+  assert.deepEqual(t.by, { ma: 600, fy: 1320, bop: 0, other: 0 })
   assert.equal(t.q, 1920)
   // a draft from before the log: all its seconds, on the day it was last saved
   db.drafts['2026-kevat-5'] = { updatedAt: day1, elapsedSec: 90 }
@@ -178,6 +180,17 @@ test('back after a while: asked once, and the answer becomes time away', () => {
   show('hidden')
   assert.ok(Date.now() - JSON.parse(saved.get('yotrain.seen.v1')).at < 1000)
   show('visible')
+})
+
+test('a subject that the site no longer has: maths is shown instead, and its time away is not asked about', () => {
+  assert.equal(opened, 'ma')
+  for (const subject of ['gone', 'bop']) {
+    saved.delete('yotrain.away.v1')
+    saved.set('yotrain.seen.v1', JSON.stringify({ at: Date.now() - 30 * MIN, subject }))
+    show('visible')
+    assert.equal(away.getAway()?.subject, subject === 'bop' ? 'bop' : undefined)
+  }
+  away.answerAway() // a break
 })
 
 // ---- answer pages: the wall clock is the test's (startAway has run above, so its listeners are there)

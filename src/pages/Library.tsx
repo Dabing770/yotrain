@@ -1,21 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import type { ExamMeta, QuestionMeta } from '../data'
-import { isBook, LEVELS, PARTS, pickGroup, useSubject, subjectOf, useSubjectIndex } from '../subjects'
+import { LEVELS, PARTS, pickGroup, useSubject, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
-import { placeIn, rememberPlace, shownIn, type FromLibrary, type Returning } from '../lib/libraryReturn'
+import { placeIn, rememberPlace, type FromLibrary, type Returning } from '../lib/libraryReturn'
 import { BookCredit } from '../components/BookPage'
-import { BookFileCard, BookFileLine } from '../components/BookPieces'
-import { pageLabel } from '../lib/book'
-import { useBookFile } from '../lib/bookFile'
 import { SIM_ON } from '../sim/catalogue'
 import { topicsOf } from '../topics'
 import { questionStatus, statusTone, useDb } from '../store'
 import Icon, { Chev } from '../components/Icon'
-import { Clock, Collapsible, ErrorBox, Loading, Segmented, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
-
-/** So many rows at a time: Calculus alone has over 8000. */
-const STEP = 400
+import { Clock, ErrorBox, Loading, Segmented, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
 
 type Status = 'all' | 'new' | 'done' | 'weak' | 'fav'
 
@@ -24,12 +18,11 @@ export default function Library() {
   const subject = useSubject()
   const { t, lang } = useT()
   const db = useDb()
-  const file = useBookFile()
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
 
   // physics has two groups of questions, the past exams and the basic exercises; the simulations have a page of their own
-  const book = isBook(subject)
+  const book = subject === 'bop'
   const hasPractice = !!all?.exams.some((e) => e.practice)
   const harj = hasPractice && params.get('group') === 'harj'
   const index = useMemo(() => all && pickGroup(all, harj), [all, harj])
@@ -70,15 +63,6 @@ export default function Library() {
     setParam('topic', [...s].join(','), { view: 'question' })
   }
 
-  // a new filter starts again from the top; on the way back the row that was opened has to be there
-  const [shown, setShown] = useState(() => (back ? Math.max(STEP, shownIn(location.search)) : STEP))
-  const filterKey = params.toString()
-  const firstKey = useRef(filterKey)
-  useEffect(() => {
-    if (firstKey.current !== filterKey) setShown(STEP)
-    firstKey.current = filterKey
-  }, [filterKey])
-
   const examById = useMemo(() => Object.fromEntries((index?.exams ?? []).map((e) => [e.id, e])), [index])
 
   const questions = useMemo(() => {
@@ -113,7 +97,7 @@ export default function Library() {
       <header className="page-head">
         <div>
           <h1>{t('libTitle')}</h1>
-          <p className="muted">{t(harj ? 'harjSub' : subject === 'calc' ? 'calcSub' : book ? 'bookSub' : subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
+          <p className="muted">{t(harj ? 'harjSub' : book ? 'bookSub' : subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
         </div>
         <div className="head-actions lib-switches">
           {hasPractice && (
@@ -213,23 +197,16 @@ export default function Library() {
             <p className="muted">{t('noResults')}</p>
           ) : (
             <div className="qlist card">
-              {questions.slice(0, shown).map((x) => (
-                <QuestionRow key={x.id} x={x} ids={ids} shown={shown} examLabel={examTitle(examById[x.examId], t, lang)} fav={db.favorites.includes(x.id)} />
+              {questions.map((x) => (
+                <QuestionRow key={x.id} x={x} ids={ids} examLabel={examTitle(examById[x.examId], t, lang)} fav={db.favorites.includes(x.id)} />
               ))}
             </div>
-          )}
-          {questions.length > shown && (
-            <button className="btn show-more" onClick={() => setShown(shown + STEP)}>
-              {t('showMore', { n: Math.min(STEP, questions.length - shown) })}
-            </button>
           )}
         </>
       ) : harj || book ? (
         <>
-          {subject === 'calc' && file === null && <BookFileCard />}
-          <PracticeSets sets={index.exams} questions={index.questions} fold={subject === 'calc'} />
-          {book && <BookCredit book={subject} />}
-          {subject === 'calc' && <BookFileLine />}
+          <PracticeSets sets={index.exams} questions={index.questions} />
+          {book && <BookCredit />}
         </>
       ) : (
         <div className="exam-grid">
@@ -263,95 +240,50 @@ export default function Library() {
   )
 }
 
-function group<T>(list: T[], keyOf: (x: T) => string) {
-  const map = new Map<string, T[]>()
-  for (const x of list) {
-    const own = map.get(keyOf(x))
-    if (own) own.push(x)
-    else map.set(keyOf(x), [x])
-  }
-  return map
-}
-
-/**
- * The practice sets under the course module they belong to, and the sections of a book under their chapter.
- * `fold`: only the chapter of the last answer is open, the others are a click away.
- */
-function PracticeSets({ sets, questions, fold }: { sets: ExamMeta[]; questions: QuestionMeta[]; fold?: boolean }) {
+/** The practice sets under the course module they belong to, and the sections of the book under their chapter. */
+function PracticeSets({ sets, questions }: { sets: ExamMeta[]; questions: QuestionMeta[] }) {
   const db = useDb()
   const { t } = useT()
-  const moduleOf = (e: ExamMeta) => e.practice?.moduleTitle ?? (e.book ? `${e.book.kind && /^[A-Z]/.test(e.book.code) ? '' : `${e.book.chapter} `}${e.book.chapterTitle}` : '')
-  const modules = useMemo(() => {
-    const bySet = group(questions, (x) => x.examId)
-    return [...group(sets, moduleOf)].map(([name, own]) => ({ name, sets: own.map((e) => ({ e, qs: bySet.get(e.id) ?? [] })) }))
-  }, [sets, questions])
-  const answered = useMemo(() => new Set(db.attempts.map((a) => a.questionId)), [db.attempts])
-  const last = useMemo(() => {
-    const ids = new Set(sets.map((e) => e.id))
-    return db.attempts.reduce<(typeof db.attempts)[number] | undefined>((a, b) => (ids.has(b.examId) && !(a && a.submittedAt >= b.submittedAt) ? b : a), undefined)?.examId
-  }, [db.attempts, sets])
-  const open = modules.find((m) => m.sets.some(({ e }) => e.id === last)) ?? modules[0]
-
+  const moduleOf = (e: ExamMeta) => e.practice?.moduleTitle ?? (e.book ? `${e.book.chapter} ${e.book.chapterTitle}` : '')
+  const modules = [...new Set(sets.map(moduleOf))]
   return (
     <>
-      {modules.map((m) => {
-        const grid = (
+      {modules.map((m) => (
+        <section key={m} className="part-section">
+          <h2>{m}</h2>
           <div className="exam-grid">
-            {m.sets.map(({ e, qs }) => {
-              const statuses = qs.map((x) => questionStatus(db, x.id, x.points))
-              const doneN = statuses.filter((s) => s.attempts > 0).length
-              const head = (e.practice ?? e.book)!
-              return (
-                <Link key={e.id} to={`/exam/${e.id}`} className="card exam-card set-card">
-                  <div className="set-head">
-                    <span className="set-code">{head.code}</span>
-                    <strong>{head.title}</strong>
-                  </div>
-                  <div className="dots" aria-label={`${doneN}/${qs.length}`}>
-                    {qs.map((x, i) => (
-                      <span key={x.id} className={`dot tone-${statusTone(statuses[i])}`} title={`${x.number}. ${x.title}`} />
-                    ))}
-                  </div>
-                  <span className="muted small">
-                    {doneN}/{qs.length} {t('questions')}
-                    {e.book && ` · ${t('bookPage', { n: pageLabel(e.book.exercisePage, e.book.kind ? 'calc' : 'bop') })}`}
-                  </span>
-                </Link>
-              )
-            })}
+            {sets
+              .filter((e) => moduleOf(e) === m)
+              .map((e) => {
+                const qs = questions.filter((x) => x.examId === e.id)
+                const statuses = qs.map((x) => questionStatus(db, x.id, x.points))
+                const doneN = statuses.filter((s) => s.attempts > 0).length
+                return (
+                  <Link key={e.id} to={`/exam/${e.id}`} className="card exam-card set-card">
+                    <div className="set-head">
+                      <span className="set-code">{(e.practice ?? e.book)!.code}</span>
+                      <strong>{(e.practice ?? e.book)!.title}</strong>
+                    </div>
+                    <div className="dots" aria-label={`${doneN}/${qs.length}`}>
+                      {qs.map((x, i) => (
+                        <span key={x.id} className={`dot tone-${statusTone(statuses[i])}`} title={`${x.number}. ${x.title}`} />
+                      ))}
+                    </div>
+                    <span className="muted small">
+                      {doneN}/{qs.length} {t('questions')}
+                      {e.book && ` · ${t('bookPage', { n: e.book.exercisePage })}`}
+                    </span>
+                  </Link>
+                )
+              })}
           </div>
-        )
-        if (!fold)
-          return (
-            <section key={m.name} className="part-section">
-              <h2>{m.name}</h2>
-              {grid}
-            </section>
-          )
-        const all = m.sets.flatMap(({ qs }) => qs)
-        return (
-          <section key={m.name} className="chapter-fold">
-            <Collapsible
-              defaultOpen={m === open}
-              title={
-                <>
-                  <span className="chapter-name">{m.name}</span>
-                  <span className="muted small chapter-count">
-                    {all.filter((x) => answered.has(x.id)).length}/{all.length}
-                  </span>
-                </>
-              }
-            >
-              {grid}
-            </Collapsible>
-          </section>
-        )
-      })}
+        </section>
+      ))}
     </>
   )
 }
 
-function QuestionRow({ x, ids, shown, examLabel, fav }: { x: QuestionMeta; ids: string[]; shown: number; examLabel: string; fav: boolean }) {
+function QuestionRow({ x, ids, examLabel, fav }: { x: QuestionMeta; ids: string[]; examLabel: string; fav: boolean }) {
   const db = useDb()
   const { t } = useT()
   const { search } = useLocation()
@@ -360,7 +292,7 @@ function QuestionRow({ x, ids, shown, examLabel, fav }: { x: QuestionMeta; ids: 
     <Link
       to={`/practice/${x.examId}/${x.number}`}
       state={{ library: search, ids } satisfies FromLibrary}
-      onClick={() => rememberPlace(search, shown)}
+      onClick={() => rememberPlace(search)}
       className="qrow"
     >
       <span className="qrow-exam muted small">{examLabel}</span>
@@ -369,7 +301,7 @@ function QuestionRow({ x, ids, shown, examLabel, fav }: { x: QuestionMeta; ids: 
         <span dangerouslySetInnerHTML={{ __html: x.titleHtml }} />
         {fav && <Icon name="star" fill />}
       </span>
-      {x.page && <span className="muted small qrow-page">{t('bookPage', { n: pageLabel(x.page, subjectOf(x.id) === 'calc' ? 'calc' : 'bop') })}</span>}
+      {x.page && <span className="muted small qrow-page">{t('bookPage', { n: x.page })}</span>}
       <TopicChips topics={x.topics} small />
       {st.timeSec > 0 && <Clock sec={st.timeSec} className="qrow-time muted small" title={t('totalTime')} />}
       <StatusBadge status={st} />

@@ -58,7 +58,7 @@ export function weekStart(ts: number, weeks = 0) {
   return dayStart(ts, -((new Date(ts).getDay() + 6) % 7) + weeks * 7)
 }
 
-const SUBJECT_OF_SPAN: Record<string, StudySubject> = { ma: 'ma', fy: 'fy', bop: 'bop', calc: 'calc', other: 'other' }
+const SUBJECT_OF_SPAN: Record<string, StudySubject> = { ma: 'ma', fy: 'fy', bop: 'bop', other: 'other' }
 
 /** A span of the log, cut at midnight: each day gets the seconds of its part. */
 function spanSessions(g: StudySeg): Session[] {
@@ -121,7 +121,7 @@ export function sessionsByDay(db: Db): Map<number, Session[]> {
 export type DayTotals = { sec: number; by: Record<StudySubject, number>; q: number; sim: number; mock: number; away: number }
 /** The seconds of some pieces, by subject and by what they were spent on. */
 export function totals(list: Session[]): DayTotals {
-  const t: DayTotals = { sec: 0, by: { ma: 0, fy: 0, bop: 0, calc: 0, other: 0 }, q: 0, sim: 0, mock: 0, away: 0 }
+  const t: DayTotals = { sec: 0, by: { ma: 0, fy: 0, bop: 0, other: 0 }, q: 0, sim: 0, mock: 0, away: 0 }
   for (const s of list) {
     t.sec += s.sec
     t.by[s.subject] += s.sec
@@ -138,7 +138,7 @@ function fill(db: Db, starts: number[], end: number): Bucket[] {
     start,
     end: starts[i + 1] ?? end,
     sec: 0,
-    by: { ma: 0, fy: 0, bop: 0, calc: 0, other: 0 },
+    by: { ma: 0, fy: 0, bop: 0, other: 0 },
     harj: 0,
     mockSec: 0,
     away: 0,
@@ -279,7 +279,6 @@ export function studySummaries(db: Db, now: number) {
     fy: studySummary(fy, now),
     harj: studySummary(groupDb(fy, true), now),
     bop: studySummary(subjectDb(db, 'bop'), now),
-    calc: studySummary(subjectDb(db, 'calc'), now),
     other: studySummary(otherDb(db), now),
   }
 }

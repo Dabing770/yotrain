@@ -28,7 +28,7 @@ export default function TimeAnalysis({ index, db }: { index: Index; db: Db }) {
   const navigate = useNavigate();
   const physics = index.exams[0]?.subject === "fy";
   // no exam, no pace to keep
-  const paced = !index.exams[0]?.book;
+  const paced = index.exams[0]?.subject !== "bop";
   const budget = MIN_PER_POINT * (physics ? 15 : 12);
   const [hover, setHover] = useState<Pt | null>(null);
 
