@@ -22,7 +22,8 @@ const { studySummaries, totals, sessions, buckets } = await load('/src/lib/activ
 const { wrongItems } = await load('/src/lib/review.ts')
 const { mergeDb } = await load('/src/lib/sync.ts')
 const { topicsOf } = await load('/src/topics.ts')
-const { bookUrl, FRONT, BOOK_PAGES, pageLabel } = await load('/src/lib/book.ts')
+const { bookUrl, BOOKS, pageLabel } = await load('/src/lib/book.ts')
+const { front: FRONT, last: BOOK_PAGES } = BOOKS.bop
 await server.close()
 
 const ROOT = path.resolve(import.meta.dirname, '..')
@@ -40,7 +41,7 @@ const maths = { ...blank, attempts: index.questions.filter((q) => subjectOf(q.id
 const both = { ...maths, attempts: [...maths.attempts, ...exercises.slice(0, 40).map((q, i) => answer(q, i % 2 ? 1 : 0.2))], study: { ...maths.study, b: span('b', 'bop', 'bop-1-1-1', 40), v: span('v', 'bop', undefined, 10) } }
 
 test('its exercises count nowhere in maths', () => {
-  assert.deepEqual(SUBJECTS, [...EXAM_SUBJECTS, 'bop'])
+  assert.deepEqual(SUBJECTS, [...EXAM_SUBJECTS, 'bop', 'calc'])
   assert.equal(exercises.length, 845)
   assert.ok(exercises.every((q) => subjectOf(q.id) === 'bop'))
   for (const s of EXAM_SUBJECTS) {

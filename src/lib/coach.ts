@@ -2,8 +2,8 @@ import { useSyncExternalStore } from 'react'
 import { loadIndex, type Index } from '../data'
 import type { Lang } from '../i18n'
 import { activeMock, attemptScore, getDb, getSettings, type Db } from '../store'
-import { EXAM_SUBJECTS, pickGroup, subjectDb, subjectOf, type ExamSubject } from '../subjects'
-import { TOPICS } from '../topics'
+import { EXAM_SUBJECTS, isBook, pickGroup, subjectDb, subjectOf, type ExamSubject } from '../subjects'
+import { subjectOfTopic, TOPICS } from '../topics'
 import { dayKey, isRest, streakOf, studySummaries } from './activity'
 import { PROMPT_LANG, streamChat, topicBlock } from './deepseek'
 import { pct } from './format'
@@ -156,7 +156,7 @@ function catalogue(index: Index) {
     .join('\n')
   return `# QUESTION BANK
 A question's id is the exam id, a hyphen and the question number: question 6 of 2021-kevat is 2021-kevat-6; exercise 3 of fy-harj-4-2 is fy-harj-4-2-3.
-Topic codes: ${TOPICS.filter((t) => !t.id.startsWith('bop')).map((t) => `${t.id} = ${t.name.fi}`).join(', ')}
+Topic codes: ${TOPICS.filter((t) => !isBook(subjectOfTopic(t.id))).map((t) => `${t.id} = ${t.name.fi}`).join(', ')}
 
 ## Maths, past exams (number title (part, topics))
 ${exams('ma')}

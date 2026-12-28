@@ -1,6 +1,6 @@
 import type { Grade, PartScore, Settings } from '../store'
 import type { HvpKind } from '../data'
-import type { Subject } from '../subjects'
+import { isBook, type Subject } from '../subjects'
 import { translate, type Lang } from '../i18n'
 import { readObjects, type Obj, type Shape } from './aijson'
 
@@ -10,16 +10,17 @@ const LANG_INSTRUCTION: Record<Lang, string> = {
   en: 'Write all feedback text in English.',
 }
 
-/** The book is in English: its own words help there more than the Finnish ones. */
+/** The textbooks are in English: their own words help there more than the Finnish ones. */
 const langRule = (lang: Lang, s: Subject) =>
-  s === 'bop'
-    ? { zh: 'Write all feedback text in Simplified Chinese. When you name a mathematical concept, add the English term of the book in parentheses the first time, e.g. 逆否命题 (contrapositive).', fi: `${LANG_INSTRUCTION.fi} When you name a mathematical concept, add the English term of the book in parentheses the first time.`, en: LANG_INSTRUCTION.en }[lang]
+  isBook(s)
+    ? { zh: `Write all feedback text in Simplified Chinese. When you name a mathematical concept, add the English term of the book in parentheses the first time, e.g. ${s === 'bop' ? '逆否命题 (contrapositive)' : '链式法则 (Chain Rule)'}.`, fi: `${LANG_INSTRUCTION.fi} When you name a mathematical concept, add the English term of the book in parentheses the first time.`, en: LANG_INSTRUCTION.en }[lang]
     : LANG_INSTRUCTION[lang]
 
 const SUBJECT_EN: Record<Subject, string> = {
   ma: 'advanced mathematics (pitkä matematiikka)',
   fy: 'physics (fysiikka)',
   bop: 'mathematical proof',
+  calc: 'calculus',
 }
 
 const PHYSICS_RULES = `
@@ -41,6 +42,21 @@ Exercises of Book of Proof (this is NOT an exam question and there are no YTL in
 - With sub-questions (a), (b), … divide the maximum evenly over them, round only the total, and list them in "parts" only if whole points can be given; otherwise leave "parts" empty and say in "mistakes" which ones are wrong.
 - Before you take a point off, compare the answer with your own solution. If both say the same, or yours only differs in form, in length or in how many elements it shows, the answer is right and gets full points. A deduction needs a statement that is false, a step that is missing, or something the exercise asks for that is not there; what could merely be nicer goes into "suggestions" and costs nothing. If your suggestion would be what the student already wrote, there was no mistake: correct the score.
 - The answer may be in any language. Write "solution" the way the book writes proofs: full sentences, one idea at a time.`
+
+const CALC_RULES = `
+Exercises of Calculus: Early Transcendentals (this is NOT an exam question and there are no YTL instructions; where these rules differ from those above, these win):
+- The student works through the textbook on their own. The exercise is a picture of the printed page: read every sign of it, also small exponents, primes, limits of integrals and the figures. If a sign cannot be read for certain, say in "summary" how you read it, and do not take points off for the other reading.
+- If the answer from the back of the book is given, it settles which results are right; it shows results only, so the student's working may take any way there. The book is not always complete: answers to "explain", "prove" and "show that" are often left out, and then you decide.
+- Accept every equivalent form: another but equal expression, a different constant of integration, sin²x/2 for −cos 2x/4, an exact value for a decimal one or the reverse unless the exercise asks for one of them, an answer in other letters that are explained. Before you call a result wrong, check that it is really different: put in a number, or differentiate an antiderivative.
+- Computations, limits, derivatives, integrals, graphs, tables and "true or false" with a reason: grade the results and, where the exercise asks for it, the reason. A right result with little working gets full points; the working only has to be complete where the exercise says "show", "prove", "explain", "use the definition" or names the method to use. If a method is named, another one costs about a third.
+- "+ C" missing from an indefinite integral, a missing unit in an applied exercise, or a slip in the last step costs 1 point; a right method with an error on the way gets about half or more; a wrong method earns little. Do not take points off twice for one error that is carried on correctly.
+- A sketched graph needs the right shape and the features the exercise is about (intercepts, asymptotes, extreme values, concavity), not exact scale. If the exercise is marked for a graphing calculator or a computer algebra system, results read from one are fine.
+- With sub-questions (a), (b), … divide the maximum evenly over them, round only the total, and list them in "parts" only if whole points can be given; otherwise leave "parts" empty and say in "mistakes" which ones are wrong.
+- Before you take a point off, compare the answer with your own solution and with the answer of the book. A deduction needs a statement that is false, a step that is missing although the exercise asks for it, or something the exercise asks for that is not there; what could merely be nicer goes into "suggestions" and costs nothing.
+- The answer may be in any language. "solution" shows the working step by step, with the rule used at each step.`
+
+const CALC_OPENING = `You are an experienced university teacher of calculus. You grade one exercise from the textbook Calculus: Early Transcendentals (James Stewart, 7th edition) at a time.
+`
 
 const BOOK_OPENING = `You are an experienced university teacher of a first course in mathematical proof. You grade one exercise from the textbook Book of Proof (Richard Hammack) at a time.
 `
@@ -91,7 +107,7 @@ Use "parts" only when the question has sub-questions; otherwise an empty array.
 In all strings, write mathematics in LaTeX between $ signs.`
 
 const gradeSystem = (s: Subject) =>
-  SYSTEM.replace('{OPENING}', () => (s === 'bop' ? BOOK_OPENING : EXAM_OPENING)).replace('{SUBJECT}', SUBJECT_EN[s]) + (s === 'fy' ? `\n${PHYSICS_RULES}` : s === 'bop' ? `\n${BOOK_RULES}` : '')
+  SYSTEM.replace('{OPENING}', () => (s === 'bop' ? BOOK_OPENING : s === 'calc' ? CALC_OPENING : EXAM_OPENING)).replace('{SUBJECT}', SUBJECT_EN[s]) + (s === 'fy' ? `\n${PHYSICS_RULES}` : s === 'bop' ? `\n${BOOK_RULES}` : s === 'calc' ? `\n${CALC_RULES}` : '')
 
 /** Pictures for the AI, already re-encoded (null = could not be loaded). */
 export type Pictures = {
@@ -99,6 +115,10 @@ export type Pictures = {
   questionTotal: number
   answer: (string | null)[]
   answerTotal: number
+  /** what the pictures of the question show, if they are not simply its figures */
+  questionLabels?: string[]
+  /** the question itself is a picture: without it there is nothing to grade */
+  required?: boolean
 }
 
 export type GradeInput = {
@@ -131,6 +151,12 @@ MODEL SOLUTION OF THIS EXERCISE (this is a basic course exercise, not an exam qu
 ${h.text.trim()}
 
 Check the solution against your own. Divide the maximum evenly over the sub-questions, in whole points, and grade at the level of a basic exercise: the right method and result with the unit earn full points.
+`
+  if (h.source === 'answer')
+    return `---
+ANSWER FROM THE BACK OF THE BOOK:
+
+${h.text}
 `
   if (h.source === 'book')
     return `---
@@ -302,7 +328,7 @@ function imageBlocks(p: Pictures): Block[] {
   const out: Block[] = []
   p.question.forEach((url, i) => {
     if (!url) return
-    out.push({ type: 'text', text: `[kuva Q${i + 1}] – figure of the question:` }, { type: 'image_url', image_url: { url } })
+    out.push({ type: 'text', text: `[kuva Q${i + 1}] – ${p.questionLabels?.[i] ?? 'figure of the question'}:` }, { type: 'image_url', image_url: { url } })
   })
   p.answer.forEach((url, i) => {
     if (!url) return
@@ -330,6 +356,7 @@ async function ask(settings: Settings, system: string, text: string, pictures: P
       const st = statusOf(e)
       // auth, balance, rate limits and aborts are not about the pictures
       if (st === 401 || st === 402 || st === 429 || (e as Error).name === 'AbortError' || st === undefined) throw e
+      if (pictures?.required) throw new Error(`${translate(settings.lang, 'calcNeedsVision')} (${(e as Error).message})`)
     }
   }
   const content = await chatJson(settings, [{ role: 'system', content: system }, { role: 'user', content: text }], json, signal)
@@ -495,7 +522,7 @@ export async function getHint(settings: Settings, input: HintInput, signal?: Abo
   const user = `QUESTION: ${input.questionTitle}
 
 ${numberQuestionFigures(input.questionMd)}
-${input.officialText ? `\n---\n${input.subject === 'bop' ? 'SOLUTION FROM THE BOOK, formulas may be damaged' : 'OFFICIAL GRADING INSTRUCTIONS'} (for you only, to know the correct path; never reveal them):\n${input.officialText}\n` : ''}
+${input.officialText ? `\n---\n${input.subject === 'bop' ? 'SOLUTION FROM THE BOOK, formulas may be damaged' : input.subject === 'calc' ? 'ANSWER FROM THE BACK OF THE BOOK' : 'OFFICIAL GRADING INSTRUCTIONS'} (for you only, to know the correct path; never reveal them):\n${input.officialText}\n` : ''}
 ---
 STUDENT'S WORK SO FAR:
 ${input.answerText.trim() || '(nothing yet)'}
@@ -503,7 +530,7 @@ ${input.answerText.trim() || '(nothing yet)'}
 ---
 HINTS ALREADY GIVEN (${input.previous.length}):
 ${input.previous.map((h, i) => `${i + 1}. ${h}`).join('\n') || '(none)'}`
-  const who = input.subject === 'bop' ? 'a student work through an exercise of the textbook Book of Proof (Richard Hammack)' : `a Finnish upper-secondary student practise a matriculation exam question in ${SUBJECT_EN[input.subject]}`
+  const who = input.subject === 'bop' ? 'a student work through an exercise of the textbook Book of Proof (Richard Hammack)' : input.subject === 'calc' ? 'a student work through an exercise of the textbook Calculus: Early Transcendentals (James Stewart)' : `a Finnish upper-secondary student practise a matriculation exam question in ${SUBJECT_EN[input.subject]}`
   const system = HINT_SYSTEM.replace('{WHO}', who) + '\n\n' + langRule(lang, input.subject)
   return (await askJson(settings, system, user, input.pictures, readHint, signal)).value
 }

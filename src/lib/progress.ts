@@ -43,7 +43,7 @@ export type SubjectProgress = {
   lastMock?: { mock: Mock; total: number; grade?: YoGrade }
 }
 
-/** `index` and `fullDb` hold all subjects. In Book of Proof `exams` are its exercises. */
+/** `index` and `fullDb` hold all subjects. In a textbook `exams` are its exercises. */
 export function subjectProgress(index: Index, fullDb: Db, subject: Subject, now: number): SubjectProgress {
   const db = subjectDb(fullDb, subject)
   const own: Index = {

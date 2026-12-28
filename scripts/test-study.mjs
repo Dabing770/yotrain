@@ -74,7 +74,7 @@ test('study time lands on the day it was spent; older records on the day handed 
   assert.equal(daySec(db, day1), 1800)
   assert.equal(daySec(db, day2), 600 + 600 + 300 + 420)
   const t = totals(sessionsByDay(db).get(dayStart(day2)))
-  assert.deepEqual(t.by, { ma: 600, fy: 1320, bop: 0, other: 0 })
+  assert.deepEqual(t.by, { ma: 600, fy: 1320, bop: 0, calc: 0, other: 0 })
   assert.equal(t.q, 1920)
   // a draft from before the log: all its seconds, on the day it was last saved
   db.drafts['2026-kevat-5'] = { updatedAt: day1, elapsedSec: 90 }

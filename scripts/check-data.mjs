@@ -73,6 +73,21 @@ for (const meta of book) {
 }
 if (!fs.existsSync(path.join(ROOT, 'public', 'assets', 'bop', 'book-of-proof.pdf'))) bad('Book of Proof: the PDF is missing')
 
+// --- Calculus (build-calculus.mjs): places in the reader's own PDF, never anything of the book itself
+const calculus = JSON.parse(fs.readFileSync(path.join(DATA, 'calculus.json'), 'utf8'))
+let placed = 0
+for (const s of calculus) {
+  const file = fs.readFileSync(path.join(DATA, 'exams', `${s.id}.json`), 'utf8')
+  const { items, leads, answers } = JSON.parse(file)
+  placed += items.length
+  if (items.length !== s.pages.reduce((n, [, k]) => n + k, 0)) bad(`${s.id}: ${items.length} exercises, not as many as in the index`)
+  if (items.some((l) => !l.length) || leads.some(([from, to, l]) => !l.length || !(from >= 1 && to <= items.length))) bad(`${s.id}: an exercise or instruction without a place`)
+  if (Object.keys(answers).map(Number).join() !== s.answers.flatMap(([, ...n]) => n).join()) bad(`${s.id}: answers differ from the index`)
+  if (/"(?!items|leads|intro|answers|\d+")/.test(file.replace(/"(items|leads|intro|answers|\d+)"/g, ''))) bad(`${s.id}: text in the places`)
+}
+const inExams = fs.readdirSync(path.join(DATA, 'exams')).filter((f) => f.startsWith('calc-')).length
+if (inExams !== calculus.length) bad(`Calculus: ${inExams} files for ${calculus.length} sets`)
+
 for (const meta of index.exams.filter((e) => !e.practice && !e.book)) {
   if (!POINTS[meta.subject]) bad(`${meta.id}: unknown subject ${meta.subject}`)
   const exam = JSON.parse(fs.readFileSync(path.join(DATA, 'exams', `${meta.id}.json`), 'utf8'))
@@ -158,6 +173,7 @@ if (new Set(LINKS.map((x) => x.questionId)).size !== LINKS.length) bad('simulati
 
 console.log(`${LESSONS.length} simulations, ${LINKS.length} links to exercises`)
 console.log(`${sets.length} practice sets, ${exercises} exercises`)
+console.log(`Calculus: ${calculus.length} sets, ${placed} exercises, places only`)
 console.log(`Book of Proof: ${book.length} sections, ${fromBook} exercises, ${solved} with a solution`)
 console.log(`${index.exams.length - sets.length - book.length} exams, ${questions} questions; guidelines: ${hvpHtml} rendered, ${hvpText} PDF text; ${groups} choice items, ${keyed} with the official key, ${auto} questions gradable from it`)
 if (problems.length) {

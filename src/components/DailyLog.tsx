@@ -8,7 +8,7 @@ import { fmtDuration, fmtShortDay, fmtSpan, fmtTime, fmtWeekday } from '../lib/f
 import { quizIdOf, QUIZ_TITLE } from '../lib/quiz'
 import { lessonById, lessonUrl } from '../sim/catalogue'
 import { simIdOf } from '../sim/progress'
-import { SUBJECT_NAME, subjectOf } from '../subjects'
+import { SUBJECT_NAME, SUBJECT_SHORT, subjectOf } from '../subjects'
 import { examTitle } from './ui'
 import Icon from './Icon'
 
@@ -21,9 +21,10 @@ export function useDayName() {
     day === dayStart(now) ? t('studyToday') : day === dayStart(now, -1) ? t('dailyYesterday') : `${fmtShortDay(day, lang)} ${fmtWeekday(day, lang)}`
 }
 
-export function useSubjectName() {
+/** `short`: where they stand side by side. */
+export function useSubjectName(short = false) {
   const { t, lang } = useT()
-  return (s: StudySubject) => (s === 'other' ? t('subjectOther') : SUBJECT_NAME[s][lang])
+  return (s: StudySubject) => (s === 'other' ? t('subjectOther') : (short ? SUBJECT_SHORT : SUBJECT_NAME)[s][lang])
 }
 
 const KINDS: { kind: 'q' | 'sim' | 'mock' | 'away'; key: TKey }[] = [
