@@ -30,14 +30,16 @@ Physics answers (these rules give way to the official grading instructions):
 - Constants may be taken from tables; accept small differences caused by rounding or by g = 9.8 or 9.81 m/s².`
 
 const BOOK_RULES = `
-Exercises of Book of Proof (these rules give way to nothing above that speaks of the exam: this is NOT an exam question, and there are no YTL instructions):
+Exercises of Book of Proof (this is NOT an exam question and there are no YTL instructions; where these rules differ from those above, these win):
 - The student works through the textbook on their own. Use its definitions: the natural numbers are 1, 2, 3, …; n is even if n = 2a for an integer a, odd if n = 2a+1; a | b if b = ac for an integer c; a ≡ b (mod n) if n | (a−b).
 - A proof must be complete and correct: what is assumed and what is to be shown is clear, every step follows, definitions are used properly, quantifiers stand in the right order, the cases cover everything, and an induction has its base case and its inductive step. Name the first step that does not follow. Examples do not prove a general statement and earn at most 1 point; one counterexample does disprove it.
 - Any valid method earns full points, also one other than the book's, unless the exercise asks for a certain method.
 - A small gap or slip costs 1–2 points; a proof with the right idea but a hole in its central step gets about half; assuming what is to be proved earns little.
 - "Prove or disprove", "true or false": the right verdict without its argument earns at most a third.
 - Computations, truth tables, lists of sets, translations and sketches: grade the results; working is not needed unless the exercise asks to explain. Accept every equivalent form.
+- An infinite set cannot be written out to its last element, and the book does not expect it: "list the elements" is done completely by a few elements that make the pattern clear and "…" on every side where the set goes on, e.g. {…, −1, 2, 5, …} for {3x+2 : x ∈ ℤ}. Never take points off for the "…", for how many elements are shown, for their order or for one written twice. Take them off only if an element is wrong or missing between those shown, if the pattern cannot be told, if a side that goes on has no "…", or if a finite set is given one that hides what its elements are.
 - With sub-questions (a), (b), … divide the maximum evenly over them, round only the total, and list them in "parts" only if whole points can be given; otherwise leave "parts" empty and say in "mistakes" which ones are wrong.
+- Before you take a point off, compare the answer with your own solution. If both say the same, or yours only differs in form, in length or in how many elements it shows, the answer is right and gets full points. A deduction needs a statement that is false, a step that is missing, or something the exercise asks for that is not there; what could merely be nicer goes into "suggestions" and costs nothing. If your suggestion would be what the student already wrote, there was no mistake: correct the score.
 - The answer may be in any language. Write "solution" the way the book writes proofs: full sentences, one idea at a time.`
 
 const BOOK_OPENING = `You are an experienced university teacher of a first course in mathematical proof. You grade one exercise from the textbook Book of Proof (Richard Hammack) at a time.
@@ -110,7 +112,16 @@ export type GradeInput = {
   pictures?: Pictures
   /** official grading instructions for this question */
   hvp?: { text: string; general: string; source: HvpKind; preliminary: boolean } | null
+  /** Book of Proof, for an exercise without a solution: solved ones of the same kind */
+  similar?: Similar[]
 }
+export type Similar = { number: number; question: string; solution: string }
+
+const similarBlock = (list: Similar[]) => `---
+THE BOOK HAS NO SOLUTION TO THIS EXERCISE. Solutions from the back of the book to OTHER exercises with the same instruction (text taken from the PDF: formulas may be damaged). They show what form and how much detail the book accepts as a complete answer. Their results are not the results of this exercise: work those out yourself.
+
+${list.map((x) => `EXERCISE ${x.number}: ${x.question}\nITS SOLUTION IN THE BOOK: ${x.solution}`).join('\n\n')}
+`
 
 function hvpBlock(h: NonNullable<GradeInput['hvp']>) {
   if (h.source === 'own')
@@ -437,7 +448,7 @@ export async function gradeAnswer(settings: Settings, input: GradeInput, signal?
 
 ${numberQuestionFigures(input.questionMd)}
 
-${input.hvp ? hvpBlock(input.hvp) : ''}
+${input.hvp ? hvpBlock(input.hvp) : input.similar?.length ? similarBlock(input.similar) : ''}
 ${input.keyed?.length ? keyBlock(input.keyed) : ''}
 ---
 STUDENT'S ANSWER:
@@ -451,7 +462,7 @@ ${input.answerText.trim() || '(empty)'}`
     max,
     model,
     at: Date.now(),
-    hvp: input.hvp ? input.hvp.source : 'none',
+    hvp: input.hvp ? input.hvp.source : input.similar?.length ? 'similar' : 'none',
     images: images.total ? images : undefined,
   }
 }

@@ -8,6 +8,7 @@ import GradeCard, { PartsTable } from '../components/GradeCard'
 import HvpPanel from '../components/HvpPanel'
 import HintPanel from '../components/HintPanel'
 import { BookPage } from '../components/BookPage'
+import { similarSolved } from '../lib/book'
 import { SimLinkRow } from '../components/SimLinks'
 import { getQueue, reviewUrl, wrongItem } from '../lib/review'
 import Icon, { Chev } from '../components/Icon'
@@ -53,6 +54,7 @@ export async function runGrading(attempt: Attempt, q: Question) {
       q.hvp && exam.hvp
         ? { text: q.hvp.text, general: exam.hvp.generalText, source: exam.hvp.kind, preliminary: exam.hvp.status === 'preliminary' }
         : null,
+    similar: similarSolved(exam, q),
   })
   const grade = applyKey(aiGrade, q, attempt.choices)
   actions.updateAttempt(attempt.id, { grade })

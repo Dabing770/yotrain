@@ -2,6 +2,7 @@
 // Requests to the AI: a busy server is tried again, other errors and cancelling are not.
 // Answers in JSON (grades and hints): also read when they are not quite JSON, and asked for again when they cannot be.
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { createServer } from 'vite'
 
@@ -19,6 +20,7 @@ const server = await createServer({
   optimizeDeps: { noDiscovery: true },
 })
 const { getHint, gradeAnswer, readGrade, streamChat, testConnection } = await server.ssrLoadModule('/src/lib/deepseek.ts')
+const { similarSolved } = await server.ssrLoadModule('/src/lib/book.ts')
 const { renderMd } = await server.ssrLoadModule('/src/lib/markdown.ts')
 await server.close()
 const settings = { apiKey: 'fake-key', baseUrl: 'https://api.example.test/', model: 'deepseek-chat' }
@@ -306,4 +308,46 @@ test('hints: the text alone, never its JSON', async () => {
   assert.equal(await ask(), 'Piirrä kuva.')
   answers('    ', '{"vihje":"x"}')
   await assert.rejects(ask(), { message: /读不出来/ })
+})
+
+// ------------------------------------------------------------------ Book of Proof
+const section = (id) => JSON.parse(readFileSync(new URL(`../public/data/exams/${id}.json`, import.meta.url), 'utf8'))
+const exercise = (exam, n) => exam.parts.flatMap((p) => p.questions).find((q) => q.number === n)
+async function sent(exam, n) {
+  const q = exercise(exam, n)
+  const [bodies, similar] = [answers(json), similarSolved(exam, q)]
+  const hvp = q.hvp ? { text: q.hvp.text, general: '', source: 'book', preliminary: false } : null
+  const grade = await gradeAnswer(reader, { subject: 'bop', questionTitle: `Exercise ${n}`, questionMd: q.md, maxPoints: 6, answerText: 'x', hvp, similar })
+  return { similar, grade, system: bodies[0].messages[0].content, user: JSON.stringify(bodies[0].messages[1].content) }
+}
+
+test('an exercise without a solution goes with solved ones of the same kind', async () => {
+  const sets = section('bop-1-1')
+  const even = await sent(sets, 2)
+  assert.deepEqual(even.similar.map((x) => x.number), [1, 3])
+  assert.match(even.similar[0].solution, /-11,-6,-1,4,9/)
+  assert.match(even.user, /OTHER exercises/)
+  assert.equal(even.grade.hvp, 'similar')
+  // its own solution is better than any other
+  const odd = await sent(sets, 1)
+  assert.deepEqual(odd.similar, [])
+  assert.match(odd.user, /SOLUTION FROM THE BACK OF THE BOOK/)
+  assert.doesNotMatch(odd.user, /OTHER exercises/)
+  assert.equal(odd.grade.hvp, 'book')
+  // only under the same instruction: 18 is the second of part B, which starts at 17
+  assert.deepEqual((await sent(sets, 18)).similar.map((x) => x.number), [17, 19])
+  // a section the book does not solve at all
+  const none = await sent(section('bop-13-8'), 2)
+  assert.deepEqual([none.similar, none.grade.hvp], [[], 'none'])
+})
+
+test('the rules for the book: "…" in an infinite set is right, and no point is lost without a mistake', async () => {
+  const { system } = await sent(section('bop-1-1'), 2)
+  assert.match(system, /Never take points off for the "…"/)
+  assert.match(system, /Before you take a point off, compare/)
+  // and only for the book
+  const bodies = answers(json)
+  const grade = await gradeAnswer(reader, question)
+  assert.doesNotMatch(bodies[0].messages[0].content, /Book of Proof|infinite set/)
+  assert.equal(grade.hvp, 'none')
 })

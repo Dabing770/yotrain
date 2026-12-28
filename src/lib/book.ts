@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from 'react'
+import type { Exam, Question } from '../data'
+import type { Similar } from './deepseek'
 
 /** Book of Proof by Richard Hammack, edition 3.2 (CC BY-NC-ND 4.0), unchanged. */
 export const BOOK_PDF = `${import.meta.env.BASE_URL}assets/bop/book-of-proof.pdf`
@@ -35,3 +37,16 @@ export const useOpenPage = () =>
     },
     () => open,
   )
+
+const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)} …` : s)
+
+/** For an exercise the book does not solve: the two nearest that it does, under the same instruction. */
+export function similarSolved(exam: Exam, q: Question): Similar[] {
+  if (!exam.book || q.hvp) return []
+  const part = exam.parts.find((p) => p.questions.some((x) => x.id === q.id))
+  return (part?.questions ?? [])
+    .filter((x) => x.hvp)
+    .sort((a, b) => Math.abs(a.number - q.number) - Math.abs(b.number - q.number) || a.number - b.number)
+    .slice(0, 2)
+    .map((x) => ({ number: x.number, question: clip(x.md, 600), solution: clip(x.hvp!.text, 1500) }))
+}
