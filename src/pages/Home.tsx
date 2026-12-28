@@ -21,6 +21,7 @@ export default function Home() {
   const { data: index, error } = useSubjectIndex()
   const { data: all } = useIndex()
   const subject = useSubject()
+  const book = subject === 'bop'
   const { t, lang } = useT()
   const db = useSubjectDb()
   const fullDb = useDb()
@@ -54,7 +55,7 @@ export default function Home() {
     .filter(([, d]) => d.text.trim())
     .sort((a, b) => b[1].updatedAt - a[1].updatedAt)
   const draftQ = drafts.length ? qById[drafts[0][0]] : undefined
-  const lastQuiz = quizList(fullDb, subject).find((z) => z.submittedAt)
+  const lastQuiz = quizList(fullDb, subject === 'fy' ? 'fy' : 'ma').find((z) => z.submittedAt)
   const quiz = lastQuiz && quizScore(lastQuiz)
   const recent = [...db.attempts].sort((a, b) => b.submittedAt - a.submittedAt).slice(0, 6)
 
@@ -63,7 +64,7 @@ export default function Home() {
       <header className="hero">
         <div>
           <h1>{t('homeTitle')}</h1>
-          <p className="muted">{t(subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
+          <p className="muted">{t(book ? 'bookSub' : subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
         </div>
         <ExamCountdown />
       </header>
@@ -93,7 +94,9 @@ export default function Home() {
                   {rec.q.number}. {rec.q.title}
                 </h2>
                 <p className="rec-why">
-                  {rec.reason.kind === 'weak'
+                  {rec.reason.kind === 'next'
+                    ? t('recNext')
+                    : rec.reason.kind === 'weak'
                     ? t('recWeak', { topic: topicName(rec.topic, lang), n: rec.reason.n, p: pct(rec.reason.avg) })
                     : rec.reason.done
                       ? t('recFew', { topic: topicName(rec.topic, lang), n: rec.reason.done, m: rec.reason.total })
@@ -125,10 +128,16 @@ export default function Home() {
                 {t('navReview')}
               </GoRow>
             )}
-            <GoRow to="/quiz" icon="choice" tint={subject === 'fy' ? 'violet' : 'magenta'} title={t('quizHome')}>
-              {t(subject === 'fy' ? 'quizHomeSubFy' : 'quizHomeSubMa')}
-              {quiz && ` · ${t('quizLast', { s: `${quiz.score}/${quiz.max}` })}`}
-            </GoRow>
+            {book ? (
+              <GoRow to="/library" icon="library" tint="brown" title={t('bookHome')}>
+                {stats.done}/{stats.total} {t('questions')}
+              </GoRow>
+            ) : (
+              <GoRow to="/quiz" icon="choice" tint={subject === 'fy' ? 'violet' : 'magenta'} title={t('quizHome')}>
+                {t(subject === 'fy' ? 'quizHomeSubFy' : 'quizHomeSubMa')}
+                {quiz && ` · ${t('quizLast', { s: `${quiz.score}/${quiz.max}` })}`}
+              </GoRow>
+            )}
             {!!harj?.total && (
               <GoRow to="/library?group=harj" icon="layers" tint="pink" title={t('harjCard')}>
                 {t('groupHarj')} · {harj.done}/{harj.total} {t('questions')}
@@ -191,10 +200,12 @@ export default function Home() {
               <span className="stat-label"><Icon name="clock" />{t('statTime')}</span>
               <span className="stat-value">{fmtDuration(stats.timeSec, lang)}</span>
             </div>
-            <div className="stat">
-              <span className="stat-label"><Icon name="pencil" />{t('statMocks')}</span>
-              <span className="stat-value">{stats.mocks}</span>
-            </div>
+            {!book && (
+              <div className="stat">
+                <span className="stat-label"><Icon name="pencil" />{t('statMocks')}</span>
+                <span className="stat-value">{stats.mocks}</span>
+              </div>
+            )}
           </div>
           <section className="card mastery">
             <h2>{t('topicMastery')}</h2>

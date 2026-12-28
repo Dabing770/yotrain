@@ -11,17 +11,32 @@ export type QuestionMeta = {
   topics: string[]
   /** share of the points that picking options at random gives; only with choice items */
   guess?: number
+  /** Book of Proof: the printed page of the exercise, and that of its solution at the back of the book */
+  page?: number
+  solutionPage?: number
 }
 /** code "3.2", module "fy3", moduleTitle "FY3 Energia ja lämpö" */
 export type PracticeSet = { code: string; title: string; module: string; moduleTitle: string }
+/** A section of Book of Proof, "1.1", or a whole chapter, "4"; pages as printed in the book. */
+export type BookSection = {
+  code: string
+  title: string
+  chapter: number
+  chapterTitle: string
+  /** where the text starts, and its exercises */
+  page: number
+  exercisePage: number
+}
 export type ExamMeta = {
   id: string
-  subject: 'ma' | 'fy'
+  subject: 'ma' | 'fy' | 'bop'
   year: number
-  /** null for a practice set */
+  /** null for a practice set and for a section of the book */
   season: 'kevat' | 'syksy' | null
   /** a set of basic exercises on one topic instead of a past exam */
   practice?: PracticeSet
+  /** the exercises of a section of Book of Proof instead of a past exam */
+  book?: BookSection
   label: string
   date: string | null
   questionCount: number
@@ -56,10 +71,12 @@ export type Question = {
   choices?: { n: string; points: number[] | null }[]
   /** official grading instructions; html is null when only PDF text exists */
   hvp: { html: string | null; text: string } | null
+  page?: number
+  solutionPage?: number
 }
-export type HvpKind = 'xml' | 'pdf' | 'own'
+export type HvpKind = 'xml' | 'pdf' | 'own' | 'book'
 export type HvpInfo = {
-  /** own: the exercise's own solution, not YTL's */
+  /** own: the exercise's own solution, not YTL's; book: the text of the solution in Book of Proof, for the AI only */
   kind: HvpKind
   status: 'preliminary' | 'final'
   pdf: string | null
@@ -67,12 +84,14 @@ export type HvpInfo = {
 }
 export type Exam = {
   id: string
-  subject: 'ma' | 'fy'
+  subject: 'ma' | 'fy' | 'bop'
   year: number
-  /** null for a practice set */
+  /** null for a practice set and for a section of the book */
   season: 'kevat' | 'syksy' | null
   /** a set of basic exercises on one topic instead of a past exam */
   practice?: PracticeSet
+  /** the exercises of a section of Book of Proof instead of a past exam */
+  book?: BookSection
   label: string
   date: string | null
   source: string | null

@@ -21,7 +21,7 @@ const problems = []
 const round = (x, digits) => Number(x.toFixed(digits))
 
 // --- what guessing gives in questions with choice items
-const past = index.exams.filter((e) => !e.practice)
+const past = index.exams.filter((e) => !e.practice && !e.book)
 const byId = new Map(index.questions.map((q) => [q.id, q]))
 for (const e of index.exams)
   for (const q of JSON.parse(fs.readFileSync(path.join(DATA, 'exams', `${e.id}.json`), 'utf8')).parts.flatMap((p) => p.questions)) {
@@ -48,7 +48,7 @@ const logit = (p) => Math.log(p / (1 - p))
 /** "at least this grade", from L to A */
 const upTo = (shares) => shares.slice(0, 6).map((_, i) => shares.slice(0, i + 1).reduce((a, b) => a + b, 0))
 for (const subject of ['ma', 'fy']) {
-  const questions = index.questions.filter((q) => (q.id.startsWith('fy-') ? 'fy' : 'ma') === subject)
+  const questions = index.questions.filter((q) => (q.id.startsWith('fy-') ? 'fy' : q.id.startsWith('bop-') ? 'bop' : 'ma') === subject)
   const topics = [...new Set(questions.flatMap((q) => q.topics))].filter((t) => t !== 'fymix').sort()
   const everybody = estimate([], topics)
   const usual = upTo(index.national[subject])

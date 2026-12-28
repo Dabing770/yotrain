@@ -2,8 +2,8 @@ import { Component, lazy, Suspense, useEffect, useRef, type ReactNode } from 're
 import { HashRouter, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useT } from './i18n'
 import { useMemo } from 'react'
-import { getDb, updateSettings, useDbLoaded, useSettings } from './store'
-import { SUBJECTS, SUBJECT_NAME, subjectOf, useSubject, useSubjectDb } from './subjects'
+import { getDb, getSettings, updateSettings, useDbLoaded, useSettings } from './store'
+import { SUBJECTS, SUBJECT_NAME, SUBJECT_SHORT, subjectOf, useSubject, useSubjectDb } from './subjects'
 import { wrongItems } from './lib/review'
 import { Loading, Segmented } from './components/ui'
 import Icon, { type IconName } from './components/Icon'
@@ -21,6 +21,7 @@ import Review from './pages/Review'
 import Settings from './pages/Settings'
 import Quiz, { QuizSetPage } from './pages/Quiz'
 import { quizSubject } from './lib/quiz'
+import { openBook, useOpenPage } from './lib/book'
 
 // The editor (MathQuill + MathJax) is heavy: load it only on answer pages.
 const Practice = lazy(() => import('./pages/Practice'))
@@ -28,6 +29,8 @@ const Mock = lazy(() => import('./pages/Mock'))
 // Every lesson brings its own experiment, and nobody else needs them.
 const Sim = lazy(() => import('./pages/Sim'))
 const SimLesson = lazy(() => import('./pages/SimLesson'))
+// The reader brings pdf.js along: only when a page of the book is opened.
+const BookReader = lazy(() => import('./components/BookReader'))
 
 class ErrorBoundary extends Component<{ children: ReactNode; resetKey: string }, { error: Error | null }> {
   state = { error: null as Error | null }
@@ -85,6 +88,8 @@ function FollowSubject() {
     const quiz = page === 'quiz' ? getDb().quizzes[id ?? ''] : undefined
     if (page === 'sim') updateSettings({ subject: 'fy' })
     else if (quiz) updateSettings({ subject: quizSubject(quiz) })
+    // multiple choice has no Book of Proof
+    else if (page === 'quiz' && getDb().quizzes && getSettings().subject === 'bop') updateSettings({ subject: 'ma' })
     else if (examId) updateSettings({ subject: subjectOf(examId) })
   }, [pathname, loaded])
   return null
@@ -99,13 +104,13 @@ function SubjectSwitch() {
     <div className="subject-switch" aria-label={t('subject')}>
       <Segmented
         value={subject}
-        options={SUBJECTS.map((s) => ({ value: s, label: SUBJECT_NAME[s][lang] }))}
+        options={SUBJECTS.map((s) => ({ value: s, label: SUBJECT_SHORT[s][lang] === SUBJECT_NAME[s][lang] ? SUBJECT_NAME[s][lang] : <span title={SUBJECT_NAME[s][lang]}>{SUBJECT_SHORT[s][lang]}</span> }))}
         onChange={(s) => {
           if (s === subject) return
           updateSettings({ subject: s })
           // these pages belong to one subject (and the library's filters too): start from the other one's library
           if (/^\/(exam|practice|mock|library|sim)/.test(pathname)) navigate('/library')
-          else if (pathname.startsWith('/quiz/')) navigate('/quiz')
+          else if (pathname.startsWith('/quiz')) navigate(s === 'bop' ? '/library' : '/quiz')
         }}
       />
     </div>
@@ -121,7 +126,8 @@ function Nav() {
   const items: { to: string; icon: IconName; label: string; end?: boolean; badge?: number }[] = [
     { to: '/', icon: 'home', label: t('navHome'), end: true },
     { to: '/library', icon: 'library', label: t('navLibrary') },
-    { to: '/quiz', icon: 'choice', label: t('navQuiz') },
+    // multiple choice is written for the exam
+    ...(subject === 'bop' ? [] : [{ to: '/quiz', icon: 'choice' as const, label: t('navQuiz') }]),
     { to: '/review', icon: 'wrong', label: t('navReview'), badge: wrongCount },
     { to: '/progress', icon: 'trend', label: t('navProgress') },
     { to: '/history', icon: 'chart', label: t('navHistory') },
@@ -154,6 +160,21 @@ function Nav() {
         <SubjectSwitch />
       </div>
     </header>
+  )
+}
+
+function Book() {
+  const page = useOpenPage()
+  const { pathname } = useLocation()
+  // leaving the page of the site leaves the book too
+  useEffect(() => () => openBook(null), [pathname])
+  if (page === null) return null
+  return (
+    <ErrorBoundary resetKey={pathname}>
+      <Suspense fallback={null}>
+        <BookReader page={page} />
+      </Suspense>
+    </ErrorBoundary>
   )
 }
 
@@ -192,6 +213,7 @@ export default function App() {
           </Guard>
         )}
       </main>
+      <Book />
       {loaded && <AwayDialog />}
     </HashRouter>
   )

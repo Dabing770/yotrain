@@ -3,7 +3,7 @@ import { createRenderer } from '../../shared/render.mjs'
 import { allQuestions, loadExam, loadIndex, type Index } from '../data'
 import type { Lang } from '../i18n'
 import { actions, getDb, getSettings, uid, type Quiz, type QuizItem, type Settings } from '../store'
-import type { Subject } from '../subjects'
+import type { ExamSubject } from '../subjects'
 import { PROMPT_LANG, streamChat } from './deepseek'
 import { forCheck, ITEM_MARK, planSlots, readItems, readLetter, replaceSlot, shuffled, themeKey, toItem, QUIZ_SIZE, type Difficulty, type Kind, type QuizPlan, type Slot } from './quiz'
 
@@ -63,7 +63,7 @@ type Brief = {
 
 const EASY = `It is still a real question: no trivia such as names or years, and never so obvious that the right option can be told without knowing the matter.`
 
-const BRIEF: Record<Subject, Brief> = {
+const BRIEF: Record<ExamSubject, Brief> = {
   fy: {
     exam: 'question 1 of the Finnish matriculation examination in physics (fysiikan ylioppilaskoe, osa 1, "Monivalintatehtäviä fysiikan eri osa-alueilta")',
     student: 'the Finnish matriculation examination in physics (fysiikan ylioppilaskoe)',
@@ -136,7 +136,7 @@ your own short solution
 the explanation`
 }
 
-export const checkerPrompt = (subject: Subject) => `${BRIEF[subject].checker}
+export const checkerPrompt = (subject: ExamSubject) => `${BRIEF[subject].checker}
 
 Answer for every item in exactly this form and nothing around it (every tag at the start of a line):
 =====ITEM 1=====
@@ -145,7 +145,7 @@ your solution, 1–5 lines
 [ANSWER] one letter A, B, C or D, or NONE`
 
 /** Real multiple-choice tasks without pictures, as examples of the level. */
-export const SAMPLES: Record<Subject, string[]> = {
+export const SAMPLES: Record<ExamSubject, string[]> = {
   fy: ['fy-2021-kevat-1', 'fy-2022-kevat-1', 'fy-2024-syksy-1'],
   ma: ['2021-syksy-2', '2022-syksy-1', '2024-syksy-2', '2025-syksy-1'],
 }

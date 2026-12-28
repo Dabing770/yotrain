@@ -25,7 +25,7 @@ import {
 import { maker, startRedo, useMaker } from '../lib/quizmaker'
 import { useAnswerClock } from '../lib/answerClock'
 import { MIN_GRADED } from '../lib/weakness'
-import { useSubject, type Subject } from '../subjects'
+import { useExamSubject, type ExamSubject } from '../subjects'
 import { subjectOfTopic } from '../topics'
 
 /** Texts that differ between the subjects. */
@@ -39,7 +39,7 @@ const LEVEL = { yo: 'quizYo', easy: 'quizEasy' } as const
 export default function Quiz() {
   const { t, lang } = useT()
   const db = useDb()
-  const subject = useSubject()
+  const subject = useExamSubject()
   const text = TEXT[subject]
   const navigate = useNavigate()
   const { ready } = useMaker()
@@ -164,7 +164,7 @@ function SetRow({ z, onDelete, children }: { z: QuizSet; onDelete: () => void; c
 }
 
 /** The button for a new set and its level, and how far the writing is: one mark for every question. */
-function Maker({ subject }: { subject: Subject }) {
+function Maker({ subject }: { subject: ExamSubject }) {
   const { t } = useT()
   const [s, update] = useSettings()
   const { slots, plan, replacing, error } = useMaker()
@@ -237,7 +237,7 @@ function Maker({ subject }: { subject: Subject }) {
 export function QuizSetPage() {
   const { id } = useParams()
   const { t } = useT()
-  const subject = useSubject()
+  const subject = useExamSubject()
   const quiz = useDb().quizzes[id ?? '']
   if (!quiz)
     return (

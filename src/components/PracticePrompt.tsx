@@ -19,7 +19,8 @@ export default function PracticePrompt() {
   const exams = useMemo(() => (index ? topicLevels(pickGroup(index, false), db) : []), [index, db])
   const basics = useMemo(() => (index ? topicLevels(pickGroup(index, true), db) : []), [index, db])
   const [picked, setPicked] = useState<'yo' | 'harj'>()
-  if (!index) return null
+  // the prompt is about the exam: nothing to write for Book of Proof
+  if (!index || subject === 'bop') return null
   // the same two groups as the radar charts; starts with one that has results
   const graded = (ls: TopicLevel[]) => ls.some((l) => l.avg !== undefined)
   const group = !basics.length ? 'yo' : (picked ?? (graded(basics) && !graded(exams) ? 'harj' : 'yo'))

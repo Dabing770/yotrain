@@ -6,6 +6,7 @@ import Icon, { Chev } from '../components/Icon'
 import { Clock, Collapsible, Crumb, ErrorBox, ExamHtml, Loading, StatusBadge, TopicChips, examTitle, partLabel } from '../components/ui'
 import { fmtDate } from '../lib/format'
 import { SUBJECT_EXAM } from '../subjects'
+import { BookCredit, BookPage } from '../components/BookPage'
 import { GradeBadge } from '../components/GradeBadge'
 import { SimLinksFor } from '../components/SimLinks'
 import { gradeFor, mockTotal } from '../lib/grades'
@@ -20,6 +21,7 @@ export default function ExamPage() {
   if (!exam) return <Loading />
 
   const set = exam.practice
+  const book = exam.book
   const running = activeMock(db)
   const mocks = db.mocks.filter((m) => m.examId === exam.id && m.submittedAt).sort((a, b) => b.startedAt - a.startedAt)
 
@@ -34,10 +36,16 @@ export default function ExamPage() {
       <Crumb to={set ? '/library?group=harj' : '/library'}>{t(set ? 'groupHarj' : 'navLibrary')}</Crumb>
       <header className="page-head">
         <div>
-          <div className="eyebrow">{set ? set.moduleTitle : SUBJECT_EXAM[exam.subject]}</div>
-          <h1>{set ? exam.label : examTitle(exam, t, lang)}</h1>
+          <div className="eyebrow">{set ? set.moduleTitle : book ? `Book of Proof · ${book.chapter} ${book.chapterTitle}` : SUBJECT_EXAM[exam.subject]}</div>
+          <h1>{set || book ? exam.label : examTitle(exam, t, lang)}</h1>
           <p className="muted">
             {set && t('harjNote')}
+            {book && (
+              <span className="book-links">
+                <BookPage page={book.page}>{t('bookText', { n: book.page })}</BookPage>
+                <BookPage page={book.exercisePage}>{t('bookExercises', { n: book.exercisePage })}</BookPage>
+              </span>
+            )}
             {exam.date && (
               <>
                 {t('examDate')} {exam.date} ·{' '}
@@ -51,7 +59,7 @@ export default function ExamPage() {
           </p>
         </div>
         <div className="head-actions">
-          {set ? null : running && running.examId !== exam.id ? (
+          {set || book ? null : running && running.examId !== exam.id ? (
             <Link className="btn" to={`/mock/${running.id}`}>
               {t('mockActive')} <Chev />
             </Link>
@@ -63,7 +71,7 @@ export default function ExamPage() {
         </div>
       </header>
 
-      {!running && !set && <p className="muted small">{t(exam.subject === 'fy' ? 'mockIntroFy' : 'mockIntro')}</p>}
+      {!running && !set && !book && <p className="muted small">{t(exam.subject === 'fy' ? 'mockIntroFy' : 'mockIntro')}</p>}
       {exam.boundaries && (
         <p className="boundary-strip small">
           <span className="muted">{t('boundaries')}</span>
@@ -75,18 +83,24 @@ export default function ExamPage() {
         </p>
       )}
 
-      <Collapsible title={t(set ? 'keywords' : 'instructions')} defaultOpen={!!set}>
-        <ExamHtml html={exam.introHtml} />
-      </Collapsible>
+      {!book && (
+        <Collapsible title={t(set ? 'keywords' : 'instructions')} defaultOpen={!!set}>
+          <ExamHtml html={exam.introHtml} />
+        </Collapsible>
+      )}
 
       {set && <SimLinksFor code={set.code} />}
 
       {exam.parts.map((p) => (
         <section key={p.id} className="part-section">
-          <div className="part-head">
-            <h2>{partLabel(p.id, t)}</h2>
-            {p.answerCount && <span className="muted">{t('answerN', { n: p.answerCount })} / {p.questions.length}</span>}
-          </div>
+          {book ? (
+            p.instructionHtml && <ExamHtml html={p.instructionHtml} className="book-instruction" />
+          ) : (
+            <div className="part-head">
+              <h2>{partLabel(p.id, t)}</h2>
+              {p.answerCount && <span className="muted">{t('answerN', { n: p.answerCount })} / {p.questions.length}</span>}
+            </div>
+          )}
           <div className="qlist card">
             {p.questions.map((q) => {
               const st = questionStatus(db, q.id, q.points)
@@ -97,7 +111,7 @@ export default function ExamPage() {
                     <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
                     {db.favorites.includes(q.id) && <Icon name="star" fill />}
                   </span>
-                  <TopicChips topics={q.topics} small />
+                  {q.page ? <span className="muted small qrow-page">{t('bookPage', { n: q.page })}</span> : <TopicChips topics={q.topics} small />}
                   {st.timeSec > 0 && <Clock sec={st.timeSec} className="qrow-time muted small" title={t('totalTime')} />}
                   <StatusBadge status={st} />
                   <Chev />
@@ -107,6 +121,8 @@ export default function ExamPage() {
           </div>
         </section>
       ))}
+
+      {book && <BookCredit />}
 
       {mocks.length > 0 && (
         <section className="part-section">

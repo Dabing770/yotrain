@@ -10,7 +10,7 @@ const MAX_CANDIDATES = 12
 export type Recommendation = {
   q: QuestionMeta
   topic: string
-  reason: { kind: 'weak'; n: number; avg: number } | { kind: 'new'; done: number; total: number }
+  reason: { kind: 'weak'; n: number; avg: number } | { kind: 'new'; done: number; total: number } | { kind: 'next' }
 }
 
 const TIER: Record<string, number> = { A: 0, B1: 1, B2: 2, '1': 0, '2': 1, '3': 2 }
@@ -32,6 +32,16 @@ export function recommendations(index: Index, db: Db): Recommendation[] {
   const attempted = new Set(db.attempts.map((a) => a.questionId))
   const drafted = new Set(Object.entries(db.drafts).filter(([, d]) => d.text.trim()).map(([id]) => id))
   const running = activeMock(db)?.examId
+
+  // a textbook goes from front to back: what comes after the last exercise handed in, then what was left out before it
+  if (index.exams[0]?.book) {
+    const last = db.attempts.reduce<(typeof db.attempts)[number] | undefined>((a, b) => (a && a.submittedAt >= b.submittedAt ? a : b), undefined)
+    const at = index.questions.findIndex((q) => q.id === last?.questionId) + 1
+    return [...index.questions.slice(at), ...index.questions.slice(0, at)]
+      .filter((q) => !attempted.has(q.id) && !drafted.has(q.id))
+      .slice(0, MAX_CANDIDATES)
+      .map((q) => ({ q, topic: q.topics[0], reason: { kind: 'next' } }))
+  }
 
   const latest = latestGraded(index, db)
   const overall = latest.length >= MIN_GRADED ? mean(latest.slice(0, 10).map((x) => x.ratio)) : undefined

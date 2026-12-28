@@ -7,6 +7,7 @@ import AnswerEditor, { type AnswerEditorHandle } from '../components/AnswerEdito
 import GradeCard, { PartsTable } from '../components/GradeCard'
 import HvpPanel from '../components/HvpPanel'
 import HintPanel from '../components/HintPanel'
+import { BookPage } from '../components/BookPage'
 import { SimLinkRow } from '../components/SimLinks'
 import { getQueue, reviewUrl, wrongItem } from '../lib/review'
 import Icon, { Chev } from '../components/Icon'
@@ -42,7 +43,7 @@ export async function runGrading(attempt: Attempt, q: Question) {
   const aiGrade = await gradeAnswer(settings, {
     subject: exam.subject,
     keyed: scoreChoices(q, attempt.choices)?.parts,
-    questionTitle: `${q.number}. ${q.title}`,
+    questionTitle: exam.book ? `Book of Proof, exercise ${q.number} of ${exam.label}` : `${q.number}. ${q.title}`,
     questionMd: q.md,
     maxPoints: q.points,
     // re-derived so that screenshots carry the same numbers as the pictures sent along
@@ -246,7 +247,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             )}
           </span>
         ) : (
-          <Crumb to={`/exam/${exam.id}`}>{exam.practice ? exam.label : examTitle(exam, t, lang)}</Crumb>
+          <Crumb to={`/exam/${exam.id}`}>{exam.practice || exam.book ? exam.label : examTitle(exam, t, lang)}</Crumb>
         )}
         <div className="practice-bar-right">
           {inReview && <span className="pill pill-review">{t('reviewQueuePos', { i: qpos + 1, n: queue.length })}</span>}
@@ -271,7 +272,7 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
         <article className="card question-card">
           <div className="q-meta">
             {library !== undefined && <Link to={`/exam/${exam.id}`}>{examTitle(exam, t, lang)}</Link>}
-            <span className="pill">{partLabel(q.part, t)}</span>
+            {q.page ? <BookPage page={q.page} /> : <span className="pill">{partLabel(q.part, t)}</span>}
             <span className="muted">{t('maxPoints', { n: q.points })}</span>
             <TopicChips topics={q.topics} small />
             {wrong && (
@@ -281,7 +282,13 @@ function PracticeView({ exam, q }: { exam: Exam; q: Question }) {
             )}
           </div>
           <h1 className="q-title">
-            <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
+            {exam.book ? (
+              t('bookExercise', { n: `${exam.book.code}.${q.number}` })
+            ) : (
+              <>
+                <span className="q-num">{q.number}.</span> <span dangerouslySetInnerHTML={{ __html: q.titleHtml }} />
+              </>
+            )}
           </h1>
           <ExamHtml html={q.html} fields={nFields ? { values: fields, onChange: (f) => save({ fields: f }), numbers: q.choices?.map((c) => c.n) } : undefined} />
           <SimLinkRow questionId={q.id} />

@@ -44,7 +44,7 @@ export default function GradeCard({ grade, onRegrade }: { grade: Grade; onRegrad
           {grade.key === 'part' && <div className="grade-source small ok">✓ {t('keyInside')}</div>}
           {grade.hvp && grade.key !== 'full' && (
             <div className={`grade-source small ${grade.hvp === 'xml' ? 'ok' : 'muted'}`}>
-              {grade.hvp === 'xml' ? `✓ ${t('hvpUsed')}` : grade.hvp === 'own' ? t('hvpUsedOwn') : grade.hvp === 'pdf' ? t('hvpUsedPdf') : t('hvpNone')}
+              {grade.hvp === 'xml' ? `✓ ${t('hvpUsed')}` : grade.hvp === 'own' ? t('hvpUsedOwn') : grade.hvp === 'book' ? t('hvpUsedBook') : grade.hvp === 'pdf' ? t('hvpUsedPdf') : t('hvpNone')}
             </div>
           )}
           {grade.images && (

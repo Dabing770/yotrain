@@ -4,6 +4,7 @@ import type { ExamMeta, QuestionMeta } from '../data'
 import { LEVELS, PARTS, pickGroup, useSubject, useSubjectIndex } from '../subjects'
 import { useT } from '../i18n'
 import { placeIn, rememberPlace, type FromLibrary, type Returning } from '../lib/libraryReturn'
+import { BookCredit } from '../components/BookPage'
 import { SIM_ON } from '../sim/catalogue'
 import { topicsOf } from '../topics'
 import { questionStatus, statusTone, useDb } from '../store'
@@ -21,6 +22,7 @@ export default function Library() {
   const navigate = useNavigate()
 
   // physics has two groups of questions, the past exams and the basic exercises; the simulations have a page of their own
+  const book = subject === 'bop'
   const hasPractice = !!all?.exams.some((e) => e.practice)
   const harj = hasPractice && params.get('group') === 'harj'
   const index = useMemo(() => all && pickGroup(all, harj), [all, harj])
@@ -95,7 +97,7 @@ export default function Library() {
       <header className="page-head">
         <div>
           <h1>{t('libTitle')}</h1>
-          <p className="muted">{t(harj ? 'harjSub' : subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
+          <p className="muted">{t(harj ? 'harjSub' : book ? 'bookSub' : subject === 'fy' ? 'homeSubFy' : 'homeSub')}</p>
         </div>
         <div className="head-actions lib-switches">
           {hasPractice && (
@@ -115,7 +117,7 @@ export default function Library() {
             value={view}
             onChange={(v) => setParam('view', v === 'exam' ? '' : v)}
             options={[
-              { value: 'exam', label: t(harj ? 'bySet' : 'byExam') },
+              { value: 'exam', label: t(harj ? 'bySet' : book ? 'bySection' : 'byExam') },
               { value: 'question', label: t('byQuestion') },
             ]}
           />
@@ -140,7 +142,7 @@ export default function Library() {
           </div>
         </div>
         <div className="filter-row compact">
-          {!harj && (
+          {!harj && !book && (
             <label>
               <span className="filter-label">{t('filterYear')}</span>
               <select value={year} onChange={(e) => setParam('year', e.target.value)}>
@@ -154,7 +156,7 @@ export default function Library() {
             </label>
           )}
           <label>
-            <span className="filter-label">{t(harj ? 'filterLevel' : 'filterPart')}</span>
+            <span className="filter-label">{t(harj ? 'filterLevel' : book ? 'filterSolution' : 'filterPart')}</span>
             <select value={part} onChange={(e) => setParam('part', e.target.value)}>
               <option value="">{t('all')}</option>
               {(harj ? LEVELS : PARTS[subject]).map((p) => (
@@ -201,8 +203,11 @@ export default function Library() {
             </div>
           )}
         </>
-      ) : harj ? (
-        <PracticeSets sets={index.exams} questions={index.questions} />
+      ) : harj || book ? (
+        <>
+          <PracticeSets sets={index.exams} questions={index.questions} />
+          {book && <BookCredit />}
+        </>
       ) : (
         <div className="exam-grid">
           {index.exams.map((e) => {
@@ -235,11 +240,12 @@ export default function Library() {
   )
 }
 
-/** The practice sets under the course module they belong to. */
+/** The practice sets under the course module they belong to, and the sections of the book under their chapter. */
 function PracticeSets({ sets, questions }: { sets: ExamMeta[]; questions: QuestionMeta[] }) {
   const db = useDb()
   const { t } = useT()
-  const modules = [...new Set(sets.map((e) => e.practice!.moduleTitle))]
+  const moduleOf = (e: ExamMeta) => e.practice?.moduleTitle ?? (e.book ? `${e.book.chapter} ${e.book.chapterTitle}` : '')
+  const modules = [...new Set(sets.map(moduleOf))]
   return (
     <>
       {modules.map((m) => (
@@ -247,7 +253,7 @@ function PracticeSets({ sets, questions }: { sets: ExamMeta[]; questions: Questi
           <h2>{m}</h2>
           <div className="exam-grid">
             {sets
-              .filter((e) => e.practice!.moduleTitle === m)
+              .filter((e) => moduleOf(e) === m)
               .map((e) => {
                 const qs = questions.filter((x) => x.examId === e.id)
                 const statuses = qs.map((x) => questionStatus(db, x.id, x.points))
@@ -255,8 +261,8 @@ function PracticeSets({ sets, questions }: { sets: ExamMeta[]; questions: Questi
                 return (
                   <Link key={e.id} to={`/exam/${e.id}`} className="card exam-card set-card">
                     <div className="set-head">
-                      <span className="set-code">{e.practice!.code}</span>
-                      <strong>{e.practice!.title}</strong>
+                      <span className="set-code">{(e.practice ?? e.book)!.code}</span>
+                      <strong>{(e.practice ?? e.book)!.title}</strong>
                     </div>
                     <div className="dots" aria-label={`${doneN}/${qs.length}`}>
                       {qs.map((x, i) => (
@@ -265,6 +271,7 @@ function PracticeSets({ sets, questions }: { sets: ExamMeta[]; questions: Questi
                     </div>
                     <span className="muted small">
                       {doneN}/{qs.length} {t('questions')}
+                      {e.book && ` · ${t('bookPage', { n: e.book.exercisePage })}`}
                     </span>
                   </Link>
                 )
@@ -294,6 +301,7 @@ function QuestionRow({ x, ids, examLabel, fav }: { x: QuestionMeta; ids: string[
         <span dangerouslySetInnerHTML={{ __html: x.titleHtml }} />
         {fav && <Icon name="star" fill />}
       </span>
+      {x.page && <span className="muted small qrow-page">{t('bookPage', { n: x.page })}</span>}
       <TopicChips topics={x.topics} small />
       {st.timeSec > 0 && <Clock sec={st.timeSec} className="qrow-time muted small" title={t('totalTime')} />}
       <StatusBadge status={st} />

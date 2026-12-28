@@ -8,10 +8,11 @@ import ProgressChart from '../components/ProgressChart'
 import { ErrorBox, Loading, useNow } from '../components/ui'
 import { fmtDuration, pct } from '../lib/format'
 import { doneOf, subjectProgress, type GroupProgress, type Share, type SubjectProgress } from '../lib/progress'
-import { useDb } from '../store'
+import { updateSettings, useDb } from '../store'
 import { SUBJECTS, SUBJECT_NAME } from '../subjects'
+import { subjectOfTopic } from '../topics'
 
-/** The grades to expect and how far both subjects are, side by side whatever the switch says, and a coach to ask what comes next. */
+/** The grades to expect and how far every subject is, side by side whatever the switch says, and a coach to ask what comes next. */
 export default function Progress() {
   const { t } = useT()
   const { data: index, error } = useIndex()
@@ -47,7 +48,7 @@ export default function Progress() {
           <div className="progress-subjects">
             {subjects.map((p) => (
               <div key={p.subject} className="progress-stack">
-                <SubjectCard p={p} />
+                {p.subject === 'bop' ? <BookCard g={p.exams} /> : <SubjectCard p={p} />}
                 {p.practice && <BasicsCard g={p.practice} />}
               </div>
             ))}
@@ -95,6 +96,24 @@ function BasicsCard({ g }: { g: GroupProgress }) {
       done={t('progBasicsDone', { n: doneOf(g.share), m: g.share.total })}
       noPace={t('progBasicsNoPace')}
       library="/library?group=harj&view=question"
+    >
+      <dt>{t('progSolid')}</dt>
+      <dd>{g.share.solid}</dd>
+    </GroupCard>
+  )
+}
+
+/** Book of Proof by chapter: a book of its own, and nothing of it is in the figures of maths. */
+function BookCard({ g }: { g: GroupProgress }) {
+  const { t, lang } = useT()
+  return (
+    <GroupCard
+      className="bop"
+      name={SUBJECT_NAME.bop[lang]}
+      g={g}
+      done={t('bookDone', { n: doneOf(g.share), m: g.share.total })}
+      noPace={t('bookNoPace')}
+      library="/library?view=question"
     >
       <dt>{t('progSolid')}</dt>
       <dd>{g.share.solid}</dd>
@@ -161,7 +180,7 @@ function ShareRow({ to, name, share }: { to: string; name: string; share: Share 
   const left = share.total - doneOf(share)
   const words = `${t('progSolid')} ${share.solid} · ${t('progShaky')} ${share.shaky}${share.ungraded ? ` · ${t('progUngraded')} ${share.ungraded}` : ''} · ${t('progLeft')} ${left}`
   return (
-    <Link to={to} className="share-row" title={words} aria-label={`${name}: ${words}`}>
+    <Link to={to} onClick={() => updateSettings({ subject: subjectOfTopic(new URLSearchParams(to.split('?')[1]).get('topic') ?? '') })} className="share-row" title={words} aria-label={`${name}: ${words}`}>
       <span className="share-name">{name}</span>
       <span className="share-num small muted">
         {doneOf(share)}/{share.total}

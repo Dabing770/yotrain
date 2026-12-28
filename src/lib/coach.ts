@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { loadIndex, type Index } from '../data'
 import type { Lang } from '../i18n'
 import { activeMock, attemptScore, getDb, getSettings, type Db } from '../store'
-import { pickGroup, subjectDb, subjectOf, SUBJECTS, type Subject } from '../subjects'
+import { EXAM_SUBJECTS, pickGroup, subjectDb, subjectOf, type ExamSubject } from '../subjects'
 import { TOPICS } from '../topics'
 import { dayKey, isRest, streakOf, studySummaries } from './activity'
 import { PROMPT_LANG, streamChat, topicBlock } from './deepseek'
@@ -138,14 +138,14 @@ How to write:
   The site turns [[id]] into a card with the title and a link, so do not repeat the title.
 - When you mention a question inside a sentence, also write it as [[id]]. Never write an id without the double brackets.`
 
-const LABEL: Record<Subject, string> = { ma: 'MATHS', fy: 'PHYSICS' }
+const LABEL: Record<ExamSubject, string> = { ma: 'MATHS', fy: 'PHYSICS' }
 const topicCodes = (ids: string[]) => ids.join('+')
 
 /** The same for everybody, so it comes first: DeepSeek then bills it as a cached prefix. */
 function catalogue(index: Index) {
   const byExam = new Map<string, Index['questions']>()
   for (const q of index.questions) byExam.set(q.examId, [...(byExam.get(q.examId) ?? []), q])
-  const exams = (s: Subject) =>
+  const exams = (s: ExamSubject) =>
     index.exams
       .filter((e) => e.subject === s && !e.practice)
       .map((e) => `${e.id}: ${(byExam.get(e.id) ?? []).map((q) => `${q.number} ${q.title} (${q.part}, ${topicCodes(q.topics)})`).join('; ')}`)
@@ -156,7 +156,7 @@ function catalogue(index: Index) {
     .join('\n')
   return `# QUESTION BANK
 A question's id is the exam id, a hyphen and the question number: question 6 of 2021-kevat is 2021-kevat-6; exercise 3 of fy-harj-4-2 is fy-harj-4-2-3.
-Topic codes: ${TOPICS.map((t) => `${t.id} = ${t.name.fi}`).join(', ')}
+Topic codes: ${TOPICS.filter((t) => !t.id.startsWith('bop')).map((t) => `${t.id} = ${t.name.fi}`).join(', ')}
 
 ## Maths, past exams (number title (part, topics))
 ${exams('ma')}
@@ -174,7 +174,7 @@ function status(index: Index, db: Db, now: number, lang: Lang) {
   const mock = activeMock(db)
   const known = new Set(index.questions.map((q) => q.id))
 
-  const part = (s: Subject) => {
+  const part = (s: ExamSubject) => {
     const own: Index = { ...index, exams: index.exams.filter((e) => e.subject === s), questions: index.questions.filter((q) => subjectOf(q.id) === s) }
     const exams = pickGroup(own, false)
     const sdb = subjectDb(db, s)
@@ -209,5 +209,5 @@ ${levels.some((l) => l.avg !== undefined) ? `Mistakes found in the weakest exam 
 Today is ${dayKey(now)} (${new Date(now).toLocaleDateString('en-GB', { weekday: 'long' })}). Days in a row with at least an hour of study (planned rest days do not break the row): ${streakOf(db.lit, db.rests, now).n}.${isRest(db.rests, dayKey(now)) ? ' Today is a rest day planned by the student.' : ''}
 Mock exam in progress: ${mock ? mock.examId : 'none'}
 
-${SUBJECTS.map(part).join('\n\n')}`
+${EXAM_SUBJECTS.map(part).join('\n\n')}`
 }

@@ -27,6 +27,8 @@ export default function TimeAnalysis({ index, db }: { index: Index; db: Db }) {
   const { t, lang } = useT();
   const navigate = useNavigate();
   const physics = index.exams[0]?.subject === "fy";
+  // no exam, no pace to keep
+  const paced = index.exams[0]?.subject !== "bop";
   const budget = MIN_PER_POINT * (physics ? 15 : 12);
   const [hover, setHover] = useState<Pt | null>(null);
 
@@ -83,13 +85,13 @@ export default function TimeAnalysis({ index, db }: { index: Index; db: Db }) {
           topic: tp,
           n: r.n,
           avgMin: r.min / r.n,
-          slow: r.min > r.max * MIN_PER_POINT,
+          slow: paced && r.min > r.max * MIN_PER_POINT,
           rate: r.score / r.max,
           per10: (r.score / r.min) * 10,
         };
       })
       .sort((a, b) => a.per10 - b.per10);
-  }, [db.attempts, qById]);
+  }, [db.attempts, qById, paced]);
 
   if (pts.length < 3) return <p className="muted small">{t("timeEmpty")}</p>;
 
@@ -121,12 +123,14 @@ export default function TimeAnalysis({ index, db }: { index: Index; db: Db }) {
           </svg>{" "}
           {t("modeMock")}
         </span>
-        <span>
-          <svg width="16" height="12" aria-hidden>
-            <line x1="0" x2="16" y1="6" y2="6" className="budget-line" />
-          </svg>{" "}
-          {t(physics ? "timeBudgetFy" : "timeBudget", { n: budget })}
-        </span>
+        {paced && (
+          <span>
+            <svg width="16" height="12" aria-hidden>
+              <line x1="0" x2="16" y1="6" y2="6" className="budget-line" />
+            </svg>{" "}
+            {t(physics ? "timeBudgetFy" : "timeBudget", { n: budget })}
+          </span>
+        )}
       </div>
       <div className="chart-wrap">
         <div className="chart-inner">
@@ -170,13 +174,15 @@ export default function TimeAnalysis({ index, db }: { index: Index; db: Db }) {
             <text x={W - m.r} y={H - 4} className="tick" textAnchor="end">
               {t("minutes")}
             </text>
-            <line
-              x1={sx(budget)}
-              x2={sx(budget)}
-              y1={m.t}
-              y2={H - m.b}
-              className="budget-line"
-            />
+            {paced && (
+              <line
+                x1={sx(budget)}
+                x2={sx(budget)}
+                y1={m.t}
+                y2={H - m.b}
+                className="budget-line"
+              />
+            )}
             {pts.map((p) => (
               <circle
                 key={p.id}

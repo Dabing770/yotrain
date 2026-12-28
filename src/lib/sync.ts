@@ -78,7 +78,7 @@ function readExamEvents(events: Db['examEvents'] = {}) {
 }
 
 const KINDS = new Set(['q', 'mock', 'away'])
-const SUBJECTS = new Set(['ma', 'fy', 'other'])
+const SUBJECTS = new Set(['ma', 'fy', 'bop', 'other'])
 const time = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && x >= 0
 
 /** Spans of the study log from another copy: what is not a plausible span is left out. */

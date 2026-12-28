@@ -10,9 +10,16 @@ const LANG_INSTRUCTION: Record<Lang, string> = {
   en: 'Write all feedback text in English.',
 }
 
+/** The book is in English: its own words help there more than the Finnish ones. */
+const langRule = (lang: Lang, s: Subject) =>
+  s === 'bop'
+    ? { zh: 'Write all feedback text in Simplified Chinese. When you name a mathematical concept, add the English term of the book in parentheses the first time, e.g. 逆否命题 (contrapositive).', fi: `${LANG_INSTRUCTION.fi} When you name a mathematical concept, add the English term of the book in parentheses the first time.`, en: LANG_INSTRUCTION.en }[lang]
+    : LANG_INSTRUCTION[lang]
+
 const SUBJECT_EN: Record<Subject, string> = {
   ma: 'advanced mathematics (pitkä matematiikka)',
   fy: 'physics (fysiikka)',
+  bop: 'mathematical proof',
 }
 
 const PHYSICS_RULES = `
@@ -22,8 +29,24 @@ Physics answers (these rules give way to the official grading instructions):
 - Diagrams (force diagrams, field lines, ray diagrams) must show the right forces or directions, their points of application and sensible relative lengths. Graphs need axes with quantities and units, the data points and a fitted line; a slope is read from the line, not from single data points.
 - Constants may be taken from tables; accept small differences caused by rounding or by g = 9.8 or 9.81 m/s².`
 
-const SYSTEM = `You are an experienced censor (sensori) for the Finnish matriculation examination (ylioppilastutkinto), {SUBJECT}. You grade one exam question at a time, the way the YTL censors do.
+const BOOK_RULES = `
+Exercises of Book of Proof (these rules give way to nothing above that speaks of the exam: this is NOT an exam question, and there are no YTL instructions):
+- The student works through the textbook on their own. Use its definitions: the natural numbers are 1, 2, 3, …; n is even if n = 2a for an integer a, odd if n = 2a+1; a | b if b = ac for an integer c; a ≡ b (mod n) if n | (a−b).
+- A proof must be complete and correct: what is assumed and what is to be shown is clear, every step follows, definitions are used properly, quantifiers stand in the right order, the cases cover everything, and an induction has its base case and its inductive step. Name the first step that does not follow. Examples do not prove a general statement and earn at most 1 point; one counterexample does disprove it.
+- Any valid method earns full points, also one other than the book's, unless the exercise asks for a certain method.
+- A small gap or slip costs 1–2 points; a proof with the right idea but a hole in its central step gets about half; assuming what is to be proved earns little.
+- "Prove or disprove", "true or false": the right verdict without its argument earns at most a third.
+- Computations, truth tables, lists of sets, translations and sketches: grade the results; working is not needed unless the exercise asks to explain. Accept every equivalent form.
+- With sub-questions (a), (b), … divide the maximum evenly over them, round only the total, and list them in "parts" only if whole points can be given; otherwise leave "parts" empty and say in "mistakes" which ones are wrong.
+- The answer may be in any language. Write "solution" the way the book writes proofs: full sentences, one idea at a time.`
 
+const BOOK_OPENING = `You are an experienced university teacher of a first course in mathematical proof. You grade one exercise from the textbook Book of Proof (Richard Hammack) at a time.
+`
+
+const EXAM_OPENING = `You are an experienced censor (sensori) for the Finnish matriculation examination (ylioppilastutkinto), {SUBJECT}. You grade one exam question at a time, the way the YTL censors do.
+`
+
+const SYSTEM = `{OPENING}
 Grading rules:
 - If OFFICIAL GRADING INSTRUCTIONS (YTL "hyvän vastauksen piirteet") are given, they are authoritative: follow them line by line and give exactly the points they list. They override the generic rules below. How to read them:
   - Each row ends with its points ("3 p." or a bare number); several points on one row may be separated with "/" or "+".
@@ -65,7 +88,8 @@ Use "parts" only when the question has sub-questions; otherwise an empty array.
 "alternatives": give 1–3 genuinely different correct methods besides "solution" whenever they exist — e.g. by hand vs. with CAS, algebraic vs. geometric, vectors vs. coordinates, a different theorem or substitution, a quicker estimate-and-verify route; if the official instructions show alternative solutions ("TAI"), include them. Each one must be complete and correct. If the problem really has only one sensible method (e.g. a pure answer-only item), use an empty array. Name the main method in "solution" with a bold first line.
 In all strings, write mathematics in LaTeX between $ signs.`
 
-const gradeSystem = (s: Subject) => SYSTEM.replace('{SUBJECT}', SUBJECT_EN[s]) + (s === 'fy' ? `\n${PHYSICS_RULES}` : '')
+const gradeSystem = (s: Subject) =>
+  SYSTEM.replace('{OPENING}', () => (s === 'bop' ? BOOK_OPENING : EXAM_OPENING)).replace('{SUBJECT}', SUBJECT_EN[s]) + (s === 'fy' ? `\n${PHYSICS_RULES}` : s === 'bop' ? `\n${BOOK_RULES}` : '')
 
 /** Pictures for the AI, already re-encoded (null = could not be loaded). */
 export type Pictures = {
@@ -96,6 +120,14 @@ MODEL SOLUTION OF THIS EXERCISE (this is a basic course exercise, not an exam qu
 ${h.text.trim()}
 
 Check the solution against your own. Divide the maximum evenly over the sub-questions, in whole points, and grade at the level of a basic exercise: the right method and result with the unit earn full points.
+`
+  if (h.source === 'book')
+    return `---
+SOLUTION FROM THE BACK OF THE BOOK (text taken from the PDF: formulas may be damaged or out of order, bars over sets and figures may be missing; read it sensibly. It lists no points):
+
+${h.text.trim()}
+
+Check it against your own solution. It is one way to do it, not the only one, and often shorter than what a student should write.
 `
   const note =
     h.source === 'pdf'
@@ -413,7 +445,7 @@ STUDENT'S ANSWER:
 ${input.answerText.trim() || '(empty)'}`
   const max = input.maxPoints
   const read = (content: string) => readGrade(content, max, !!input.keyed?.length)
-  const { value, model, images } = await askJson(settings, gradeSystem(input.subject) + '\n\n' + LANG_INSTRUCTION[lang], user, input.pictures, read, signal)
+  const { value, model, images } = await askJson(settings, gradeSystem(input.subject) + '\n\n' + langRule(lang, input.subject), user, input.pictures, read, signal)
   return {
     ...value,
     max,
@@ -424,7 +456,7 @@ ${input.answerText.trim() || '(empty)'}`
   }
 }
 
-const HINT_SYSTEM = `You are a patient tutor helping a Finnish upper-secondary student practise a matriculation exam question in {SUBJECT}. The student asks for a hint.
+const HINT_SYSTEM = `You are a patient tutor helping {WHO}. The student asks for a hint.
 
 Rules:
 - Give ONLY the next small step: a guiding question, the idea or theorem to use, or what to compute next. 1–3 short sentences.
@@ -452,7 +484,7 @@ export async function getHint(settings: Settings, input: HintInput, signal?: Abo
   const user = `QUESTION: ${input.questionTitle}
 
 ${numberQuestionFigures(input.questionMd)}
-${input.officialText ? `\n---\nOFFICIAL GRADING INSTRUCTIONS (for you only, to know the correct path; never reveal them):\n${input.officialText}\n` : ''}
+${input.officialText ? `\n---\n${input.subject === 'bop' ? 'SOLUTION FROM THE BOOK, formulas may be damaged' : 'OFFICIAL GRADING INSTRUCTIONS'} (for you only, to know the correct path; never reveal them):\n${input.officialText}\n` : ''}
 ---
 STUDENT'S WORK SO FAR:
 ${input.answerText.trim() || '(nothing yet)'}
@@ -460,7 +492,8 @@ ${input.answerText.trim() || '(nothing yet)'}
 ---
 HINTS ALREADY GIVEN (${input.previous.length}):
 ${input.previous.map((h, i) => `${i + 1}. ${h}`).join('\n') || '(none)'}`
-  const system = HINT_SYSTEM.replace('{SUBJECT}', SUBJECT_EN[input.subject]) + '\n\n' + LANG_INSTRUCTION[lang]
+  const who = input.subject === 'bop' ? 'a student work through an exercise of the textbook Book of Proof (Richard Hammack)' : `a Finnish upper-secondary student practise a matriculation exam question in ${SUBJECT_EN[input.subject]}`
+  const system = HINT_SYSTEM.replace('{WHO}', who) + '\n\n' + langRule(lang, input.subject)
   return (await askJson(settings, system, user, input.pictures, readHint, signal)).value
 }
 

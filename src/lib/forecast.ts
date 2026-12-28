@@ -1,6 +1,6 @@
 import type { ExamMeta, Index } from '../data'
 import { attemptsAt, attemptScore, type Db } from '../store'
-import { isPractice, subjectOf, type Subject } from '../subjects'
+import { isPractice, subjectOf, type ExamSubject } from '../subjects'
 import { subjectOfTopic, topicsOf } from '../topics'
 import { difficulty, estimate, limitsOf, nationalShare, QUIZ_DIFFICULTY, sit, toOfficial, trials, type Result } from './examModel'
 import { GRADES, type YoGrade } from './grades'
@@ -53,7 +53,7 @@ export type Outlook = {
 export const ODDS_GRADES: YoGrade[] = [...GRADES, 'I']
 
 /** Everything the student has a score for, with its difficulty. */
-function collect(index: Index, db: Db, subject: Subject, now: number): Result[] {
+function collect(index: Index, db: Db, subject: ExamSubject, now: number): Result[] {
   const exams = new Map(index.exams.map((e) => [e.id, e]))
   const recent = (at: number) => 0.5 ** (Math.max(0, now - at) / HALF_LIFE)
   const out: Result[] = []
@@ -101,7 +101,7 @@ function collect(index: Index, db: Db, subject: Subject, now: number): Result[] 
 const structure = (e: ExamMeta) => e.parts.map((p) => `${p.id}:${p.answerCount}/${p.questions.length}`).join()
 
 /** `index` and `db` hold both subjects. */
-export function forecast(index: Index, db: Db, subject: Subject, now: number): Forecast {
+export function forecast(index: Index, db: Db, subject: ExamSubject, now: number): Forecast {
   const past = index.exams.filter((e) => e.subject === subject && !e.practice)
   const questions = index.questions.filter((q) => subjectOf(q.id) === subject && !isPractice(q.id))
   const examOf = new Map(past.map((e) => [e.id, e]))

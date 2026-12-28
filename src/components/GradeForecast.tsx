@@ -5,7 +5,7 @@ import { dayStart } from '../lib/activity'
 import { forecast, ODDS_GRADES, type Forecast, type Outlook } from '../lib/forecast'
 import { pct } from '../lib/format'
 import { useDb } from '../store'
-import { SUBJECTS, SUBJECT_NAME, type Subject } from '../subjects'
+import { EXAM_SUBJECTS, SUBJECT_NAME, type ExamSubject } from '../subjects'
 import { GradeBadge } from './GradeBadge'
 
 /** Whole per cents that add up to 100: the largest remainders are rounded up. */
@@ -25,7 +25,7 @@ export default function GradeForecast({ index, now }: { index: Index; now: numbe
   const db = useDb()
   // old results fade day by day, so once a day is often enough
   const today = dayStart(now)
-  const list = useMemo(() => SUBJECTS.map((subject) => ({ subject, f: forecast(index, db, subject, today) })), [index, db, today])
+  const list = useMemo(() => EXAM_SUBJECTS.map((subject) => ({ subject, f: forecast(index, db, subject, today) })), [index, db, today])
   const known = list.flatMap(({ subject, f }) => (f.outlook ? [{ subject, f, ...f.outlook, whole: percents(f.outlook.odds), national: index.national[subject] }] : []))
   // one scale for both, so that the columns can be compared
   const top = Math.max(0.3, ...known.flatMap((x) => [...x.odds, ...x.national]))
@@ -116,7 +116,7 @@ export default function GradeForecast({ index, now }: { index: Index; now: numbe
 }
 
 /** One subject: the likeliest grade, a column for each, and what the results are worth. */
-function Grades({ subject, f, odds, best: likeliest, range, national, top }: Outlook & { subject: Subject; f: Forecast; national: number[]; top: number }) {
+function Grades({ subject, f, odds, best: likeliest, range, national, top }: Outlook & { subject: ExamSubject; f: Forecast; national: number[]; top: number }) {
   const { t, lang } = useT()
   const [at, setAt] = useState<number | null>(null)
   const whole = percents(odds)

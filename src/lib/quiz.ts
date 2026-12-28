@@ -1,6 +1,6 @@
 import type { Index } from '../data'
 import type { Choices, Db, Quiz, QuizItem } from '../store'
-import type { Subject } from '../subjects'
+import type { ExamSubject } from '../subjects'
 import { subjectOfTopic, TOPIC_BY_ID, TOPICS, type TopicId } from '../topics'
 import { MATHS_THEMES } from './quizTopics'
 import { MIN_GRADED, WEAK_BELOW } from './weakness'
@@ -18,12 +18,12 @@ export const QUIZ_RECENT = 10
 
 export type Difficulty = 'yo' | 'easy'
 /** What a new set is to be like. */
-export type QuizPlan = { subject: Subject; difficulty: Difficulty }
+export type QuizPlan = { subject: ExamSubject; difficulty: Difficulty }
 
 /** Names of the pages, for the texts. */
 export const QUIZ_TITLE = { ma: 'quizTitleMa', fy: 'quizTitleFy' } as const
 
-export const quizSubject = (quiz: Quiz): Subject => subjectOfTopic(quiz.items[0].topic)
+export const quizSubject = (quiz: Quiz): ExamSubject => (subjectOfTopic(quiz.items[0].topic) === 'fy' ? 'fy' : 'ma')
 /** undefined: wrong questions of both levels, done again together */
 export function quizDifficulty(quiz: Quiz): Difficulty | undefined {
   const easy = quiz.items.filter((x) => x.easy).length
@@ -49,7 +49,7 @@ export function quizScore(quiz: Quiz) {
 }
 
 /** The sets of one subject, newest first. */
-export const quizList = (db: Db, subject: Subject) =>
+export const quizList = (db: Db, subject: ExamSubject) =>
   Object.values(db.quizzes ?? {})
     .filter((z) => quizSubject(z) === subject)
     .sort((a, b) => b.createdAt - a.createdAt)
@@ -58,7 +58,7 @@ export const quizAnswered = (quiz: Quiz) => quiz.picks.filter((p) => p != null).
 export type QuizResult = { item: QuizItem; pick: Choices[number]; right: boolean }
 
 /** The latest result of every question in the submitted sets, newest first. No answer is a wrong answer, as in the exam. */
-export function quizResults(db: Db, subject: Subject): QuizResult[] {
+export function quizResults(db: Db, subject: ExamSubject): QuizResult[] {
   const seen = new Set<string>()
   const out: QuizResult[] = []
   const done = quizList(db, subject).filter((z) => z.submittedAt)
@@ -72,12 +72,12 @@ export function quizResults(db: Db, subject: Subject): QuizResult[] {
 }
 
 /** Questions whose latest answer was wrong. */
-export const quizWrong = (db: Db, subject: Subject) => quizResults(db, subject).filter((r) => !r.right)
+export const quizWrong = (db: Db, subject: ExamSubject) => quizResults(db, subject).filter((r) => !r.right)
 
 export type QuizLevel = { topic: (typeof TOPICS)[number]; recent: QuizResult[]; avg?: number; few: boolean; weak: boolean }
 
 /** Share of right answers in each topic, for the radar chart. Easy questions say nothing about the exam. */
-export function quizLevels(db: Db, subject: Subject): QuizLevel[] {
+export function quizLevels(db: Db, subject: ExamSubject): QuizLevel[] {
   const results = quizResults(db, subject).filter((r) => !r.item.easy)
   return QUIZ_TOPICS[subject].map((topic) => {
     const recent = results.filter((r) => r.item.topic === topic.id).slice(0, QUIZ_RECENT)
@@ -89,7 +89,7 @@ export function quizLevels(db: Db, subject: Subject): QuizLevel[] {
 
 // ------------------------------------------------------------------ what to ask about
 /** The axes of the radar chart: the modules FY1–FY8, and the maths topics of part A. */
-export const QUIZ_TOPICS: Record<Subject, (typeof TOPICS)[number][]> = {
+export const QUIZ_TOPICS: Record<ExamSubject, (typeof TOPICS)[number][]> = {
   fy: TOPICS.filter((t) => /^fy\d$/.test(t.id)),
   ma: TOPICS.filter((t) => MATHS_THEMES[t.id]),
 }
@@ -105,8 +105,8 @@ const KINDS = {
     yo: ['exact', 'exact', 'exact', 'exact', 'statement', 'statement', 'count', 'unknown', 'unknown', 'applied'],
     easy: ['rule', 'rule', 'rule', 'rule', 'rule', 'rule', 'term', 'term', 'term', 'fits'],
   },
-} as const satisfies Record<Subject, Record<Difficulty, readonly string[]>>
-export type Kind = (typeof KINDS)[Subject][Difficulty][number]
+} as const satisfies Record<ExamSubject, Record<Difficulty, readonly string[]>>
+export type Kind = (typeof KINDS)[ExamSubject][Difficulty][number]
 
 /** What one question of a new set is about. */
 export type Slot = { topic: string; module: string; code: string; title: string; kind: Kind; easy: boolean; /** earlier questions on the topic */ known: string[] }
@@ -139,7 +139,7 @@ function toSlot(index: Index, db: Db, like: Pick<Slot, 'topic' | 'kind' | 'easy'
   const theme = shuffled(fresh.length ? fresh : all, random)[0]
   const key = themeKey(theme)
   used.add(key)
-  const known = quizList(db, subjectOfTopic(like.topic))
+  const known = quizList(db, subjectOfTopic(like.topic) === 'fy' ? 'fy' : 'ma')
     .flatMap((z) => z.items.filter((x) => themeKey(x) === key).map((x) => x.q))
     .slice(0, 4)
   return { topic: like.topic, kind: like.kind, easy: like.easy, ...theme, known }

@@ -44,7 +44,35 @@ for (const meta of sets) {
   }
 }
 
-for (const meta of index.exams.filter((e) => !e.practice)) {
+// --- Book of Proof (build-book.mjs)
+const book = index.exams.filter((e) => e.book)
+let fromBook = 0
+let solved = 0
+for (const meta of book) {
+  const set = JSON.parse(fs.readFileSync(path.join(DATA, 'exams', `${meta.id}.json`), 'utf8'))
+  const qs = set.parts.flatMap((p) => p.questions)
+  fromBook += qs.length
+  if (meta.subject !== 'bop' || meta.level !== undefined) bad(`${meta.id}: must stay out of the exam subjects`)
+  if (qs.map((q) => q.number).join() !== Array.from({ length: qs.length }, (_, i) => i + 1).join()) bad(`${meta.id}: question numbers ${qs.map((q) => q.number)}`)
+  if (qs.length !== meta.questionCount) bad(`${meta.id}: questionCount ${meta.questionCount} != ${qs.length}`)
+  let page = meta.book.page
+  for (const q of qs) {
+    const where = `${meta.id} #${q.number}`
+    const listed = index.questions.find((x) => x.id === q.id)
+    // the pages rise from the start of the section to its last exercise, and the solutions begin on page 292
+    if (!(q.page >= page && q.page <= 290)) bad(`${where}: page ${q.page} after ${page}`)
+    page = q.page
+    if (q.solutionPage !== undefined && !(q.solutionPage >= 292 && q.solutionPage <= 364 && q.number % 2 && q.hvp?.text)) bad(`${where}: solution on page ${q.solutionPage}`)
+    if (q.solutionPage) solved++
+    if (listed?.page !== q.page || listed?.solutionPage !== q.solutionPage || listed?.examId !== meta.id) bad(`${where}: index and data differ`)
+    if (!q.md || !q.html || !q.title || q.points !== 6 || q.topics.join() !== `bop${meta.book.chapter}`) bad(`${where}: incomplete`)
+    if (/katex-error|\$\$?[^$<]*\\[a-z]+[^$<]*\$/.test(q.html) || /[\\$]/.test(q.title)) bad(`${where}: unrendered/garbled math`)
+    for (const m of q.html.matchAll(/src="(assets\/[^"]+)"/g)) if (!fs.existsSync(path.join(ROOT, 'public', m[1]))) bad(`${where}: missing file ${m[1]}`)
+  }
+}
+if (!fs.existsSync(path.join(ROOT, 'public', 'assets', 'bop', 'book-of-proof.pdf'))) bad('Book of Proof: the PDF is missing')
+
+for (const meta of index.exams.filter((e) => !e.practice && !e.book)) {
   if (!POINTS[meta.subject]) bad(`${meta.id}: unknown subject ${meta.subject}`)
   const exam = JSON.parse(fs.readFileSync(path.join(DATA, 'exams', `${meta.id}.json`), 'utf8'))
   const b = exam.boundaries
@@ -100,7 +128,7 @@ for (const meta of index.exams.filter((e) => !e.practice)) {
   if (total !== 120) bad(`${meta.id}: max ${total}, expected 120`)
 }
 for (const s of ['ma', 'fy']) if (Math.abs((index.national?.[s] ?? []).reduce((a, b) => a + b, 0) - 1) > 0.01) bad(`${s}: no national shares of the grades, run scripts/build-levels.mjs`)
-if (questions + exercises !== index.questions.length) bad(`index has ${index.questions.length} questions, exams ${questions}, practice ${exercises}`)
+if (questions + exercises + fromBook !== index.questions.length) bad(`index has ${index.questions.length} questions, exams ${questions}, practice ${exercises}, Book of Proof ${fromBook}`)
 
 // --- the simulations (src/sim): their links must lead to the exercises they name, and to steps that exist
 const { LESSONS, isStop, lessonById } = (await runnerImport(path.join(ROOT, 'src/sim/catalogue.ts'))).module
@@ -129,7 +157,8 @@ if (new Set(LINKS.map((x) => x.questionId)).size !== LINKS.length) bad('simulati
 
 console.log(`${LESSONS.length} simulations, ${LINKS.length} links to exercises`)
 console.log(`${sets.length} practice sets, ${exercises} exercises`)
-console.log(`${index.exams.length - sets.length} exams, ${questions} questions; guidelines: ${hvpHtml} rendered, ${hvpText} PDF text; ${groups} choice items, ${keyed} with the official key, ${auto} questions gradable from it`)
+console.log(`Book of Proof: ${book.length} sections, ${fromBook} exercises, ${solved} with a solution`)
+console.log(`${index.exams.length - sets.length - book.length} exams, ${questions} questions; guidelines: ${hvpHtml} rendered, ${hvpText} PDF text; ${groups} choice items, ${keyed} with the official key, ${auto} questions gradable from it`)
 if (problems.length) {
   console.log(`${problems.length} problems:`)
   for (const p of problems) console.log('  - ' + p)

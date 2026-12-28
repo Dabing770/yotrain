@@ -4,6 +4,7 @@ import type { Subject } from './subjects'
 export type TopicId =
   | 'alg' | 'fun' | 'geo' | 'ag' | 'vec' | 'trig' | 'explog'
   | 'der' | 'int' | 'lim' | 'seq' | 'prob' | 'num' | 'algo' | 'fin'
+  | `bop${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14}`
   | 'fymix' | 'fy1' | 'fy2' | 'fy3' | 'fy4' | 'fy5' | 'fy6' | 'fy7' | 'fy8'
 
 export const TOPICS: { id: TopicId; hue: number; name: Record<Lang, string> }[] = [
@@ -33,10 +34,25 @@ export const TOPICS: { id: TopicId; hue: number; name: Record<Lang, string> }[] 
   { id: 'fy6', hue: 50, name: { zh: 'FY6 电学', fi: 'FY6 Sähkö', en: 'FY6 Electricity' } },
   { id: 'fy7', hue: 285, name: { zh: 'FY7 电磁与光', fi: 'FY7 Sähkömagnetismi ja valo', en: 'FY7 Electromagnetism & light' } },
   { id: 'fy8', hue: 140, name: { zh: 'FY8 物质、辐射与量子', fi: 'FY8 Aine, säteily ja kvantittuminen', en: 'FY8 Matter, radiation & quanta' } },
+  // the chapters of Book of Proof
+  { id: 'bop1', hue: 215, name: { zh: '1 集合', fi: '1 Joukot', en: '1 Sets' } },
+  { id: 'bop2', hue: 265, name: { zh: '2 逻辑', fi: '2 Logiikka', en: '2 Logic' } },
+  { id: 'bop3', hue: 180, name: { zh: '3 计数', fi: '3 Lukumäärien laskeminen', en: '3 Counting' } },
+  { id: 'bop4', hue: 140, name: { zh: '4 直接证明', fi: '4 Suora todistus', en: '4 Direct proof' } },
+  { id: 'bop5', hue: 100, name: { zh: '5 逆否证明', fi: '5 Käänteinen todistus', en: '5 Contrapositive proof' } },
+  { id: 'bop6', hue: 20, name: { zh: '6 反证法', fi: '6 Epäsuora todistus', en: '6 Proof by contradiction' } },
+  { id: 'bop7', hue: 50, name: { zh: '7 非条件命题的证明', fi: '7 Muut kuin ehdolliset väitteet', en: '7 Non-conditional statements' } },
+  { id: 'bop8', hue: 200, name: { zh: '8 涉及集合的证明', fi: '8 Joukkoja koskevat todistukset', en: '8 Proofs involving sets' } },
+  { id: 'bop9', hue: 330, name: { zh: '9 证伪', fi: '9 Väitteen kumoaminen', en: '9 Disproof' } },
+  { id: 'bop10', hue: 285, name: { zh: '10 数学归纳法', fi: '10 Matemaattinen induktio', en: '10 Mathematical induction' } },
+  { id: 'bop11', hue: 35, name: { zh: '11 关系', fi: '11 Relaatiot', en: '11 Relations' } },
+  { id: 'bop12', hue: 240, name: { zh: '12 函数', fi: '12 Funktiot', en: '12 Functions' } },
+  { id: 'bop13', hue: 160, name: { zh: '13 微积分中的证明', fi: '13 Todistukset analyysissa', en: '13 Proofs in calculus' } },
+  { id: 'bop14', hue: 305, name: { zh: '14 集合的基数', fi: '14 Joukkojen mahtavuus', en: '14 Cardinality of sets' } },
 ]
 
-/** Topic ids tell the subject: "fy4" is physics, "der" maths. */
-export const subjectOfTopic = (id: string): Subject => (id.startsWith('fy') ? 'fy' : 'ma')
+/** Topic ids tell the subject: "fy4" is physics, "bop4" a chapter of Book of Proof, "der" maths. */
+export const subjectOfTopic = (id: string): Subject => (id.startsWith('fy') ? 'fy' : id.startsWith('bop') ? 'bop' : 'ma')
 
 export const topicsOf = (s: Subject) => TOPICS.filter((t) => subjectOfTopic(t.id) === s)
 

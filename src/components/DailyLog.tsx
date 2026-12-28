@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useIndex } from '../data'
 import { useT, type TKey } from '../i18n'
-import { actions, type Db, type StudySubject } from '../store'
+import { actions, type Db, type StudySubject, STUDY_SUBJECTS } from '../store'
 import { dayStart, sessionsByDay, totals, type Session } from '../lib/activity'
 import { fmtDuration, fmtShortDay, fmtSpan, fmtTime, fmtWeekday } from '../lib/format'
 import { quizIdOf, QUIZ_TITLE } from '../lib/quiz'
@@ -66,7 +66,7 @@ export function DailyLog({ db, now }: { db: Db; now: number }) {
       return { text: `${t('dailyMock')} · ${e ? examTitle(e, t, lang) : (m?.examId ?? '')}`, to: m ? `/mock/${m.id}` : undefined }
     }
     const quiz = quizIdOf(s.ref)
-    if (quiz) return { text: t(QUIZ_TITLE[subjectOf(s.ref!)]), to: db.quizzes[quiz] ? `/quiz/${quiz}` : '/quiz' }
+    if (quiz) return { text: t(QUIZ_TITLE[subjectOf(s.ref!) === 'fy' ? 'fy' : 'ma']), to: db.quizzes[quiz] ? `/quiz/${quiz}` : '/quiz' }
     const sim = simIdOf(s.ref)
     if (sim) {
       const lesson = lessonById(sim)
@@ -104,7 +104,7 @@ export function DailyLog({ db, now }: { db: Db; now: number }) {
                   <span className="daily-date">{name}</span>
                   <span className="daily-bar" aria-hidden>
                     <span style={{ width: `${(sum.sec / most) * 100}%` }}>
-                      {(['ma', 'fy', 'other'] as const).map((s) => sum.by[s] > 0 && <i key={s} className={`bars-seg ${s}`} style={{ flexGrow: sum.by[s] }} />)}
+                      {STUDY_SUBJECTS.map((s) => sum.by[s] > 0 && <i key={s} className={`bars-seg ${s}`} style={{ flexGrow: sum.by[s] }} />)}
                     </span>
                   </span>
                   <strong className="daily-total">{fmtDuration(sum.sec, lang)}</strong>
