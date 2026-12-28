@@ -178,7 +178,7 @@ function inWindow(value: string, lo: number, hi: number): number | undefined {
 
 function AwayForm({ away, page, now, onBack }: { away: Away; page: AnswerPage | null; now: number; onBack?: () => void }) {
   const { t, lang } = useT()
-  const subjectName = useSubjectName()
+  const subjectName = useSubjectName(true)
   const ref = useRef<HTMLDialogElement>(null)
   const calm = useCalm()
   useLayoutEffect(() => {

@@ -6,22 +6,33 @@ import { useDb, useSettings, type Db, type StudySeg } from './store'
 /** The subjects of the exam: past papers, mocks, the multiple-choice sets, the grade forecast and the coach. */
 export type ExamSubject = 'ma' | 'fy'
 export const EXAM_SUBJECTS: ExamSubject[] = ['ma', 'fy']
-/** And the exercises of Book of Proof, a subject of their own: nothing of them counts as maths. */
-export type Subject = ExamSubject | 'bop'
-export const SUBJECTS: Subject[] = [...EXAM_SUBJECTS, 'bop']
+/** And the exercises of two textbooks, each a subject of its own: nothing of them counts as maths. */
+export type BookSubject = 'bop' | 'calc'
+export const BOOK_SUBJECTS: BookSubject[] = ['bop', 'calc']
+export type Subject = ExamSubject | BookSubject
+export const SUBJECTS: Subject[] = [...EXAM_SUBJECTS, ...BOOK_SUBJECTS]
+export const isBook = (s: string): s is BookSubject => s === 'bop' || s === 'calc'
 
 /** Official name of the exam, and the short one for the switch and for lists with several subjects. */
-export const SUBJECT_EXAM: Record<Subject, string> = { ma: 'Matematiikka, pitkä oppimäärä', fy: 'Fysiikka', bop: 'Book of Proof' }
+export const SUBJECT_EXAM: Record<Subject, string> = { ma: 'Matematiikka, pitkä oppimäärä', fy: 'Fysiikka', bop: 'Book of Proof', calc: 'Calculus' }
 export const SUBJECT_NAME: Record<Subject, Record<Lang, string>> = {
   ma: { zh: '数学', fi: 'Matematiikka', en: 'Math' },
   fy: { zh: '物理', fi: 'Fysiikka', en: 'Physics' },
   bop: { zh: 'Book of Proof', fi: 'Book of Proof', en: 'Book of Proof' },
+  calc: { zh: 'Calculus', fi: 'Calculus', en: 'Calculus' },
 }
-/** Where there is little room: the switch in the top bar. */
-export const SUBJECT_SHORT: Record<Subject, Record<Lang, string>> = { ...SUBJECT_NAME, bop: { zh: '证明', fi: 'Proof', en: 'Proof' } }
+/** Where there is little room. */
+export const SUBJECT_SHORT: Record<Subject, Record<Lang, string>> = { ...SUBJECT_NAME, bop: { zh: '证明', fi: 'Proof', en: 'Proof' }, calc: { zh: '微积分', fi: 'Calculus', en: 'Calculus' } }
+/** In the top bar, where the four of them share a line with the menu, the clock and the flame. */
+export const SUBJECT_TINY: Record<Subject, Record<Lang, string>> = {
+  ma: { zh: '数学', fi: 'MA', en: 'Math' },
+  fy: { zh: '物理', fi: 'FY', en: 'Phys' },
+  bop: { zh: '证明', fi: 'Proof', en: 'Proof' },
+  calc: { zh: '微积分', fi: 'Calc', en: 'Calc' },
+}
 
-/** Exam and question ids tell the subject: "fy-2026-kevat-1" is physics, "bop-1-2-3" Book of Proof, "2026-kevat-1" maths. */
-export const subjectOf = (id: string): Subject => (id.startsWith('fy-') ? 'fy' : id.startsWith('bop-') ? 'bop' : 'ma')
+/** Exam and question ids tell the subject: "fy-2026-kevat-1" is physics, "bop-1-2-3" Book of Proof, "calc-2-7-5" Calculus, "2026-kevat-1" maths. */
+export const subjectOf = (id: string): Subject => (id.startsWith('fy-') ? 'fy' : id.startsWith('bop-') ? 'bop' : id.startsWith('calc-') ? 'calc' : 'ma')
 
 /** Basic exercises (practice sets) have ids like "fy-harj-3-2-5"; everything else is a past exam. */
 export const isPractice = (id: string) => id.startsWith('fy-harj-')
@@ -33,8 +44,8 @@ export const pickGroup = (index: Index, practice: boolean): Index => ({
   questions: index.questions.filter((q) => isPractice(q.id) === practice),
 })
 
-/** Parts of an exam; in Book of Proof whether the book has a solution. */
-export const PARTS: Record<Subject, string[]> = { ma: ['A', 'B1', 'B2'], fy: ['1', '2', '3'], bop: ['solved', 'unsolved'] }
+/** Parts of an exam; in a textbook whether it has a solution. */
+export const PARTS: Record<Subject, string[]> = { ma: ['A', 'B1', 'B2'], fy: ['1', '2', '3'], bop: ['solved', 'unsolved'], calc: ['solved', 'unsolved'] }
 /** Difficulty levels of the practice sets. */
 export const LEVELS = ['h1', 'h2', 'h3']
 
@@ -82,10 +93,10 @@ export function useSubject(): Subject {
   return useSettings()[0].subject
 }
 
-/** The same for what only the exam subjects have: Book of Proof belongs to neither, and maths is the nearer one. */
+/** The same for what only the exam subjects have: a textbook belongs to neither, and maths is the nearer one. */
 export function useExamSubject(): ExamSubject {
   const s = useSubject()
-  return s === 'bop' ? 'ma' : s
+  return isBook(s) ? 'ma' : s
 }
 
 /** The records of the chosen subject only. */

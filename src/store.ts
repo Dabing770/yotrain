@@ -6,7 +6,7 @@ import type { Lang } from './i18n'
 export type Settings = {
   lang: Lang
   /** the subject shown on the overview, library, review and history pages */
-  subject: 'ma' | 'fy' | 'bop'
+  subject: 'ma' | 'fy' | 'bop' | 'calc'
   theme: 'system' | 'light' | 'dark'
   apiKey: string
   model: string
@@ -61,7 +61,7 @@ function loadSettings(): Settings {
     // the defaults
   }
   // a subject that the site no longer has: most pages could not be shown
-  if (!['ma', 'fy', 'bop'].includes(s.subject)) s = { ...s, subject: DEFAULT_SETTINGS.subject }
+  if (!['ma', 'fy', 'bop', 'calc'].includes(s.subject)) s = { ...s, subject: DEFAULT_SETTINGS.subject }
   return s
 }
 
@@ -96,7 +96,7 @@ export type Grade = {
   model: string
   at: number
   /** which official grading instructions the grader saw */
-  hvp?: 'xml' | 'pdf' | 'own' | 'book' | 'similar' | 'none'
+  hvp?: 'xml' | 'pdf' | 'own' | 'book' | 'similar' | 'answer' | 'none'
   /** other solution methods (Markdown) */
   alternatives?: { title: string; solution: string }[]
   /** pictures (question figures + answer screenshots) the grader saw, of how many */
@@ -164,8 +164,8 @@ export type Draft = { html: string; text: string; updatedAt: number; elapsedSec:
 /** What study time was spent on: a question, a mock exam, or something away from the site (a video, a book). */
 export type StudyKind = 'q' | 'mock' | 'away'
 /** The subjects of the site, and 'other' for time away on anything else (S2, …). */
-export type StudySubject = 'ma' | 'fy' | 'bop' | 'other'
-export const STUDY_SUBJECTS: StudySubject[] = ['ma', 'fy', 'bop', 'other']
+export type StudySubject = 'ma' | 'fy' | 'bop' | 'calc' | 'other'
+export const STUDY_SUBJECTS: StudySubject[] = ['ma', 'fy', 'bop', 'calc', 'other']
 /**
  * One span of study, on the clock: the study log. Answer pages and mocks write a span for every stretch
  * of counted seconds; time away is added when the user says it was study.

@@ -5,7 +5,7 @@ import { useT } from '../i18n'
 import type { Db } from '../store'
 import { RANGES, buckets, calendarDays, dayLevels, dayStart, scoreTrend, sessions, studySummaries, weekStart, STUDIED, type Bucket, type Range, type TrendPoint } from '../lib/activity'
 import { fmtDate, fmtDay, fmtDuration, fmtShortDay, fmtWeekday, pct } from '../lib/format'
-import { SUBJECTS, SUBJECT_NAME, groupDb, otherDb, subjectDb, type Subject } from '../subjects'
+import { BOOK_SUBJECTS, SUBJECTS, SUBJECT_NAME, groupDb, otherDb, subjectDb, type Subject } from '../subjects'
 import { Segmented } from './ui'
 
 /** Upper end of the axis and its step, in minutes: round numbers, 2–4 steps. */
@@ -18,19 +18,19 @@ function axis(maxMin: number) {
 
 const edge = (f: number) => (f > 0.75 ? ' left' : f < 0.25 ? ' right' : '')
 
-/** Maths, physics as a whole, the basic physics exercises (a part of physics), Book of Proof, and other subjects (time away). */
+/** Maths, physics as a whole, the basic physics exercises (a part of physics), the textbooks, and other subjects (time away). */
 type Row = Subject | 'harj' | 'other'
 const ROWS: Row[] = ['ma', 'fy', 'harj']
-/** The rows: Book of Proof and other subjects only once there is time on them. */
+/** The rows: the textbooks and other subjects only once there is time on them. */
 const rowsOf = (db: Db): Row[] => [
   ...ROWS,
-  ...(sessions(subjectDb(db, 'bop')).length ? (['bop'] as const) : []),
+  ...BOOK_SUBJECTS.filter((s) => sessions(subjectDb(db, s)).length),
   ...(Object.values(db.study ?? {}).some((g) => g.subject === 'other') ? (['other'] as const) : []),
 ]
 
 function useRowName() {
   const { t, lang } = useT()
-  return (r: Row) => (r === 'ma' || r === 'bop' ? SUBJECT_NAME[r][lang] : r === 'fy' ? t('fyAll') : r === 'harj' ? t('groupHarj') : t('otherSubjects'))
+  return (r: Row) => (r === 'ma' || r === 'bop' || r === 'calc' ? SUBJECT_NAME[r][lang] : r === 'fy' ? t('fyAll') : r === 'harj' ? t('groupHarj') : t('otherSubjects'))
 }
 
 /** One value per row, each with its colour; the exercises sit indented under physics. */
@@ -128,12 +128,12 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
             <i className="sub-dot harj" />
             {t('groupHarj')}
           </span>
-          {rows.includes('bop') && (
-            <span>
-              <i className="sub-dot bop" />
-              {SUBJECT_NAME.bop[lang]}
+          {BOOK_SUBJECTS.filter((s) => rows.includes(s)).map((s) => (
+            <span key={s}>
+              <i className={`sub-dot ${s}`} />
+              {SUBJECT_NAME[s][lang]}
             </span>
-          )}
+          ))}
           {rows.includes('other') && (
             <span>
               <i className="sub-dot other" />
@@ -177,7 +177,7 @@ export function StudyTime({ db, now }: { db: Db; now: number }) {
                     {b.by.ma >= 30 && <i className="bars-seg ma" style={{ flexGrow: b.by.ma }} />}
                     {b.by.fy - b.harj >= 30 && <i className="bars-seg fy" style={{ flexGrow: b.by.fy - b.harj }} />}
                     {b.harj >= 30 && <i className="bars-seg harj" style={{ flexGrow: b.harj }} />}
-                    {b.by.bop >= 30 && <i className="bars-seg bop" style={{ flexGrow: b.by.bop }} />}
+                    {BOOK_SUBJECTS.map((s) => b.by[s] >= 30 && <i key={s} className={`bars-seg ${s}`} style={{ flexGrow: b.by[s] }} />)}
                     {b.by.other >= 30 && <i className="bars-seg other" style={{ flexGrow: b.by.other }} />}
                   </div>
                 )}
@@ -258,7 +258,7 @@ export function StudyCalendars({ db, now }: { db: Db; now: number }) {
   const { t, lang } = useT()
   const cals = useMemo(() => {
     const [ma, fy] = [subjectDb(db, 'ma'), subjectDb(db, 'fy')]
-    return { ma, fy: groupDb(fy, false), harj: groupDb(fy, true), bop: rowsOf(db).includes('bop') ? subjectDb(db, 'bop') : undefined, other: rowsOf(db).includes('other') ? otherDb(db) : undefined }
+    return { ma, fy: groupDb(fy, false), harj: groupDb(fy, true), books: BOOK_SUBJECTS.filter((s) => rowsOf(db).includes(s)).map((s) => ({ s, db: subjectDb(db, s) })), other: rowsOf(db).includes('other') ? otherDb(db) : undefined }
   }, [db])
   return (
     <>
@@ -266,7 +266,9 @@ export function StudyCalendars({ db, now }: { db: Db; now: number }) {
         <StudyCalendar colour="ma" name={SUBJECT_NAME.ma[lang]} db={cals.ma} now={now} />
         <StudyCalendar colour="fy" name={SUBJECT_NAME.fy[lang]} db={cals.fy} now={now} />
         <StudyCalendar colour="harj" name={t('groupHarj')} db={cals.harj} now={now} />
-        {cals.bop && <StudyCalendar colour="bop" name={SUBJECT_NAME.bop[lang]} db={cals.bop} now={now} />}
+        {cals.books.map(({ s, db: own }) => (
+          <StudyCalendar key={s} colour={s} name={SUBJECT_NAME[s][lang]} db={own} now={now} />
+        ))}
         {cals.other && <StudyCalendar colour="other" name={t('otherSubjects')} db={cals.other} now={now} />}
       </div>
       <p className="muted small cal-note">{t('calNote')}</p>

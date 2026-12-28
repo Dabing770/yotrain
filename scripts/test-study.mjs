@@ -76,7 +76,7 @@ test('study time lands on the day it was spent; older records on the day handed 
   assert.equal(daySec(db, day1), 1800)
   assert.equal(daySec(db, day2), 600 + 600 + 300 + 420)
   const t = totals(sessionsByDay(db).get(dayStart(day2)))
-  assert.deepEqual(t.by, { ma: 600, fy: 1320, bop: 0, other: 0 })
+  assert.deepEqual(t.by, { ma: 600, fy: 1320, bop: 0, calc: 0, other: 0 })
   assert.equal(t.q, 1920)
   // a draft from before the log: all its seconds, on the day it was last saved
   db.drafts['2026-kevat-5'] = { updatedAt: day1, elapsedSec: 90 }
@@ -184,13 +184,13 @@ test('back after a while: asked once, and the answer becomes time away', () => {
 
 test('a subject that the site no longer has: maths is shown instead, and its time away is not asked about', () => {
   assert.equal(opened, 'ma')
-  for (const subject of ['gone', 'bop']) {
+  for (const subject of ['gone', 'bop', 'calc']) {
     saved.delete('yotrain.away.v1')
     saved.set('yotrain.seen.v1', JSON.stringify({ at: Date.now() - 30 * MIN, subject }))
     show('visible')
-    assert.equal(away.getAway()?.subject, subject === 'bop' ? 'bop' : undefined)
+    assert.equal(away.getAway()?.subject, subject === 'gone' ? undefined : subject)
+    if (away.getAway()) away.answerAway() // dismiss this prompt before simulating the next return
   }
-  away.answerAway() // a break
 })
 
 // ---- answer pages: the wall clock is the test's (startAway has run above, so its listeners are there)
