@@ -14,8 +14,10 @@ export function answerHtmlToText(html: string): string {
     const tag = node.tagName
     if (tag === 'IMG') {
       // formula -> LaTeX; screenshot -> numbered marker that the grader pairs with the picture
-      if (isFormulaImage(node)) out.push(` $${node.getAttribute('alt')}$ `)
-      else out.push(` [kuva A${++shot}] `)
+      if (isFormulaImage(node)) {
+        const latex = node.getAttribute('alt')?.trim()
+        if (latex) out.push(` $${latex}$ `)
+      } else out.push(` [kuva A${++shot}] `)
       return
     }
     if (tag === 'BR') {

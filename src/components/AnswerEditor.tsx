@@ -64,12 +64,15 @@ const AnswerEditor = forwardRef<AnswerEditorHandle, Props>(function AnswerEditor
   const vision = settings.visionModel.trim()
   const fileInput = useRef<HTMLInputElement>(null)
   const [pictures, setPictures] = useState<string[]>([])
+  // an equation is open: the strip shows a ∑ for it
+  const [writing, setWriting] = useState(false)
   const [adding, setAdding] = useState(0)
   const [photoError, setPhotoError] = useState(false)
   const area = () => wrap.current?.querySelector<HTMLElement>('[data-testid="rich-text-editor"]')
   const syncPictures = () => {
     const now = picturesIn(area()).map((i) => i.src)
     setPictures((was) => (was.length === now.length && was.every((s, i) => s === now[i]) ? was : now))
+    setWriting(!!wrap.current?.querySelector('[data-testid="equation-editor"]'))
   }
   const syncRef = useRef(syncPictures)
   syncRef.current = syncPictures
@@ -188,7 +191,7 @@ const AnswerEditor = forwardRef<AnswerEditorHandle, Props>(function AnswerEditor
         <span className={`small ${vision ? 'muted' : 'warn'}`}>{vision ? t('photoNote', { m: vision }) : t('photoNoVision')}</span>
       </div>
       {photoError && <p className="warn small photo-error">{t('photoFail')}</p>}
-      {pictures.length > 0 && (
+      {(pictures.length > 0 || writing) && (
         <ul className="photo-strip" aria-label={t('photoList', { n: pictures.length })}>
           {pictures.map((src, i) => (
             <li key={`${i}:${src.length}:${src.slice(-24)}`}>
@@ -198,6 +201,13 @@ const AnswerEditor = forwardRef<AnswerEditorHandle, Props>(function AnswerEditor
               </button>
             </li>
           ))}
+          {writing && (
+            <li className="formula-tile" title={t('photoFormula')}>
+              <span role="img" aria-label={t('photoFormula')}>
+                ∑
+              </span>
+            </li>
+          )}
         </ul>
       )}
     </div>

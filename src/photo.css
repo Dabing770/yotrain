@@ -37,6 +37,19 @@
   border: 1px solid var(--line);
   background: #fff;
 }
+/* the equation being written, beside the photos */
+.formula-tile {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 400 2.9rem/1 'Cambria Math', 'STIX Two Math', KaTeX_Size2, 'Times New Roman', serif;
+  user-select: none;
+}
 /* the target is larger than the mark */
 .photo-remove {
   position: absolute;

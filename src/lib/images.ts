@@ -10,11 +10,13 @@ export const MAX_QUESTION_IMAGES = 6
 
 /**
  * Formula images made by the editor carry their LaTeX in `alt` and are SVG; they reach the AI
- * as text. Everything else in an answer is a screenshot.
+ * as text. Everything else in an answer is a screenshot. A formula nothing has been written into yet has
+ * neither: the editor puts it in with an empty source.
  */
 export function isFormulaImage(img: Element) {
   const src = img.getAttribute('src') || ''
-  return !!img.getAttribute('alt') && !src.startsWith('data:image/png') && !src.startsWith('data:image/jpeg') && !src.startsWith('data:image/gif') && !src.startsWith('data:image/webp')
+  if (/^data:image\/(png|jpeg|gif|webp)/.test(src)) return false
+  return !src || src.startsWith('data:image/svg+xml') || !!img.getAttribute('alt')
 }
 
 /** Screenshot sources in the answer, in document order (matches the [kuva An] markers). */
